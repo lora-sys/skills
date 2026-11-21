@@ -1,24 +1,26 @@
 ---
 name: file-upload
-description: 把截图、录屏、视频和指定文件上传到 Cloudflare R2，返回可放进 PR 的公开证据链接；当 lora-mode 验证/录屏/开 PR 需要 evidence 链接、用户说「上传这个 / 传截图 / 传录屏 / 传附件 / upload this asset / evidence link」时使用；不负责本地截图或录屏（由 run / agent-browser 产生），不写 PR 正文（由 file-pr / pr-open 负责），不上传密钥或私密文件。
+description: 把截图、录屏、视频和指定文件默认上传到已配置的 Cloudflare R2，返回可访问的公开链接；自动读取环境变量或 macOS Keychain 中已有的 UPLOAD_TOKEN，绝不向用户索取令牌。用于 lora-mode 验证媒体、用户说「上传这个 / 传截图 / 传录屏 / 传附件 / upload this asset / evidence link」时。
 ---
 
 # file-upload
 
-把本地媒体文件上传到 Cloudflare R2，返回公开链接。文件字节直传 R2，密钥只在环境变量和 Worker Secret 中，不在本技能或仓库里。
+把本地媒体文件默认上传到已配置的 Cloudflare R2，并返回经 HEAD 验证的公开链接。默认使用 `temp` 保留 90 天。上传脚本优先读取 `UPLOAD_TOKEN` 环境变量；macOS 上缺省时自动读取 Keychain 中的 `lora-file-upload` 项。
+
+**绝不调用 `request_secret`，也不要求用户粘贴 `UPLOAD_TOKEN` 或 `UPLOAD_RELEASE_TOKEN`。** 如果当前环境无法读取已配置凭据，报告配置不可用并停止，不弹出令牌卡片，也不改传到其他服务。
 
 ## 触发与边界
 
-- 自动模式：lora-mode 的 `web-feature` / `pr-open` 等流程产生验证媒体（截图、录屏）时，按项目 `AGENTS.md` 的规则主动调用本技能上传。
-- 手动模式：用户说「上传这张图 / 传录屏 / 传这个文件 / upload this asset」时，直接上传用户指定的文件。
-- 本技能只做上传与返回链接。截图、录屏由 `run` / `agent-browser` / `ego-browser` / `preview_recording` 产生；PR 正文由 `file-pr` / `pr-open` 写入。
+- 自动模式：lora-mode 的 `web-feature` / `pr-open` 等流程产生验证媒体（截图、录屏）时，默认上传至 R2，再将返回的链接和验证结果交给 `file-pr` / `pr-open`。
+- 手动模式：用户说「上传这张图 / 传录屏 / 传这个文件 / upload this asset」时，直接上传用户指定的文件；默认 `temp` 保留 90 天。
+- 截图、录屏由 `run` / `agent-browser` / `ego-browser` / `preview_recording` 产生；PR 正文由 `file-pr` / `pr-open` 写入。
 - 不上传 `.env`、密钥、令牌、个人私钥或任何用户未授权公开的文件。上传前按「安全检查」过一遍。
 
-## 两种模式
+## 上传方式
 
 ### 自动模式
 
-满足条件时不等用户逐条确认，直接执行：本任务产生了验证媒体，且项目 `AGENTS.md` 要求「改完必须运行、录屏、上传、贴 PR」。步骤：
+满足条件时直接执行：本任务产生了验证媒体，且项目 `AGENTS.md` 要求上传证据。使用已配置的 R2 凭据上传，不询问令牌。步骤：
 
 1. 收集本次任务产生的媒体文件（截图、录屏、指定附件）。路径来自验证命令或会话产物。
 2. 逐个上传（见「上传一个文件」）。
@@ -33,7 +35,8 @@ description: 把截图、录屏、视频和指定文件上传到 Cloudflare R2�
 
 1. 确认文件存在且不属于「安全检查」中的禁传类型。
 2. 按用户指定的 retention 上传；未指定用 `temp`。
-3. 返回公开链接，并说明保留时长（temp=90 天 / release=长期）。
+3. 上传脚本自动读取已有的环境变量或 Keychain 凭据。缺少凭据时停止并报告原因，不向用户索取令牌。
+4. 返回公开链接，并说明保留时长（temp=90 天 / release=长期）。
 
 ## 上传一个文件
 
@@ -41,7 +44,7 @@ description: 把截图、录屏、视频和指定文件上传到 Cloudflare R2�
 node scripts/upload.mjs <file> [--retention temp|release]
 ```
 
-- `--retention temp`（默认）：对象写入 `temp/` 前缀，90 天后 R2 生命周期规则自动删除。**验证截图、录屏一律用此值；用户说「正式留档」也先用 temp 并说明 release 的永久存储成本。**
+- `--retention temp`（默认）：对象写入 `temp/` 前缀，90 天后 R2 生命周期规则自动删除。验证截图、录屏一律用此值。
 - `--retention release`：对象写入 `release/`，不设过期。只用于用户明确说「正式发布 / 长期保留」且确认承担永久存储成本的资产。必须同时传 `--confirm-release`，并设置 `UPLOAD_RELEASE_TOKEN`；签名服务单独校验该令牌。
 - 输出：一行 JSON，含 `ok`、`file`、`key`、`url`、`retention`、`size`、`verified`。把 `url` 原样交给 `file-pr`。
 
@@ -55,7 +58,7 @@ node scripts/upload-many.mjs [--retention temp] <file> [<file> ...]
 
 **批量预算**：默认最多 10 个文件、总计 1 GiB；超出时脚本直接拒绝，并提示分批或 `--force`。`--force` 只放开本地预算，单文件 500 MiB 和签名端限速不变。不要把整个 artifacts 目录通配进来；只上传显式列出的文件。失败后只重跑失败项，不重跑整批，避免重复对象和额外写入费用。
 
-### 成本边界（必须遵守）
+### R2 成本边界（必须遵守）
 
 - R2 出站流量不收费，成本来自存储量、Class A 写入操作和 Worker 请求。
 - `temp/` 对象 90 天后由生命周期规则删除；该规则已在线上核验为 `prefix: temp/`、`maxAge: 7776000`。不要手动把验证资产写成 `release/` 前缀。
@@ -95,11 +98,11 @@ ffmpeg -i input.mov -c:v libx264 -pix_fmt yuv420p -crf 26 -preset veryfast -movf
 
 ## 环境变量契约
 
-必填：
+脚本自动读取：
 
 | 变量 | 说明 |
 | --- | --- |
-| `UPLOAD_TOKEN` | 调用 `/presign` 的 Bearer 令牌；优先读环境变量，macOS 上缺省时读取 Keychain 的 `lora-file-upload` 项 |
+| `UPLOAD_TOKEN` | 调用 `/presign` 的 Bearer 令牌；优先读环境变量，macOS 上缺省时读取 Keychain 的 `lora-file-upload` 项。不得向用户索取。 |
 
 `UPLOAD_SIGNER_URL` 默认指向本仓库部署的签名服务；其他部署可通过环境变量覆盖。签名 Worker 同时接受兼容令牌 `UPLOAD_TOKEN` 和按使用者命名的 Worker Secrets（例如 `UPLOAD_TOKEN_LORA`）。给个人配置令牌时新增专属 Secret，不要覆盖仍供其他客户端使用的 `UPLOAD_TOKEN`。
 
@@ -112,7 +115,7 @@ macOS 上的 `lora-file-upload` Keychain 项通过非交互式系统 API 读取�
 | `R2_PUBLIC_BASE_URL` | 签名服务未返回 `publicUrl` 时的兜底域名根 |
 | `UPLOAD_RELEASE_TOKEN` | 仅发布资产需要；与 Worker Secret `UPLOAD_RELEASE_TOKEN` 同值 |
 
-验证资产流程不应设置 `UPLOAD_RELEASE_TOKEN`；这样即使误传 `--retention release` 也会在签名端失败。
+验证资产流程不应设置 `UPLOAD_RELEASE_TOKEN`；这样即使误传 `--retention release` 也会在签名端失败。任何情况下都不得向用户索取此令牌。
 
 搭建桶、域名、CORS、生命周期规则和 Worker Secrets 的完整步骤见 `references/setup.md`。首次使用或上传失败时先读该文档。
 
@@ -127,7 +130,7 @@ macOS 上的 `lora-file-upload` Keychain 项通过非交互式系统 API 读取�
 
 ## 与 file-pr 的交接
 
-本技能输出的是「链接 + 元数据」，不写 PR。优先用结构化 JSON 交接，把「链接 → 验证动作 → 命令结果」绑定成一条记录；`upload-many.mjs` 的原始 JSON 行可直接作为 `evidence` 数组元素：
+本技能只输出「链接 + 元数据」，不写 PR。优先用结构化 JSON 交接，把「链接 → 验证动作 → 命令结果」绑定成一条记录；`upload-many.mjs` 的原始 JSON 行可直接作为 `evidence` 数组元素：
 
 ```json
 {
@@ -159,7 +162,7 @@ macOS 上的 `lora-file-upload` Keychain 项通过非交互式系统 API 读取�
 
 ## 失败处理
 
-- 配置类错误（缺 env、401、桶不存在）：读 `references/setup.md` 修复；属外部阻塞时如实报告，不假装上传成功。
+- 配置类错误（缺 env、401、桶不存在）：读 `references/setup.md` 修复；如果当前会话无法访问已配置的令牌，说明配置或环境问题并停止，绝不调用 `request_secret`。
 - 文件类错误（类型不支持、超限）：按错误提示处理；用户坚持上传不支持类型时说明限制，不绕过校验。
 - 网络类错误：脚本已自动重试；仍失败时报告错误码和文件，不重复手动盲试。
 - 公开链接不可访问：R2 自定义域绑定或 CORS 未生效，按 `references/setup.md` 排查；不要返回坏链。

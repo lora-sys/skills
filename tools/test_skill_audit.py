@@ -77,6 +77,40 @@ class SkillAuditTests(unittest.TestCase):
         )
         self.assertEqual(self.rules(), [])
 
+    def write_lora_mode(self, resolution_rule: str) -> None:
+        self.write(
+            "skills/lora-mode/SKILL.md",
+            "---\nname: lora-mode\ndescription: Test routing skill.\n---\n"
+            f"- 接手 → `playbooks/takeover.md`。\n- {resolution_rule}\n",
+        )
+        self.write("skills/lora-mode/playbooks/takeover.md", "# Takeover\n")
+
+    def test_rejects_external_only_skill_fallback(self) -> None:
+        self.write_lora_mode(
+            "必需技能无法原生调用时，读取 `../<name>/SKILL.md`。路径不存在时报告未安装。"
+        )
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_rejects_external_fallback_before_bundled_playbook(self) -> None:
+        self.write_lora_mode(
+            "先读取 `../<name>/SKILL.md`，再读取 `playbooks/<name>.md`。"
+        )
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_accepts_bundled_playbook_before_external_skill(self) -> None:
+        self.write_lora_mode(
+            "先读取 `playbooks/<name>.md`；只有外部技能才读取 `../<name>/SKILL.md`。"
+        )
+        self.assertEqual(self.rules(), [])
+
+    def test_rejects_unqualified_takeover_route(self) -> None:
+        self.write_lora_mode(
+            "先读取 `playbooks/<name>.md`；只有外部技能才读取 `../<name>/SKILL.md`。"
+        )
+        path = self.root / "skills/lora-mode/SKILL.md"
+        path.write_text(path.read_text().replace("`playbooks/takeover.md`", "`takeover`"))
+        self.assertIn("lora-mode-resolution", self.rules())
+
     def test_rejects_missing_markdown_link(self) -> None:
         self.write("skills/example/SKILL.md", "---\nname: example\ndescription: Test example skill.\n---\n[missing](references/missing.md)\n")
         self.assertIn("local-link", self.rules())

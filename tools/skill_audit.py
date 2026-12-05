@@ -127,6 +127,28 @@ def outside_code_lines(text: str) -> Iterable[tuple[int, str]]:
             yield number, line
 
 
+def check_lora_mode_resolution(path: Path, findings: list[Finding]) -> None:
+    text = path.read_text(encoding="utf-8")
+    bundled = text.find("`playbooks/<name>.md`")
+    external = text.find("`../<name>/SKILL.md`")
+    if bundled < 0 or external < 0 or bundled > external:
+        add(
+            findings,
+            "lora-mode-resolution",
+            path,
+            1,
+            "Resolve bundled playbooks before external skills; keep both fallback paths explicit",
+        )
+    if re.search(r"接手[^\n]*`playbooks/takeover\.md`", text) is None:
+        add(
+            findings,
+            "lora-mode-resolution",
+            path,
+            1,
+            "Takeover routing must name the bundled playbooks/takeover.md path",
+        )
+
+
 def check_inline_references(path: Path, root: Path, findings: list[Finding]) -> None:
     text = path.read_text(encoding="utf-8")
     if path.name == "SKILL.md":
@@ -240,6 +262,8 @@ def audit(root: Path, policy_path: Path, base: str | None = None) -> list[Findin
             check_frontmatter(path, root, findings)
         if not is_mirror(path, root):
             if path.is_file():
+                if path == root / "skills" / "lora-mode" / "SKILL.md":
+                    check_lora_mode_resolution(path, findings)
                 check_inline_references(path, root, findings)
                 check_markdown_links(path, root, findings)
             for resource in sorted(directory.glob("references/**/*.md")) + sorted(directory.glob("playbooks/**/*.md")):

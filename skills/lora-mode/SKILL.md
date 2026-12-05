@@ -16,10 +16,10 @@ description: 新建或修改 Web 页面/界面及可见布局、交互、状态�
 - 用户要求清理 slop、死代码、过期文档或无用抽象 → `code-cleanup`。PR 准备只审查本次功能 diff，不扩大为全仓审计。
 - 代码改动检查本次 diff 的注释。用户明确要求注释清理，或输入 `no-comment`、`comment-review` → `comment-review`。
 - 改动前与 diff 后筛查可信性质：并发、租约/过期接管、重试、状态或数据不变量、幂等。命中性质或已有验证覆盖时读 `verification-routing` 与 `formal-verification`；主题词本身不触发建模。
-- Issue 起草/分诊 → `issue-draft` / `issue-triage`；PR 创建或正文更新 → `pr-open`；证据媒体进 PR → `file-pr`；PR 跟进 → `pr-babysit`；PR 审查 → `pr-review`；旧 PR → `modernize`；接手 → `takeover`。
+- Issue 起草/分诊 → `issue-draft` / `issue-triage`；PR 创建或正文更新 → `pr-open`；证据媒体进 PR → `file-pr`；PR 跟进 → `pr-babysit`；PR 审查 → `pr-review`；旧 PR → `modernize`；接手 → `playbooks/takeover.md`。
 - 项目初始化、代码库治理或修改项目 `AGENTS.md` → `codebase-governance` 与 `project-agents-md`。常驻文件只写项目特有、高代价事实，并保持 ≤150 行。
 - 合并后或用户要求清理工作痕迹 → `post-merge-cleanup`。远端安装/测试/验证 → `remote-dev`。自主持续执行 → `autonomous-run`。专项路由 → `routing-matrix`。
-- 必需技能无法原生调用时，以本文件所在目录为基准读取 `../<name>/SKILL.md`。路径不存在时报告未安装并停止对应步骤。
+- 路由目标先按内置流程解析：以本文件所在目录为基准读取 `playbooks/<name>.md`。只有外部技能才读取同级 `../<name>/SKILL.md`。两者均不存在时报告未安装并停止对应步骤。
 
 ## 规模
 

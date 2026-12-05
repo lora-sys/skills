@@ -1,6 +1,6 @@
 # R2 与签名服务搭建
 
-本文只写一次性搭建步骤。日常上传见 `SKILL.md`。
+本文写 Cloudflare R2 与签名服务的搭建步骤。R2 是默认上传目标。日常上传时，脚本自动从环境变量或 macOS Keychain 读取已有 `UPLOAD_TOKEN`；不得要求用户提供令牌。日常上传路由见 `SKILL.md`。
 
 ## 当前部署（lora-sys）
 
@@ -14,7 +14,7 @@
 | 生命周期 | `temp/` 前缀 90 天后删除；`release/` 长期保留 |
 | 认证 | Bearer `UPLOAD_TOKEN` 或个人 Worker Secret（例如 `UPLOAD_TOKEN_LORA`） |
 
-日常上传时，签名服务地址默认从上表读取。令牌优先从环境变量读取；macOS 未设置环境变量时，脚本读取当前用户 Keychain 中 service 为 `lora-file-upload` 的项目。其他平台通过 shell 环境设置 `UPLOAD_TOKEN`。
+签名服务地址默认从上表读取。令牌优先从环境变量读取；macOS 未设置环境变量时，脚本读取当前用户 Keychain 中 service 为 `lora-file-upload` 的项目。其他平台通过 shell 环境设置 `UPLOAD_TOKEN`。若当前会话无法读取已配置凭据，报告环境问题并停止；不得向用户索取令牌。
 
 macOS Keychain 项必须允许当前用户在无交互提示下读取。上传脚本禁用钥匙串认证弹窗；如果读取权限不足，它会报错退出。脚本检测到标准代理环境变量后，会自动启用 Node 的代理支持。
 
@@ -30,7 +30,7 @@ export UPLOAD_TOKEN="<本地保管的 UPLOAD_TOKEN>"
 - 密钥只存两处：Cloudflare Worker Secrets，本地 shell 环境或 gitignored 的 `.env`。
 - 绝不把 `R2_SECRET_ACCESS_KEY`、`UPLOAD_TOKEN` 写进仓库、SKILL.md、命令行参数或 PR 正文。
 - 文件字节只走「客户端 → R2」。Worker 只签发短时效 URL，不接收文件内容。
-- 所有验证资产进入 `temp/` 前缀，默认 90 天后由 R2 生命周期规则自动删除。正式发布资产进 `release/`，不设过期。
+- 所有验证资产进入 R2 `temp/` 前缀，90 天后由 R2 生命周期规则自动删除。正式发布资产进 `release/`，不设过期。
 
 需要的环境变量：
 

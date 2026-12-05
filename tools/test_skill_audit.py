@@ -1,0 +1,105 @@
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parents[1] / "tools"
+SPEC = importlib.util.spec_from_file_location("skill_audit", TOOLS / "skill_audit.py")
+audit_module = importlib.util.module_from_spec(SPEC)
+assert SPEC.loader is not None
+sys.modules[SPEC.name] = audit_module
+SPEC.loader.exec_module(audit_module)
+
+
+class SkillAuditTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        self.policy = {
+            "budgets": {"AGENTS.md": {"max_lines": 3}},
+            "duplicate_scope": ["AGENTS.md"],
+            "documentation": [],
+        }
+        self.policy_path = self.root / "policy.json"
+        self.policy_path.write_text(json.dumps(self.policy), encoding="utf-8")
+        self.write("skills/example/SKILL.md", "---\nname: example\ndescription: Test example skill.\n---\n# Example\n")
+        self.write("AGENTS.md", "# Test rules\n")
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    def write(self, relative: str, text: str) -> Path:
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def rules(self) -> list[str]:
+        return [item.rule for item in audit_module.audit(self.root, self.policy_path)]
+
+    def test_accepts_valid_skill_and_reference(self) -> None:
+        self.write("skills/example/references/guide.md", "Read `playbooks/run.md`.\n")
+        self.write("skills/example/playbooks/run.md", "# Run\n")
+        self.assertEqual(self.rules(), [])
+
+    def test_rejects_name_mismatch_and_missing_reference(self) -> None:
+        self.write(
+            "skills/example/SKILL.md",
+            "---\nname: other\ndescription: Test example skill.\n---\nRead `references/missing.md`.\n",
+        )
+        self.assertEqual(self.rules(), ["name-match", "inline-reference"])
+
+    def test_ignores_templates_fences_and_remote_links(self) -> None:
+        self.write(
+            "skills/example/SKILL.md",
+            "---\nname: example\ndescription: Test example skill.\n---\n"
+            "`../<name>/SKILL.md`\n```md\n`references/example.md`\n```\n"
+            "[remote](https://example.com) [anchor](#example)\n",
+        )
+        self.assertEqual(self.rules(), [])
+
+    def test_rejects_missing_markdown_link(self) -> None:
+        self.write("skills/example/SKILL.md", "---\nname: example\ndescription: Test example skill.\n---\n[missing](references/missing.md)\n")
+        self.assertIn("local-link", self.rules())
+
+    def test_detects_budget_and_duplicate_statement(self) -> None:
+        statement = "- This repeated resident instruction is deliberately long enough for duplicate detection."
+        self.write("AGENTS.md", statement + "\n" + statement + "\n" + statement + "\n" + statement + "\n")
+        self.write("CLAUDE.md", statement + "\n")
+        self.policy["duplicate_scope"].append("CLAUDE.md")
+        self.policy_path.write_text(json.dumps(self.policy), encoding="utf-8")
+        self.assertEqual(self.rules(), ["line-budget", "duplicate-statement", "duplicate-statement", "duplicate-statement", "duplicate-statement"])
+
+    def test_detects_tracked_cache_artifact(self) -> None:
+        path = self.write("skills/example/__pycache__/helper.pyc", "cached")
+        subprocess.run(["git", "add", "-f", str(path)], cwd=self.root, check=True)
+        self.assertIn("tracked-artifact", self.rules())
+
+    def test_rejects_manual_mirror_change(self) -> None:
+        self.write("skills/oil-ui/SKILL.md", "base\n")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "base"],
+            cwd=self.root,
+            check=True,
+        )
+        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
+        self.write("skills/oil-ui/SKILL.md", "manual change\n")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "mirror change"],
+            cwd=self.root,
+            check=True,
+        )
+        rules = [item.rule for item in audit_module.audit(self.root, self.policy_path, base)]
+        self.assertIn("mirror-change", rules)
+
+
+if __name__ == "__main__":
+    unittest.main()

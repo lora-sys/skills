@@ -1,5 +1,7 @@
 # lora-mode token 消耗评测证据（2026-10-06）
 
+> 历史证据，不是当前版本指标。文件中的版本、文件大小和待办均已过期。当前常驻预算由 `tools/audit-policy.json` 定义，新增对照结果见 `trace-evals/context-ablation.md`。
+
 > 目的：lora-mode 的两条存在理由——(1) 防止用户重复说废话；(2) 在同等质量下总 token 消耗不高于"没装时"。
 > 本文件汇总 15 次 playbook 实测 + 2 次 A/B 基线（不装 lora-mode 的对照）的消耗数据，供 eval 审查与精简迭代。
 > 用量口径：`subagent_tokens` = 子代理全程对话 token（输入+输出，含技能文本、工具结果、截图描述等），平台自动统计。

@@ -102,15 +102,17 @@ lora-skills/
 
 Skills CLI 会发现 `skills/<skill-name>/SKILL.md`。每个 `SKILL.md` 的目录名、frontmatter `name` 与安装时使用的 `--skill` 名称保持一致。
 
-## Agent 规范（AGENTS.md）
+## 维护约定
 
-本项目为所有协助维护、测试与扩展本仓库的 AI Coding Agent（Codex、Claude Code、Cursor、Windsurf、Antigravity 等）制定了统一的操作守则与行为护栏 [`AGENTS.md`](AGENTS.md)。Agent 进入本仓库时请务必遵守：
+仓库是所有技能的权威来源。安装、漂移检测、验证和同步规则见 [`AGENTS.md`](AGENTS.md)；自动化检查与人工判断的边界见 [`技能治理`](docs/skill-governance.md)。
 
-- **唯一事实来源 (SSOT)**：仓库是所有技能的权威来源。禁止脱离版本控制直接在生产/本机目录盲改；本地修改必须经 diff 确认后回写。
-- **镜像保护**：`skills/oil-frontend/` 与 `skills/oil-ui/` 为上游全量同步镜像，**严禁手动修改**。
-- **结构契约**：保证 `SKILL.md` 顶层存在、YAML frontmatter 格式完备、目录名与 `name` 严格一致。
-- **工程表达质量（ASD-STE100 达标 80%）**：英文技术文档、PR/Issue、审查评论与代码注释必须满足 ASD-STE100 启发式规则 80% 以上（短句、单句单动作、主动语态、术语统一、清晰名词短语、消歧指代至少达标 5/6 项）；结合 `unslop` 杜绝 AI 套话。
-- **报告诚实与凭据绝密**：不提交 API 凭据或构建缓存产物；测试与审查结论基于真实命令执行，严禁编造虚假通过。
+```bash
+python3 tools/skill_audit.py
+python3 -m unittest discover -s tools -p 'test_*.py' -v
+npx skills add . --list
+```
+
+不要提交测试截图、临时构建产物、真实密钥或私有数据。带脚本的技能应在正文中说明执行边界和验证方法。
 
 
 ## Trace 评测集（trace-evals/）
@@ -143,31 +145,4 @@ Skills CLI 会发现 `skills/<skill-name>/SKILL.md`。每个 `SKILL.md` 的目�
 | `oil-frontend` | 源自 [oil-oil/oil-frontend](https://github.com/oil-oil/oil-frontend)，MIT；以镜像方式跟踪上游，每日自动同步。 |
 | `oil-ui` | 源自 [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui)，MIT；以镜像方式跟踪上游，每日自动同步。 |
 
-## 维护
-
-添加技能时，将目录置于 `skills/<skill-name>/`，确保其中包含带有有效 YAML frontmatter 的 `SKILL.md`。提交前运行：
-
-```bash
-npx skills add . --list
-```
-
-不要把测试截图、临时构建产物、真实密钥、私有数据或用户文件放进仓库。对于带脚本的技能，请在 README 或技能正文中说明其执行边界和验证方法。
-
-### 仓库 ↔ 本机安装的同步约定
-
-本仓库是所有技能的**唯一事实来源**；本机安装副本位于 `~/.agents/skills/<skill-name>/`（ZCode / Claude Code 等都从这里发现技能）。两个方向各有规则：
-
-- **发布（仓库 → 安装）**：仓库里的修改完成后，把技能目录同步到安装位置。整目录覆盖即可（skills CLI 的 `npx skills add . --skill <name>` 也会做同样的事）。
-- **回写（安装 → 仓库）**：在会话中直接修改了某个已安装技能（修 bug、改 description 等）之后，必须把改动写回仓库，否则下次发布就会把修复覆盖掉。做法：先 diff 找出漂移，再把确认过的文件拷回仓库。
-- **上游镜像（`oil-frontend` / `oil-ui`）**：这两个目录是 [oil-oil](https://github.com/oil-oil) 上游的镜像，由 [`.github/workflows/sync-oil.yml`](.github/workflows/sync-oil.yml) 每日自动同步并整目录覆盖——**不要手改这两个目录**，手改会被下次同步覆盖；上游更新后，本机安装副本重新安装即可（`npx skills add lora-sys/skills --global`）或按发布流程同步。
-- **检测漂移**：任何一条同步之前，先看差异再动手：
-
-```bash
-# 找出两边不一致的技能
-for s in skills/*/; do
-  name=$(basename "$s")
-  diff -rq "$s" "$HOME/.agents/skills/$name" >/dev/null 2>&1 || echo "DRIFT: $name"
-done
-```
-
-规则：`skills/<skill-name>/SKILL.md` 在目录顶层、目录名与 frontmatter `name` 一致；提交前不允许有 `__pycache__/` 等未清理产物；同步时永远先 diff、确认差异来源（是仓库新改动还是安装副本的临时修改），再决定方向。完整 Agent 护栏与规范详见 [`AGENTS.md`](AGENTS.md)。
+修改技能后运行：

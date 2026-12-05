@@ -1,0 +1,22 @@
+{
+  "documentation": [
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/install.md",
+    "docs/skill-governance.md",
+    "trace-evals/test-plan.md"
+  ],
+  "budgets": {
+    "AGENTS.md": {"max_lines": 150, "max_bytes": 8192},
+    "CLAUDE.md": {"max_lines": 20, "max_bytes": 1024},
+    "README.md": {"max_lines": 180, "max_bytes": 12288},
+    "skills/lora-mode/SKILL.md": {"max_lines": 100, "max_bytes": 9000}
+  },
+  "duplicate_scope": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "skills/lora-mode/SKILL.md"
+  ]
+}

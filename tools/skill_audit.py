@@ -127,6 +127,50 @@ def outside_code_lines(text: str) -> Iterable[tuple[int, str]]:
             yield number, line
 
 
+def route_fragments(path: Path, text: str) -> Iterable[tuple[int, str]]:
+    for number, line in enumerate(text.splitlines(), 1):
+        if path.name == "routing-matrix.md" and line.startswith("|"):
+            cells = line.split("|")
+            if len(cells) >= 4:
+                yield number, cells[2]
+        elif "→" in line:
+            yield number, line.split("→", 1)[1]
+
+
+def check_lora_mode_resolution(path: Path, findings: list[Finding]) -> None:
+    text = path.read_text(encoding="utf-8")
+    skill_root = path.parent if path.name == "SKILL.md" else path.parent.parent
+    internal_names = {
+        resource.stem
+        for directory in ("playbooks", "references")
+        for resource in (skill_root / directory).rglob("*.md")
+    }
+    primary_router = path.name in {"SKILL.md", "routing-matrix.md"}
+    fragments = (
+        route_fragments(path, text)
+        if primary_router
+        else ((number, line) for number, line in enumerate(text.splitlines(), 1))
+    )
+    for number, fragment in fragments:
+        for token in re.findall(r"`([^`]+)`", fragment):
+            target = token.split("#", 1)[0]
+            if target.startswith(("playbooks/", "references/", "skill:")):
+                continue
+            if target == path.stem:
+                continue
+            unqualified_route = primary_router and re.fullmatch(
+                r"[a-z0-9]+(?:-[a-z0-9]+)*", target
+            )
+            if unqualified_route or target in internal_names:
+                add(
+                    findings,
+                    "lora-mode-resolution",
+                    path,
+                    number,
+                    f"Qualify route target {token!r} as a playbook, reference, or skill:<name>",
+                )
+
+
 def check_inline_references(path: Path, root: Path, findings: list[Finding]) -> None:
     text = path.read_text(encoding="utf-8")
     if path.name == "SKILL.md":
@@ -240,9 +284,13 @@ def audit(root: Path, policy_path: Path, base: str | None = None) -> list[Findin
             check_frontmatter(path, root, findings)
         if not is_mirror(path, root):
             if path.is_file():
+                if path == root / "skills" / "lora-mode" / "SKILL.md":
+                    check_lora_mode_resolution(path, findings)
                 check_inline_references(path, root, findings)
                 check_markdown_links(path, root, findings)
             for resource in sorted(directory.glob("references/**/*.md")) + sorted(directory.glob("playbooks/**/*.md")):
+                if directory == root / "skills" / "lora-mode":
+                    check_lora_mode_resolution(resource, findings)
                 check_inline_references(resource, root, findings)
                 check_markdown_links(resource, root, findings)
     for relative in policy.get("documentation", []):

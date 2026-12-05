@@ -77,6 +77,40 @@ class SkillAuditTests(unittest.TestCase):
         )
         self.assertEqual(self.rules(), [])
 
+    def write_lora_mode(self, route: str) -> None:
+        self.write(
+            "skills/lora-mode/SKILL.md",
+            "---\nname: lora-mode\ndescription: Test routing skill.\n---\n"
+            f"- 测试 → {route}\n",
+        )
+        self.write("skills/lora-mode/playbooks/takeover.md", "# Takeover\n")
+
+    def test_rejects_unqualified_internal_route(self) -> None:
+        self.write_lora_mode("`takeover`")
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_rejects_unqualified_external_route(self) -> None:
+        self.write_lora_mode("`modernize`")
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_accepts_qualified_routes(self) -> None:
+        self.write_lora_mode("`playbooks/takeover.md`、`skill:modernize`")
+        self.assertEqual(self.rules(), [])
+
+    def test_checks_routing_matrix_targets(self) -> None:
+        self.write_lora_mode("`playbooks/takeover.md`")
+        self.write(
+            "skills/lora-mode/references/routing-matrix.md",
+            "| Task | Route |\n|---|---|\n| 接手 | `takeover` |\n",
+        )
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_checks_playbook_handoffs(self) -> None:
+        self.write_lora_mode("`playbooks/takeover.md`")
+        self.write("skills/lora-mode/playbooks/pr-open.md", "交给 `pr-babysit`。\n")
+        self.write("skills/lora-mode/playbooks/pr-babysit.md", "# Babysit\n")
+        self.assertIn("lora-mode-resolution", self.rules())
+
     def test_rejects_missing_markdown_link(self) -> None:
         self.write("skills/example/SKILL.md", "---\nname: example\ndescription: Test example skill.\n---\n[missing](references/missing.md)\n")
         self.assertIn("local-link", self.rules())

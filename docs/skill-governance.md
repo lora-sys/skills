@@ -8,7 +8,7 @@
 |---|---|
 | frontmatter、目录名、名称和描述长度 | `tools/skill_audit.py` |
 | 本地引用和 Markdown 链接存在 | `tools/skill_audit.py`；上游镜像除外 |
-| `lora-mode` 先解析内置 playbook，再解析外部技能 | `tools/skill_audit.py` |
+| `lora-mode` 路由目标显式区分 playbook、reference 与外部技能 | `tools/skill_audit.py` |
 | 常驻文件行数与 UTF-8 字节预算 | `tools/audit-policy.json` 与审计器 |
 | 常驻规则逐字重复 | 审计器；只检查策略中列出的文件 |
 | Git 跟踪缓存与测试产物 | 审计器 |

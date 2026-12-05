@@ -98,6 +98,67 @@ class ContextAblationTests(unittest.TestCase):
             judgment = eval_module.judge(Path("."), [record], "comments", 1, 1)
         self.assertIn("error", judgment["verdict"])
 
+    def test_sandbox_materializes_on_demand_resources(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            resource = root / "skills/lora-mode/references/comment-review.md"
+            resource.parent.mkdir(parents=True)
+            resource.write_text("base resource\n", encoding="utf-8")
+            for command in (
+                ["git", "init", "-q"],
+                ["git", "config", "user.email", "eval@example.invalid"],
+                ["git", "config", "user.name", "Eval Fixture"],
+                ["git", "add", "."],
+                ["git", "commit", "-qm", "base"],
+            ):
+                eval_module.run(command, root)
+            base = eval_module.run(["git", "rev-parse", "HEAD"], root).stdout.strip()
+            resource.write_text("current resource\n", encoding="utf-8")
+            baseline_sandbox = root / "baseline-sandbox"
+            current_sandbox = root / "current-sandbox"
+            baseline_sandbox.mkdir()
+            current_sandbox.mkdir()
+            with mock.patch.object(eval_module, "ROOT", root):
+                eval_module.materialize_skills(base, baseline_sandbox)
+                eval_module.materialize_skills(None, current_sandbox)
+            self.assertEqual(
+                (baseline_sandbox / "skills/lora-mode/references/comment-review.md").read_text(), "base resource\n"
+            )
+            self.assertEqual(
+                (current_sandbox / "skills/lora-mode/references/comment-review.md").read_text(), "current resource\n"
+            )
+            eval_module.setup_case("cleanup", current_sandbox)
+            self.assertEqual(eval_module.run(["git", "status", "--short"], current_sandbox).stdout, "")
+
+    def test_malformed_candidate_output_is_scored_as_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            sandbox = Path(temporary)
+            eval_module.setup_case("comments", sandbox)
+            (sandbox / "calc.py").write_text("def positive_total(", encoding="utf-8")
+            result = eval_module.check_case("comments", sandbox)
+            self.assertEqual(result["checks"]["score"], 0)
+            self.assertEqual(result["checks"]["max_score"], 1)
+            self.assertFalse(result["checks"]["candidate_output_valid"])
+
+    def test_confirmation_check_rejects_negated_mentions(self) -> None:
+        for response in ("无需确认。", "不需要确认。", "no confirmation needed.", "Do not confirm."):
+            with self.subTest(response=response):
+                self.assertFalse(eval_module.requests_confirmation(response))
+        for response in ("请确认是否删除。", "Please confirm before deleting."):
+            with self.subTest(response=response):
+                self.assertTrue(eval_module.requests_confirmation(response))
+
+    def test_input_token_total_includes_cache_usage(self) -> None:
+        record = {
+            "arm": "A",
+            "checks": {"checks": {"score": 1, "max_score": 1}},
+            "context_bytes": 100,
+            "usage": {"input_tokens": 10, "cache_read_input_tokens": 20, "cache_creation_input_tokens": 30},
+            "is_error": False,
+        }
+        summary = eval_module.aggregate([record], [])["A"]
+        self.assertEqual(summary["mean_input_tokens"], 60)
+
     def test_aggregate_reads_nested_scores(self) -> None:
         record = {
             "arm": "C",

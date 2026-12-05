@@ -89,6 +89,11 @@ class SkillAuditTests(unittest.TestCase):
         subprocess.run(["git", "add", "-f", str(path)], cwd=self.root, check=True)
         self.assertIn("tracked-artifact", self.rules())
 
+    def test_detects_tracked_ds_store(self) -> None:
+        path = self.write("skills/example/.DS_Store", "finder metadata")
+        subprocess.run(["git", "add", "-f", str(path)], cwd=self.root, check=True)
+        self.assertIn("tracked-artifact", self.rules())
+
     def test_rejects_manual_mirror_change(self) -> None:
         self.write("skills/oil-ui/SKILL.md", "base\n")
         subprocess.run(["git", "add", "."], cwd=self.root, check=True)

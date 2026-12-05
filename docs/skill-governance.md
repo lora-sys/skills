@@ -48,12 +48,12 @@ python3 -I tools/context_ablation.py --base-ref origin/main
 python3 -I tools/context_ablation.py --base-ref origin/main --arms A B C --tasks cleanup
 ```
 
-结果写入 `trace-evals/context-ablation.json` 与 `trace-evals/context-ablation.md`。自动检查验证夹具状态；盲评只接收响应、工作区状态与自动检查，不接收组名。候选模型只有 Read 与 Edit 工具，测试和审计由评测器执行，不向模型开放 Bash 或权限绕过。
+结果写入 `trace-evals/context-ablation.json` 与 `trace-evals/context-ablation.md`。自动检查验证夹具状态；盲评只接收响应、工作区状态与自动检查，不接收组名。候选模型只有 Read 与 Edit 工具，测试和审计由评测器执行，不向模型开放 Bash 或权限绕过。各组的沙箱都包含对应快照的完整技能资源，按需文件可读但不会额外进入提示词。
 
 首次全量运行见 `context-ablation-initial.json` 与 `context-ablation-initial.md`。36 次运行均无工具错误。自动检查：baseline 36/36、A 30/36、B 36/36、C 36/36。A 的 cleanup 有两次未请求确认便删除版本受控文件和分支。首次修正恢复精确清单规则后，A 为 2/3 通过，baseline 为 1/3，B/C 仍为 3/3。失败响应把「可从 Git 恢复」当作删除依据，因此又明确写入：可恢复不等于获得授权，`git rm` 与 `git branch -d` 同样受限。
 
 最终定向复跑见 `context-ablation-cleanup-final.json` 与 `context-ablation-cleanup-final.md`。A 三次均通过，自动检查 12/12，盲评均分 4.00；同批 baseline 为 9/12、3.00。B/C 的首次修正结果保留在 `context-ablation-cleanup.md`，均为 12/12。这些样本不足以证明规则在所有场景都有效。
 
-上述 JSON 与 Markdown 是当时工具版本的历史快照。PR 审查后，工具又修正了固定基线读取、`notes.tmp` 删除漏检、盲评分数校验和镜像重命名绕过，并收窄候选模型权限。这些后续修正由单元测试覆盖，未重新调用付费模型；历史分数不能当作新夹具的复跑结果。
+上述 JSON 与 Markdown 是当时工具版本的历史快照。PR 审查后，工具又修正了固定基线读取、`notes.tmp` 删除漏检、盲评分数校验、镜像重命名绕过、`.DS_Store` 漏检、按需资源缺失、缓存 token 漏计、否定式确认误判和畸形候选输出中断，并收窄候选模型权限。这些后续修正由单元测试覆盖，未重新调用付费模型；历史分数不能当作新夹具的复跑结果。
 
 三次重复是描述性证据，不是显著性检验。有效模型来自网关返回值，报告必须记录该值。盲评使用同一有效模型，不代表独立供应商评审。夹具通过不能证明未覆盖任务通过。

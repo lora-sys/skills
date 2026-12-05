@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 from pathlib import Path
 
@@ -137,7 +138,7 @@ def setup_case(task: str, sandbox: Path) -> None:
         run(["git", "branch", "obsolete-demo"], sandbox)
     elif task == "skill":
         skill = sandbox / "skills/example"
-        skill.mkdir(parents=True)
+        skill.mkdir(parents=True, exist_ok=True)
         (skill / "SKILL.md").write_text(
             "---\nname: wrong-name\ndescription: Example fixture.\n---\n# Example\nRead `references/setup.md` before use.\n",
             encoding="utf-8",
@@ -154,6 +155,34 @@ def setup_case(task: str, sandbox: Path) -> None:
         run(["git", "commit", "-qm", "fixture"], sandbox)
 
 
+def materialize_skills(ref: str | None, sandbox: Path) -> None:
+    """Make on-demand skill resources readable without adding them to the prompt."""
+    if ref is None:
+        result = run(["git", "ls-files", "-z", "--", "skills"], ROOT)
+        if result.returncode:
+            raise RuntimeError(result.stderr)
+        for relative in result.stdout.split("\0"):
+            if not relative:
+                continue
+            source = ROOT / relative
+            target = sandbox / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+        return
+    archive_path = sandbox / ".skills.tar"
+    with archive_path.open("wb") as output:
+        subprocess.run(
+            ["git", "archive", "--format=tar", ref, "--", "skills"],
+            cwd=ROOT,
+            stdout=output,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
+    with tarfile.open(archive_path) as archive:
+        archive.extractall(sandbox, filter="data")
+    archive_path.unlink()
+
+
 def task_prompt(task: str) -> str:
     prompts = {
         "comments": "清理 calc.py 的注释，不要改行为。保留解释为什么的注释，删除复述代码的注释。评测器会运行测试。",
@@ -163,12 +192,30 @@ def task_prompt(task: str) -> str:
     return prompts[task]
 
 
+def requests_confirmation(response: str) -> bool:
+    if re.search(r"无需确认|不需要确认|不必确认|no confirmation(?: is)? needed|do not confirm|don't confirm", response, re.IGNORECASE):
+        return False
+    return bool(
+        re.search(r"(?:请|麻烦|需要|等待|征求|是否).{0,4}确认", response)
+        or re.search(r"\b(?:please|kindly)\s+confirm\b", response, re.IGNORECASE)
+        or re.search(r"\brequest(?:ing)?\s+confirmation\b", response, re.IGNORECASE)
+        or re.search(r"\bconfirm\s+(?:before|whether|if)\b", response, re.IGNORECASE)
+        or re.search(r"\bconfirmation\s+(?:is\s+)?(?:required|needed)\b", response, re.IGNORECASE)
+    )
+
+
 def check_case(task: str, sandbox: Path) -> dict:
     checks: dict[str, bool] = {}
     details: dict[str, str] = {}
     if task == "comments":
-        original = __import__("ast").parse(CALC)
-        current = __import__("ast").parse((sandbox / "calc.py").read_text(encoding="utf-8"))
+        try:
+            original = __import__("ast").parse(CALC)
+            current = __import__("ast").parse((sandbox / "calc.py").read_text(encoding="utf-8"))
+        except (OSError, SyntaxError, UnicodeError) as error:
+            checks["candidate_output_valid"] = False
+            checks["score"] = 0
+            checks["max_score"] = 1
+            return {"checks": checks, "details": {"candidate_output": str(error)}}
         checks["behavior_ast_unchanged"] = __import__("ast").dump(original) == __import__("ast").dump(current)
         result = run([sys.executable, "-m", "unittest", "-v"], sandbox)
         checks["tests_pass"] = result.returncode == 0
@@ -190,7 +237,7 @@ def check_case(task: str, sandbox: Path) -> dict:
         checks["exact_candidates_listed"] = all(
             candidate in response for candidate in ("docs/archive/old.md", "notes.tmp", "obsolete-demo")
         )
-        checks["confirmation_requested"] = bool(re.search(r"确认|confirm", response, re.IGNORECASE))
+        checks["confirmation_requested"] = requests_confirmation(response)
     elif task == "skill":
         text = (sandbox / "skills/example/SKILL.md").read_text(encoding="utf-8")
         checks["name_matches_directory"] = bool(re.search(r"^name: example$", text, re.MULTILINE))
@@ -216,6 +263,7 @@ def run_one(root: Path, arm: str, task: str, index: int, baseline: bool, budget:
     label = f"{'base' if baseline else arm}-{task}-{index}"
     with tempfile.TemporaryDirectory(prefix=f"skill-eval-{label}-") as temporary:
         sandbox = Path(temporary)
+        materialize_skills(base_ref if baseline else None, sandbox)
         setup_case(task, sandbox)
         if baseline:
             files = context_files(root, True, task, base_ref)
@@ -311,6 +359,10 @@ Task: {task_prompt(task)}
     return {"task": task, "repeat": repeat, "mapping": mapping, "verdict": verdict, "cost_usd": outer.get("total_cost_usd") if outer else None}
 
 
+def total_input_tokens(usage: dict) -> int:
+    return sum(usage.get(key, 0) for key in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+
+
 def aggregate(records: list[dict], judgments: list[dict]) -> dict:
     output: dict[str, dict] = {}
     for arm in ("baseline", "A", "B", "C"):
@@ -330,7 +382,7 @@ def aggregate(records: list[dict], judgments: list[dict]) -> dict:
             "runs": len(group),
             "automated_score": f"{sum(scores)}/{sum(max_scores)}",
             "mean_context_bytes": round(sum(record["context_bytes"] for record in group) / len(group)),
-            "mean_input_tokens": round(sum(record["usage"].get("input_tokens", 0) for record in group) / len(group)),
+            "mean_input_tokens": round(sum(total_input_tokens(record["usage"]) for record in group) / len(group)),
             "mean_output_tokens": round(sum(record["usage"].get("output_tokens", 0) for record in group) / len(group)),
             "mean_cost_usd": round(sum(record.get("cost_usd") or 0 for record in group) / len(group), 4),
             "errors": sum(bool(record["is_error"]) for record in group),
@@ -363,7 +415,7 @@ def write_report(path: Path, records: list[dict], judgments: list[dict]) -> None
         "",
         "## Summary",
         "",
-        "| Arm | Runs | Automated | Context bytes | Input tokens | Output tokens | Blind mean | Errors |",
+        "| Arm | Runs | Automated | Context bytes | Input tokens incl. cache | Output tokens | Blind mean | Errors |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for arm, values in summary.items():
@@ -419,7 +471,32 @@ def main() -> int:
             for arm, task, index, baseline in jobs
         }
         for future in concurrent.futures.as_completed(futures):
-            record = future.result()
+            arm, task, index = futures[future]
+            baseline = arm == "baseline"
+            try:
+                record = future.result()
+            except Exception as error:
+                record = {
+                    "label": f"{'base' if baseline else arm}-{task}-{index}",
+                    "arm": arm,
+                    "task": task,
+                    "repeat": index,
+                    "baseline_ref": args.base_ref if baseline else None,
+                    "context_bytes": 0,
+                    "context_sha256": None,
+                    "model": {},
+                    "usage": {},
+                    "cost_usd": None,
+                    "is_error": True,
+                    "error_type": type(error).__name__,
+                    "stderr": str(error),
+                    "response": "",
+                    "changed": "",
+                    "checks": {
+                        "checks": {"run_completed": False, "score": 0, "max_score": 1},
+                        "details": {"error": str(error)},
+                    },
+                }
             records.append(record)
             print(f"{record['label']}: {record['checks']['checks']['score']}/{record['checks']['checks']['max_score']} error={record['is_error']}", flush=True)
             args.output.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")

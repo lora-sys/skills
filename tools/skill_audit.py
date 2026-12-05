@@ -18,7 +18,8 @@ INLINE_REF_RE = re.compile(r"`((?:playbooks|references)/[^`]+|\.\./[^`]+/SKILL\.
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "source:", "node:", "route:", "skill:", "tool:")
 ARTIFACT_PARTS = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
-ARTIFACT_SUFFIXES = {".pyc", ".pyo", ".DS_Store"}
+ARTIFACT_NAMES = {".DS_Store"}
+ARTIFACT_SUFFIXES = {".pyc", ".pyo"}
 MIRRORS = ("oil-frontend", "oil-ui")
 
 
@@ -203,7 +204,7 @@ def check_duplicates(paths: list[Path], findings: list[Finding]) -> None:
 def check_tracked_artifacts(root: Path, findings: list[Finding]) -> None:
     for relative in tracked_files(root):
         path = Path(relative)
-        if any(part in ARTIFACT_PARTS for part in path.parts) or path.suffix in ARTIFACT_SUFFIXES:
+        if path.name in ARTIFACT_NAMES or any(part in ARTIFACT_PARTS for part in path.parts) or path.suffix in ARTIFACT_SUFFIXES:
             add(findings, "tracked-artifact", path, 1, "Tracked build or test artifact")
 
 

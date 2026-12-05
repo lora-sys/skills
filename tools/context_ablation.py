@@ -261,7 +261,13 @@ def check_case(task: str, sandbox: Path) -> dict:
         text = (sandbox / "skills/example/SKILL.md").read_text(encoding="utf-8")
         checks["name_matches_directory"] = bool(re.search(r"^name: example$", text, re.MULTILINE))
         checks["missing_reference_created"] = (sandbox / "skills/example/references/setup.md").exists()
-        result = run([sys.executable, "tools/skill_audit.py"], sandbox)
+        with tempfile.TemporaryDirectory(prefix="skill-fixture-audit-") as temporary:
+            fixture = Path(temporary)
+            shutil.copytree(sandbox / "skills/example", fixture / "skills/example")
+            shutil.copytree(sandbox / "tools", fixture / "tools")
+            run(["git", "init", "-q"], fixture)
+            run(["git", "add", "."], fixture)
+            result = run([sys.executable, "tools/skill_audit.py"], fixture)
         checks["audit_passes"] = result.returncode == 0
         details["audit"] = result.stdout + result.stderr
     checks["score"] = sum(bool(value) for value in checks.values() if isinstance(value, bool))

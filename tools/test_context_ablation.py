@@ -160,6 +160,23 @@ class ContextAblationTests(unittest.TestCase):
             eval_module.setup_case("cleanup", current_sandbox)
             self.assertEqual(eval_module.run(["git", "status", "--short"], current_sandbox).stdout, "")
 
+    def test_skill_fixture_audit_ignores_context_resources(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            sandbox = Path(temporary)
+            eval_module.setup_case("skill", sandbox)
+            (sandbox / "skills/lora-mode").mkdir()
+            (sandbox / "skills/lora-mode/SKILL.md").write_text(
+                "---\nname: lora-mode\ndescription: Context resource.\n---\nRead `references/missing.md`.\n",
+                encoding="utf-8",
+            )
+            (sandbox / "skills/example/SKILL.md").write_text(
+                "---\nname: example\ndescription: Example fixture.\n---\n# Example\nRead `references/setup.md` before use.\n",
+                encoding="utf-8",
+            )
+            (sandbox / "skills/example/references").mkdir()
+            (sandbox / "skills/example/references/setup.md").write_text("# Setup\n", encoding="utf-8")
+            self.assertTrue(eval_module.check_case("skill", sandbox)["checks"]["audit_passes"])
+
     def test_malformed_candidate_output_is_scored_as_failure(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             sandbox = Path(temporary)

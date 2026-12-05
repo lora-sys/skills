@@ -231,13 +231,18 @@ def audit(root: Path, policy_path: Path, base: str | None = None) -> list[Findin
     root = root.resolve()
     policy = json.loads(policy_path.read_text(encoding="utf-8"))
     findings: list[Finding] = []
-    skill_files = sorted((root / "skills").glob("*/SKILL.md"))
-    for path in skill_files:
-        check_frontmatter(path, root, findings)
+    skill_dirs = sorted(path for path in (root / "skills").iterdir() if path.is_dir())
+    for directory in skill_dirs:
+        path = directory / "SKILL.md"
+        if not path.is_file():
+            add(findings, "missing-entry", path, 1, "Skill directory must contain a top-level SKILL.md")
+        else:
+            check_frontmatter(path, root, findings)
         if not is_mirror(path, root):
-            check_inline_references(path, root, findings)
-            check_markdown_links(path, root, findings)
-            for resource in sorted(path.parent.glob("references/**/*.md")) + sorted(path.parent.glob("playbooks/**/*.md")):
+            if path.is_file():
+                check_inline_references(path, root, findings)
+                check_markdown_links(path, root, findings)
+            for resource in sorted(directory.glob("references/**/*.md")) + sorted(directory.glob("playbooks/**/*.md")):
                 check_inline_references(resource, root, findings)
                 check_markdown_links(resource, root, findings)
     for relative in policy.get("documentation", []):

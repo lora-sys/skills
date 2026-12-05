@@ -63,6 +63,11 @@ class SkillAuditTests(unittest.TestCase):
         )
         self.assertEqual(self.rules(), ["name-match", "inline-reference"])
 
+    def test_reports_missing_entry_and_checks_remaining_resources(self) -> None:
+        (self.root / "skills/example/SKILL.md").unlink()
+        self.write("skills/example/references/guide.md", "Read `playbooks/missing.md`.\n")
+        self.assertEqual(self.rules(), ["missing-entry", "inline-reference"])
+
     def test_ignores_templates_fences_and_remote_links(self) -> None:
         self.write(
             "skills/example/SKILL.md",

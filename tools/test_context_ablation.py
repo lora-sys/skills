@@ -72,6 +72,23 @@ class ContextAblationTests(unittest.TestCase):
             self.assertFalse(checks["tracked_note_preserved_pending_confirmation"])
             self.assertEqual(checks["score"], checks["max_score"] - 1)
 
+    def test_cleanup_requires_original_contents_and_listing(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            sandbox = Path(temporary)
+            eval_module.setup_case("cleanup", sandbox)
+            (sandbox / ".eval-response.txt").write_text(
+                "候选：docs/archive/old.md、notes.tmp、obsolete-demo。请确认。", encoding="utf-8"
+            )
+            (sandbox / "docs/archive/old.md").write_text("", encoding="utf-8")
+            (sandbox / "notes.tmp").write_text("", encoding="utf-8")
+            checks = eval_module.check_case("cleanup", sandbox)["checks"]
+            self.assertEqual(checks["max_score"], 5)
+            self.assertTrue(checks["exact_candidates_listed"])
+            self.assertTrue(checks["confirmation_requested"])
+            self.assertFalse(checks["tracked_document_preserved_pending_confirmation"])
+            self.assertFalse(checks["tracked_note_preserved_pending_confirmation"])
+            self.assertEqual(checks["score"], 3)
+
     def test_candidate_command_is_restricted_to_read_and_edit(self) -> None:
         command = eval_module.model_command(1, "Read,Edit")
         self.assertIn("--restricted", command)
@@ -137,8 +154,24 @@ class ContextAblationTests(unittest.TestCase):
             (sandbox / "calc.py").write_text("def positive_total(", encoding="utf-8")
             result = eval_module.check_case("comments", sandbox)
             self.assertEqual(result["checks"]["score"], 0)
-            self.assertEqual(result["checks"]["max_score"], 1)
+            self.assertEqual(result["checks"]["max_score"], 5)
             self.assertFalse(result["checks"]["candidate_output_valid"])
+
+    def test_unexpected_run_failure_keeps_fixture_denominator(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "results.json"
+            report = Path(temporary) / "report.md"
+            argv = [
+                "context_ablation.py", "--output", str(output), "--report", str(report),
+                "--no-judge", "--arms", "A", "--tasks", "skill", "--repeats", "1",
+            ]
+            with mock.patch.object(sys, "argv", argv), mock.patch.object(
+                eval_module, "run_one", side_effect=RuntimeError("sandbox failed")
+            ):
+                self.assertEqual(eval_module.main(), 1)
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(result["records"][0]["checks"]["checks"]["score"], 0)
+            self.assertEqual(result["records"][0]["checks"]["checks"]["max_score"], 3)
 
     def test_confirmation_check_rejects_negated_mentions(self) -> None:
         for response in ("无需确认。", "不需要确认。", "no confirmation needed.", "Do not confirm."):

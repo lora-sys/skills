@@ -48,6 +48,14 @@ class SkillAuditTests(unittest.TestCase):
         self.write("skills/example/playbooks/run.md", "# Run\n")
         self.assertEqual(self.rules(), [])
 
+    def test_accepts_anchored_inline_reference(self) -> None:
+        self.write("skills/example/references/guide.md", "# Guide\n")
+        self.write(
+            "skills/example/SKILL.md",
+            "---\nname: example\ndescription: Test example skill.\n---\nRead `references/guide.md#setup`.\n",
+        )
+        self.assertEqual(self.rules(), [])
+
     def test_rejects_name_mismatch_and_missing_reference(self) -> None:
         self.write(
             "skills/example/SKILL.md",
@@ -94,6 +102,28 @@ class SkillAuditTests(unittest.TestCase):
         subprocess.run(["git", "add", "."], cwd=self.root, check=True)
         subprocess.run(
             ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "mirror change"],
+            cwd=self.root,
+            check=True,
+        )
+        rules = [item.rule for item in audit_module.audit(self.root, self.policy_path, base)]
+        self.assertIn("mirror-change", rules)
+    def test_rejects_mirror_rename_outside_mirror(self) -> None:
+        self.write("skills/oil-ui/SKILL.md", "base\n")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "base"],
+            cwd=self.root,
+            check=True,
+        )
+        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
+        (self.root / "skills/oil-ui-backup").mkdir()
+        subprocess.run(
+            ["git", "mv", "skills/oil-ui/SKILL.md", "skills/oil-ui-backup/SKILL.md"],
+            cwd=self.root,
+            check=True,
+        )
+        subprocess.run(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "rename mirror"],
             cwd=self.root,
             check=True,
         )

@@ -138,7 +138,7 @@ def check_inline_references(path: Path, root: Path, findings: list[Finding]) -> 
         for target in INLINE_REF_RE.findall(line):
             if "<" in target or ">" in target:
                 continue
-            candidate = (path.parent if target.startswith("../") else base) / target
+            candidate = (path.parent if target.startswith("../") else base) / target.split("#", 1)[0]
             if not candidate.exists():
                 add(findings, "inline-reference", path, number, f"Missing local reference: {target}")
 
@@ -209,7 +209,7 @@ def check_tracked_artifacts(root: Path, findings: list[Finding]) -> None:
 
 def check_mirror_changes(root: Path, base: str, findings: list[Finding]) -> None:
     result = subprocess.run(
-        ["git", "diff", "--name-only", f"{base}...HEAD", "--"],
+        ["git", "diff", "--name-only", "--no-renames", "-z", f"{base}...HEAD", "--"],
         cwd=root,
         text=True,
         capture_output=True,
@@ -218,7 +218,9 @@ def check_mirror_changes(root: Path, base: str, findings: list[Finding]) -> None
     if result.returncode != 0:
         add(findings, "mirror-change", Path("."), 1, f"Cannot compare against {base}: {result.stderr.strip()}")
         return
-    for relative in result.stdout.splitlines():
+    for relative in result.stdout.split("\0"):
+        if not relative:
+            continue
         path = Path(relative)
         if path.parts[:2] == ("skills", "oil-frontend") or path.parts[:2] == ("skills", "oil-ui"):
             add(findings, "mirror-change", path, 1, "Upstream mirror changed outside the sync workflow")

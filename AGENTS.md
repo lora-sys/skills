@@ -45,13 +45,18 @@ npx skills add . --list
 ## 4. 漂移检测
 
 ```bash
-for s in skills/*/; do
-  name=$(basename "$s")
-  diff -rq "$s" "$HOME/.agents/skills/$name" >/dev/null 2>&1 || echo "DRIFT: $name"
+for root in "$HOME/.agents/skills" "$HOME/.codex/skills" "$HOME/.config/opencode/skills"; do
+  for s in skills/*/; do
+    name=$(basename "$s")
+    [ -f "$root/$name/SKILL.md" ] || continue
+    (cd "$s" && git ls-files) | while IFS= read -r file; do
+      cmp -s "$s/$file" "$root/$name/$file" || echo "DRIFT: $root/$name/$file"
+    done
+  done
 done
 ```
 
-查看差异：`diff -u -r "skills/<name>" "$HOME/.agents/skills/<name>"`。
+`$HOME/.claude/skills` 链接到 `$HOME/.agents/skills`，由第一条覆盖。安装副本独有的 `USAGE.md` 等本地记录不算漂移。查看内容差异：`diff -u "skills/<name>/<file>" "$HOME/.agents/skills/<name>/<file>"`。安装后必须重跑本检查；`diff -rq` 只用于发现额外的本地文件。
 
 `lora-mode` 的路由、权限或行为规则变化时，按 `trace-evals/test-plan.md` 运行相关 case。不得修改 held-out 题目。
 

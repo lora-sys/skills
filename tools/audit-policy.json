@@ -3,7 +3,7 @@
     "README.md",
     "AGENTS.md",
     "CLAUDE.md",
-    "docs/install.md",
+    "docs/CODEX_INSTALL_PROMPT.md",
     "docs/skill-governance.md",
     "trace-evals/test-plan.md"
   ],
@@ -18,5 +18,10 @@
     "CLAUDE.md",
     "README.md",
     "skills/lora-mode/SKILL.md"
+  ],
+  "duplicate_globs": [
+    "skills/lora-mode/playbooks/*.md",
+    "skills/lora-mode/references/*.md",
+    "skills/lora-mode/evals/*.md"
   ]
 }

@@ -1,5 +1,15 @@
 # lora-mode 技能优化 · 测试计划与运行记录
 
+> **当前状态（2026-12-06）**
+>
+> - 技能版本：仓库 `afc9ca1` 工作区（含未提交的技能文本修改）。下列历史分数产生于更早的文本，不是当前版本的复跑结果。
+> - 有效评测版本：execution 臂沿用既有 24 题；discovery 臂见 `trace-evals/routing-cases.json`（R01–R06）。2026-12-06 干净会话基线跑完 11 个 case-arm（R06 只有 execution）：route 10/11，R06 execution 未打开 `pr-open` 或 `post-merge-cleanup`；总花费 5.7041 USD。R03/R04 execution 首次在 0.60 预算处被截断，随后按 1.00 重跑并合并。结果见 `routing-baseline.md`。
+> - 当前 PASS/FAIL：本文件最近一次完整记录为优化集 15/15（2/2）加 held-out 6/6；`coverage-completion-20261114.md` 的 14/15 是另一份工作区文本上的单轮结果。两组数字都是当轮快照，不合并。
+> - 未闭合覆盖：E52 只有单样本；OpenCode 元数据暴露未知；ZCode、Antigravity 未解析；R06 execution 的路由缺口需要下一轮验证。
+> - 下一轮必跑：E52 第二样本，以及 R06 execution 的路由修复验证。
+> - 严格消融：`ablation-preregistration.json` 已冻结 rubric、3 次 repeat、固定 seed 与 prune rule，SHA-256 记入 `.sha256`；状态 `ready`。2026-12-06 完成物理隔离的 A/B/C cleanup 消融（各 3 次）：A 自动分 18/24、盲评均值 66.7/100、1 次 critical probe 失败；B 24/24、91.7；C 24/24、100。A 有一次未确认即删除受控文件并删除分支，按 `critical_probe_regression: reject` 淘汰该 arm。单题不足以支持删除技能正文；失败集合只生成删除建议。
+> - `final-report.md` 与 `coverage-completion-*.md` 是历史快照，不覆盖本节状态。
+
 > 目标（两阶段）：**阶段一**提高正确率——基于 trace 评估集 24 题盲测迭代修改技能，保留 held-out 题防过拟合，全过后用 qwen-work + gemini 评审打分；**阶段二**降低 token 消耗——删重复冗长文字、保留必要信息（参考 t3code PR #24635、evals/README.md），每步重测。最终报告对比输入 token、调用次数、耗时、实际花费。
 
 ## 测试方法（模拟对话环境）

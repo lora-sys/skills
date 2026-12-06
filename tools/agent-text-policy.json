@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "owner": "lora-sys",
+    "last_verified": "2026-12-06",
+    "consumer": "claude/codex/opencode"
+  },
+  "budgets": {
+    "AGENTS.md": 5000,
+    "skills/lora-mode/SKILL.md": 9000
+  },
+  "rules": [
+    {
+      "glob": "AGENTS.md",
+      "scope": "resident",
+      "classification": "enforceable",
+      "checker": "tools/skill_audit.py",
+      "owner": "lora-sys"
+    },
+    {
+      "glob": "CLAUDE.md",
+      "scope": "resident",
+      "classification": "trigger-surface",
+      "owner": "lora-sys"
+    },
+    {
+      "glob": "README.md",
+      "scope": "human",
+      "classification": "historical"
+    },
+    {
+      "glob": "docs/**",
+      "scope": "human",
+      "classification": "irreducible-judgment"
+    },
+    {
+      "glob": "trace-evals/fixtures/**",
+      "scope": "fixture",
+      "classification": "fixture"
+    },
+    {
+      "glob": "trace-evals/**",
+      "scope": "historical",
+      "classification": "historical"
+    },
+    {
+      "glob": "skills/oil-ui/**",
+      "scope": "upstream",
+      "classification": "upstream"
+    },
+    {
+      "glob": "skills/oil-frontend/**",
+      "scope": "upstream",
+      "classification": "upstream"
+    },
+    {
+      "glob": "skills/*/evals/fixtures/**",
+      "scope": "fixture",
+      "classification": "fixture"
+    },
+    {
+      "glob": "skills/*/evals/**",
+      "scope": "historical",
+      "classification": "historical"
+    },
+    {
+      "glob": "skills/*/SKILL.md",
+      "scope": "resident",
+      "classification": "trigger-surface"
+    },
+    {
+      "glob": "skills/*/playbooks/**",
+      "scope": "lazy",
+      "classification": "procedure"
+    },
+    {
+      "glob": "skills/*/references/**",
+      "scope": "lazy",
+      "classification": "reference"
+    },
+    {
+      "glob": "skills/*/reference/**",
+      "scope": "lazy",
+      "classification": "reference"
+    },
+    {
+      "glob": "skills/*/modules/**",
+      "scope": "lazy",
+      "classification": "reference"
+    },
+    {
+      "glob": "skills/**/README.md",
+      "scope": "human",
+      "classification": "historical"
+    },
+    {
+      "glob": "skills/**",
+      "scope": "lazy",
+      "classification": "procedure"
+    },
+    {
+      "glob": ".claude/**",
+      "scope": "resident",
+      "classification": "trigger-surface"
+    }
+  ]
+}

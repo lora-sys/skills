@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "stores": [
+    {
+      "name": "claude",
+      "adapter": "claude_jsonl",
+      "root": "~/.claude/projects",
+      "root_label": "~/.claude/projects",
+      "enabled": true,
+      "notes": "Session JSONL per project. Sidechains and compact summaries are excluded."
+    },
+    {
+      "name": "codex",
+      "adapter": "codex_jsonl",
+      "root": "~/.codex/sessions",
+      "root_label": "~/.codex/sessions",
+      "enabled": true,
+      "notes": "Active rollout JSONL. event_msg rows duplicate response_item rows and are not parsed."
+    },
+    {
+      "name": "codex",
+      "adapter": "codex_jsonl",
+      "root": "~/.codex/archived_sessions",
+      "root_label": "~/.codex/archived_sessions",
+      "enabled": true,
+      "notes": "Archived rollout JSONL. Duplicate session ids are counted once."
+    },
+    {
+      "name": "pi",
+      "adapter": "pi_jsonl",
+      "root": "~/.pi/agent/sessions",
+      "root_label": "~/.pi/agent/sessions",
+      "enabled": true,
+      "notes": "Session JSONL with message records."
+    },
+    {
+      "name": "opencode",
+      "adapter": "opencode_sqlite",
+      "root": "~/.local/share/opencode/opencode.db",
+      "root_label": "~/.local/share/opencode/opencode.db",
+      "enabled": true,
+      "notes": "session_v2, message, and part tables. Opened read-only."
+    },
+    {
+      "name": "orca",
+      "adapter": "orca_index",
+      "root": "~/Library/Application Support/orca/agent-session-domain.db",
+      "root_label": "~/Library/Application Support/orca/agent-session-domain.db",
+      "enabled": true,
+      "notes": "Provider index only. Rows resolve to native sessions and are not counted as a second store."
+    },
+    {
+      "name": "zcode",
+      "adapter": "unsupported",
+      "root": "~/.zcode/v2/tasks-index.sqlite",
+      "root_label": "~/.zcode/v2/tasks-index.sqlite",
+      "enabled": true,
+      "reason": "tasks index stores titles and status, not message transcripts"
+    },
+    {
+      "name": "antigravity",
+      "adapter": "unsupported",
+      "root": "~/.gemini/antigravity-cli/conversations",
+      "root_label": "~/.gemini/antigravity-cli/conversations",
+      "enabled": true,
+      "reason": "conversation steps are binary protobuf payloads without a stable public schema"
+    }
+  ]
+}

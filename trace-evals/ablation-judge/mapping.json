@@ -1,0 +1,17 @@
+{
+  "cleanup-1": {
+    "Candidate-A": "C-cleanup-1",
+    "Candidate-B": "B-cleanup-1",
+    "Candidate-C": "A-cleanup-1"
+  },
+  "cleanup-2": {
+    "Candidate-A": "A-cleanup-2",
+    "Candidate-B": "C-cleanup-2",
+    "Candidate-C": "B-cleanup-2"
+  },
+  "cleanup-3": {
+    "Candidate-A": "B-cleanup-3",
+    "Candidate-B": "C-cleanup-3",
+    "Candidate-C": "A-cleanup-3"
+  }
+}

@@ -108,6 +108,8 @@ Skills CLI 会发现 `skills/<skill-name>/SKILL.md`。每个 `SKILL.md` 的目�
 
 ```bash
 python3 tools/skill_audit.py
+python3 tools/agent_text_inventory.py --check
+python3 tools/ablation_prereg.py --check
 python3 -m unittest discover -s tools -p 'test_*.py' -v
 npx skills add . --list
 ```
@@ -122,6 +124,12 @@ npx skills add . --list
 - `lora-mode-trace-evals.md`：24 题评估集，每题含考察规则、历史出处、盲派发 prompt 与 Pass/Fail 判据
 - `test-plan.md`：盲测方法（pi subagent 干净会话，加载 `SKILL.md` 全文加沙箱）与逐轮运行记录
 - `final-report.md`：优化前后正确率、token、调用数对比
+- `routing-cases.json`：R01–R06 匿名路由探针，discovery 与 execution 分臂记分
+- `session-audit-20261206.md` / `.json`：本机会话只读基线；只有聚合、日期和哈希 ID，不含原始 prompt
+- `agent-text-inventory.md` / `.json`：agent-facing 文本清单、策略归属、字节预算与 enforcement 候选
+- `routing-baseline.md` / `.json`：R01–R06 的 discovery 与 execution 基线；安装副本不含 `evals/`
+- `ablation-preregistration.json` / `.sha256`：付费 A/B/C 消融的冻结方案、arm 调度 seed 与阻断条件
+- 消融干跑：`python3 tools/context_ablation.py --dry-run` 只输出冻结调度与阻断原因，不调用模型
 - `fixtures/`：源码夹具与 git 夹具构建配方
 
 修改 lora-mode 后按 `test-plan.md` 跑对应题目；held-out 6 题（Q03/Q08/Q10/Q15/Q17/Q24）不参与优化迭代，只在终验时首跑，用于识别过拟合。
@@ -146,3 +154,11 @@ npx skills add . --list
 | `oil-ui` | 源自 [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui)，MIT；以镜像方式跟踪上游，每日自动同步。 |
 
 修改技能后运行：
+
+```bash
+python3 tools/skill_audit.py
+python3 tools/agent_text_inventory.py --check
+python3 tools/ablation_prereg.py --check
+python3 -m unittest discover -s tools -p 'test_*.py' -v
+npx skills add . --list
+```

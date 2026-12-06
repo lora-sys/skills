@@ -13,3 +13,7 @@ skills/lora-mode/USAGE.md
 
 skills/.playwright-cli/
 skills/remote-dev/local-targets.md
+
+# Raw benchmark transcripts can contain machine paths; keep them local.
+trace-evals/routing-traces/
+trace-evals/ablation-traces/

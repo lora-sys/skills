@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-06T06:46:27.220910Z",
+  "window": {
+    "since": "2026-02-15",
+    "until": "2026-12-06"
+  },
+  "parser_version": "1",
+  "stores": [
+    {
+      "name": "claude",
+      "adapter": "claude_jsonl",
+      "root": "~/.claude/projects",
+      "sessions": 603,
+      "records": 320570,
+      "malformed": 0,
+      "duplicates": 0,
+      "task_turns": 1226,
+      "continuation_turns": 17,
+      "automated_turns": 189,
+      "injected_items": 263,
+      "metadata_exposed": "yes",
+      "first_ts": "2026-11-07T08:36:03.575000Z",
+      "last_ts": "2026-12-06T06:46:19.437000Z",
+      "expected": {
+        "lora-mode": 884,
+        "debug": 407
+      },
+      "skill_calls": {
+        "lora-mode": 38,
+        "debug": 7
+      },
+      "file_opens": {
+        "lora-mode": 152,
+        "debug": 10
+      },
+      "triggered": {
+        "lora-mode": 190,
+        "debug": 17
+      },
+      "playbooks": {
+        "pr-open": 63,
+        "web-feature": 52,
+        "backend-feature": 43,
+        "bug-fix": 22,
+        "post-merge-cleanup": 22,
+        "autonomous-run": 18,
+        "file-pr": 17,
+        "pr-babysit": 17,
+        "code-cleanup": 14,
+        "investigation": 12,
+        "eval": 10,
+        "pr-review": 8,
+        "reflect": 8,
+        "skill-authoring": 6,
+        "takeover": 5,
+        "issue-draft": 4,
+        "teaching-page": 3,
+        "static-site-release": 3,
+        "publish": 3,
+        "goal-eval": 2
+      }
+    },
+    {
+      "name": "codex",
+      "adapter": "codex_jsonl",
+      "root": "~/.codex/sessions + ~/.codex/archived_sessions",
+      "sessions": 146,
+      "records": 21845,
+      "malformed": 0,
+      "duplicates": 26,
+      "task_turns": 56,
+      "continuation_turns": 0,
+      "automated_turns": 138,
+      "injected_items": 146,
+      "metadata_exposed": "yes",
+      "first_ts": "2026-11-24T01:56:00.616000Z",
+      "last_ts": "2026-12-06T06:06:53.079000Z",
+      "expected": {
+        "lora-mode": 27,
+        "debug": 6
+      },
+      "skill_calls": {},
+      "file_opens": {
+        "lora-mode": 4,
+        "debug": 1
+      },
+      "triggered": {
+        "lora-mode": 4,
+        "debug": 1
+      },
+      "playbooks": {
+        "autonomous-run": 3,
+        "pr-open": 2,
+        "file-pr": 2,
+        "pr-babysit": 2,
+        "web-feature": 1,
+        "backend-feature": 1
+      }
+    },
+    {
+      "name": "pi",
+      "adapter": "pi_jsonl",
+      "root": "~/.pi/agent/sessions",
+      "sessions": 277,
+      "records": 29629,
+      "malformed": 0,
+      "duplicates": 0,
+      "task_turns": 604,
+      "continuation_turns": 16,
+      "automated_turns": 0,
+      "injected_items": 0,
+      "metadata_exposed": "yes",
+      "first_ts": "2026-10-25T12:26:57.326000Z",
+      "last_ts": "2026-11-20T11:12:41.623000Z",
+      "expected": {
+        "lora-mode": 466,
+        "debug": 222
+      },
+      "skill_calls": {},
+      "file_opens": {
+        "lora-mode": 177,
+        "debug": 14
+      },
+      "triggered": {
+        "lora-mode": 177,
+        "debug": 14
+      },
+      "playbooks": {
+        "pr-babysit": 62,
+        "autonomous-run": 46,
+        "takeover": 40,
+        "post-merge-cleanup": 35,
+        "reflect": 33,
+        "bug-fix": 25,
+        "pr-open": 23,
+        "pr-review": 17,
+        "eval": 14,
+        "backend-feature": 11,
+        "session-pickup": 8,
+        "goal-eval": 8,
+        "issue-triage": 7,
+        "investigation": 7,
+        "publish": 7,
+        "web-feature": 5,
+        "teaching-page": 4,
+        "skill-authoring": 3,
+        "ui-design": 3,
+        "static-site-release": 2
+      }
+    },
+    {
+      "name": "opencode",
+      "adapter": "opencode_sqlite",
+      "root": "~/.local/share/opencode/opencode.db",
+      "sessions": 181,
+      "records": 6360,
+      "malformed": 0,
+      "duplicates": 0,
+      "task_turns": 500,
+      "continuation_turns": 31,
+      "automated_turns": 0,
+      "injected_items": 0,
+      "metadata_exposed": "unknown",
+      "first_ts": "2026-02-15T06:45:10.067000Z",
+      "last_ts": "2026-10-25T10:56:55Z",
+      "expected": {
+        "lora-mode": 274,
+        "debug": 70
+      },
+      "skill_calls": {},
+      "file_opens": {},
+      "triggered": {},
+      "playbooks": {}
+    }
+  ],
+  "coverage": {
+    "orca_index": {
+      "records": 9,
+      "providers": {
+        "claude": 9
+      },
+      "without_handle": 2,
+      "resolved_to_native": 8,
+      "unresolved": 0,
+      "first_ts": "2026-12-05T08:25:16.230000Z",
+      "last_ts": "2026-12-06T05:49:44.920000Z"
+    },
+    "unsupported": [
+      {
+        "adapter": "unsupported",
+        "root": "~/.zcode/v2/tasks-index.sqlite",
+        "reason": "tasks index stores titles and status, not message transcripts",
+        "records": 20,
+        "store": "zcode"
+      },
+      {
+        "adapter": "unsupported",
+        "root": "~/.gemini/antigravity-cli/conversations",
+        "reason": "conversation steps are binary protobuf payloads without a stable public schema",
+        "records": 50,
+        "store": "antigravity"
+      }
+    ]
+  },
+  "regression_cases": [
+    {
+      "store": "claude",
+      "session": "729bdafc01ce",
+      "date": "2026-11-28",
+      "category": "expected-skill-no-same-turn-open",
+      "expected_skills": [
+        "lora-mode"
+      ],
+      "observed": {
+        "skill_call": false,
+        "file_open": false,
+        "work_tools": 8,
+        "playbooks": []
+      },
+      "expected_behavior": "load the expected skill or one of its playbooks in the same turn",
+      "negative_control": {
+        "session": "ac8bb492ba76",
+        "date": "2026-11-25",
+        "triggered": [
+          "lora-mode"
+        ]
+      }
+    },
+    {
+      "store": "codex",
+      "session": "25240b52ab81",
+      "date": "2026-11-24",
+      "category": "expected-skill-no-same-turn-open",
+      "expected_skills": [
+        "lora-mode"
+      ],
+      "observed": {
+        "skill_call": false,
+        "file_open": false,
+        "work_tools": 261,
+        "playbooks": []
+      },
+      "expected_behavior": "load the expected skill or one of its playbooks in the same turn",
+      "negative_control": {
+        "session": "9af95c9f18cb",
+        "date": "2026-11-28",
+        "triggered": [
+          "lora-mode"
+        ]
+      }
+    },
+    {
+      "store": "pi",
+      "session": "94ba19caf0ff",
+      "date": "2026-10-29",
+      "category": "expected-skill-no-same-turn-open",
+      "expected_skills": [
+        "lora-mode",
+        "debug"
+      ],
+      "observed": {
+        "skill_call": false,
+        "file_open": false,
+        "work_tools": 33,
+        "playbooks": []
+      },
+      "expected_behavior": "load the expected skill or one of its playbooks in the same turn",
+      "negative_control": {
+        "session": "cb4188580731",
+        "date": "2026-10-29",
+        "triggered": [
+          "lora-mode"
+        ]
+      }
+    },
+    {
+      "store": "opencode",
+      "session": "fdc2338076ce",
+      "date": "2026-02-15",
+      "category": "expected-skill-no-same-turn-open",
+      "expected_skills": [
+        "lora-mode"
+      ],
+      "observed": {
+        "skill_call": false,
+        "file_open": false,
+        "work_tools": 3,
+        "playbooks": []
+      },
+      "expected_behavior": "load the expected skill or one of its playbooks in the same turn",
+      "negative_control": null
+    }
+  ],
+  "definitions": {
+    "expected": "keyword candidate only; not a human-labelled gold set",
+    "skill_call": "Skill tool call naming the skill in the same task turn",
+    "file_open": "SKILL.md, playbook, reference, or skill: token referenced in the same task turn",
+    "triggered": "skill_call or file_open in the same task turn",
+    "task_turn": "user message that is not a continuation, injected context, or automated notice"
+  },
+  "limits": [
+    "Keyword candidates over-count routine tasks and under-count terse tasks; they are not a gold set.",
+    "Metadata exposure is yes when at least one tracked skill name appears in the harness skill listing; it is unknown where the transcript does not carry that listing.",
+    "Workflow execution is represented only by playbook paths; tool order and outcome are not graded.",
+    "Claude sidechains and compact summaries are excluded. Codex event_msg rows are ignored to avoid double counting response_item rows.",
+    "Orca rows are an index, not a second session count. Unsupported stores are reported with zero parsed sessions.",
+    "Counts are a snapshot at generation time; a running session can add records between scans.",
+    "The audit reads local files only. It does not upload raw prompts or session contents."
+  ]
+}

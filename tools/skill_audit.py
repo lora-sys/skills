@@ -15,6 +15,11 @@ from typing import Iterable
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", re.DOTALL)
 INLINE_REF_RE = re.compile(r"`((?:playbooks|references)/[^`]+|\.\./[^`]+/SKILL\.md)`")
+STEP_REF_RE = re.compile(
+    r"`(?P<target>(?:playbooks|references)/[a-z0-9-]+\.md)`\s*步骤\s*"
+    r"(?P<start>\d+)(?:\s*[–-]\s*(?P<end>\d+))?"
+)
+NUMBERED_STEP_RE = re.compile(r"^\d+\.\s+\*\*", re.MULTILINE)
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "source:", "node:", "route:", "skill:", "tool:")
 ARTIFACT_PARTS = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
@@ -171,6 +176,32 @@ def check_lora_mode_resolution(path: Path, findings: list[Finding]) -> None:
                 )
 
 
+def check_step_references(path: Path, findings: list[Finding]) -> None:
+    """Catch cross-file step numbers that no longer exist in the target."""
+    text = path.read_text(encoding="utf-8")
+    if path.name == "SKILL.md":
+        base = path.parent
+    elif path.parent.name in ("playbooks", "references", "evals"):
+        base = path.parent.parent
+    else:
+        base = path.parent
+    for number, line in outside_code_lines(text):
+        for match in STEP_REF_RE.finditer(line):
+            target = base / match.group("target")
+            if not target.is_file():
+                continue
+            steps = len(NUMBERED_STEP_RE.findall(target.read_text(encoding="utf-8")))
+            end = int(match.group("end") or match.group("start"))
+            if end > steps:
+                add(
+                    findings,
+                    "step-reference",
+                    path,
+                    number,
+                    f"{match.group('target')} has {steps} numbered steps, reference uses {end}",
+                )
+
+
 def check_inline_references(path: Path, root: Path, findings: list[Finding]) -> None:
     text = path.read_text(encoding="utf-8")
     if path.name == "SKILL.md":
@@ -254,7 +285,7 @@ def check_tracked_artifacts(root: Path, findings: list[Finding]) -> None:
 
 def check_mirror_changes(root: Path, base: str, findings: list[Finding]) -> None:
     result = subprocess.run(
-        ["git", "diff", "--name-only", "--no-renames", "-z", f"{base}...HEAD", "--"],
+        ["git", "diff", "--name-only", "--no-renames", "-z", base, "--"],
         cwd=root,
         text=True,
         capture_output=True,
@@ -263,9 +294,17 @@ def check_mirror_changes(root: Path, base: str, findings: list[Finding]) -> None
     if result.returncode != 0:
         add(findings, "mirror-change", Path("."), 1, f"Cannot compare against {base}: {result.stderr.strip()}")
         return
-    for relative in result.stdout.split("\0"):
-        if not relative:
-            continue
+    changed = {relative for relative in result.stdout.split("\0") if relative}
+    untracked = subprocess.run(
+        ["git", "ls-files", "--others", "--exclude-standard", "-z", "--", "skills/oil-frontend", "skills/oil-ui"],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if untracked.returncode == 0:
+        changed.update(relative for relative in untracked.stdout.split("\0") if relative)
+    for relative in sorted(changed):
         path = Path(relative)
         if path.parts[:2] == ("skills", "oil-frontend") or path.parts[:2] == ("skills", "oil-ui"):
             add(findings, "mirror-change", path, 1, "Upstream mirror changed outside the sync workflow")
@@ -286,20 +325,27 @@ def audit(root: Path, policy_path: Path, base: str | None = None) -> list[Findin
             if path.is_file():
                 if path == root / "skills" / "lora-mode" / "SKILL.md":
                     check_lora_mode_resolution(path, findings)
+                    check_step_references(path, findings)
                 check_inline_references(path, root, findings)
                 check_markdown_links(path, root, findings)
             for resource in sorted(directory.glob("references/**/*.md")) + sorted(directory.glob("playbooks/**/*.md")):
                 if directory == root / "skills" / "lora-mode":
                     check_lora_mode_resolution(resource, findings)
+                    check_step_references(resource, findings)
                 check_inline_references(resource, root, findings)
                 check_markdown_links(resource, root, findings)
     for relative in policy.get("documentation", []):
         path = root / relative
-        if path.exists() and not is_mirror(path, root):
+        if not path.exists():
+            add(findings, "missing-documentation", path, 1, "Configured documentation does not exist")
+        elif not is_mirror(path, root):
             check_markdown_links(path, root, findings)
     for relative, budget in policy["budgets"].items():
         check_budget(root / relative, budget, findings)
-    check_duplicates([root / item for item in policy["duplicate_scope"]], findings)
+    duplicate_paths = [root / item for item in policy["duplicate_scope"]]
+    for pattern in policy.get("duplicate_globs", []):
+        duplicate_paths.extend(sorted(root.glob(pattern)))
+    check_duplicates(duplicate_paths, findings)
     check_tracked_artifacts(root, findings)
     if base:
         check_mirror_changes(root, base, findings)
@@ -314,7 +360,17 @@ def main() -> int:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     policy = args.policy or Path(__file__).with_name("audit-policy.json")
-    findings = audit(args.root, policy, args.base)
+    base = args.base
+    if base is None:
+        probe = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", "origin/main"],
+            cwd=args.root,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        base = "origin/main" if probe.returncode == 0 else None
+    findings = audit(args.root, policy, base)
     if args.json:
         print(json.dumps([asdict(item) for item in findings], ensure_ascii=False, indent=2))
     else:

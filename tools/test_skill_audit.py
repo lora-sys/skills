@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -97,6 +99,24 @@ class SkillAuditTests(unittest.TestCase):
         self.write_lora_mode("`playbooks/takeover.md`、`skill:modernize`")
         self.assertEqual(self.rules(), [])
 
+    def test_accepts_existing_step_reference(self) -> None:
+        self.write(
+            "skills/lora-mode/SKILL.md",
+            "---\nname: lora-mode\ndescription: Test routing skill.\n---\n"
+            "见 `playbooks/run.md` 步骤 1–2。\n",
+        )
+        self.write("skills/lora-mode/playbooks/run.md", "# Run\n\n1. **One.** x\n2. **Two.** y\n")
+        self.assertEqual(self.rules(), [])
+
+    def test_rejects_step_reference_beyond_target(self) -> None:
+        self.write(
+            "skills/lora-mode/SKILL.md",
+            "---\nname: lora-mode\ndescription: Test routing skill.\n---\n"
+            "见 `playbooks/run.md` 步骤 2–3。\n",
+        )
+        self.write("skills/lora-mode/playbooks/run.md", "# Run\n\n1. **One.** x\n2. **Two.** y\n")
+        self.assertEqual(self.rules(), ["step-reference"])
+
     def test_checks_routing_matrix_targets(self) -> None:
         self.write_lora_mode("`playbooks/takeover.md`")
         self.write(
@@ -173,6 +193,81 @@ class SkillAuditTests(unittest.TestCase):
         )
         rules = [item.rule for item in audit_module.audit(self.root, self.policy_path, base)]
         self.assertIn("mirror-change", rules)
+
+    def test_rejects_uncommitted_mirror_change(self) -> None:
+        self.write("skills/oil-ui/SKILL.md", "base\n")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "base"],
+            cwd=self.root,
+            check=True,
+        )
+        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
+        self.write("skills/oil-ui/SKILL.md", "uncommitted change\n")
+        rules = [item.rule for item in audit_module.audit(self.root, self.policy_path, base)]
+        self.assertIn("mirror-change", rules)
+
+    def test_detects_duplicate_statement_across_globs(self) -> None:
+        statement = "- This repeated lazy instruction is deliberately long enough for duplicate detection."
+        self.write("skills/example/playbooks/one.md", statement + "\n")
+        self.write("skills/example/playbooks/two.md", statement + "\n")
+        self.policy["duplicate_globs"] = ["skills/example/playbooks/*.md"]
+        self.policy_path.write_text(json.dumps(self.policy), encoding="utf-8")
+        self.assertEqual(self.rules(), ["duplicate-statement"])
+
+    def test_rejects_untracked_mirror_file(self) -> None:
+        self.write("skills/oil-ui/SKILL.md", "base\n")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "base"],
+            cwd=self.root,
+            check=True,
+        )
+        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
+        self.write("skills/oil-ui/extra.md", "untracked mirror file\n")
+        rules = [item.rule for item in audit_module.audit(self.root, self.policy_path, base)]
+        self.assertIn("mirror-change", rules)
+
+    def test_reports_missing_configured_documentation(self) -> None:
+        self.policy["documentation"].append("docs/missing.md")
+        self.policy_path.write_text(json.dumps(self.policy), encoding="utf-8")
+        self.assertEqual(self.rules(), ["missing-documentation"])
+
+
+REPO = Path(__file__).resolve().parents[1]
+PROMPT_SHA = "134b670f3199408fccba30269cd76f453a46fa7e636c8b50410235905cf3b634"
+PROMPT_LEN = 1821
+
+
+class DocumentationPromptTests(unittest.TestCase):
+    def prompt(self) -> str:
+        path = REPO / "skills/lora-mode/playbooks/code-cleanup.md"
+        match = re.search(r"```text\n(.*?)\n```", path.read_text(encoding="utf-8"), re.DOTALL)
+        self.assertIsNotNone(match)
+        return match.group(1)
+
+    def test_prompt_is_verbatim(self) -> None:
+        prompt = self.prompt()
+        self.assertEqual(len(prompt), PROMPT_LEN)
+        self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest(), PROMPT_SHA)
+
+    def test_prompt_has_one_tracked_copy(self) -> None:
+        prompt = self.prompt()
+        listed = subprocess.run(
+            ["git", "ls-files", "-z"], cwd=REPO, check=True, capture_output=True
+        ).stdout.split(b"\0")
+        hits = []
+        for raw in listed:
+            if not raw:
+                continue
+            path = REPO / raw.decode()
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, IsADirectoryError):
+                continue
+            if prompt in text:
+                hits.append(path.relative_to(REPO).as_posix())
+        self.assertEqual(hits, ["skills/lora-mode/playbooks/code-cleanup.md"])
 
 
 if __name__ == "__main__":

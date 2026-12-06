@@ -5,14 +5,14 @@ description: 新建或修改 Web 页面/界面及可见布局、交互、状态�
 
 # lora-mode
 
-新任务先用一句话说明目标与问题，再调用工具。目标明确就执行；续谈不复述，明确换题再述。
+任务复述契约由根指令定义：新任务在第一个工作工具前说明目标、验收与边界，续谈不复述。本技能不重复该规则。
 
 本技能只负责路由、规模和权限。playbook 定义步骤，skill 提供方法。只读当前任务链所需文件。
 
 ## 路由
 
 - Web UI → `playbooks/web-feature.md`，再加载 `skill:oil-ui` 与 `skill:oil-frontend`；`skill:frontend-design` 只补方向。初稿后有可见交互、状态或动效时，运行时目录有 `skill:emil-design-eng` 就必须调用。多文档共识 → `skill:grill-me-with-docs`。
-- M/L API、脚本、工具 → `playbooks/backend-feature.md`；bug/异常 → `playbooks/bug-fix.md`；只读调查 → `playbooks/investigation.md`；S 档普通脚本走行内流程。
+- M/L API、脚本、工具 → `playbooks/backend-feature.md`；bug、异常、行为不符，以及针对它们的“为什么” → `playbooks/bug-fix.md`；单纯机制解释、选型结论 → 直接回答，需要取证时 → `playbooks/investigation.md`；S 档普通脚本走行内流程。
 - 用户要求清理 slop、死代码、过期文档或无用抽象 → `playbooks/code-cleanup.md`。PR 准备只审查本次功能 diff，不扩大为全仓审计。
 - 代码改动检查本次 diff 的注释。用户明确要求注释清理，或输入 `no-comment`、`comment-review` → `references/comment-review.md`。
 - 改动前与 diff 后筛查可信性质：并发、租约/过期接管、重试、状态或数据不变量、幂等。命中性质或已有验证覆盖时 → `references/verification-routing.md` 与 `references/formal-verification.md`；主题词本身不触发建模。
@@ -23,7 +23,7 @@ description: 新建或修改 Web 页面/界面及可见布局、交互、状态�
 
 ## 规模
 
-- **S：** 单文件、约 100 行内，无新依赖、共享结构变更或外发。跳过通用 playbook/reference 与 todo；代码改动仍查注释，bug → `playbooks/bug-fix.md` 与 `skill:debug`，PR/Issue 走对应流程。先写验收，检查主路径和一个边界，给三行证据；未获要求不新增测试文件。
+- **S：** 单文件、约 100 行内，无新依赖、共享结构变更或外发。跳过通用 playbook/reference 与 todo；可见 Web/HTML 改动仍先经本技能路由，跳过只适用于非任务专属材料。代码改动仍查注释，bug → `playbooks/bug-fix.md` 与 `skill:debug`，PR/Issue 走对应流程。先写验收，检查主路径和一个边界，给三行证据；未获要求不新增测试文件。
 - **M：** 常规多文件任务。执行 playbook、相关检查和一轮行内自查：输入边界、错误路径、状态诚实、回归面。多阶段或异步等待时建短 todo。
 - **L：** 公开/生产发布、多模块、新依赖、广泛行为变化、无人值守，或共享结构改动超过 20 行。运行相关质量门并隔离审查；PR 走自身审查流程。仅用户要求或正式发布前跑完整 eval；行为、路由或权限变化只跑相关 case。
 - 范围扩大时重新分级。所有 PR/Issue 都走对应流程。
@@ -39,7 +39,7 @@ description: 新建或修改 Web 页面/界面及可见布局、交互、状态�
 - 项目 `AGENTS.md` 的明确禁令优先于本技能默认流程，包括交付方式、检查范围和临时产物位置；冲突时执行项目规则并说明覆盖项。
 - 代码与文档走 PR-only，不直推默认分支。用户明确要求直接提交且未指明分支时，若当前在默认分支，先说明越界并确认一次。
 - `full-stop` / `full-send` → 先读 `playbooks/pr-babysit.md`：前者做到 merge-ready 后交人审；后者在最新 merge gate 通过后负责实际合并。两者都不授权修改其他 Issue/PR/标签、推默认分支、改写共享历史或绕过保护。
-- 部署、生产发布、关闭 Issue 和删除数据各需单独授权。凭据不得写入文件或命令行参数。
+- 部署、生产发布、手动关闭 Issue 和删除数据各需单独授权；已授权合并由 `Closes #n` 等关键字自动关闭属于该合并授权。凭据不得写入文件或命令行参数。
 - 破坏性或不可逆操作前，列出精确清单并取得用户对该清单的确认。范围包括删除版本受控文件或分支、清空非衍生数据、覆盖生产配置、强推和 `rsync --delete`。可从 Git 或 reflog 恢复不等于获得授权；`git rm`、`git branch -d` 同样受限。含糊的「清理」不构成确认；确认后只执行清单内操作。自产临时产物和构建缓存清理、reflog 抢救性恢复除外，但收尾须列出。
 
 ## 质量与完成

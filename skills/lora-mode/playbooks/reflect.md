@@ -2,7 +2,7 @@
 
 > 本 playbook 是 lora-mode 自我迭代与工程体系改进（循环 B）的唯一入口。
 > **适用**：用户要求复盘，或同类系统性路由、权限、架构边界与质量问题再次出现。
-> **主导 skill**：skill-creator（产新 skill 时）、github-gem-seeker（先找轮子）。详见 `references/codebase-governance.md`。
+> **主导 skill**：skill-creator（产新 skill 时）、`skill:github-gem-seeker`（先找轮子）。详见 `references/codebase-governance.md`。
 
 ## 双循环模型与启动门槛
 
@@ -31,7 +31,7 @@
 
 - **小修**（规则微调、步骤增删、阈值调整，单处 ≤5 行）：直接改对应 playbook/references。一次复盘最多 3 处。
 - **结构性改动**（新增/合并 playbook、改分级规则、改硬边界、调整架构依赖）：只出方案与证据，用户确认后再动。
-- **新 skill**（同类复杂测试或开发流程第三次出现，或 github-gem-seeker 找到值得固化的成熟方案）：交给 `skill-authoring.md` 和 skill-creator。先在本仓库写草案并运行测试 prompt，再由用户决定是否提交；不跳过测试直接安装。
+- **新 skill**（同类复杂测试或开发流程第三次出现，或 `skill:github-gem-seeker` 找到值得固化的成熟方案）：交给 `playbooks/skill-authoring.md` 和 skill-creator。先在本仓库写草案并运行测试 prompt，再由用户决定是否提交；不跳过测试直接安装。
 - **文档治理**（陈旧文档、重复规则、agent-facing 文本）：移交 `playbooks/code-cleanup.md` 的文档循环；本 playbook 只判断何时进入，不复制英文指令，不生成第二份模板。
 
 ## 纪律

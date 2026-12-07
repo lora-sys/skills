@@ -1,6 +1,6 @@
 # PR risk and review policy
 
-Read this from `pr-open.md`, `pr-review.md`, `pr-babysit.md`, and `takeover.md`. Classify risk from the changed behavior, affected modules, consumers, and reversibility. Do not lower a tier because the author is trusted. If evidence is incomplete, use the higher tier.
+Read this from `playbooks/pr-open.md`, `playbooks/pr-review.md`, `playbooks/pr-babysit.md`, and `playbooks/takeover.md`. Classify risk from the changed behavior, affected modules, consumers, and reversibility. Do not lower a tier because the author is trusted. If evidence is incomplete, use the higher tier.
 
 | Tier | Typical changes | Review depth |
 |---|---|---|
@@ -17,11 +17,11 @@ When repository rules require an approving review, the `full-send` merge gate al
 - Report a finding only when the diff introduces or worsens a concrete failure. Cite the changed file and line, a realistic trigger, the effect, and a repair.
 - Filter style preferences, unsupported guesses, duplicate reports, and findings that tooling already enforces. Label a confirmed pre-existing defect as pre-existing; do not attribute it to this change.
 - Keep uncertainty explicit. Do not request changes for an unverified suspicion.
-- Use the shared round budget in `pr-open.md`. After three rounds without convergence, reconsider the design. Later rounds inspect changed hunks and unresolved findings only; do not repost a finding without new evidence.
+- Use the shared round budget in `playbooks/pr-open.md`. After three rounds without convergence, reconsider the design. Later rounds inspect changed hunks and unresolved findings only; do not repost a finding without new evidence.
 
 ## Learning from outcomes
 
-For PR work, append a compact outcome to the `USAGE.md` in the active local installation of lora-mode (this repository configures `~/.agents/skills/lora-mode/USAGE.md`): risk tier, rounds-to-pass, finding disposition (fixed, disproved, intentional, deferred, or pre-existing), available human-review effort (approvals, substantive comments, and time waiting on a person), and any confirmed post-merge incident or revert. Resolve another installation from the loaded skill path. Never create or commit this private ledger under the tracked source repository. Do not count an unresolved or merely unaddressed suggestion as a false positive.
+For PR work, append a compact outcome to `~/.local/state/lora-mode/USAGE.md` (create the directory and file on first use). This fixed path outside the tracked source repository and any installed skill copy is the only ledger location, so reinstalling skills does not lose it; never write this private ledger into the repository or an installed copy: risk tier, rounds-to-pass, finding disposition (fixed, disproved, intentional, deferred, or pre-existing), available human-review effort (approvals, substantive comments, and time waiting on a person), and any confirmed post-merge incident or revert. Do not count an unresolved or merely unaddressed suggestion as a false positive.
 
 - Add a sanitized eval case when evidence confirms a missed bug, incident, or revert.
 - Add a clean-case eval when evidence confirms a review finding was false or pre-existing and the pattern could recur.

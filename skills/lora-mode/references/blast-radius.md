@@ -8,4 +8,4 @@ Use this when the user asks what a change could break outside the diff, or asks 
 4. Verify those facts with the strongest cheap evidence available: source and pinned dependency code, a concrete failure path that cannot occur, a focused script or existing test that runs real code, or the running application. Do not add tests unless the user asks; an ad hoc script or existing checks may be enough.
 5. Report confirmed risks separately from risks checked and cleared. Cite file and line evidence, say where each claim stopped, and state what remains unknown. Do not call the whole change safe because one assumption passed.
 
-This adapts [pstack blast-radius](https://github.com/backnotprop/pstack/blob/main/skills/blast-radius/SKILL.md) to lora-mode's scope and verification rules. PR Change maps remain governed by `change-impact.md`.
+This adapts [pstack blast-radius](https://github.com/backnotprop/pstack/blob/main/skills/blast-radius/SKILL.md) to lora-mode's scope and verification rules. PR Change maps remain governed by `references/change-impact.md`.

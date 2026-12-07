@@ -142,20 +142,32 @@ def route_fragments(path: Path, text: str) -> Iterable[tuple[int, str]]:
             yield number, line.split("→", 1)[1]
 
 
-def check_lora_mode_resolution(path: Path, findings: list[Finding]) -> None:
+# Optional runtime skills may be referenced with a guard but are not packaged here.
+OPTIONAL_SKILLS = {"frontend-design"}
+
+
+def check_lora_mode_resolution(path: Path, findings: list[Finding], root: Path | None = None) -> None:
     text = path.read_text(encoding="utf-8")
-    skill_root = path.parent if path.name == "SKILL.md" else path.parent.parent
+    skill_root = next((ancestor for ancestor in path.parents if ancestor.name == "lora-mode"), path.parent)
     internal_names = {
         resource.stem
         for directory in ("playbooks", "references")
         for resource in (skill_root / directory).rglob("*.md")
     }
+    if root is None:
+        root = skill_root.parent.parent
+    packaged_skills = {
+        directory.name
+        for directory in (root / "skills").iterdir()
+        if directory.is_dir() and (directory / "SKILL.md").is_file()
+    } if (root / "skills").is_dir() else set()
     primary_router = path.name in {"SKILL.md", "routing-matrix.md"}
     fragments = (
         route_fragments(path, text)
         if primary_router
         else ((number, line) for number, line in enumerate(text.splitlines(), 1))
     )
+    flagged: set[tuple[int, str]] = set()
     for number, fragment in fragments:
         for token in re.findall(r"`([^`]+)`", fragment):
             target = token.split("#", 1)[0]
@@ -167,6 +179,7 @@ def check_lora_mode_resolution(path: Path, findings: list[Finding]) -> None:
                 r"[a-z0-9]+(?:-[a-z0-9]+)*", target
             )
             if unqualified_route or target in internal_names:
+                flagged.add((number, token))
                 add(
                     findings,
                     "lora-mode-resolution",
@@ -174,6 +187,32 @@ def check_lora_mode_resolution(path: Path, findings: list[Finding]) -> None:
                     number,
                     f"Qualify route target {token!r} as a playbook, reference, or skill:<name>",
                 )
+    # Form alone is not enough: qualified targets must exist, from the skill root.
+    for number, line in outside_code_lines(text):
+        for token in re.findall(r"`([^`]+)`", line):
+            if (number, token) in flagged:
+                continue
+            target = token.split("#", 1)[0]
+            if "<" in target or ">" in target:
+                continue
+            if target.startswith(("../references/", "../playbooks/")):
+                add(findings, "lora-mode-resolution", path, number,
+                    f"Use skill-root-relative reference instead of {token!r}")
+            elif target.startswith(("playbooks/", "references/")):
+                if not (skill_root / target).is_file():
+                    add(findings, "lora-mode-resolution", path, number,
+                        f"Missing lora-mode target: {token!r}")
+            elif target.startswith("skill:"):
+                name = target.removeprefix("skill:")
+                if name and name not in OPTIONAL_SKILLS and name not in packaged_skills:
+                    add(findings, "lora-mode-resolution", path, number,
+                        f"Missing packaged skill for {token!r}")
+            elif re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*\.md", target) and target[:-3] in internal_names:
+                add(findings, "lora-mode-resolution", path, number,
+                    f"Qualify internal file {token!r} with playbooks/ or references/")
+            elif target in packaged_skills:
+                add(findings, "lora-mode-resolution", path, number,
+                    f"Qualify skill {token!r} as skill:<name>")
 
 
 def check_step_references(path: Path, findings: list[Finding]) -> None:
@@ -206,10 +245,11 @@ def check_inline_references(path: Path, root: Path, findings: list[Finding]) -> 
     text = path.read_text(encoding="utf-8")
     if path.name == "SKILL.md":
         base = path.parent
-    elif path.parent.name in ("playbooks", "references", "evals"):
-        base = path.parent.parent
     else:
-        base = path.parent
+        base = next(
+            (ancestor for ancestor in path.parents if (ancestor / "SKILL.md").is_file()),
+            path.parent.parent,
+        )
     for number, line in outside_code_lines(text):
         for target in INLINE_REF_RE.findall(line):
             if "<" in target or ">" in target:
@@ -324,13 +364,13 @@ def audit(root: Path, policy_path: Path, base: str | None = None) -> list[Findin
         if not is_mirror(path, root):
             if path.is_file():
                 if path == root / "skills" / "lora-mode" / "SKILL.md":
-                    check_lora_mode_resolution(path, findings)
+                    check_lora_mode_resolution(path, findings, root)
                     check_step_references(path, findings)
                 check_inline_references(path, root, findings)
                 check_markdown_links(path, root, findings)
             for resource in sorted(directory.glob("references/**/*.md")) + sorted(directory.glob("playbooks/**/*.md")):
                 if directory == root / "skills" / "lora-mode":
-                    check_lora_mode_resolution(resource, findings)
+                    check_lora_mode_resolution(resource, findings, root)
                     check_step_references(resource, findings)
                 check_inline_references(resource, root, findings)
                 check_markdown_links(resource, root, findings)

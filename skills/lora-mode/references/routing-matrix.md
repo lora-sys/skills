@@ -21,19 +21,19 @@ Load this matrix when a task is specialized, spans workflows, or does not match 
 | Concurrency, retries, protocols, or state transitions with an invariant ordinary tests cannot cover | `references/formal-verification.md`; use formal verification selectively, not for routine PR/Issue maps |
 | Remote installs, tests, or service checks | `skill:remote-dev` if installed; pure checks go direct, code changes stay local then hand off |
 | Refresh or assess an older PR | `skill:modernize`; use `playbooks/takeover.md` when the request is to take responsibility for inherited work |
-| Explicit multi-provider review | `skill:council`; ordinary review stays on `skill:code-review` or `skill:review-loop` |
+| Explicit multi-provider review | `skill:council`; single-round ordinary review uses `skill:code-review`; multi-round iterative review uses `skill:review-loop` |
 | Teaching HTML, publishing, static-site release | `playbooks/teaching-page.md`, `playbooks/publish.md`, `playbooks/static-site-release.md` |
 | Skill authoring | `playbooks/skill-authoring.md` |
 | Image generation, GitHub solution search | Direct skill: `skill:lora-visual` / `skill:generate-image`, `skill:github-gem-seeker` |
 | Resume an interrupted task; unattended long task; skill reflection | `playbooks/session-pickup.md`, `playbooks/autonomous-run.md`, `playbooks/reflect.md` |
 | Comment cleanup ("注释清理", "清理注释", "no-comment", "comment-review") | `references/comment-review.md` |
-| Code, comments, docs, dead code, or useless abstractions to clean | `playbooks/code-cleanup.md`; a feature PR's local cleanup stays in `pr-open.md` |
+| Code, comments, docs, dead code, or useless abstractions to clean | `playbooks/code-cleanup.md`; a feature PR's local cleanup stays in `playbooks/pr-open.md` |
 | Stale or duplicated AGENTS.md, skill text, rules, or other agent-facing docs | `playbooks/code-cleanup.md` documentation loop; `playbooks/reflect.md` only decides when to enter |
 | Merged PR, or a request to clean worktrees, branches, caches, or local work traces | `playbooks/post-merge-cleanup.md` |
 
 ## Dispatch boundaries
 
-Visible Web/HTML deliverables—including a single teaching page or standalone HTML file—first enter `lora-mode`, then use `playbooks/teaching-page.md` or `playbooks/web-feature.md`; `skill:interactive-teaching-page`, `skill:html-communication`, `skill:oil-ui`, and `skill:oil-frontend` are downstream methods, not bypasses. A standalone image asset (not a Web page or interface) in ≤2 files with no shared-structure change may go directly to `skill:lora-visual` or `skill:generate-image`. Use a playbook when work spans files, shared structure, debugging, or downstream handoffs. Outcome improvement against a target → `playbooks/goal-eval.md`; bugs and spec-only changes keep their normal routes.
+Visible Web/HTML deliverables—including a single teaching page or standalone HTML file—first enter `skill:lora-mode`, then use `playbooks/teaching-page.md` or `playbooks/web-feature.md`; `skill:interactive-teaching-page`, `skill:html-communication`, `skill:oil-ui`, and `skill:oil-frontend` are downstream methods, not bypasses. A standalone image asset (not a Web page or interface) in ≤2 files with no shared-structure change may go directly to `skill:lora-visual` or `skill:generate-image`. Use a playbook when work spans files, shared structure, debugging, or downstream handoffs. Outcome improvement against a target → `playbooks/goal-eval.md`; bugs and spec-only changes keep their normal routes.
 
 Open-source solution search → `skill:github-gem-seeker`. For a mixed request, route by the final deliverable and follow explicit playbook handoffs. Keep the active route across same-task messages. For a real bug, loading both this skill and `skill:debug` is acceptable; failing to load `skill:debug` is the failure. If no route fits, choose the nearest playbook and state the assumption. Browser, desktop, or office-file tasks → read `references/platform-capabilities.md`; skip it for ordinary repository work.
 

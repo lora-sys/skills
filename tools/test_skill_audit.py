@@ -95,7 +95,14 @@ class SkillAuditTests(unittest.TestCase):
         self.write_lora_mode("`modernize`")
         self.assertIn("lora-mode-resolution", self.rules())
 
+    def write_packaged_skill(self, name: str) -> None:
+        self.write(
+            f"skills/{name}/SKILL.md",
+            f"---\nname: {name}\ndescription: Test {name} skill.\n---\n# {name}\n",
+        )
+
     def test_accepts_qualified_routes(self) -> None:
+        self.write_packaged_skill("modernize")
         self.write_lora_mode("`playbooks/takeover.md`、`skill:modernize`")
         self.assertEqual(self.rules(), [])
 
@@ -129,6 +136,39 @@ class SkillAuditTests(unittest.TestCase):
         self.write_lora_mode("`playbooks/takeover.md`")
         self.write("skills/lora-mode/playbooks/pr-open.md", "交给 `pr-babysit`。\n")
         self.write("skills/lora-mode/playbooks/pr-babysit.md", "# Babysit\n")
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_rejects_missing_internal_target(self) -> None:
+        self.write_lora_mode("`playbooks/takeover.md`")
+        self.write("skills/lora-mode/playbooks/pr-open.md", "读 `references/missing.md`。\n")
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_rejects_missing_packaged_skill(self) -> None:
+        self.write_lora_mode("`playbooks/takeover.md`")
+        self.write("skills/lora-mode/playbooks/pr-open.md", "用 `skill:missing-skill`。\n")
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_accepts_optional_frontend_design(self) -> None:
+        self.write_lora_mode("`playbooks/takeover.md`")
+        self.write("skills/lora-mode/playbooks/pr-open.md", "可用 `skill:frontend-design`。\n")
+        self.assertEqual(self.rules(), [])
+
+    def test_rejects_bare_internal_filename(self) -> None:
+        self.write_lora_mode("`playbooks/takeover.md`")
+        self.write("skills/lora-mode/playbooks/pr-open.md", "交给 `pr-babysit.md`。\n")
+        self.write("skills/lora-mode/playbooks/pr-babysit.md", "# Babysit\n")
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_rejects_parent_relative_reference(self) -> None:
+        self.write_lora_mode("`playbooks/takeover.md`")
+        self.write("skills/lora-mode/references/guide.md", "# Guide\n")
+        self.write("skills/lora-mode/playbooks/pr-open.md", "读 `../references/guide.md`。\n")
+        self.assertIn("lora-mode-resolution", self.rules())
+
+    def test_rejects_bare_packaged_skill_token(self) -> None:
+        self.write_packaged_skill("file-upload")
+        self.write_lora_mode("`playbooks/takeover.md`")
+        self.write("skills/lora-mode/playbooks/pr-open.md", "用 `file-upload` 上传。\n")
         self.assertIn("lora-mode-resolution", self.rules())
 
     def test_rejects_missing_markdown_link(self) -> None:

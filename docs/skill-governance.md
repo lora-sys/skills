@@ -15,6 +15,7 @@
 | 人工修改上游镜像 | PR CI 对比 `origin/<base>` |
 | 工具回归、夹具回归、CLI 发现 | `.github/workflows/skill-governance.yml` |
 | 路由、任务规模、权限和删除确认 | 人判断；保留在 `AGENTS.md` 与相关技能中 |
+| `lora-mode` bug-fix 取证门槛与上游 `skill:debug` 的关系 | 人判断；决定见 `skills/lora-mode/playbooks/bug-fix.md` 第 1 步 |
 | 风险是否可泛化、证据是否充分、任务是否完成 | 人判断；评测只提供有限证据 |
 
 可检查规则不应再复制成第二份常驻说明。修复审计失败时修改代码或策略，不放宽阈值，不跳过失败。

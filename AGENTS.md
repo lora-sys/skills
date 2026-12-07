@@ -56,7 +56,7 @@ for root in "$HOME/.agents/skills" "$HOME/.codex/skills" "$HOME/.config/opencode
 done
 ```
 
-`$HOME/.claude/skills` 链接到 `$HOME/.agents/skills`，由第一条覆盖。安装副本独有的 `USAGE.md` 等本地记录不算漂移。查看内容差异：`diff -u "skills/<name>/<file>" "$HOME/.agents/skills/<name>/<file>"`。安装后必须重跑本检查；`diff -rq` 只用于发现额外的本地文件。
+`$HOME/.claude/skills` 链接到 `$HOME/.agents/skills`，由第一条覆盖。安装副本独有的本地记录不算漂移（lora-mode 台账已迁至 `~/.local/state/lora-mode/USAGE.md`，不写入仓库与安装副本）。查看内容差异：`diff -u "skills/<name>/<file>" "$HOME/.agents/skills/<name>/<file>"`。安装后必须重跑本检查；`diff -rq` 只用于发现额外的本地文件。
 
 `lora-mode` 的路由、权限或行为规则变化时，按 `trace-evals/test-plan.md` 运行相关 case。不得修改 held-out 题目。
 

@@ -76,10 +76,10 @@
 2. **证据形态标准**：
    - **静态界面**：必须同时覆盖**宽屏 (Desktop)** 与**窄屏 (Mobile)** 真实截图。
    - **操作与动效**：多步用户操作、流程交互、复杂状态迁移及动效，必须真实**录屏**（首选 H.264 MP4 或 WebM 格式）。
-3. **云端工件托管 (`file-upload`)**：
+3. **云端工件托管 (`skill:file-upload`)**：
    - 严禁将大体积录屏文件或测试图片直接 commit 到 Git 仓库中污染版本历史。
-   - 必须通过 `file-upload` 技能自动化上传至云端对象存储（如 Cloudflare R2），默认带 `--retention temp`（90 天生命周期），兼顾公开可达性与存储成本。
-4. **PR 证据嵌入呈现 (`../playbooks/file-pr.md`)**：
+   - 必须通过 `skill:file-upload` 技能自动化上传至云端对象存储（如 Cloudflare R2），默认带 `--retention temp`（90 天生命周期），兼顾公开可达性与存储成本。
+4. **PR 证据嵌入呈现 (`playbooks/file-pr.md`)**：
    - 截图必须使用 `![alt](url)` 独立内嵌在 PR 正文的 `Evidence` 区（或采用单项改动的前后对比表格），严禁塞入密集复杂表格或仅贴文字链接。
    - 视频提供可点击的直达链接并标明时效；不要声称已在 GitHub 评论中内联播放。
 5. **证据真实性底线 (Anti-fabrication)**：

@@ -1,6 +1,6 @@
 ---
 name: lora-mode
-description: 每个新任务先用 lora-mode 做开场复述与路由。新建或修改 Web 页面/界面及可见布局、交互、状态、动效时，必须先用 lora-mode，再加载必需的 oil-ui 与 oil-frontend；frontend-design 可选补方向（含单文件任务）。也用于功能、bug/重构、治理、清理、eval、PR/Issue、full-stop/full-send 与接手工作；仅步骤明确、≤2 文件且无共享影响的纯机械改动可直调，但仍先一句话以自己的话复述目标、验收与边界，续谈不复述。
+description: 每个新任务先用 lora-mode 做开场复述与路由。新建或修改 Web 页面/界面及可见布局、交互、状态、动效时，必须先用 lora-mode，再加载必需的 skill:oil-ui 与 skill:oil-frontend；skill:frontend-design 可选补方向（含单文件任务）。也用于功能、bug/重构、治理、清理、eval、PR/Issue、full-stop/full-send 与接手工作；仅步骤明确、≤2 文件且无共享影响的纯机械改动可直调，但仍先一句话以自己的话复述目标、验收与边界，续谈不复述。
 ---
 
 # lora-mode
@@ -11,7 +11,7 @@ description: 每个新任务先用 lora-mode 做开场复述与路由。新建�
 
 ## 路由
 
-- Web UI → `playbooks/web-feature.md`，再加载 `skill:oil-ui` 与 `skill:oil-frontend`；`skill:frontend-design` 只补方向。初稿后有可见交互、状态或动效时，运行时目录有 `skill:emil-design-eng` 就必须调用。多文档共识 → `skill:grill-me-with-docs`。
+- Web UI → `playbooks/web-feature.md`，再加载 `skill:oil-ui` 与 `skill:oil-frontend`；`skill:frontend-design` 运行时已安装时才加载、只补方向，非必需依赖。初稿后有可见交互、状态或动效时，运行时目录有 `skill:emil-design-eng` 就必须调用。多文档共识 → `skill:grill-me-with-docs`。
 - M/L API、脚本、工具 → `playbooks/backend-feature.md`；bug、异常、行为不符，以及针对它们的“为什么” → `playbooks/bug-fix.md`；单纯机制解释、选型结论 → 直接回答，需要取证时 → `playbooks/investigation.md`；S 档普通脚本走行内流程。
 - 用户要求清理 slop、死代码、过期文档或无用抽象 → `playbooks/code-cleanup.md`。PR 准备只审查本次功能 diff，不扩大为全仓审计。
 - 代码改动检查本次 diff 的注释。用户明确要求注释清理，或输入 `no-comment`、`comment-review` → `references/comment-review.md`。

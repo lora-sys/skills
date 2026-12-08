@@ -1,0 +1,18 @@
+Lora Skills README banner — AI-generated illustration (GPT Image 2 via Modelink),
+1536x512, generated 2026-12-08, encoded to assets/readme/hero.jpg (JPEG q85).
+
+Prompt:
+Wide 3:1 website hero banner, warm cream paper background with subtle dot grid
+and soft amber accents. Right third: delicate anime editorial illustration with
+ink linework — a young woman with dark hair in a bun wearing a cream hoodie,
+kneeling beside a low wooden shelf organizing beige file folders, a small fluffy
+cream puppy beside her, muted beige and amber palette. Left two-thirds is clean
+negative space with bold dark sans-serif headline text reading exactly
+'Lora Skills', above it a small dark pill badge with amber dot and text
+'PERSONAL AGENT SKILLS', below the headline a thin amber underline, and small
+letter-spaced caps text 'CODEX · CLAUDE CODE · CURSOR'. Four folder-tab shapes
+along the bottom left in black, amber, outline and brown. Minimal premium
+editorial style, no watermark, no other text, no numbers anywhere.
+
+The badge deliberately carries no skill count so the banner stays correct as
+the collection grows.

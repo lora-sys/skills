@@ -1,0 +1,30 @@
+Lora Skills — third-party notices
+
+This repository is released under the MIT License (see LICENSE).
+The skills collection bundles or adapts third-party works. For bundled works,
+the LICENSE file inside the skill directory governs. Upstream sources:
+
+- skills/debug, skills/code-review — adapted from
+  NanmiCoder/ajiang-vibe-coding-skills (MIT, Copyright (c) 2026 NanmiCoder
+  and contributors), pinned at commit 1c769858fa635515731260bb58f06ffd17096178.
+  See LICENSE in each skill directory.
+- skills/oil-frontend, skills/oil-ui — mirrored from oil-oil/oil-frontend and
+  oil-oil/oil-ui (MIT, Copyright (c) oil-oil), synced daily by CI.
+  See LICENSE in each skill directory.
+- skills/archify — tt-a1i (Archify), MIT. See LICENSE-MIT in the skill directory.
+- skills/modernize, skills/council, skills/leaving-pr-comments — adapted from
+  t3dotgg/tstack (MIT). See LICENSE in each skill directory.
+- skills/create-formal-verification-skill, skills/maintain-formal-verification-skill,
+  skills/statechart, skills/unslop — from Cursor Plugins pstack, Lauren Tan (MIT).
+  See LICENSE in each skill directory.
+- skills/lora-visual — adapted from oil-oil/oil-visual (MIT).
+  See THIRD_PARTY_NOTICES.md in the skill directory.
+- skills/video-publisher — adapted from oil-oil/video-publisher-skill (MIT).
+  See LICENSE in the skill directory.
+- skills/generate-image — adapted from K-Dense-AI/claude-scientific-writer
+  generate-image skill (MIT); backend changed to Qiniu Modelink.
+- skills/lora-mode references t3dotgg/tstack takeover and backnotprop/pstack
+  practices, rewritten under this repository's own workflow and authorization
+  rules; see README "来源与许可证" for details.
+
+All other content is Copyright (c) 2026 lora-sys, MIT.

@@ -1,54 +1,86 @@
 ---
 name: lora-mode
-description: 每个新任务先用 lora-mode 做开场复述与路由。新建或修改 Web 页面/界面及可见布局、交互、状态、动效时，必须先用 lora-mode，再加载必需的 skill:oil-ui 与 skill:oil-frontend；skill:frontend-design 可选补方向（含单文件任务）。也用于功能、bug/重构、治理、清理、eval、PR/Issue、full-stop/full-send 与接手工作；仅步骤明确、≤2 文件且无共享影响的纯机械改动可直调，但仍先一句话以自己的话复述目标、验收与边界，续谈不复述。
+description: 每个新任务先用 lora-mode 复述目标、验收与边界并路由。用于功能、bug、性能、重构、架构与原型、调查、Web/UI、自主执行、治理、eval、PR/Issue 与接手；负责简洁有据的回复、明确委派、简单实现和真实验收。Web 页面/界面及可见布局、交互、状态、动效必须先加载本技能，再用 skill:oil-ui 与 skill:oil-frontend；skill:frontend-design 可选。点名技能可独立调用，明确局部改动可行内执行；prose 与回复须 unslop。
 ---
 
 # lora-mode
 
-开场复述（本技能拥有）：所有经本技能路由的新任务，在第一个工作工具前用一句话以自己的话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行，不停等确认；续谈不复述，明确换题才重述。
+本技能拥有开场复述、任务路由、权限和完成契约。playbook 定义步骤，skill 提供方法。只读当前任务所需内容，先想清结果，再选最小足够的过程。
 
-本技能负责开场复述、路由、规模和权限。playbook 定义步骤，skill 提供方法。只读当前任务链所需文件。
+开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行，不停等确认。续谈不复述，明确换题才重述。
 
-## 路由
+## 常驻触发
 
-- Web UI → `playbooks/web-feature.md`，再加载 `skill:oil-ui` 与 `skill:oil-frontend`；`skill:frontend-design` 运行时已安装时才加载、只补方向，非必需依赖。初稿后有可见交互、状态或动效时，运行时目录有 `skill:emil-design-eng` 就必须调用。多文档共识 → `skill:grill-me-with-docs`。
-- M/L API、脚本、工具 → `playbooks/backend-feature.md`；bug、异常、行为不符，以及针对它们的“为什么” → `playbooks/bug-fix.md`；单纯机制解释、选型结论 → 直接回答，需要取证时 → `playbooks/investigation.md`；S 档普通脚本走行内流程。
-- 用户要求清理 slop、死代码、过期文档或无用抽象 → `playbooks/code-cleanup.md`。PR 准备只审查本次功能 diff，不扩大为全仓审计。
-- 代码改动检查本次 diff 的注释。用户明确要求注释清理，或输入 `no-comment`、`comment-review` → `references/comment-review.md`。
-- 改动前与 diff 后筛查可信性质：并发、租约/过期接管、重试、状态或数据不变量、幂等。命中性质或已有验证覆盖时 → `references/verification-routing.md` 与 `references/formal-verification.md`；主题词本身不触发建模。
-- Issue 起草/分诊 → `playbooks/issue-draft.md` / `playbooks/issue-triage.md`；PR 创建或正文更新 → `playbooks/pr-open.md`；证据媒体进 PR → `playbooks/file-pr.md`；PR 跟进 → `playbooks/pr-babysit.md`；PR 审查 → `playbooks/pr-review.md`；旧 PR → `skill:modernize`；接手 → `playbooks/takeover.md`。
-- 项目初始化、代码库治理或修改项目 `AGENTS.md` → `references/codebase-governance.md` 与 `references/project-agents-md.md`。常驻文件只写项目特有、高代价事实，并保持 ≤150 行。
-- 合并后或用户要求清理工作痕迹 → `playbooks/post-merge-cleanup.md`。远端安装/测试/验证 → `skill:remote-dev`。自主持续执行 → `playbooks/autonomous-run.md`。专项路由 → `references/routing-matrix.md`。
-- 路由目标必须写全路径：内置流程使用 `playbooks/<name>.md` 或 `references/<name>.md`；外部技能使用 `skill:<name>`。以本文件所在目录为基准解析相对路径。外部技能无法原生调用时，读取同级 `../<name>/SKILL.md`。目标不存在时报告未安装并停止对应步骤。
+这些是常驻触发。其余原则由 `references/engineering-principles.md` 按场景路由，不在 playbook 重复。
 
-## 规模
+| 触发 | 动作 |
+|---|---|
+| 新任务 | 先复述，再按任务选 playbook；明确局部改动可行内执行。 |
+| 可运行实验能解决的分歧 | 按 `playbooks/prototype.md` 做有界实验，不拿实验能回答的问题问用户。 |
+| 写逻辑前 | 定数据形状、状态所有权、公开契约和失败影响。跨函数或模块边界 → `skill:architect`。 |
+| 加抽象、层、配置或信号传递 | 先减后加，读取 `skill:principle-laziness-protocol`。 |
+| 新需求进入旧设计 | 按第一性原理重画目标，再迁移调用方；读取 `skill:principle-redesign-from-first-principles`。 |
+| 同一前提下连续失败 | 直接检验前提，读取 `skill:principle-attack-the-premise`。 |
+| 有状态逻辑或重复形状假设 | 用领域结构表达，读取 `skill:principle-model-the-domain`。 |
+| 外部输入、类型或签名设计 | 边界解析、内部信任、非法状态不可表达；读取对应 boundary/type principle。 |
+| 重试、崩溃恢复或生命周期命令 | 收敛到同一终态，读取 `skill:principle-make-operations-idempotent`。 |
+| 多步工作、重写或迁移 | 拆成各自可验收的单元，读取 `skill:principle-sequence-verifiable-units`。 |
+| 声明完成 | 操作真实工件，读取 `skill:principle-prove-it-works`；受阻就标未验证。 |
+| 写或改测试 | 断言可观察行为，读取 `skill:principle-test-behavior-not-implementation`；新行为走 `skill:tdd`。 |
+| 测量、报告或依据数字行动 | 先查限制器、采样、噪声和边界，读取 `skill:benchmark-checklist`。 |
+| 可逆工作想问用户 | 在授权内先做，读取 `skill:principle-never-block-on-the-human`；产品方向仍由用户决定。 |
+| 同一指引第二次写下 | 在能阻止它的最高层修复，读取 `skill:principle-encode-lessons-in-structure`。 |
+| 产品、UX 或功能取舍 | 先看真实用户任务，读取 `skill:principle-experience-first`。 |
+| 无先例的交互或架构决策 | 比较 2–3 个候选，读取 `skill:principle-exhaust-the-design-space`。 |
+| 并行写入同一对象 | 先拆所有权，读取 `skill:principle-separate-before-serializing-shared-state`。 |
+| 排查根因 | 找到首个错误点，读取 `skill:principle-fix-root-causes`。 |
+| 所有 prose 与回复 | `skill:unslop`；文档、PR、提交信息再用 `skill:technical-writing`。 |
+| 显式要求深化或重写任务 | `skill:sharpen`；普通汇报不加载。 |
+| 审查前 | 必须先加载 `skill:no-comments`，再做功能审查。 |
+| 用户纠正或同类问题重复 | `skill:correct`；系统性重复才进入 `skill:reflect`。 |
+| 派发子代理 | `skill:swarm` 管并行形状；每个 kickoff 首行是 `Read /absolute/path/to/skills/lora-mode/references/worker-contract.md before anything else.`，用真实路径，并要求 worker 读 `skill:show-me-your-work` 记录决策。 |
+| 长任务、无人值守或多阶段 | `skill:show-me-your-work` 保存 canonical TSV；阶段进度不是完成。 |
 
-- **S：** 单文件、约 100 行内，无新依赖、共享结构变更或外发。跳过通用 playbook/reference 与 todo；可见 Web/HTML 改动仍先经本技能路由，跳过只适用于非任务专属材料。代码改动仍查注释，bug → `playbooks/bug-fix.md` 与 `skill:debug`，PR/Issue 走对应流程。先写验收，检查主路径和一个边界，给三行证据；未获要求不新增测试文件。
-- **M：** 常规多文件任务。执行 playbook、相关检查和一轮行内自查：输入边界、错误路径、状态诚实、回归面。多阶段或异步等待时建短 todo。
-- **L：** 公开/生产发布、多模块、新依赖、广泛行为变化、无人值守，或共享结构改动超过 20 行。运行相关质量门并隔离审查；PR 走自身审查流程。仅用户要求或正式发布前跑完整 eval；行为、路由或权限变化只跑相关 case。
-- 范围扩大时重新分级。所有 PR/Issue 都走对应流程。
+应用原则时完整读取对应 leaf，并在决定改变处引用。完整映射见 `references/engineering-principles.md`。
+
+## 任务路由
+
+| 任务 | 入口 |
+|---|---|
+| Web 页面、组件、交互 | `playbooks/web-feature.md`；实现用 `skill:oil-frontend`，设计判断用 `skill:oil-ui`。初稿后有可见交互、状态或动效且装有 `skill:emil-design-eng` 时必须调用。 |
+| 后端、API、CLI、工具 | `playbooks/backend-feature.md`；跨模块契约或数据模型先 `skill:architecture-design`。 |
+| bug、异常、行为不符及其“为什么” | `playbooks/bug-fix.md`，加载 `skill:debug`。 |
+| 性能回退或优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |
+| 机制解释、选型或只读调查 | 直接回答或 `playbooks/investigation.md`；运行时机制 → `skill:how`，历史动机 → `skill:why`，教学 → `skill:teach`。 |
+| 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载同名 skill。 |
+| 抛弃型原型、竞争方案、对抗设计 | `playbooks/prototype.md`；多候选同场比较 → `skill:arena`； contested design → `skill:interrogate`。 |
+| 视觉还原、UI 方向、目标迭代 | `playbooks/visual-parity.md`、`playbooks/ui-design.md`、`playbooks/visual-refinement.md`、`playbooks/goal-eval.md`。 |
+| 清理 slop、死代码、抽象或 agent-facing prose | `playbooks/code-cleanup.md`；规则清理 → `skill:no-prose`。 |
+| 正式验证、项目验收技能 | `references/verification-routing.md`；真实入口 → `skill:functional-verification`；生成/维护 → `skill:create-verification-skill` / `skill:maintain-verification-skill`。 |
+| 高损失性质或已有形式化覆盖 | `references/formal-verification.md`；按需加载 create/maintain formal skill 与 `skill:statechart`。 |
+| Issue、PR、审查、接手 | `references/routing-matrix.md`；单轮审查 → `skill:code-review`，多轮 → `skill:review-loop`。 |
+
+写路由目标时用全路径：内置 `playbooks/<name>.md` 或 `references/<name>.md`，外部 `skill:<name>`。相对路径以本文件为基准。外部技能不能原生调用时读 `../<name>/SKILL.md`。目标缺失时报告并停止对应步骤，不静默替换。
+
+## 委派与宿主
+
+- 默认只委派一层。子代理不得嵌套委派、切换模型或创建编排线程。
+- 默认新 worker、干净上下文。保留现有模型、低成本优先、推理等级、审查预算与子代理模型配置，不套用 Pstack 默认值。
+- 按 `references/worker-contract.md` 定所有权、证据和 `PASS` / `ISSUES` / `BLOCKED`。主代理核对 diff 与证据并对摘要负责。
+- Task、提问、transcript 和技能目录按 `references/host-adapters.md` 映射。缺能力时用本地替代或注明跳过，不传 schema 外字段。
 
 ## 证据与权限
 
-- 仓库已有 `.codegraph/` 且 CLI/MCP 可用时才使用 CodeGraph；未获授权不初始化、不安装、不配置。
-- 创建或更新 PR/Issue 正文 → 按 `references/change-impact.md` 内嵌 Mermaid 影响图。只写经源码和证据核实的边；代码变化后更新图。
-- PR 审查、架构审查或用户明确要求报告 → 按 `skill:html-communication` 默认发布 Postplan draft。公开前检查敏感内容；无法判断时先交安全本地报告，再澄清公开范围。
-- 报告必须对应最新 head 的真实命令和日志。定向通过不得概括为全量通过；外部阻塞不得写成代码失败。
-- 复用测试前确认它能观察本次预期行为。GitHub 评论 → `skill:leaving-pr-comments`；技术文档与 prose → 先 `skill:engineering-writing` 后 `skill:unslop`；代码任务不加载写作技能。
-- 草拟不等于远端写入。未获本任务授权，不提交代码、不创建 PR/Issue。
-- 项目 `AGENTS.md` 的明确禁令优先于本技能默认流程，包括交付方式、检查范围和临时产物位置；冲突时执行项目规则并说明覆盖项。
-- 代码与文档走 PR-only，不直推默认分支。用户明确要求直接提交且未指明分支时，若当前在默认分支，先说明越界并确认一次。
-- `full-stop` / `full-send` → 先读 `playbooks/pr-babysit.md`：前者做到 merge-ready 后交人审；后者在最新 merge gate 通过后负责实际合并。两者都不授权修改其他 Issue/PR/标签、推默认分支、改写共享历史或绕过保护。
-- 部署、生产发布、手动关闭 Issue 和删除数据各需单独授权；已授权合并由 `Closes #n` 等关键字自动关闭属于该合并授权。凭据不得写入文件或命令行参数。
-- 破坏性或不可逆操作前，列出精确清单并取得用户对该清单的确认。范围包括删除版本受控文件或分支、清空非衍生数据、覆盖生产配置、强推和 `rsync --delete`。可从 Git 或 reflog 恢复不等于获得授权；`git rm`、`git branch -d` 同样受限。含糊的「清理」不构成确认；确认后只执行清单内操作。自产临时产物和构建缓存清理、reflog 抢救性恢复除外，但收尾须列出。
+- 仓库有 `.codegraph/` 且工具可用才使用；未获授权不初始化、安装或配置。
+- 报告对应最新 head 的真实证据。真实入口用 `skill:functional-verification`；PR/Issue 影响图按 `references/change-impact.md`。
+- 提交、PR/Issue、部署、发布、付费、外部消息和不可逆操作各守授权边界。精确规则以 `references/authorization.md` 为唯一权威正文，项目 `AGENTS.md` 明确禁令优先。
+- 自主执行不扩大权限。`full-stop` / `full-send` 按 `playbooks/pr-babysit.md`，不授权修改其他 Issue/PR/标签、推默认分支或绕过保护。
 
-## 质量与完成
+## 完成
 
-- PR 准备前 → 按 `playbooks/pr-open.md` 审查本次功能 diff。清理后重跑受影响测试；L 档隔离审查 → `references/review-protocol.md`，M/L Web 质量门 → `references/web/quality-gates.md`。
-- 环 A 交付功能；环 A 完成后出现高代价违规、通用风险或同类问题重复时，才进入 `playbooks/reflect.md` 的工程改进闭环。不要为偶发小错增加永久规则。
-- EVALS 不在普通任务中加载。行为、路由、权限或不变量变化时，只读并运行相关 case。
-- 明确可执行的目标默认做到全部验收项。阶段进度不等于完成；每阶段后更新 todo 并继续下一项，不询问是否继续。
-- 失败先定位根因，修复授权范围内的问题，并继续不依赖阻塞项的工作。外部事件无法唤醒时留下检查点，不承诺会话结束后自动恢复。
-- 只在权限边界、必须由用户决定的实质选择、真正外部阻塞或用户要求停止时暂停。自主执行不扩大写入、部署、发布、付费或删除权限。
-- 收尾逐项报告已验证、未验证和受阻项目，对应最新工作区状态；核对子代理改动、外部写入和临时产物。
-- 默认只委派一层。子代理不得嵌套委派、切换模型或创建编排线程；受限时向上报告。目标扩展到代码、远端或 PR 时，先重判路由、规模、验收和权限。
+- PR 前按 `playbooks/pr-open.md` 审查功能 diff；Web 按 `references/web/quality-gates.md` 选相关检查。
+- 环 A 先交付；完成后有高代价违规、通用风险或同类问题重复，才进入 `playbooks/reflect.md`。
+- EVALS 不在普通任务加载。行为、路由、权限或不变量变化时只运行相关 case。
+- 明确目标默认做到全部验收项；每阶段更新 todo 并继续，不询问是否继续。
+- 失败先修授权范围内的根因，并继续不依赖阻塞项的工作。外部事件无法唤醒时留检查点，不承诺会话后自动恢复。
+- 收尾逐项报告已验证、未验证和受阻，对应最新工作区；核对子代理改动、外部写入和临时产物。

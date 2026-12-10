@@ -21,6 +21,12 @@ jobs:
         run: python3 -m unittest discover -s tools -p 'test_*.py' -v
       - name: Audit skills and context budgets
         run: python3 tools/skill_audit.py
+      - name: Check host invocation policy
+        run: python3 tools/check_host_policy.py
+      - name: Check Pstack migration coverage
+        run: python3 tools/check_pstack_coverage.py
+      - name: Require a route for every skill
+        run: python3 tools/check_skill_routes.py
       - name: Require every agent-facing text file to have a policy entry
         run: python3 tools/agent_text_inventory.py --check
       - name: Validate the frozen ablation pre-registration

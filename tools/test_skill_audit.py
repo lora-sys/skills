@@ -303,7 +303,7 @@ class DocumentationPromptTests(unittest.TestCase):
             path = REPO / raw.decode()
             try:
                 text = path.read_text(encoding="utf-8")
-            except (UnicodeDecodeError, IsADirectoryError):
+            except (FileNotFoundError, UnicodeDecodeError, IsADirectoryError):
                 continue
             if prompt in text:
                 hits.append(path.relative_to(REPO).as_posix())

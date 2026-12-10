@@ -4,7 +4,7 @@
 
 用户明确要求模型与实现对齐或证明不变量时，直接进入形式化验证路由；其他任务只有源码证据表明用户承诺依赖事件顺序、并发交错、重试、协议阶段或跨状态不变量且常规测试难以覆盖时才触发。先按 [`references/verification-routing.md`](./verification-routing.md) 筛性质，再从相关源码、调用方和现有测试选出一个可验证的用户承诺；不要因项目领域或术语本身触发。形式化门槛满足且项目没有覆盖该性质的验证时，必须读取并执行 `../../create-formal-verification-skill/SKILL.md`，实际留下项目级验证技能和模型；不能只写计划、只补普通测试或因本机缺少工具而跳过建模。已经存在覆盖该代码的项目验证时，加载 `skill:maintain-formal-verification-skill` 维护它，不重复创建。
 
-事件顺序或并发交错默认使用 TLA+ 状态模型；工具可用且模型能对应源码原子步骤时，读取 `../../statechart/SKILL.md` 并用 TLC 检查、输出状态图和反例路径。只有无法忠实建模、验证器不可用或成本与问题不成比例时，才改用其他验证方法；说明选择依据和覆盖边界。不要以装饰性状态图或手写穷举脚本替代可用的模型检查器。
+事件顺序或并发交错默认使用 TLA+ 状态模型；工具可用且模型能对应源码原子步骤时，读取 `../../statechart/SKILL.md` 并用 TLC 检查、输出状态图和反例路径。代码级定理需要审计证明依赖时，用 Statechart 的 Lean 4 入口，并单独运行项目证明构建。只有无法忠实建模、验证器不可用或成本与问题不成比例时，才改用其他验证方法；说明选择依据和覆盖边界。不要以装饰性状态图或手写穷举脚本替代可用的模型检查器。
 
 仅仅涉及状态、调用链或有 Mermaid 图，不足以触发形式化验证。普通 PR/Issue 的 Change map 继续使用 [`references/change-impact.md`](./change-impact.md)，只描述由 diff、源码、配置或运行记录支持的模块与依赖关系。
 
@@ -14,7 +14,7 @@
 |---|---|
 | CodeGraph | 在已经存在且可用的索引中导航符号、调用方和静态依赖；索引缺失时使用源码、配置和测试，不初始化索引。 |
 | `skill:create-formal-verification-skill` | 从项目中选择高风险性质，生成项目本地、可复跑的验证技能，并用破坏性质的真实代码变体验证它能失败。 |
-| `skill:statechart` | 检查 TLA+ 状态模型，生成包含违反规则的最短路径的报告和 Mermaid 状态图。仅在已有或本任务建立了 TLA+ 模型时使用。 |
+| `skill:statechart` | 检查 TLA+ 状态模型，生成包含违反规则的最短路径的报告和 Mermaid 状态图；或用 Lean 4 审计定理及证明依赖。按输入类型使用，Lean 结果不替代项目证明构建。 |
 
 这些能力互补。Statechart 不检索源码依赖，也不能替代 CodeGraph；CodeGraph 不证明状态机不变量，也不能替代 TLC。需要描述 PR 影响时，仍单独生成 Change map。
 
@@ -38,6 +38,6 @@
 
 ## 上游与同步
 
-- `skill:statechart`：[`cursor/plugins/pstack/skills/statechart`](https://github.com/cursor/plugins/tree/4dd1d05818d19792e7cd6e818f1667f95f7e1dbe/pstack/skills/statechart)，上游 Cursor commit `4dd1d05818d19792e7cd6e818f1667f95f7e1dbe`；对应独立镜像 `backnotprop/pstack` commit `25abb38559ddbabec563646224d09eff9a250eca`。本地补充相对 `JAVA` / `TLA2TOOLS` 路径解析、TLA+ 不安全整数拒绝、超大区间投影限制、缺工具时不自动安装及对应回归测试。
-- `skill:create-formal-verification-skill`：[`cursor/plugins/pstack/skills/create-formal-verification-skill`](https://github.com/cursor/plugins/tree/4dd1d05818d19792e7cd6e818f1667f95f7e1dbe/pstack/skills/create-formal-verification-skill)，同一上游 commit；本地要求在临时副本或隔离工作树中执行破坏性复测，避免修改用户正在使用的工作树。
-- 两个技能各自目录保留 pstack MIT License。同步前查看 Cursor 上游与独立镜像的差异，不从镜像仓库根目录整体覆盖；保留许可证，更新来源 SHA，并运行本地 skill validator、statechart 脚本测试与本文件规定的路由 eval。
+- `skill:statechart`：[`cursor/plugins/pstack/skills/statechart`](https://github.com/cursor/plugins/tree/c1a4e9f5775f9230341c4863b8cbf2be90d668d8/pstack/skills/statechart)，上游 Cursor commit `c1a4e9f5775f9230341c4863b8cbf2be90d668d8`。本地保留相对 `JAVA` / `TLA2TOOLS` 路径解析、TLA+ 不安全整数拒绝、超大区间投影限制、缺工具时不自动安装及对应回归测试；本次合入 Lean `v4.34.1` 证明审计入口、进程清理与测试。
+- `skill:create-formal-verification-skill`：[`cursor/plugins/pstack/skills/create-formal-verification-skill`](https://github.com/cursor/plugins/tree/c1a4e9f5775f9230341c4863b8cbf2be90d668d8/pstack/skills/create-formal-verification-skill)，同一上游 commit；本地要求在临时副本或隔离工作树中执行破坏性复测，避免修改用户正在使用的工作树。
+- 两个技能各自目录保留 pstack MIT License。同步前查看 Cursor 上游差异，不从仓库根目录整体覆盖；保留许可证，更新来源 SHA，并运行本地 skill validator、statechart 脚本测试与本文件规定的路由 eval。

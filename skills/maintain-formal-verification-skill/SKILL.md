@@ -1,5 +1,6 @@
 ---
 name: maintain-formal-verification-skill
+disable-model-invocation: true
 description: Update and maintain a project's existing formal verification models and source mappings when code changes touch covered behavior, without weakening verified properties.
 ---
 

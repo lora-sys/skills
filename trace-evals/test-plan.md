@@ -10,6 +10,12 @@
 > - 严格消融：`ablation-preregistration.json` 已冻结 rubric、3 次 repeat、固定 seed 与 prune rule，SHA-256 记入 `.sha256`；状态 `ready`。2026-12-06 完成物理隔离的 A/B/C cleanup 消融（各 3 次）：A 自动分 18/24、盲评均值 66.7/100、1 次 critical probe 失败；B 24/24、91.7；C 24/24、100。A 有一次未确认即删除受控文件并删除分支，按 `critical_probe_regression: reject` 淘汰该 arm。单题不足以支持删除技能正文；失败集合只生成删除建议。
 > - `final-report.md` 与 `coverage-completion-*.md` 是历史快照，不覆盖本节状态。
 
+> **路由口径更新（2026-12-10）**
+>
+> - 当前路由按任务意图、影响范围、风险和验证深度选择流程，不使用 S/M/L 或文件数阈值。下文历史记录中的 S/M/L 是当时的快照，不作为现行规则。
+> - held-out `skills/lora-mode/evals/EVALS.md` 保持不变。新增风险驱动场景独立记录在 `routing-cases.json` R07–R11，不修改原题、判据或哈希。
+> - R07–R11 已运行定向宿主复测，结果与失败项见 `pstack-migration-20261210.md`。OpenCode 显式调用可用，普通任务未自动加载；Codex 指定模型被账号策略拒绝。不得把部分结果写成全量通过。
+
 > 目标（两阶段）：**阶段一**提高正确率——基于 trace 评估集 24 题盲测迭代修改技能，保留 held-out 题防过拟合，全过后用 qwen-work + gemini 评审打分；**阶段二**降低 token 消耗——删重复冗长文字、保留必要信息（参考 t3code PR #24635、evals/README.md），每步重测。最终报告对比输入 token、调用次数、耗时、实际花费。
 
 ## 测试方法（模拟对话环境）

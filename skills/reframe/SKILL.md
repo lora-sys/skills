@@ -19,4 +19,4 @@ If their description could name more than one problem, first list the two or thr
 3. Name what they didn't mention but should care about.
 4. Rewrite their description with the new words.
 
-Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.
+Open every link and confirm it uses the term that way. Cut any citation you can't confirm. Every term must include a literal URL in the final answer; a source name without a link fails the deliverable. No padding.

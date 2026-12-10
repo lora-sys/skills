@@ -4,10 +4,11 @@
 
 ## Kickoff
 
-第一行使用 worker 文件的绝对路径：
+第一行使用 worker 文件的绝对路径。第二行使用决策日志技能的绝对路径，不能只写技能名：
 
 ```text
 Read /absolute/path/to/skills/lora-mode/references/worker-contract.md before anything else.
+Read /absolute/path/to/skills/show-me-your-work/SKILL.md before starting work.
 ```
 
 随后给出：
@@ -18,7 +19,7 @@ Read /absolute/path/to/skills/lora-mode/references/worker-contract.md before any
 - 输入材料与基线。绝对路径、当前 head、已有改动、启动与测试命令。
 - 必须保留的行为、相关工程原则和项目约束。只引用本任务需要的段落。
 - 交付物与证据。要求返回改动路径、实际命令、观察结果、限制和临时产物。
-- 决策轨迹。派发子代理时要求其读取 `skill:show-me-your-work`，按分配的日志路径记录决定、依据、证据和结果；多个 worker 各写各的文件。主聚合这些记录，不覆盖 worker 的原始日志。
+- 决策轨迹。第二行要求 worker 读取 `show-me-your-work/SKILL.md`。worker 继承协调者已经完成的目标/验收/边界复述，因此创建 start 行的首个 shell 记账动作不算业务工作。第一个 shell 动作只能创建分配日志目录并追加 `phase=start` 行；该行必须包含 task/session id、assigned scope 和 evidence pointer，不得在同一调用里 `ls`、搜索或做其他侦察。每个决定完成后、下一个工具调用前立即追加对应行；审计时补写不算实时日志。多个 worker 各写各的文件。主代理检查工具轨迹中确实读取了该文件或运行其脚本，并核对日志内容。只有手工 TSV、没有技能读取或脚本证据时返回 `ISSUES`。
 - 聚合状态：`PASS`、`ISSUES` 或 `BLOCKED`。证据缺口不算 `PASS`。
 
 不得在 kickoff 中擅自增加验收门槛、审查轮次或用户确认。与用户目标冲突的要求不执行，并说明冲突。

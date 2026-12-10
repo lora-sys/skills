@@ -163,7 +163,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "bba612e8b81a02df0f49e6f6911f3b543c8c7d9f1f3c13ae6c0e2d58cc8c3ad3",
-          "local_sha256": "14f9b98d5bb1c34207a61561e0ee2c67f8f836f9a544ef29f12799ec7c855b6b",
+          "local_sha256": "431ce8c7d6ea42ed49c23ae118bd2dd925781aa374d0b1bac500343b36824528",
           "changed": true
         },
         {
@@ -333,7 +333,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "5943f7747da6aafcf5c1063c988e725c97e415866f5c7746279012f35cb49815",
-          "local_sha256": "24e9ee3c72f2915da287848e512334355ade1d9484b49625e34cf11fabc0641f",
+          "local_sha256": "cb13bcb8cd308369681f7aef53a61ffbedc8e6b52c2de28d57193594a580cfa3",
           "changed": true
         },
         {
@@ -415,7 +415,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "d206fde1c05d71fd247b4e3be97085fd18c53574a9210222f18239476b54df5b",
-          "local_sha256": "4eaf2752f2b0eb63abd415c4cc34a26087dca04c07a3e45cb3e0d38d730b32a7",
+          "local_sha256": "e386bc5fc1b862211100aaba9b916ce897b45f62e56291051a8622c979473215",
           "changed": true
         },
         {
@@ -1199,7 +1199,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3",
-          "local_sha256": "e9e2ea760f4735fd3c34b8fed79a16b2888a5d02e57f19438db97264c78401ae",
+          "local_sha256": "6c96cfc46818c740523d254a360ff7d245d5ff9e61a3d1927fdac8ea236673c7",
           "changed": true
         },
         {
@@ -1218,7 +1218,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "6f19adda85213b36d0728d2fadea3bf9211e64143ce92555b3a0475839ce77f9",
-          "local_sha256": "2092b59108369514e751216b7ea3f3fe1570696db9b5e05b3fdb5c2dd1fab219",
+          "local_sha256": "3ab1f6136c5715925ca28b72d1e3b2bff82604c2c7237ce92096fef145e431bb",
           "changed": true
         }
       ]
@@ -1250,7 +1250,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "c681a767b7b59d064ee721b38afa6148cbdbc06f6392c0b7e23bd72840fb3098",
-          "local_sha256": "c06d09122984310c0a1b0744fa0e6cf2676cba01c0dcbfc0fba69f7458147b50",
+          "local_sha256": "77e88f08a160d39e2c60f2a3810ce06d46b99ce9815536c371377a9cb11803b2",
           "changed": true
         },
         {

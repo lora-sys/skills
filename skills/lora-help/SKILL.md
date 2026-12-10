@@ -34,7 +34,9 @@ Answer the user's question and link the local file that owns the detail. A reque
 - Setup: `setup-lora-skills`.
 - One-rule guidance: every `principle-*` directory.
 
-Read a skill's frontmatter before recommending it. Give one example explicit call, such as `/no-comments` or `/architect`. Do not recommend `/poteto-mode`; it is not installed.
+Read a skill's frontmatter before recommending it. Give one example explicit call, such as `$sharpen` or `/no-comments`; use `lora-mode` as the automatic task entry rather than an explicit-only example. Do not recommend `/poteto-mode`; it is not installed.
+
+For Codex global installs, the shared copy is `~/.agents/skills/`. Codex may hide explicit-only skills from its model-visible list. Use `$skill` only when the host actually exposes it; otherwise read the installed `SKILL.md` and label that as a fallback, not native discovery.
 
 ## Troubleshooting
 

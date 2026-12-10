@@ -1,6 +1,6 @@
 ---
 name: lora-mode
-description: 每个新任务先用 lora-mode 复述目标、验收与边界并路由。用于功能、bug、性能、重构、架构与原型、调查、Web/UI、自主执行、治理、eval、PR/Issue 与接手；负责简洁有据的回复、明确委派、简单实现和真实验收。Web 页面/界面及可见布局、交互、状态、动效必须先加载本技能，再用 skill:oil-ui 与 skill:oil-frontend；skill:frontend-design 可选。点名技能可独立调用，明确局部改动可行内执行；prose 与回复须 unslop。
+description: Always load this skill before any coding task, including one-line fixes, README edits, CLI flags, and small endpoints. 每个新任务先复述目标、验收与边界并路由。用户说“继续做完、别停、我要睡了、自主运行、无人值守”时，必须先进入自主执行闭环，不询问是否继续。用于功能、bug、性能、重构、架构、调查、Web/UI、治理、eval、PR/Issue 与接手；负责简洁有据的回复、明确委派和真实验收。Web 页面/界面及可见布局、交互、状态、动效必须先加载本技能，再用 skill:oil-ui 与 skill:oil-frontend；skill:frontend-design 可选。点名技能可独立调用，局部改动可行内执行；prose 与回复须 unslop。
 ---
 
 # lora-mode
@@ -9,35 +9,34 @@ description: 每个新任务先用 lora-mode 复述目标、验收与边界并�
 
 开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行，不停等确认。续谈不复述，明确换题才重述。
 
+复述后的第一个工作动作必须是 `ROUTE: <primary> [+ <required companion>]`，并立即读取主流程与必需伴随技能。`ROUTE: inline` 只允许单处、无接口、无共享模块、无行为契约变化的明确修改；重构、公开契约和 Web 表面禁止 inline。读取路由前不运行 shell、搜索、读代码、编辑或委派。
+
+## 自主执行闭环
+
+用户说“继续做完、别中途停、我要睡了、你自主跑、做到完成为止”，或任务需要无人值守时，先进入 `playbooks/autonomous-run.md`。自主执行是默认完成方式，不是等用户逐步下达的额外模式。
+
+1. **复述**：先加载 `skill:in-your-own-words`；宿主隐藏显式技能时读取 `../in-your-own-words/SKILL.md`。
+2. **重构问题**：非平凡、模糊或需要并行时，加载 `skill:reframe` 或读取 `../reframe/SKILL.md`，从源码定完成谓词、原始证据和边界。
+3. **锐化指令**：需要派发或深化时，加载 `skill:sharpen` 或读取 `../sharpen/SKILL.md`，写成可观察的 worker 任务；普通汇报不加载 sharpen。
+4. **拆分与派发**：按 `references/worker-contract.md` 划文件、状态和环境所有权。kickoff 第一行是绝对 worker-contract 路径，第二行是决策日志技能的绝对 `SKILL.md` 路径。
+5. **记录**：worker 实际读取 `skill:show-me-your-work` 或运行其脚本，写分配的 TSV。主线程检查工具轨迹、日志和交接报告；只有 TSV 或只有自述都不算完成。
+6. **核验与聚合**：主线程读实际 diff、运行证据和当前 head，按 `PASS` / `ISSUES` / `BLOCKED` 汇总。证据缺口保留在分母。
+7. **失败重跑**：失败项修后必须用原场景重跑；不能以静态检查替代。结果变化时更新检查点，继续未完成项。
+8. **真实验收**：操作真实入口并观察外部结果，最后用 `skill:unslop` 或读取 `../unslop/SKILL.md` 定稿。
+
+显式技能被宿主隐藏时，读取安装目录中的 `SKILL.md` 是允许的 fallback，但报告必须写明“fallback 读取”，不能称为原生自动发现。只有权限、产品方向、真正外部阻塞或用户明确停止才暂停。
+
 ## 常驻触发
 
 这些是常驻触发。其余原则由 `references/engineering-principles.md` 按场景路由，不在 playbook 重复。
 
 | 触发 | 动作 |
 |---|---|
-| 新任务 | 先复述，再按任务选 playbook；明确局部改动可行内执行。 |
-| 可运行实验能解决的分歧 | 按 `playbooks/prototype.md` 做有界实验，不拿实验能回答的问题问用户。 |
+| 新任务或任何文件编辑，哪怕只改一行 | 先复述，再输出并读取 `ROUTE`；明确局部改动才 inline。 |
+| 继续做完、别停、我要睡了、自主运行 | 进入上方自主执行闭环与 `playbooks/autonomous-run.md`。 |
 | 写逻辑前 | 定数据形状、状态所有权、公开契约和失败影响。跨函数或模块边界 → `skill:architect`。 |
-| 加抽象、层、配置或信号传递 | 先减后加，读取 `skill:principle-laziness-protocol`。 |
-| 新需求进入旧设计 | 按第一性原理重画目标，再迁移调用方；读取 `skill:principle-redesign-from-first-principles`。 |
-| 同一前提下连续失败 | 直接检验前提，读取 `skill:principle-attack-the-premise`。 |
-| 有状态逻辑或重复形状假设 | 用领域结构表达，读取 `skill:principle-model-the-domain`。 |
-| 外部输入、类型或签名设计 | 边界解析、内部信任、非法状态不可表达；读取对应 boundary/type principle。 |
-| 重试、崩溃恢复或生命周期命令 | 收敛到同一终态，读取 `skill:principle-make-operations-idempotent`。 |
-| 多步工作、重写或迁移 | 拆成各自可验收的单元，读取 `skill:principle-sequence-verifiable-units`。 |
 | 声明完成 | 操作真实工件，读取 `skill:principle-prove-it-works`；受阻就标未验证。 |
-| 写或改测试 | 断言可观察行为，读取 `skill:principle-test-behavior-not-implementation`；新行为走 `skill:tdd`。 |
-| 测量、报告或依据数字行动 | 先查限制器、采样、噪声和边界，读取 `skill:benchmark-checklist`。 |
-| 可逆工作想问用户 | 在授权内先做，读取 `skill:principle-never-block-on-the-human`；产品方向仍由用户决定。 |
-| 同一指引第二次写下 | 在能阻止它的最高层修复，读取 `skill:principle-encode-lessons-in-structure`。 |
-| 产品、UX 或功能取舍 | 先看真实用户任务，读取 `skill:principle-experience-first`。 |
-| 无先例的交互或架构决策 | 比较 2–3 个候选，读取 `skill:principle-exhaust-the-design-space`。 |
-| 并行写入同一对象 | 先拆所有权，读取 `skill:principle-separate-before-serializing-shared-state`。 |
-| 排查根因 | 找到首个错误点，读取 `skill:principle-fix-root-causes`。 |
-| 所有 prose 与回复 | `skill:unslop`；文档、PR、提交信息再用 `skill:technical-writing`。 |
-| 显式要求深化或重写任务 | `skill:sharpen`；普通汇报不加载。 |
 | 审查前 | 必须先加载 `skill:no-comments`，再做功能审查。 |
-| 用户纠正或同类问题重复 | `skill:correct`；系统性重复才进入 `skill:reflect`。 |
 | 派发子代理 | `skill:swarm` 管并行形状；每个 kickoff 首行是 `Read /absolute/path/to/skills/lora-mode/references/worker-contract.md before anything else.`，用真实路径，并要求 worker 读 `skill:show-me-your-work` 记录决策。 |
 | 长任务、无人值守或多阶段 | `skill:show-me-your-work` 保存 canonical TSV；阶段进度不是完成。 |
 
@@ -48,17 +47,16 @@ description: 每个新任务先用 lora-mode 复述目标、验收与边界并�
 | 任务 | 入口 |
 |---|---|
 | Web 页面、组件、交互 | `playbooks/web-feature.md`；实现用 `skill:oil-frontend`，设计判断用 `skill:oil-ui`。初稿后有可见交互、状态或动效且装有 `skill:emil-design-eng` 时必须调用。 |
-| 后端、API、CLI、工具 | `playbooks/backend-feature.md`；跨模块契约或数据模型先 `skill:architecture-design`。 |
-| bug、异常、行为不符及其“为什么” | `playbooks/bug-fix.md`，加载 `skill:debug`。 |
+| 后端、API、CLI、工具 | `ROUTE: playbooks/backend-feature.md`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
+| bug、异常、行为不符及其“为什么” | `ROUTE: playbooks/bug-fix.md` + `skill:debug`；Web 表面同时读取 `playbooks/web-feature.md`。 |
 | 性能回退或优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |
 | 机制解释、选型或只读调查 | 直接回答或 `playbooks/investigation.md`；运行时机制 → `skill:how`，历史动机 → `skill:why`，教学 → `skill:teach`。 |
 | 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载同名 skill。 |
-| 抛弃型原型、竞争方案、对抗设计 | `playbooks/prototype.md`；多候选同场比较 → `skill:arena`； contested design → `skill:interrogate`。 |
-| 视觉还原、UI 方向、目标迭代 | `playbooks/visual-parity.md`、`playbooks/ui-design.md`、`playbooks/visual-refinement.md`、`playbooks/goal-eval.md`。 |
-| 清理 slop、死代码、抽象或 agent-facing prose | `playbooks/code-cleanup.md`；规则清理 → `skill:no-prose`。 |
-| 正式验证、项目验收技能 | `references/verification-routing.md`；真实入口 → `skill:functional-verification`；生成/维护 → `skill:create-verification-skill` / `skill:maintain-verification-skill`。 |
-| 高损失性质或已有形式化覆盖 | `references/formal-verification.md`；按需加载 create/maintain formal skill 与 `skill:statechart`。 |
+| 抛弃型原型、竞争方案、对抗设计 | `playbooks/prototype.md`；多候选同场比较 → `skill:arena`；竞争设计 → `skill:interrogate`。 |
+| 清理、死代码或行为保持的重构 | `ROUTE: playbooks/code-cleanup.md`；agent-facing prose 同时读 `skill:no-prose`。 |
 | Issue、PR、审查、接手 | `references/routing-matrix.md`；单轮审查 → `skill:code-review`，多轮 → `skill:review-loop`。 |
+| 多 PR 自主验证但不合并 | `playbooks/autopilot-stack.md`。 |
+| 已授权合并的多 PR 自主执行 | `playbooks/autopilot-full.md`；没有合并授权时只用 stack。 |
 
 写路由目标时用全路径：内置 `playbooks/<name>.md` 或 `references/<name>.md`，外部 `skill:<name>`。相对路径以本文件为基准。外部技能不能原生调用时读 `../<name>/SKILL.md`。目标缺失时报告并停止对应步骤，不静默替换。
 

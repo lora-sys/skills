@@ -70,7 +70,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Lora triggers
 
-- A task is dispatched to a subagent: the kickoff requires the worker to read this skill and keep its assigned decision log. The parent aggregates the worker's evidence and gaps.
+- A task is dispatched to a subagent: the kickoff requires the worker to read this skill and keep its assigned decision log. The worker inherits the coordinator's goal/acceptance/boundary restatement. The first shell action may only create the log directory and append a `phase=start` row containing the session or task id, assigned scope, and evidence pointer. Do not combine it with `ls`, search, or reconnaissance. Append each decision row immediately after that decision and before the next tool call. Backfilling rows during the final audit is a log failure. The parent aggregates the worker's evidence and gaps.
 - Long, multi-phase, autonomous, or unattended work: the agent running the work keeps the trail.
 - A normal reply or final report: use `skill:unslop`; do not create a decision log unless one of the triggers above applies.
 - Cross-model review: follow the current Lora model configuration and one-layer delegation limit. Do not spawn another vendor by default. If no independent reviewer is configured, audit against the transcript yourself and label the trail as not independently reviewed.

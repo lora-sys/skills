@@ -30,7 +30,7 @@ npx skills add lora-sys/skills \
   --yes
 ```
 
-`skills` 会把 Codex 的项目级技能安装到 `.agents/skills/`，或通过 `--global` 安装到 `~/.codex/skills/`。安装后可检查：
+`skills` 会把 Codex 的项目级技能安装到 `.agents/skills/`，全局共享副本安装到 `~/.agents/skills/`。Codex 可能隐藏显式专用技能；宿主不暴露时读取 `~/.agents/skills/<name>/SKILL.md`，并注明 fallback。安装后可检查：
 
 ```bash
 npx skills list --global --agent codex

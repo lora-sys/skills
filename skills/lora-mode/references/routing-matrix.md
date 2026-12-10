@@ -38,6 +38,8 @@
 | 多轮独立审查与修复 | `skill:review-loop` |
 | 跨 provider 评审 | `skill:council` |
 | 注释清理 | `references/comment-review.md`，加载 `skill:no-comments` |
+| 行为保持的重构、拆函数、提取命名步骤 | `playbooks/code-cleanup.md`；不得使用 `ROUTE: inline` |
+| 普通知识解释，不涉及代码库 | 直接回答并定稿前 `skill:unslop`；不要加载 `skill:how` |
 | 死代码、无用抽象、重复实现 | `playbooks/code-cleanup.md` |
 | agent-facing prose、规则或文档 | `skill:no-prose`；仓库范围清理走 `playbooks/code-cleanup.md` |
 | 用户纠正或重复错误 | `skill:correct` |
@@ -80,6 +82,8 @@
 | 视频形式的知识更新 | `skill:ketchup-video` |
 | bot UI | `skill:make-bot-ui` |
 | 长任务或无人值守 | `playbooks/autonomous-run.md`，加载 `skill:show-me-your-work` |
+| 多 PR 自主验证，不合并 | `playbooks/autopilot-stack.md` |
+| 已授权合并的多 PR 自主执行 | `playbooks/autopilot-full.md`；没有合并授权时用 stack |
 | 派发子代理 | `skill:swarm`；worker 读 `skill:show-me-your-work` 记录轨迹 |
 | 明确暂停 | `playbooks/pause-safely.md` |
 | 安装与发现 | `skill:setup-lora-skills` |

@@ -13,6 +13,7 @@ Lora keeps model selection, low-cost preference, reasoning levels, review budget
 3. List available repository skills with `npx skills add . --list`.
 4. Install only the skills the user named, or all with `--skill '*'`. Use the detected host agent and the requested project or global scope.
 5. Verify the Claude Code symlink resolves, the Codex and OpenCode entries resolve, and the host skill list shows each installed skill.
-6. Run the repository governance checks. Report missing entry points and drift; do not silently overwrite unrelated local skills.
+6. Offer the host preload in [`assets/lora-preload.md`](assets/lora-preload.md). It makes small edits, review order, prose cleanup, and worker handoffs deterministic. Apply it only to the global or project `AGENTS.md` scope the user authorizes, then verify the host loaded it.
+7. Run the repository governance checks. Report missing entry points and drift; do not silently overwrite unrelated local skills.
 
 Changing models is outside this skill. Use the host's existing configuration and preserve Lora's current scheduling system.

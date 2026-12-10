@@ -23,7 +23,7 @@
 
 ## 不重复审查
 
-独立审查由 SKILL.md 的 M/L 档位和对应 playbook 决定。本文件只定义验收检查，不额外触发 reviewer；PR 创建/审查沿用各自 playbook 的审查步骤。
+独立审查由 SKILL.md 的 风险条件和对应 playbook 决定。本文件只定义验收检查，不额外触发 reviewer；PR 创建/审查沿用各自 playbook 的审查步骤。
 
 ## 交付摘要模板
 

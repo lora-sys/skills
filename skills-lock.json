@@ -20,11 +20,6 @@
       "source": ".",
       "sourceType": "local",
       "computedHash": "a91e5643382caf5c0c5d6c41dd31c9d991f4a29f3365fc61eb318db988532199"
-    },
-    "video-publisher": {
-      "source": ".",
-      "sourceType": "local",
-      "computedHash": "e040e745568e953c1790134cb55896926f5d731f6f5c13ff9115795776a9ff01"
     }
   }
 }

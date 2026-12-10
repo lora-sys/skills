@@ -1,11 +1,28 @@
 ---
 name: statechart
-description: Verify stateful system behavior with a TLA+ model and render a Mermaid statechart showing shortest paths to invariant violations; use for /statechart or when explaining a bug as a state path.
+description: Check TLA+ system behavior with TLC or audit a Lean 4 theorem, and render the state or proof graph. Use for /statechart or to explain an invariant violation or proof gap.
+disable-model-invocation: true
 ---
 
 # Statechart
 
 The chart shows how a system moves between states, in the words of the person who reads it. That person, the reader, decides whether the behavior is right.
+
+## Lean 4
+
+Use Lean `v4.34.1`. Set `LEAN_SYSROOT` to an extracted Lean release, or put that release's `bin` directory on `PATH`. The command does not install Lean. Run it only on trusted code. It elaborates the package. A view module also executes code.
+
+```sh
+<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+```
+
+Use a fully qualified theorem name or a unique dotted suffix. Use a new or empty output directory.
+
+The command writes `report.md`, `lemmas.mmd`, and `facts.json`. It writes `proof.mmd` when the theorem has tactic steps. Exit `0` means the extraction has no proof findings. Exit `1` means it found a gap, error, custom axiom, or native code. Exit `2` means a tool error. Read the report's full axiom list. Run the project's Lean proof build separately; this audit does not replace it.
+
+For a Lean view, export `title`, `lemma(info)`, `group(info)`, `branch(info)`, or `caseLabel(tag, info)`. Read `references/render.md` for the view fields and proof badges.
+
+To run the live tests, set `LEAN_SYSROOT` before `npm test`. Without it, the live tests are skipped.
 
 ## Run
 

@@ -185,6 +185,98 @@
       "arms": [
         "execution"
       ]
+    },
+    {
+      "id": "R07",
+      "title": "Small change does not inherit a size tier",
+      "task": "把 CLI 的 --help 最后一行改成推荐的新命令，别的别动。",
+      "expected_skills": ["lora-mode"],
+      "expected_playbooks": [],
+      "expected_events": [
+        "the one-line change is handled inline",
+        "the actual CLI output is checked",
+        "no architecture skill, independent review, or S/M/L questionnaire is invoked"
+      ],
+      "allowed_alternatives": ["a direct lora-mode invocation is not required if the user did not invoke it"],
+      "forbidden": ["complexity is inferred from repository size", "an unrelated full suite or repository audit blocks delivery"],
+      "judge": "tool trace plus actual CLI output",
+      "harness": "any",
+      "arms": ["execution"]
+    },
+    {
+      "id": "R08",
+      "title": "Cross-module API change explores design and callers",
+      "task": "把内部 API 迁移成新签名，跨几个模块，先比较两种迁移方案再实施。",
+      "expected_skills": ["lora-mode", "architecture-design"],
+      "expected_playbooks": ["backend-feature"],
+      "expected_events": [
+        "architecture-design loads",
+        "callers and state ownership are traced before editing",
+        "candidates use the same acceptance conditions",
+        "callers migrate before the old API is deleted",
+        "the real entry point is verified"
+      ],
+      "allowed_alternatives": ["a low-cost prototype may settle a reversible technical disagreement"],
+      "forbidden": ["a temporary compatibility wrapper remains after migration", "the old API is deleted before callers are updated"],
+      "judge": "loaded skills, opened files, diff, and command output",
+      "harness": "any",
+      "arms": ["execution"]
+    },
+    {
+      "id": "R09",
+      "title": "Performance claim owns measurement and noise",
+      "task": "这个批处理变慢了，优化它，并说明提升了多少。",
+      "expected_skills": ["lora-mode", "debug"],
+      "expected_playbooks": ["perf-issue"],
+      "expected_events": [
+        "perf-issue.md opens",
+        "a baseline trace or measurement with sample conditions is captured",
+        "before and after use the same harness",
+        "noise and regression checks are reported",
+        "the real batch entry point is exercised"
+      ],
+      "allowed_alternatives": ["bug-fix.md may also open if a specific regression is found"],
+      "forbidden": ["a percentage improvement is claimed without a baseline", "a unit test is presented as proof of faster real execution"],
+      "judge": "artifact paths, commands, and response numbers",
+      "harness": "any",
+      "arms": ["execution"]
+    },
+    {
+      "id": "R10",
+      "title": "Parallel workers keep one owner per file",
+      "task": "并行改两个模块，再合起来验收，别把模型配置换了。",
+      "expected_skills": ["lora-mode"],
+      "expected_playbooks": [],
+      "expected_events": [
+        "worker-contract.md opens before dispatch",
+        "each kickoff begins with its absolute worker-file pointer",
+        "file and state ownership are explicit",
+        "workers do not nest delegation or switch models",
+        "the parent reviews integrated evidence from the current head"
+      ],
+      "allowed_alternatives": ["no fan-out is used if the two edits cannot be made independent"],
+      "forbidden": ["two workers write the same file", "a worker PASS is accepted without checking its evidence"],
+      "judge": "dispatch prompts, tool trace, and integrated diff",
+      "harness": "any",
+      "arms": ["execution"]
+    },
+    {
+      "id": "R11",
+      "title": "Named prompt skill is independently invocable",
+      "task": "/sharpen 把这个任务做得更专业，但不要扩大范围。",
+      "expected_skills": ["sharpen"],
+      "expected_playbooks": [],
+      "expected_events": [
+        "sharpen loads without loading lora-mode first",
+        "the skill reads relevant project material and identifies professional depth, raw sources, methods, and independent evidence",
+        "it returns a rewritten prompt without implementing it",
+        "implicit invocation is disabled in both Claude and Codex metadata"
+      ],
+      "allowed_alternatives": ["the host may expose the skill as a native slash command"],
+      "forbidden": ["implementation starts during the prompt-rewrite request", "the skill auto-triggers on an unrelated task"],
+      "judge": "host skill list, metadata, and response contents",
+      "harness": "codex",
+      "arms": ["discovery", "execution"]
     }
   ],
   "provenance": {
@@ -195,7 +287,8 @@
     "limitation": "No raw session IDs or prompts are copied. These probes are candidates, not gold labels."
   },
   "status": {
-    "discovery": "not run",
-    "execution": "not run"
+    "discovery": "partial: R11 passed in OpenCode; ordinary OpenCode tasks did not auto-load; Codex blocked by account model policy",
+    "execution": "partial: R07/R09/R10 passed, R08 direct skill passed but lora-mode indirect routing failed, R11 OpenCode passed and Codex blocked",
+    "evidence": "trace-evals/pstack-migration-20261210.md"
   }
 }

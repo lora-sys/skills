@@ -1,40 +1,112 @@
-# Specialized routes
+# 专项路由矩阵
 
-Load this matrix when a task is specialized, spans workflows, or does not match the common routes in `SKILL.md`.
+主文件负责常驻触发，本文件负责专项和宿主路由。按最终交付物选择入口，同任务后续消息保持当前路由。只用当前环境存在的 skill；缺失时报告，不静默替换。
 
-| Task | Route |
+## 工程与验证
+
+| 场景 | 入口 |
 |---|---|
-| UI direction, visual refinement, throwaway prototype | `playbooks/ui-design.md`, `playbooks/visual-refinement.md`, `playbooks/prototype.md` |
-| Iterative quality optimization against a target or score | `playbooks/goal-eval.md` |
-| Testing a skill behavior change | `playbooks/eval.md` |
-| “Why” about an error, crash, regression, or behavior mismatch | `playbooks/bug-fix.md` |
-| Bug or root-cause fix inside the lora-mode workflow | `playbooks/bug-fix.md`, which loads `skill:debug`; call `skill:debug` directly only for standalone root-cause work or when lora-mode is unavailable |
-| “Why” about a mechanism or design choice, with no defect | Answer directly; use `playbooks/investigation.md` when evidence gathering is needed |
-| Explicitly checking what a diff could break outside its changed lines | `references/blast-radius.md` |
-| Code feature, bug fix, or refactor with a source-backed concurrency, idempotency, invariant, consistency, resource, or authorization risk | Run the light property screen, then `references/verification-routing.md`; reuse a covering project check before creating one |
-| Concurrent RSI training schedule with source-backed claim/lease, expiry, retry/reassignment, and completion transitions | When event order can violate capacity/ownership and tests only force selected schedules, create or maintain a finite model check alongside implementation regressions |
-| Training quality, learning-rate, or model-parameter optimization | Controlled experiment/model evaluation with baseline, seeds, and held-out metric; no formal proof of a quality optimum |
-| Multiplayer trades, inventory, balances, reservations, or ownership transitions | State-machine/property checks for conservation, uniqueness, and valid transitions; add concurrency/model checks only when the source exposes that risk |
-| Pure game animation, asset, copy, documentation, or isolated presentation change | Existing visual/runtime/content checks; no formal route without a changed state or safety property |
-| Refactor touching source covered by a project-local verification skill | `skill:maintain-formal-verification-skill` |
-| Browser, desktop, document, or spreadsheet work | Read `references/platform-capabilities.md`, then load only the matching available skill/tool |
-| Concurrency, retries, protocols, or state transitions with an invariant ordinary tests cannot cover | `references/formal-verification.md`; use formal verification selectively, not for routine PR/Issue maps |
-| Remote installs, tests, or service checks | `skill:remote-dev` if installed; pure checks go direct, code changes stay local then hand off |
-| Refresh or assess an older PR | `skill:modernize`; use `playbooks/takeover.md` when the request is to take responsibility for inherited work |
-| Explicit multi-provider review | `skill:council`; single-round ordinary review uses `skill:code-review`; multi-round iterative review uses `skill:review-loop` |
-| Teaching HTML, publishing, static-site release | `playbooks/teaching-page.md`, `playbooks/publish.md`, `playbooks/static-site-release.md` |
-| Skill authoring | `playbooks/skill-authoring.md` |
-| Image generation, GitHub solution search | Direct skill: `skill:lora-visual` / `skill:generate-image`, `skill:github-gem-seeker` |
-| Resume an interrupted task; unattended long task; skill reflection | `playbooks/session-pickup.md`, `playbooks/autonomous-run.md`, `playbooks/reflect.md` |
-| Comment cleanup ("注释清理", "清理注释", "no-comment", "comment-review") | `references/comment-review.md` |
-| Code, comments, docs, dead code, or useless abstractions to clean | `playbooks/code-cleanup.md`; a feature PR's local cleanup stays in `playbooks/pr-open.md` |
-| Stale or duplicated AGENTS.md, skill text, rules, or other agent-facing docs | `playbooks/code-cleanup.md` documentation loop; `playbooks/reflect.md` only decides when to enter |
-| Merged PR, or a request to clean worktrees, branches, caches, or local work traces | `playbooks/post-merge-cleanup.md` |
+| 跨模块、公开接口、数据模型 | `skill:architecture-design`；先画形状再实现 → `skill:architect` |
+| 多候选同场比较、race、bakeoff | `skill:arena` |
+| 竞争设计、对抗审查、找盲点 | `skill:interrogate` |
+| 并行切片、race、gauntlet | `skill:swarm`，并遵循 `references/worker-contract.md` |
+| 新行为或测试驱动开发 | `skill:tdd` |
+| TypeScript 类型、签名或模式 | `skill:typescript-best-practices` |
+| 真实入口验收 | `skill:functional-verification` |
+| 生成项目验收技能 | `skill:create-verification-skill` |
+| 维护项目验收技能 | `skill:maintain-verification-skill` |
+| 测量、速度或吞吐声明 | `skill:benchmark-checklist`，再走 `playbooks/perf-issue.md` |
+| 性能回退、优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md` |
+| 活进程 CPU、内存、事件循环或 CDP | `playbooks/runtime-forensics.md` |
+| 已有 trace、heap 或性能日志 | `playbooks/trace-forensics.md`，不重跑覆盖原始 artifact |
+| diff 的调用方与潜在影响 | `references/blast-radius.md` |
+| 并发、租约、重试、不变量、一致性、资源或授权风险 | `references/verification-routing.md`，复用已有项目检查 |
+| 生成形式化验证技能 | `skill:create-formal-verification-skill` |
+| 维护已有形式化验证 | `skill:maintain-formal-verification-skill` |
+| TLA+ 状态模型或 Lean 证明审计 | `skill:statechart` |
+| 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载 `skill:figure-it-out` |
+| 多阶段、多 PR 或落地顺序 | `playbooks/multi-phase-plan.md` |
+| 目标、分数或质量迭代 | `playbooks/goal-eval.md` |
+| 抛弃型原型 | `playbooks/prototype.md` |
 
-## Dispatch boundaries
+## 代码、文档与审查
 
-Visible Web/HTML deliverables—including a single teaching page or standalone HTML file—first enter `skill:lora-mode`, then use `playbooks/teaching-page.md` or `playbooks/web-feature.md`; `skill:interactive-teaching-page`, `skill:html-communication`, `skill:oil-ui`, and `skill:oil-frontend` are downstream methods, not bypasses. A standalone image asset (not a Web page or interface) in ≤2 files with no shared-structure change may go directly to `skill:lora-visual` or `skill:generate-image`. Use a playbook when work spans files, shared structure, debugging, or downstream handoffs. Outcome improvement against a target → `playbooks/goal-eval.md`; bugs and spec-only changes keep their normal routes.
+| 场景 | 入口 |
+|---|---|
+| 审查前 | 必须先加载 `skill:no-comments`，再做功能审查 |
+| 单轮代码审查 | `skill:code-review` |
+| 多轮独立审查与修复 | `skill:review-loop` |
+| 跨 provider 评审 | `skill:council` |
+| 注释清理 | `references/comment-review.md`，加载 `skill:no-comments` |
+| 行为保持的重构、拆函数、提取命名步骤 | `playbooks/code-cleanup.md`；不得使用 `ROUTE: inline` |
+| 普通知识解释，不涉及代码库 | 直接回答并定稿前 `skill:unslop`；不要加载 `skill:how` |
+| 死代码、无用抽象、重复实现 | `playbooks/code-cleanup.md` |
+| agent-facing prose、规则或文档 | `skill:no-prose`；仓库范围清理走 `playbooks/code-cleanup.md` |
+| 用户纠正或重复错误 | `skill:correct` |
+| 系统性复盘 | `playbooks/reflect.md`，加载 `skill:reflect` |
+| 捕获用户工作方式 | `skill:automate-me` |
+| 写或改 skill | `playbooks/skill-authoring.md` |
+| 技术文档 | `skill:technical-writing`，定稿前 `skill:unslop` |
+| PR、Issue、审查意见与工程文档 | `skill:engineering-writing`，定稿前 `skill:unslop` |
+| 所有 prose 与回复 | `skill:unslop` |
+| 显式深化或重写任务 | `skill:sharpen` |
+| 用户目标复述 | `skill:in-your-own-words`；简单人话 → `skill:bro` |
+| 领域术语与相邻领域重构 | `skill:reframe` |
 
-Open-source solution search → `skill:github-gem-seeker`. For a mixed request, route by the final deliverable and follow explicit playbook handoffs. Keep the active route across same-task messages. For a real bug, loading both this skill and `skill:debug` is acceptable; failing to load `skill:debug` is the failure. If no route fits, choose the nearest playbook and state the assumption. Browser, desktop, or office-file tasks → read `references/platform-capabilities.md`; skip it for ordinary repository work.
+## Web、可视化与专项
 
-Use only skills and tools available in the target agent environment. Do not assume a platform-specific tool exists because another runtime uses it.
+| 场景 | 入口 |
+|---|---|
+| Web 页面、组件或交互 | `playbooks/web-feature.md`；`skill:oil-frontend` 实现，`skill:oil-ui` 设计 |
+| 初稿后的交互、状态或动效 | `skill:emil-design-eng` |
+| 视觉方向 | `playbooks/ui-design.md`，可选 `skill:frontend-design` |
+| 截图还原或像素对齐 | `playbooks/visual-parity.md`、`playbooks/visual-refinement.md` |
+| 教学 HTML | `playbooks/teaching-page.md`，加载 `skill:interactive-teaching-page` |
+| 架构图、流程图或交互式讲解页 | `skill:archify` |
+| HTML 报告或分享页 | `skill:html-communication` |
+| 演示文稿 | `skill:presentation-builder` |
+| 图像生成或编辑 | `skill:generate-image` |
+| Lora 风格插画 | `skill:lora-visual` |
+| 多文档目标与约束共识 | `skill:grill-me-with-docs` |
+| 开源方案调查 | `skill:github-gem-seeker` |
+
+## 调查、协作与生命周期
+
+| 场景 | 入口 |
+|---|---|
+| 机制如何运行 | `skill:how`；需仓库取证 → `playbooks/investigation.md` |
+| 历史设计动机 | `skill:why`，读 commit、PR 和讨论并标记推断 |
+| 系统教学 | `skill:teach` |
+| 跨会话恢复 | `skill:recall`，再走 `playbooks/session-pickup.md` |
+| 更新知识库 | `skill:ketchup` |
+| 视频形式的知识更新 | `skill:ketchup-video` |
+| bot UI | `skill:make-bot-ui` |
+| 长任务或无人值守 | `playbooks/autonomous-run.md`，加载 `skill:show-me-your-work` |
+| 多 PR 自主验证，不合并 | `playbooks/autopilot-stack.md` |
+| 已授权合并的多 PR 自主执行 | `playbooks/autopilot-full.md`；没有合并授权时用 stack |
+| 派发子代理 | `skill:swarm`；worker 读 `skill:show-me-your-work` 记录轨迹 |
+| 明确暂停 | `playbooks/pause-safely.md` |
+| 安装与发现 | `skill:setup-lora-skills` |
+| 使用帮助 | `skill:lora-help` |
+| 远端安装、测试或服务检查 | `skill:remote-dev` |
+| Issue 起草或分诊 | `playbooks/issue-draft.md`、`playbooks/issue-triage.md` |
+| PR 创建或正文更新 | `playbooks/pr-open.md` |
+| PR 审查 | `playbooks/pr-review.md` |
+| PR 跟进 | `playbooks/pr-babysit.md` |
+| 证据媒体进 PR | `playbooks/file-pr.md`，加载 `skill:file-upload` |
+| GitHub 评论归属 | `skill:leaving-pr-comments` |
+| 旧 PR 更新评估 | `skill:modernize` |
+| 接手遗留工作 | `playbooks/takeover.md` |
+| 发布或静态站发布 | `playbooks/publish.md`、`playbooks/static-site-release.md` |
+| 合并后清理 | `playbooks/post-merge-cleanup.md` |
+| 项目初始化或 AGENTS.md | `references/codebase-governance.md`、`references/project-agents-md.md` |
+| 宿主工具、目录或 transcript 差异 | `references/host-adapters.md` |
+| 原则选择 | `references/engineering-principles.md`，覆盖全部 24 个 `principle-*` |
+
+## 边界
+
+- 可见 Web/HTML 交付先进入 `skill:lora-mode`，再选 playbook；专项 skill 是下游方法，不是绕过路由的入口。
+- 纯图像资产且无共享结构变化时可直调 `skill:lora-visual` 或 `skill:generate-image`。
+- 真实 bug 必须加载 `skill:debug`。机制解释、历史动机和 bug 根因是不同问题，不混用入口。
+- 浏览器、桌面、文档或表格任务先读 `references/platform-capabilities.md`，普通仓库任务跳过。
+- 没有合适路线时选最近 playbook 并说明假设，不创造新流程。

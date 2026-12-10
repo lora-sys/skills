@@ -13,7 +13,7 @@
 
    **Full-send 处理已有 queue / auto-merge：** 只有所有 Agent 侧 merge gate 都满足，或 GitHub 明确强制阻止剩余门槛未满足时，才可保留现有自动合并状态。若必需 approval 不在当前 head，检查旧 head 是否有 GitHub 仍可能计入的 approval。规则没有启用 `dismiss_stale_reviews` 或无法确认时，旧 approval 可能让 GitHub 越过 lora-mode 的当前-head gate；即使没有待处理代码或 PR 正文改动，也必须先 dequeue，再运行 `gh pr merge "$pr_number" --disable-auto`，分别核实 `isInMergeQueue=false` 和 `autoMergeRequest=null`，然后保存检查点等待当前 head approval。只有 GitHub 明确 dismiss 旧 approval，且其他 Agent gate 都已满足时，才可保留 queue / auto-merge 等待 review 事件。若只剩必需检查仍在运行，当前 head approval 和其他 Agent gate 已满足，且 GitHub 规则强制该检查通过后才能合并，才可保留自动合并状态。
 
-   最新 gate 满足后按仓库流程合并或入队。普通 babysit 不改 auto-merge / queue。任何模式无法核实当前状态时都停止写入并报告。
+   最新 gate 满足后按仓库流程合并或入队。stack 中的 PR 先满足依赖 PR，再处理当前 PR；依赖未合并时报告具体阻塞，不越过它改 base 或保护规则。普通 babysit 不改 auto-merge / queue。任何模式无法核实当前状态时都停止写入并报告。
 2. **按优先级处理。** 合并冲突 → CI 失败 → 人工 review → bot 评论。只处理最新 push 之后的新检查和评论；先按 `references/pr-review-policy.md` 核实证据与风险，再分类动手。
 3. **区分评论。** 只修 diff 引入或加重且有证据的缺陷；过滤纯风格意见、重复项和未验证猜测。机械修正可直接处理；设计判断、歧义和安全发现先停下，不猜作者意图。评论回复按 `skill:engineering-writing` 和 `skill:unslop` 起草；要发布时再用 `skill:leaving-pr-comments` 格式化归属。`full-stop` / `full-send` 可在本任务 PR 上发布修复说明或带证据的驳回理由；普通 babysit 只交评论草稿，除非用户明确要求发布。提示性 bot 不构成单独等待条件。
 4. **每次 push 前后核对。** Full-stop 首次写入、每次 push 和交还人审前都重读远端状态，确认 auto-merge 关闭且 PR 不在 merge queue；不得安排未来合并。push 后更新 head SHA、正文中的 Change map Mermaid 图和受影响检查结果，并确认正文对应最新改动。只有 PR 已有关联 Postplan 或本任务包含明确代码审查报告时才更新 HTML；按 `skill:html-communication` 默认更新公开 draft，并在上传前检查新内容是否含敏感信息。

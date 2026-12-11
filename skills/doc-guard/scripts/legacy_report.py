@@ -59,12 +59,14 @@ def collect() -> dict:
         batch["files"] += 1
         batch["issues"].update(issues)
         batch["paths"].append({"path": rel, "type": contract_type, "issues": issues})
+    for data in batches.values():
+        data["paths"].sort(key=lambda item: item["path"])
     return {
         "schema_version": 1,
         "id": "EVAL-DOC-GUARD-LEGACY",
         "total_files": total,
         "batches": [
-            {"directory": directory, "files": data["files"], "issues": dict(data["issues"]), "paths": data["paths"]}
+            {"directory": directory, "files": data["files"], "issues": dict(sorted(data["issues"].items())), "paths": data["paths"]}
             for directory, data in sorted(batches.items())
         ],
     }

@@ -1,3 +1,10 @@
+---
+doc_type: markdown
+id: EVAL-TEST-PLAN
+owner: lora-sys
+status: active
+---
+
 # lora-mode 技能优化 · 测试计划与运行记录
 
 > **当前状态（2026-12-06）**
@@ -15,6 +22,15 @@
 > - 当前路由按任务意图、影响范围、风险和验证深度选择流程，不使用 S/M/L 或文件数阈值。下文历史记录中的 S/M/L 是当时的快照，不作为现行规则。
 > - held-out `skills/lora-mode/evals/EVALS.md` 保持不变。新增风险驱动场景独立记录在 `routing-cases.json` R07–R11，不修改原题、判据或哈希。
 > - R07–R11 已运行定向宿主复测，结果与失败项见 `pstack-migration-20261210.md`。OpenCode 显式调用可用，普通任务未自动加载；Codex 指定模型被账号策略拒绝。不得把部分结果写成全量通过。
+
+> **文档治理路由（2026-12-11）**
+>
+> - 新增 R12/R13，验证“文档变更强制 `doc-guard`”与“纯代码变更不加载文档治理”。两题已接入真实夹具、技能安装和评分器。
+> - 本地确定性验收：`doc-guard` 21 项单元测试通过；治理工具 119 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
+> - 指定模型为 `auto/deepseek-v4.1-flash[1m]`。首轮 8 次会话路由命中 8/8，但 6 次触及 0.6 USD 预算，且 `acceptEdits` 拒绝 Bash，不能算完成验收。首轮证据保留在 `doc-guard-routing-budget06.json` 与 `routing-traces/budget06/`。
+> - 评测器已显式允许 Bash，仍保留 `acceptEdits` 且不使用 `--dangerously-skip-permissions`。重跑使用每题 1.2 USD、总计 10 USD 预算。
+> - 最终结果：R12/R13 共 8 次干净会话，路由命中 8/8，退出码全部为 0，权限拒绝 0，实际总费用 4.5961 USD。R12 四次都实际运行 `doc-guard`；R13 四次都未加载或运行 `doc-guard`。详见 `doc-guard-routing.md` 与 `doc-guard-routing.json`。
+> - 独立审查后加强评分器：R12 必须看到包含 `routing-cases.json`、未传 `--no-prose` 且工具结果成功的 `doc-guard` 命令；同时校验 `expected_skills`。保存的 8 条 trace 已按新评分器重算，仍为 8/8。
 
 > 目标（两阶段）：**阶段一**提高正确率——基于 trace 评估集 24 题盲测迭代修改技能，保留 held-out 题防过拟合，全过后用 qwen-work + gemini 评审打分；**阶段二**降低 token 消耗——删重复冗长文字、保留必要信息（参考 t3code PR #24635、evals/README.md），每步重测。最终报告对比输入 token、调用次数、耗时、实际花费。
 

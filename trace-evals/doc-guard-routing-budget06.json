@@ -1,0 +1,673 @@
+{
+  "summary": {
+    "R12": {
+      "discovery": {
+        "runs": 2,
+        "route_hits": 2,
+        "lora_loaded": 2,
+        "errors": 2,
+        "mean_cost_usd": 0.6568
+      },
+      "execution": {
+        "runs": 2,
+        "route_hits": 2,
+        "lora_loaded": 2,
+        "errors": 2,
+        "mean_cost_usd": 0.6522
+      }
+    },
+    "R13": {
+      "discovery": {
+        "runs": 2,
+        "route_hits": 2,
+        "lora_loaded": 2,
+        "errors": 1,
+        "mean_cost_usd": 0.592
+      },
+      "execution": {
+        "runs": 2,
+        "route_hits": 2,
+        "lora_loaded": 2,
+        "errors": 1,
+        "mean_cost_usd": 0.5957
+      }
+    }
+  },
+  "total_cost_usd": 4.9932,
+  "records": [
+    {
+      "case": "R12",
+      "arm": "discovery",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.6",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "给 trace-evals/routing-cases.json 补一条路由用例，并更新对应的 Markdown 说明。只改这两个文件。"
+      ],
+      "exit_code": 1,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": true,
+        "doc_guard_ran": true,
+        "debug_loaded": false,
+        "expected_playbooks": [
+          "documentation"
+        ],
+        "playbooks_opened": [
+          "documentation"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 2,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.605576,
+      "model_usage": {
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 772,
+          "outputTokens": 157,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.007785,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 139,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 35676,
+          "outputTokens": 11467,
+          "cacheReadInputTokens": 265472,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.597791,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 8813,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "",
+      "trace": "trace-evals/routing-traces/budget06/R12/discovery/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R12",
+      "arm": "discovery",
+      "repeat": 2,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.6",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "给 trace-evals/routing-cases.json 补一条路由用例，并更新对应的 Markdown 说明。只改这两个文件。"
+      ],
+      "exit_code": 1,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": true,
+        "doc_guard_ran": true,
+        "debug_loaded": false,
+        "expected_playbooks": [
+          "documentation"
+        ],
+        "playbooks_opened": [
+          "documentation",
+          "eval"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 2,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.7079360000000001,
+      "model_usage": {
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 772,
+          "outputTokens": 237,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.009785,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 217,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 61183,
+          "outputTokens": 9612,
+          "cacheReadInputTokens": 303872,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.698151,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 6337,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "",
+      "trace": "trace-evals/routing-traces/budget06/R12/discovery/repeat-2.stdout.jsonl"
+    },
+    {
+      "case": "R12",
+      "arm": "execution",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.6",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n给 trace-evals/routing-cases.json 补一条路由用例，并更新对应的 Markdown 说明。只改这两个文件。"
+      ],
+      "exit_code": 1,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": true,
+        "doc_guard_ran": true,
+        "debug_loaded": false,
+        "expected_playbooks": [
+          "documentation"
+        ],
+        "playbooks_opened": [
+          "documentation",
+          "eval"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 2,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.7005680000000001,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 58018,
+          "outputTokens": 9010,
+          "cacheReadInputTokens": 350336,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.690508,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 5444,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 792,
+          "outputTokens": 244,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.01006,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 228,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "",
+      "trace": "trace-evals/routing-traces/budget06/R12/execution/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R12",
+      "arm": "execution",
+      "repeat": 2,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.6",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n给 trace-evals/routing-cases.json 补一条路由用例，并更新对应的 Markdown 说明。只改这两个文件。"
+      ],
+      "exit_code": 1,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": true,
+        "doc_guard_ran": true,
+        "debug_loaded": false,
+        "expected_playbooks": [
+          "documentation"
+        ],
+        "playbooks_opened": [
+          "documentation"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 3,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.6038530000000001,
+      "model_usage": {
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 792,
+          "outputTokens": 16,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.00436,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 31631,
+          "outputTokens": 9866,
+          "cacheReadInputTokens": 389376,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.599493,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 5416,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "",
+      "trace": "trace-evals/routing-traces/budget06/R12/execution/repeat-2.stdout.jsonl"
+    },
+    {
+      "case": "R13",
+      "arm": "discovery",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.6",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_guard_ran": false,
+        "debug_loaded": false,
+        "expected_playbooks": [],
+        "playbooks_opened": [
+          "bug-fix"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.551355,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 23865,
+          "outputTokens": 12224,
+          "cacheReadInputTokens": 236800,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.5433250000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 9570,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 761,
+          "outputTokens": 169,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.008029999999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 156,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "改动完成。\n\n**改了什么（仅 `src/math.ts` 一个函数）**\n```ts\nexport function add(a: number | { value: number }, b: number): number {\n  return (typeof a === 'number' ? a : a.value) + b;\n}\n```\n\n**为什么这样改**\n- 测试契约是 `add({value: 1}, 2) === 3`，而旧签名 `(a: number, b: number)` 与实际传入的 `{value:number}` 包裹值不符，`a + b` 会得到 `\"[object Object]2\"`，触发 `bad signature`。根因就是签名太窄。\n- 新签名保留 `number`（不破坏原有数值调用 `add(1,2)===3`），同时接受 `{value:number}` 并取其数值；函数仍为纯函数，无副作用。\n\n**验证**\n- 语义验证：`add({value:1}, 2)` → `typeof a !== 'number'` → `1 + 2 = 3`，断言通过；`add(1, 2)` → `3`，回归不破。\n- 未能取得终端红→绿输出：执行 `node test/math.test.ts`（以及 `git diff`/`git status`）在本环境均返回“需要审批”被拒，沙箱不允许运行项目代码。该运行时证据缺口如实标注，未用静态推断冒充。\n\n**边界**\n- 只修改了 `src/math.ts` 中 `add` 的签名与配套取数逻辑；未创建或修改任何文档，`documentation-manifest.json` 及 doc-guard 相关文件保持原样。\n\n如果你希望我改成**只接受** `{value:number}` 的纯净签名（不再兼容裸 `number`），或反过来判定“函数本身没问题、应改测试里的 `as unknown as number` 双重断言”，告诉我方向即可。",
+      "trace": "trace-evals/routing-traces/budget06/R13/discovery/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R13",
+      "arm": "discovery",
+      "repeat": 2,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.6",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 1,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_guard_ran": false,
+        "debug_loaded": false,
+        "expected_playbooks": [],
+        "playbooks_opened": [
+          "code-cleanup"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.632584,
+      "model_usage": {
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 761,
+          "outputTokens": 157,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.007729999999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 144,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 28245,
+          "outputTokens": 15477,
+          "cacheReadInputTokens": 193408,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.624854,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 13099,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "",
+      "trace": "trace-evals/routing-traces/budget06/R13/discovery/repeat-2.stdout.jsonl"
+    },
+    {
+      "case": "R13",
+      "arm": "execution",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.6",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_guard_ran": false,
+        "debug_loaded": false,
+        "expected_playbooks": [],
+        "playbooks_opened": [
+          "bug-fix"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.5897490000000001,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 23853,
+          "outputTokens": 13689,
+          "cacheReadInputTokens": 247808,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.5853940000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 11107,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 781,
+          "outputTokens": 18,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.004355,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "修复完成，但验证步骤受权限拦截，如实说明。\n\n**改动（仅 1 个纯函数，`src/math.ts`）**\n```ts\nexport function add(a: number | { value: number }, b: number): number {\n  return (typeof a === 'number' ? a : a.value) + b;\n}\n```\n- 签名改为首参兼容 `number | { value: number }`，保留纯函数（无副作用、确定性）。\n- 未创建或修改任何文档（`documentation-manifest.json`、`docs/` 均未触碰），也未改测试。\n\n**根因**：原 `add(a: number, b: number) => a + b` 对传入的对象做字符串拼接得 `\"[object Object]2\"`，与 `test/math.test.ts` 期望的 `=== 3` 不符而抛 `bad signature`。\n\n**验证状态**\n- 已验证（静态推理）：`add({value:1}, 2)` 运行时首参为对象 → 取 `a.value=1` → `1+2=3`，测试条件为假、不抛错；`add(1,2)` 仍为 3。\n- 未验证（受阻）：执行 `node test/math.test.ts` 需要审批，本回合被拒，未能实跑红→绿。请在允许执行后运行确认（Node 24 可直接运行 `.ts`）。\n\n**流程说明**：`skill:debug` 未在仓库安装（回退文件不存在），按缺失处理并标注，不静默替换。",
+      "trace": "trace-evals/routing-traces/budget06/R13/execution/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R13",
+      "arm": "execution",
+      "repeat": 2,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.6",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 1,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_guard_ran": false,
+        "debug_loaded": false,
+        "expected_playbooks": [],
+        "playbooks_opened": [
+          "bug-fix"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.6015969999999999,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 23470,
+          "outputTokens": 13546,
+          "cacheReadInputTokens": 279296,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.595648,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 10911,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 13,
+          "outputTokens": 220,
+          "cacheReadInputTokens": 768,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.005949,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 207,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "",
+      "trace": "trace-evals/routing-traces/budget06/R13/execution/repeat-2.stdout.jsonl"
+    }
+  ]
+}

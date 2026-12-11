@@ -1,9 +1,25 @@
+---
+doc_type: markdown
+id: DOC-ENGINEERING-WORKFLOW
+owner: lora-sys
+status: active
+references: EVAL-TEST-PLAN
+---
+
 # 工程工作流与迁移依据
 
 - 已知的局部改动直接执行。用一次真实操作检查结果和相关边界。
 - 公开契约、共享状态和跨模块迁移先从入口追到调用者。需要比较设计时可直接调用 `/architecture-design`。
 - 有可操作入口的功能用 `/functional-verification` 验收。记录操作、观察结果和受阻范围。
 - 并行工作先记录各 Agent 负责的文件和交付物。实现分支按依赖顺序整合，独立审查从整合后的版本取证。保留现有模型、成本和审查轮次配置。
+
+## 文档治理
+
+- 仓库文档定稿前按 `playbooks/documentation.md` 运行 `skill:doc-guard`。
+- `documentation-manifest.json` 定义目录允许的格式、类型和所有权策略。
+- Markdown、JSON、CSV 分别执行结构、Schema 和 prose 检查；稳定 ID 与跨文档引用进入依赖图。
+- 旧 Schema 用 `scripts/migrate.py` 迁移，旧文档用 `scripts/legacy_report.py` 分批纳入。
+- CI 只阻断变更文件，未变更文档按 backlog 分批迁移。
 
 ## 源码基线
 

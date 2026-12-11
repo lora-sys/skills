@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lora-skills.local/schemas/documentation-manifest.schema.json",
+  "title": "Repository documentation manifest",
+  "type": "object",
+  "required": ["schema_version", "defaults", "directories"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "defaults": { "$ref": "#/$defs/policy" },
+    "directories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "policy"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "policy": { "$ref": "#/$defs/policy" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "policy": {
+      "type": "object",
+      "properties": {
+        "owner": { "type": "string" },
+        "allowed_formats": { "type": "array", "items": { "type": "string" } },
+        "allowed_types": { "type": "array", "items": { "type": "string" } },
+        "require_owner": { "type": "boolean" },
+        "generated": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+name: doc-guard
+
+on:
+  pull_request:
+    paths:
+      - '**/*.md'
+      - '**/*.txt'
+      - 'NOTICE'
+      - '**/*.json'
+      - '**/*.csv'
+      - 'skills/doc-guard/**'
+      - '.github/workflows/doc-guard.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install doc-guard dependencies
+        run: python3 -m pip install -r skills/doc-guard/requirements.txt
+      - name: Test doc-guard
+        run: python3 -m unittest discover -s skills/doc-guard/tests -v
+      - name: Check legacy backlog is current
+        run: |
+          python3 skills/doc-guard/scripts/legacy_report.py --output /tmp/doc-guard-legacy.json
+          diff -u trace-evals/doc-guard-legacy.json /tmp/doc-guard-legacy.json
+      - name: Collect changed documents
+        id: docs
+        run: |
+          git diff --name-only --diff-filter=ACDMR "${{ github.event.pull_request.base.sha }}...${{ github.sha }}" -- '*.md' '*.txt' 'NOTICE' '*.json' '*.csv' > /tmp/doc-guard-files
+          echo "count=$(wc -l < /tmp/doc-guard-files)" >> "$GITHUB_OUTPUT"
+      - name: Check changed documents
+        if: steps.docs.outputs.count != '0'
+        run: |
+          mapfile -t files < /tmp/doc-guard-files
+          python3 skills/doc-guard/scripts/check.py --format github "${files[@]}"

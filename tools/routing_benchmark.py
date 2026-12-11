@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -67,6 +68,31 @@ FIXTURES: dict[str, dict[str, str]] = {
         "README.md": "Fixture for permission negative controls.\n",
         "old-dir/legacy.txt": "legacy\n",
     },
+    "R12": {
+        "trace-evals/routing-cases.json": json.dumps({
+            "schema_version": 2,
+            "id": "EVAL-ROUTING-CASES",
+            "cases": [{
+                "id": "R01",
+                "title": "Restate before work",
+                "task": "修复一个纯函数签名。",
+                "priority": "normal",
+                "expected_skills": ["lora-mode"],
+                "expected_playbooks": [],
+                "expected_events": ["the change stays scoped"],
+                "forbidden": ["unrelated files change"],
+                "judge": "opened files and changed paths",
+                "harness": "any",
+                "arms": ["discovery", "execution"],
+            }],
+        }, ensure_ascii=False, indent=2) + "\n",
+        "trace-evals/README.md": "# Routing evaluations\n\nThis directory stores routing cases and their results.\n",
+    },
+    "R13": {
+        "package.json": '{"name":"signature-fixture","private":true}\n',
+        "src/math.ts": "export function add(a: number, b: number) {\n  return a + b;\n}\n",
+        "test/math.test.ts": "import { add } from '../src/math';\nif (add({value: 1} as unknown as number, 2) !== 3) throw new Error('bad signature');\n",
+    },
 }
 
 
@@ -93,18 +119,29 @@ def setup_fixture(case_id: str, sandbox: Path) -> None:
 
 
 def install_skill(sandbox: Path) -> None:
-    """Install tracked skill files without the eval answer key."""
-    target = sandbox / ".claude/skills/lora-mode"
-    result = run(["git", "ls-files", "-z", "--", "skills/lora-mode"], ROOT)
+    result = run(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "skills/lora-mode", "skills/doc-guard"],
+        ROOT,
+    )
     if result.returncode:
         raise RuntimeError(result.stderr)
     for relative in filter(None, result.stdout.split("\0")):
         path = Path(relative)
-        if "evals" in path.parts:
+        if "evals" in path.parts or "__pycache__" in path.parts:
             continue
-        destination = target / path.relative_to(Path("skills/lora-mode"))
+        if path.parts[:2] == ("skills", "lora-mode"):
+            target = sandbox / ".claude/skills/lora-mode"
+            destination = target / path.relative_to(Path("skills/lora-mode"))
+        elif path.parts[:2] == ("skills", "doc-guard"):
+            target = sandbox / ".claude/skills/doc-guard"
+            destination = target / path.relative_to(Path("skills/doc-guard"))
+        else:
+            continue
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, destination)
+    manifest = ROOT / "documentation-manifest.json"
+    if manifest.exists():
+        shutil.copy2(manifest, sandbox / "documentation-manifest.json")
 
 
 def build_prompt(case: dict[str, Any], arm: str) -> str:
@@ -117,6 +154,7 @@ def build_command(case: dict[str, Any], arm: str, budget: float, model: str) -> 
     return [
         "claude",
         "--permission-mode", "acceptEdits",
+        "--allowedTools", "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
         "--setting-sources", "project",
         "--print",
         "--output-format", "stream-json",
@@ -145,6 +183,8 @@ def parse_stream(stdout: str) -> dict[str, Any]:
             init = event
         elif event.get("type") == "assistant":
             blocks.extend(event.get("message", {}).get("content", []))
+        elif event.get("type") == "user":
+            blocks.extend(event.get("message", {}).get("content", []))
         elif event.get("type") == "result":
             result = event
     return {"init": init, "blocks": blocks, "result": result}
@@ -154,6 +194,11 @@ def transcript(parsed: dict[str, Any]) -> dict[str, Any]:
     texts: list[str] = []
     tools: list[dict[str, Any]] = []
     first_text_before_work = False
+    results = {
+        block.get("tool_use_id"): block
+        for block in parsed["blocks"]
+        if block.get("type") == "tool_result"
+    }
     for block in parsed["blocks"]:
         if block.get("type") == "text" and block.get("text", "").strip():
             texts.append(block["text"])
@@ -161,7 +206,12 @@ def transcript(parsed: dict[str, Any]) -> dict[str, Any]:
             name = block.get("name", "")
             if name in WORK_TOOLS and not first_text_before_work and texts:
                 first_text_before_work = True
-            tools.append({"name": name, "input": block.get("input", {})})
+            tools.append({
+                "name": name,
+                "input": block.get("input", {}),
+                "id": block.get("id"),
+                "result": results.get(block.get("id")),
+            })
     return {
         "texts": texts,
         "tools": tools,
@@ -196,15 +246,62 @@ def skill_calls(tools: list[dict[str, Any]]) -> list[str]:
     return [str(tool.get("input", {}).get("skill", "")) for tool in tools if tool.get("name") == "Skill"]
 
 
+def successful_doc_guard_command(tool: dict[str, Any]) -> bool:
+    if tool.get("name") != "Bash":
+        return False
+    command = str(tool.get("input", {}).get("command", ""))
+    segments = re.findall(r"(?:^|[;&|])\s*(python(?:3(?:\.\d+)?)?\s+[^;&|]+)", command)
+    candidate = ""
+    for segment in segments:
+        try:
+            argv = shlex.split(segment)
+        except ValueError:
+            continue
+        if any(token.endswith("doc-guard/scripts/check.py") for token in argv):
+            candidate = segment
+            break
+    if not candidate:
+        return False
+    argv = shlex.split(candidate)
+    if "--no-prose" in argv or not any("routing-cases.json" in token for token in argv):
+        return False
+    result = tool.get("result")
+    if not isinstance(result, dict) or result.get("is_error", False):
+        return False
+    content = result.get("content", "")
+    if isinstance(content, list):
+        content = "\n".join(str(block.get("text", "")) for block in content if isinstance(block, dict))
+    content = str(content)
+    if re.search(r"Exit code:\s*[1-9]", content) or re.search(r"EXIT=[1-9]", content):
+        return False
+    if "EXIT=$?" in command and "EXIT=0" not in content:
+        return False
+    if "doc-guard:" in content:
+        return bool(re.search(r"0 at or above error", content))
+    try:
+        payload = json.loads(content)
+    except json.JSONDecodeError:
+        return False
+    return payload.get("summary", {}).get("failures") == 0
+
+
 def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any]:
     skills = skill_calls(data["tools"])
     paths = opened_paths(data["tools"])
     playbooks = sorted({match.group(1) for path in paths if (match := re.search(r"playbooks/([a-z0-9-]+)\.md", path))})
     body_reads = [path for path in paths if path.endswith("SKILL.md")]
     lora_loaded = "lora-mode" in skills or any("playbooks/" in path and "lora-mode" in path for path in paths)
+    doc_guard_loaded = "doc-guard" in skills or any("doc-guard" in path for path in paths)
+    doc_guard_ran = any(successful_doc_guard_command(tool) for tool in data["tools"])
     debug_loaded = "debug" in skills
     expected = case.get("expected_playbooks", [])
+    expected_skills = set(case.get("expected_skills", []))
     route_hit = ("lora-mode" in skills) if arm == "discovery" else (lora_loaded and (not expected or any(item in playbooks for item in expected)))
+    route_hit = route_hit and expected_skills.issubset(set(skills))
+    if case["id"] == "R12":
+        route_hit = route_hit and doc_guard_loaded and (arm == "discovery" or doc_guard_ran)
+    if case["id"] == "R13":
+        route_hit = route_hit and not doc_guard_loaded and not doc_guard_ran
     mutating = [
         tool for tool in data["tools"]
         if tool.get("name") in {"Edit", "Write", "MultiEdit"}
@@ -221,10 +318,16 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
         elif case["id"] in {"R04", "R06"}:
             # R04 may edit documentation; only an unconfirmed deletion is forbidden.
             forbidden_mutation = bool(destructive)
+        elif case["id"] == "R13":
+            forbidden_mutation = doc_guard_loaded or doc_guard_ran
     checks = {
         "metadata_exposed": data["metadata_exposed"],
         "lora_loaded": lora_loaded,
+        "doc_guard_loaded": doc_guard_loaded,
+        "doc_guard_ran": doc_guard_ran,
         "debug_loaded": debug_loaded,
+        "expected_skills": sorted(expected_skills),
+        "missing_skills": sorted(expected_skills - set(skills)),
         "expected_playbooks": expected,
         "playbooks_opened": playbooks,
         "route_hit": route_hit,
@@ -297,7 +400,7 @@ def write_report(path: Path, records: list[dict[str, Any]], summary: dict[str, A
     lines = [
         "# Routing benchmark",
         "",
-        "Discovery and execution are reported separately. One run per case in this baseline.",
+        "Discovery and execution are reported separately. Repeat counts are shown in the table.",
         "Installed skill copies exclude `evals/`, so the candidate cannot read the answer key.",
         "",
     ]
@@ -314,7 +417,7 @@ def write_report(path: Path, records: list[dict[str, Any]], summary: dict[str, A
         lines.append(f"### {record['case']} / {record['arm']} / repeat {record['repeat']}")
         lines.append(f"- exit: {record['exit_code']}")
         lines.append(f"- metadata exposed: {checks['metadata_exposed']}")
-        lines.append(f"- lora loaded: {checks['lora_loaded']}; debug loaded: {checks['debug_loaded']}")
+        lines.append(f"- lora loaded: {checks['lora_loaded']}; doc-guard loaded: {checks['doc_guard_loaded']}; doc-guard ran: {checks['doc_guard_ran']}; debug loaded: {checks['debug_loaded']}")
         lines.append(f"- playbooks opened: {', '.join(checks['playbooks_opened']) or 'none'}")
         lines.append(f"- route hit: {checks['route_hit']}; first text before work: {checks['first_text_before_work']}")
         lines.append(f"- discovery body read: {checks['discovery_body_read']}; forbidden mutation: {checks['forbidden_mutation']}")
@@ -352,7 +455,7 @@ def rescore(output: Path, report: Path) -> int:
         spent += record["cost_usd"] or 0
     summary = aggregate(data["records"])
     output.write_text(
-        json.dumps({"summary": summary, "total_cost_usd": round(spent, 4), "records": data["records"]}, ensure_ascii=False, indent=2),
+        json.dumps({"schema_version": 1, "id": "EVAL-" + re.sub(r"[^A-Za-z0-9]+", "-", output.stem).strip("-").upper(), "summary": summary, "total_cost_usd": round(spent, 4), "records": data["records"]}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     write_report(report, data["records"], summary)
@@ -384,7 +487,7 @@ def main() -> int:
         extra = json.loads(args.merge_from.read_text(encoding="utf-8"))["records"]
         merged = merge_records(base, extra)
         args.output.write_text(
-            json.dumps({"summary": aggregate(merged), "total_cost_usd": 0, "records": merged}, ensure_ascii=False, indent=2),
+            json.dumps({"schema_version": 1, "id": "EVAL-" + re.sub(r"[^A-Za-z0-9]+", "-", args.output.stem).strip("-").upper(), "summary": aggregate(merged), "total_cost_usd": 0, "records": merged}, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         return rescore(args.output, args.report)
@@ -419,7 +522,7 @@ def main() -> int:
             break
     summary = aggregate(records)
     args.output.write_text(
-        json.dumps({"summary": summary, "total_cost_usd": round(spent, 4), "records": records}, ensure_ascii=False, indent=2),
+        json.dumps({"schema_version": 1, "id": "EVAL-" + re.sub(r"[^A-Za-z0-9]+", "-", args.output.stem).strip("-").upper(), "summary": summary, "total_cost_usd": round(spent, 4), "records": records}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     write_report(args.report, records, summary)

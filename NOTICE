@@ -25,5 +25,9 @@ the LICENSE file inside the skill directory governs. Upstream sources:
 - skills/lora-mode references t3dotgg/tstack takeover and backnotprop/pstack
   practices, rewritten under this repository's own workflow and authorization
   rules; see README "来源与许可证" for details.
+- skills/doc-guard vendors the Naturable prose engine and English/Chinese rule
+  packs from GUCCI-atlasv/naturable-rules at commit
+  af81a94b1c22a95ce8dbd3d6040b6a6460d6993d. Engine code is MIT; rule data is
+  CC BY 4.0. See LICENSE and LICENSE-DATA.md in the skill directory.
 
 All other content is Copyright (c) 2026 lora-sys, MIT.

@@ -1,0 +1,286 @@
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SKILL_DIR = Path(__file__).resolve().parents[1]
+SCRIPT = SKILL_DIR / "scripts" / "check.py"
+SPEC = importlib.util.spec_from_file_location("doc_guard_check", SCRIPT)
+assert SPEC and SPEC.loader
+check = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = check
+SPEC.loader.exec_module(check)
+
+LEGACY_SPEC = importlib.util.spec_from_file_location("doc_guard_legacy", SKILL_DIR / "scripts" / "legacy_report.py")
+assert LEGACY_SPEC and LEGACY_SPEC.loader
+legacy = importlib.util.module_from_spec(LEGACY_SPEC)
+sys.modules[LEGACY_SPEC.name] = legacy
+LEGACY_SPEC.loader.exec_module(legacy)
+
+
+class DocGuardTests(unittest.TestCase):
+    def run_cli(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), *args],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+
+    def test_clean_markdown_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "clean.md"
+            path.write_text("# Validation\n\nThe script checks JSON files and reports missing fields.\n", encoding="utf-8")
+            result = self.run_cli(str(path))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_ai_chatter_blocks_and_code_fences_are_ignored(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "draft.md"
+            path.write_text(
+                "# Draft\n\nGreat question. The script checks JSON files.\n\n"
+                "```text\nGreat question. This example is intentionally bad.\n```\n",
+                encoding="utf-8",
+            )
+            result = self.run_cli(str(path), "--format", "json")
+            self.assertEqual(result.returncode, 1)
+            payload = json.loads(result.stdout)
+            rules = [finding["rule"] for finding in payload["findings"]]
+            self.assertIn("prose.en.artifact.chat", rules)
+            self.assertEqual(result.stdout.count("This example is intentionally bad"), 0)
+
+    def test_broken_local_link_blocks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "links.md"
+            path.write_text("# Links\n\nSee [the missing file](missing.md).\n", encoding="utf-8")
+            result = self.run_cli(str(path))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("link.local", result.stdout)
+
+    def test_inline_code_link_example_is_not_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "inline.md"
+            path.write_text("# Example\n\nUse `![alt](url)` when an image has no target.\n", encoding="utf-8")
+            result = self.run_cli(str(path))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_json_schema_rejects_missing_case_fields(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cases.json"
+            path.write_text(json.dumps({"schema_version": 2, "id": "EVAL-TEST", "cases": [{"id": "R01"}]}) + "\n", encoding="utf-8")
+            findings: list[check.Finding] = []
+            _, items = check.check_json(path, path.read_text(encoding="utf-8"), {"schema": "eval-cases.schema.json"}, findings)
+            self.assertEqual(items, [])
+            self.assertTrue(any(finding.rule == "json.schema" for finding in findings))
+
+    def test_outdated_schema_version_requires_migration(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cases.json"
+            path.write_text(json.dumps({"schema_version": 1, "cases": []}) + "\n", encoding="utf-8")
+            findings: list[check.Finding] = []
+            check.check_json(path, path.read_text(encoding="utf-8"), {"schema": "eval-cases.schema.json"}, findings)
+            self.assertTrue(any(finding.rule == "schema.version" for finding in findings))
+
+    def test_migration_updates_eval_cases_to_v2(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "new-cases.json"
+            path.write_text(json.dumps({"schema_version": 1, "cases": [{"id": "R01"}]}) + "\n", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SKILL_DIR / "scripts" / "migrate.py"), str(path), "--contract", "eval-cases", "--write"],
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            migrated = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(migrated["schema_version"], 2)
+            self.assertEqual(migrated["id"], "EVAL-NEW-CASES")
+            self.assertEqual(migrated["cases"][0]["priority"], "normal")
+
+    def test_graph_detects_duplicate_unknown_and_cycle(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a.md").write_text("---\nid: A\ndoc_type: markdown\n---\n# A\n\nSee [[B]].\n", encoding="utf-8")
+            (root / "b.md").write_text("---\nid: B\ndoc_type: markdown\n---\n# B\n\nSee [[A]] and [[MISSING]].\n", encoding="utf-8")
+            (root / "duplicate.md").write_text("---\nid: A\ndoc_type: markdown\n---\n# Duplicate\n", encoding="utf-8")
+            old_root = check.REPO_ROOT
+            check.REPO_ROOT = root
+            try:
+                findings: list[check.Finding] = []
+                check.check_graph([root / "a.md", root / "b.md"], findings)
+            finally:
+                check.REPO_ROOT = old_root
+            rules = [finding.rule for finding in findings]
+            self.assertIn("graph.duplicate-id", rules)
+            self.assertIn("graph.unknown-reference", rules)
+            self.assertIn("graph.cycle", rules)
+
+    def test_directory_manifest_rejects_disallowed_type(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "docs" / "data.json"
+            path.parent.mkdir()
+            manifest = {
+                "defaults": {"allowed_formats": ["json"], "allowed_types": ["json"]},
+                "directories": [{"path": "docs", "policy": {"allowed_types": ["markdown"]}}],
+            }
+            old_root = check.REPO_ROOT
+            check.REPO_ROOT = root
+            try:
+                findings: list[check.Finding] = []
+                check.check_directory_policy(path, "json", {}, "{}\n", manifest, findings)
+            finally:
+                check.REPO_ROOT = old_root
+            self.assertTrue(any(finding.rule == "manifest.type" for finding in findings))
+
+    def test_legacy_report_groups_missing_metadata_by_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "trace-evals").mkdir()
+            (root / "docs" / "prd.md").write_text("# Product\n", encoding="utf-8")
+            (root / "trace-evals" / "routing-cases.json").write_text(json.dumps({"schema_version": 1, "cases": []}) + "\n", encoding="utf-8")
+            old_root = legacy.check.REPO_ROOT
+            legacy.check.REPO_ROOT = root
+            try:
+                report = legacy.collect()
+            finally:
+                legacy.check.REPO_ROOT = old_root
+            self.assertEqual(report["total_files"], 2)
+            self.assertEqual({batch["directory"] for batch in report["batches"]}, {"docs", "trace-evals"})
+
+    def test_csv_strict_rejects_unterminated_quote(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "results.csv"
+            text = 'case,result,summary\nR01,PASS,"unterminated\n'
+            findings: list[check.Finding] = []
+            check.check_csv(path, text, {}, findings)
+            self.assertTrue(any(finding.rule == "csv.parse" for finding in findings))
+
+    def test_graph_indexes_every_csv_id(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "ids.csv").write_text("id,name\nA,Alpha\nB,Beta\n", encoding="utf-8")
+            (root / "ref.md").write_text("---\nid: R\ndoc_type: markdown\n---\n# R\n\nSee [[B]].\n", encoding="utf-8")
+            old_root = check.REPO_ROOT
+            check.REPO_ROOT = root
+            try:
+                findings: list[check.Finding] = []
+                check.check_graph([root / "ref.md"], findings)
+            finally:
+                check.REPO_ROOT = old_root
+            self.assertFalse(any(finding.rule == "graph.unknown-reference" for finding in findings))
+
+    def test_graph_reads_frontmatter_list_dependencies(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a.md").write_text("---\nid: A\ndoc_type: markdown\n---\n# A\n", encoding="utf-8")
+            (root / "b.md").write_text("---\nid: B\ndoc_type: markdown\ndepends_on:\n  - A\n---\n# B\n", encoding="utf-8")
+            old_root = check.REPO_ROOT
+            check.REPO_ROOT = root
+            try:
+                findings: list[check.Finding] = []
+                check.check_graph([root / "b.md"], findings)
+            finally:
+                check.REPO_ROOT = old_root
+            self.assertFalse(any(finding.rule == "graph.unknown-reference" for finding in findings))
+
+    def test_graph_ignores_unrelated_legacy_duplicate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a.md").write_text("---\nid: DUP\ndoc_type: markdown\n---\n# A\n", encoding="utf-8")
+            (root / "b.md").write_text("---\nid: DUP\ndoc_type: markdown\n---\n# B\n", encoding="utf-8")
+            (root / "changed.md").write_text("# Changed\n", encoding="utf-8")
+            old_root = check.REPO_ROOT
+            check.REPO_ROOT = root
+            try:
+                findings: list[check.Finding] = []
+                check.check_graph([root / "changed.md"], findings)
+            finally:
+                check.REPO_ROOT = old_root
+            self.assertFalse(any(finding.rule == "graph.duplicate-id" for finding in findings))
+
+    def test_markdown_link_titles_and_reference_links(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text("# Readme\n", encoding="utf-8")
+            path = root / "doc.md"
+            path.write_text(
+                "# Doc\n\n[README](README.md \"Documentation title\")\n\n[README][r]\n\n[r]: README.md\n",
+                encoding="utf-8",
+            )
+            findings: list[check.Finding] = []
+            check.check_markdown(path, path.read_text(encoding="utf-8"), {"checks": ["local-links"], "prose": False}, findings)
+            self.assertFalse(any(finding.rule == "link.local" for finding in findings))
+
+    def test_invalid_frontmatter_status_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "doc.md"
+            path.write_text("---\ndoc_type: markdown\nstatus: current\n---\n# Doc\n", encoding="utf-8")
+            findings: list[check.Finding] = []
+            check.check_markdown(path, path.read_text(encoding="utf-8"), {"prose": False}, findings)
+            self.assertTrue(any(finding.rule == "frontmatter.status" for finding in findings))
+
+    def test_graph_deletion_reports_new_dangling_reference(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=root, check=True)
+            (root / "a.md").write_text("---\nid: A\ndoc_type: markdown\n---\n# A\n", encoding="utf-8")
+            (root / "b.md").write_text("---\nid: B\ndoc_type: markdown\n---\n# B\n\nSee [[A]].\n", encoding="utf-8")
+            (root / "changed.md").write_text("# Changed\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "fixture"], cwd=root, check=True)
+            (root / "a.md").unlink()
+            old_root = check.REPO_ROOT
+            check.REPO_ROOT = root
+            try:
+                findings: list[check.Finding] = []
+                check.check_graph([root / "changed.md"], findings, [root / "a.md"])
+            finally:
+                check.REPO_ROOT = old_root
+            self.assertTrue(any(finding.rule == "graph.unknown-reference" and finding.path.endswith("b.md") for finding in findings))
+
+    def test_csv_schema_rejects_bad_result_and_width(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "results.csv"
+            text = "case,result,summary\nR01,MAYBE,The check ran\nR02,PASS\n"
+            findings: list[check.Finding] = []
+            check.check_csv(path, text, {"schema": "eval-results.schema.json"}, findings)
+            rules = [finding.rule for finding in findings]
+            self.assertIn("csv.schema", rules)
+            self.assertIn("csv.width", rules)
+
+    def test_technical_lists_do_not_trigger_parallel_list_rules(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "list.md"
+            path.write_text("# 场景\n\n- 场景：规划、实现、审查、运维、评估、交付。\n- 类型：PRD、ADR、plan、规则、评估用例。\n", encoding="utf-8")
+            result = self.run_cli(str(path), "--format", "json")
+            payload = json.loads(result.stdout)
+            rules = [finding["rule"] for finding in payload["findings"]]
+            self.assertNotIn("prose.zh.adjacent.parallel", rules)
+            self.assertNotIn("prose.zh.enumeration.dense", rules)
+
+    def test_new_eval_cases_file_selects_schema_by_path(self) -> None:
+        contracts = json.loads(check.CONTRACTS_PATH.read_text(encoding="utf-8"))
+        contract_type, contract = check.select_contract(check.REPO_ROOT / "trace-evals" / "new-cases.json", "", contracts)
+        self.assertEqual(contract_type, "eval-cases")
+        self.assertEqual(contract["schema"], "eval-cases.schema.json")
+
+    def test_chinese_ai_chatter_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "zh.md"
+            path.write_text("# 说明\n\n希望这对你有所帮助！脚本会检查 JSON 文件并报告缺失字段。\n", encoding="utf-8")
+            result = self.run_cli(str(path), "--format", "json")
+            payload = json.loads(result.stdout)
+            self.assertTrue(any(finding["rule"].startswith("prose.zh.") for finding in payload["findings"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

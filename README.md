@@ -41,7 +41,7 @@ npx skills list --global --agent codex
 每个目录都可独立显式调用；`lora-mode` 按任务加载。全部 60 个 Pstack 目录的逐文件迁移状态见 [覆盖清单](docs/pstack-skill-coverage.md)。
 
 - **工程路由与审查**：[lora-mode](skills/lora-mode/) · [lora-help](skills/lora-help/) · [setup-lora-skills](skills/setup-lora-skills/) · [architecture-design](skills/architecture-design/) · [architect](skills/architect/) · [arena](skills/arena/) · [interrogate](skills/interrogate/) · [blast-radius](skills/blast-radius/) · [code-review](skills/code-review/) · [review-loop](skills/review-loop/) · [council](skills/council/) · [modernize](skills/modernize/)
-- **理解与表达**：[in-your-own-words](skills/in-your-own-words/) · [sharpen](skills/sharpen/) · [reframe](skills/reframe/) · [bro](skills/bro/) · [how](skills/how/) · [why](skills/why/) · [teach](skills/teach/) · [recall](skills/recall/) · [ketchup](skills/ketchup/) · [ketchup-video](skills/ketchup-video/) · [technical-writing](skills/technical-writing/) · [engineering-writing](skills/engineering-writing/) · [unslop](skills/unslop/)
+- **理解与表达**：[in-your-own-words](skills/in-your-own-words/) · [sharpen](skills/sharpen/) · [reframe](skills/reframe/) · [bro](skills/bro/) · [how](skills/how/) · [why](skills/why/) · [teach](skills/teach/) · [recall](skills/recall/) · [ketchup](skills/ketchup/) · [ketchup-video](skills/ketchup-video/) · [technical-writing](skills/technical-writing/) · [engineering-writing](skills/engineering-writing/) · [unslop](skills/unslop/) · [doc-guard](skills/doc-guard/)
 - **实现与验证**：[tdd](skills/tdd/) · [typescript-best-practices](skills/typescript-best-practices/) · [create-verification-skill](skills/create-verification-skill/) · [maintain-verification-skill](skills/maintain-verification-skill/) · [functional-verification](skills/functional-verification/) · [create-formal-verification-skill](skills/create-formal-verification-skill/) · [maintain-formal-verification-skill](skills/maintain-formal-verification-skill/) · [statechart](skills/statechart/) · [benchmark-checklist](skills/benchmark-checklist/) · [figure-it-out](skills/figure-it-out/) · [show-me-your-work](skills/show-me-your-work/) · [swarm](skills/swarm/) · [debug](skills/debug/) · [remote-dev](skills/remote-dev/) · [github-gem-seeker](skills/github-gem-seeker/)
 - **清理与改进**：[no-comments](skills/no-comments/) · [no-prose](skills/no-prose/) · [correct](skills/correct/) · [reflect](skills/reflect/) · [automate-me](skills/automate-me/)
 - **设计与可视化**：[oil-ui](skills/oil-ui/) · [oil-frontend](skills/oil-frontend/) · [emil-design-eng](skills/emil-design-eng/) · [archify](skills/archify/) · [html-communication](skills/html-communication/) · [interactive-teaching-page](skills/interactive-teaching-page/) · [presentation-builder](skills/presentation-builder/) · [generate-image](skills/generate-image/) · [lora-visual](skills/lora-visual/) · [make-bot-ui](skills/make-bot-ui/)
@@ -85,6 +85,7 @@ python3 tools/skill_audit.py
 python3 tools/check_host_policy.py
 python3 tools/agent_text_inventory.py --check
 python3 tools/ablation_prereg.py --check
+python3 -m unittest discover -s skills/doc-guard/tests -v
 python3 -m unittest discover -s tools -p 'test_*.py' -v
 npx skills add . --list
 ```
@@ -99,7 +100,9 @@ npx skills add . --list
 - `lora-mode-trace-evals.md`：24 题评估集，每题含考察规则、历史出处、盲派发 prompt 与 Pass/Fail 判据
 - `test-plan.md`：盲测方法（pi subagent 干净会话，加载 `SKILL.md` 全文加沙箱）与逐轮运行记录
 - `final-report.md`：优化前后正确率、token、调用数对比
-- `routing-cases.json`：R01–R11 匿名路由探针，discovery 与 execution 分臂记分
+- `routing-cases.json`：R01–R13 匿名路由探针，discovery 与 execution 分臂记分
+- `doc-guard-routing*`：R12/R13 的 8 次干净会话结果与首轮失败证据
+- `doc-guard-legacy.json`：旧文档分批迁移 backlog
 - `session-audit-20261206.md` / `.json`：本机会话只读基线；只有聚合、日期和哈希 ID，不含原始 prompt
 - `agent-text-inventory.md` / `.json`：agent-facing 文本清单、策略归属、字节预算与 enforcement 候选
 - `pstack-migration-20261210.md`：迁移验收与受限项
@@ -119,6 +122,7 @@ npx skills add . --list
 | `interactive-teaching-page` | lora-sys 创建，MIT；原始许可文件保留于技能目录。 |
 | `lora-visual` | 改编自 [oil-oil/oil-visual](https://github.com/oil-oil/oil-visual)，MIT；上游版权与许可见技能目录内的 `THIRD_PARTY_NOTICES.md`。 |
 | `unslop` | 源自 [Cursor Plugins pstack/unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop)，作者 Lauren Tan，MIT；上游许可文件保留于技能目录。 |
+| `doc-guard` | lora-sys 创建；prose 引擎与规则来自 [GUCCI-atlasv/naturable-rules](https://github.com/GUCCI-atlasv/naturable-rules) `1.2.0`，引擎 MIT，规则数据 CC BY 4.0；许可见技能目录。 |
 | `lora-mode` | lora-sys 维护；接手与审查方法参考 [t3dotgg/tstack takeover](https://github.com/t3dotgg/tstack/blob/main/skills/takeover/SKILL.md) 与 [backnotprop/pstack](https://github.com/backnotprop/pstack)，按本仓库流程改写。 |
 | `modernize` / `council` / `leaving-pr-comments` | 改编自 [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills)，MIT；流程按本仓库规则改写。 |
 | 其余技能 | 由 lora-sys 策展并作为本个人工作流集合的一部分维护。 |

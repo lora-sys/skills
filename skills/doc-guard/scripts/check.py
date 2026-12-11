@@ -1,0 +1,715 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import csv
+import fnmatch
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any, Iterable
+
+SKILL_DIR = Path(__file__).resolve().parents[1]
+REPO_ROOT = next(
+    (parent for parent in (Path.cwd(), SKILL_DIR, *SKILL_DIR.parents) if (parent / ".git").exists() or (parent / "documentation-manifest.json").exists()),
+    SKILL_DIR.parents[1],
+)
+CONTRACTS_PATH = SKILL_DIR / "references" / "contracts.json"
+MANIFEST_PATH = REPO_ROOT / "documentation-manifest.json"
+PROSE_SCRIPT = SKILL_DIR / "scripts" / "prose_lint.mjs"
+DOC_EXTENSIONS = {".md", ".txt", ".json", ".csv", ""}
+MARKDOWN_EXTENSIONS = {".md", ".txt", ""}
+SEVERITY_RANK = {"suggestion": 0, "warning": 1, "error": 2}
+NON_PROSE_KEYS = {
+    "$id",
+    "$schema",
+    "id",
+    "schema_version",
+    "parser_version",
+    "version",
+    "commit",
+    "sha",
+    "url",
+    "source",
+    "path",
+    "file",
+    "evidence",
+}
+VALID_STATUSES = {"draft", "active", "deprecated", "archived"}
+
+
+@dataclass
+class Finding:
+    path: str
+    rule: str
+    severity: str
+    message: str
+    line: int | None = None
+    column: int | None = None
+    location: str = ""
+    suggestion: str = ""
+
+
+def add(
+    findings: list[Finding],
+    path: Path,
+    rule: str,
+    severity: str,
+    message: str,
+    *,
+    line: int | None = None,
+    column: int | None = None,
+    location: str = "",
+    suggestion: str = "",
+) -> None:
+    findings.append(
+        Finding(
+            path=str(path),
+            rule=rule,
+            severity=severity,
+            message=message,
+            line=line,
+            column=column,
+            location=location,
+            suggestion=suggestion,
+        )
+    )
+
+
+def read_text(path: Path, findings: list[Finding]) -> str | None:
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        add(findings, path, "encoding.utf8", "error", f"File is not valid UTF-8: {exc}")
+        return None
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
+    if not text.startswith("---\n"):
+        return {}, text
+    end = text.find("\n---\n", 4)
+    if end == -1:
+        return {}, text
+    values: dict[str, str] = {}
+    lines = text[4:end].splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        index += 1
+        if ":" not in line or line.lstrip().startswith("#"):
+            continue
+        key, value = line.split(":", 1)
+        key = key.strip()
+        value = value.strip()
+        if value.startswith("[") and value.endswith("]"):
+            values[key] = ", ".join(item.strip().strip("\"'") for item in value[1:-1].split(",") if item.strip())
+            continue
+        if not value:
+            items: list[str] = []
+            while index < len(lines) and re.match(r"^\s+-\s+", lines[index]):
+                items.append(lines[index].split("-", 1)[1].strip().strip("\"'"))
+                index += 1
+            if items:
+                values[key] = ", ".join(items)
+                continue
+        values[key] = value.strip("\"'")
+    return values, text[end + 5 :]
+
+
+def select_contract(path: Path, text: str, contracts: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    rel = path.relative_to(REPO_ROOT).as_posix() if path.is_relative_to(REPO_ROOT) else path.name
+    frontmatter, _ = parse_frontmatter(text) if path.suffix.lower() == ".md" else ({}, text)
+
+    def merged(type_name: str) -> dict[str, Any]:
+        contract = contracts["types"].get(type_name, {})
+        format_name = contract.get("format", type_name)
+        return {**contracts["formats"].get(format_name, {}), **contract}
+
+    declared = frontmatter.get("doc_type")
+    if declared:
+        if declared not in contracts["types"]:
+            return "unknown", {}
+        return declared, merged(declared)
+    for item in contracts["path_patterns"]:
+        if fnmatch.fnmatch(rel, item["pattern"]):
+            return item["type"], merged(item["type"])
+    for name, contract in contracts["formats"].items():
+        if path.suffix.lower() in contract["extensions"]:
+            return name, merged(name)
+    return "unknown", {}
+
+
+def relative_path(path: Path) -> str:
+    return path.relative_to(REPO_ROOT).as_posix() if path.is_relative_to(REPO_ROOT) else path.name
+
+
+def load_manifest(findings: list[Finding]) -> dict[str, Any] | None:
+    if not MANIFEST_PATH.exists():
+        return None
+    text = read_text(MANIFEST_PATH, findings)
+    if text is None:
+        return None
+    try:
+        manifest = json.loads(text)
+    except json.JSONDecodeError as exc:
+        add(findings, MANIFEST_PATH, "manifest.parse", "error", exc.msg, line=exc.lineno, column=exc.colno)
+        return None
+    try:
+        import jsonschema
+    except ImportError:
+        add(findings, MANIFEST_PATH, "dependency.jsonschema", "error", "jsonschema is required for manifest validation")
+        return manifest
+    schema = json.loads((SKILL_DIR / "schemas" / "documentation-manifest.schema.json").read_text(encoding="utf-8"))
+    for error in jsonschema.Draft202012Validator(schema).iter_errors(manifest):
+        add(findings, MANIFEST_PATH, "manifest.schema", "error", error.message)
+    return manifest
+
+
+def directory_policy(path: Path, manifest: dict[str, Any] | None) -> dict[str, Any]:
+    if not manifest:
+        return {}
+    rel = relative_path(path)
+    parent = rel.rsplit("/", 1)[0] if "/" in rel else ""
+    matches = []
+    for item in manifest["directories"]:
+        pattern = item["path"]
+        if fnmatch.fnmatch(parent, pattern) or parent == pattern or parent.startswith(pattern + "/"):
+            matches.append((len(pattern), item["policy"]))
+    if not matches:
+        return manifest["defaults"]
+    return {**manifest["defaults"], **max(matches, key=lambda item: item[0])[1]}
+
+
+def check_directory_policy(path: Path, contract_type: str, contract: dict[str, Any], text: str, manifest: dict[str, Any] | None, findings: list[Finding]) -> None:
+    policy = directory_policy(path, manifest)
+    if not policy:
+        return
+    suffix = path.suffix.lower().lstrip(".") or "none"
+    allowed_formats = set(policy.get("allowed_formats", []))
+    if allowed_formats and suffix not in allowed_formats:
+        add(findings, path, "manifest.format", "error", f"Format {suffix or 'none'} is not allowed by the directory manifest")
+    allowed_types = set(policy.get("allowed_types", []))
+    if allowed_types and contract_type not in allowed_types:
+        add(findings, path, "manifest.type", "error", f"Document type {contract_type} is not allowed by the directory manifest")
+    if policy.get("require_owner"):
+        frontmatter, _ = parse_frontmatter(text) if suffix in {"md", "txt", "none"} else ({}, text)
+        owner = frontmatter.get("owner")
+        if suffix == "json":
+            try:
+                owner = json.loads(text).get("owner")
+            except json.JSONDecodeError:
+                owner = None
+        if not owner:
+            add(findings, path, "manifest.owner", "error", "Directory manifest requires an owner")
+
+
+def document_ids(path: Path, text: str) -> list[str]:
+    if path.suffix.lower() in MARKDOWN_EXTENSIONS:
+        frontmatter, _ = parse_frontmatter(text)
+        identifier = frontmatter.get("id", "")
+        return [identifier] if identifier else []
+    if path.suffix.lower() == ".json":
+        try:
+            value = json.loads(text)
+        except json.JSONDecodeError:
+            return []
+        if not isinstance(value, dict):
+            return []
+        identifier = value.get("id") or value.get("$id")
+        return [str(identifier)] if identifier else []
+    if path.suffix.lower() == ".csv":
+        try:
+            rows = list(csv.reader(io.StringIO(text, newline=""), strict=True))
+        except csv.Error:
+            return []
+        if rows and "id" in rows[0]:
+            index = rows[0].index("id")
+            return [row[index] for row in rows[1:] if index < len(row) and row[index]]
+    return []
+
+
+def document_id(path: Path, text: str) -> str:
+    identifiers = document_ids(path, text)
+    return identifiers[0] if identifiers else ""
+
+
+def split_references(value: Any) -> list[str]:
+    if isinstance(value, list):
+        return [str(item).strip() for item in value if str(item).strip()]
+    if isinstance(value, str):
+        return [item.strip() for item in re.split(r"[,;]", value) if item.strip()]
+    return []
+
+
+def document_references(path: Path, text: str) -> list[str]:
+    refs: list[str] = []
+    if path.suffix.lower() in MARKDOWN_EXTENSIONS:
+        frontmatter, body = parse_frontmatter(text)
+        for key in ("depends_on", "references", "supersedes", "source_id", "parent_id"):
+            refs.extend(split_references(frontmatter.get(key, "")))
+        refs.extend(re.findall(r"\[\[([^\[\]]+)\]\]", markdown_prose(body)))
+    elif path.suffix.lower() == ".json":
+        try:
+            value = json.loads(text)
+        except json.JSONDecodeError:
+            return []
+        keys = {"depends_on", "references", "supersedes", "source_id", "parent_id"}
+
+        def walk(node: Any) -> None:
+            if isinstance(node, dict):
+                for key, child in node.items():
+                    if key in keys:
+                        refs.extend(split_references(child))
+                    else:
+                        walk(child)
+            elif isinstance(node, list):
+                for child in node:
+                    walk(child)
+
+        walk(value)
+    elif path.suffix.lower() == ".csv":
+        try:
+            rows = list(csv.reader(io.StringIO(text, newline=""), strict=True))
+        except csv.Error:
+            return []
+        if rows:
+            for index, name in enumerate(rows[0]):
+                if name in {"depends_on", "references", "supersedes", "source_id", "parent_id"}:
+                    for row in rows[1:]:
+                        if index < len(row):
+                            refs.extend(split_references(row[index]))
+    return [ref.split("#", 1)[0].strip() for ref in refs if ref and "://" not in ref and not ref.startswith(("./", "../", "/"))]
+
+
+def iter_repository_documents() -> Iterable[Path]:
+    skip = {".git", ".agents", ".claude", "node_modules", "__pycache__", "vendor", "routing-traces", "ablation-traces"}
+    for root, dirs, files in os.walk(REPO_ROOT):
+        dirs[:] = [name for name in dirs if name not in skip]
+        for name in files:
+            path = Path(root) / name
+            if path.suffix.lower() in DOC_EXTENSIONS:
+                yield path
+
+
+def check_graph(paths: list[Path], findings: list[Finding], deleted_paths: list[Path] | None = None) -> None:
+    deleted_paths = deleted_paths or []
+    changed_paths = {path.resolve() for path in [*paths, *deleted_paths]}
+    index: dict[str, list[Path]] = {}
+    refs_by_path: dict[Path, list[str]] = {}
+    for path in iter_repository_documents():
+        text = read_text(path, [])
+        if text is None:
+            continue
+        for identifier in document_ids(path, text):
+            index.setdefault(identifier, []).append(path)
+        refs_by_path[path.resolve()] = document_references(path, text)
+    deleted_ids: set[str] = set()
+    for path in deleted_paths:
+        rel = relative_path(path)
+        result = subprocess.run(
+            ["git", "show", f"HEAD:{rel}"],
+            cwd=REPO_ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        if result.returncode == 0:
+            deleted_ids.update(document_ids(path, result.stdout))
+    for identifier, owners in index.items():
+        if len(owners) > 1 and any(owner.resolve() in changed_paths for owner in owners):
+            for owner in owners:
+                if owner.resolve() in changed_paths:
+                    add(findings, owner, "graph.duplicate-id", "error", f"Duplicate document id {identifier}: {', '.join(relative_path(item) for item in owners)}")
+    for source, refs in refs_by_path.items():
+        for ref in refs:
+            if ref in index:
+                continue
+            if source in changed_paths or ref in deleted_ids:
+                add(findings, source, "graph.unknown-reference", "error", f"Unknown document reference: {ref}")
+    graph = {identifier: [ref for owner in owners for ref in refs_by_path.get(owner.resolve(), []) if ref in index] for identifier, owners in index.items()}
+    visited: set[str] = set()
+    active: list[str] = []
+
+    def visit(node: str) -> None:
+        if node in active:
+            cycle = active[active.index(node):] + [node]
+            cycle_paths = [owner for identifier in cycle for owner in index.get(identifier, [])]
+            changed_owners = [owner for owner in cycle_paths if owner.resolve() in changed_paths]
+            if changed_owners:
+                add(findings, changed_owners[0], "graph.cycle", "error", "Document reference cycle: " + " -> ".join(cycle))
+            return
+        if node in visited:
+            return
+        active.append(node)
+        for child in graph.get(node, []):
+            visit(child)
+        active.pop()
+        visited.add(node)
+
+    for identifier in graph:
+        visit(identifier)
+
+
+def mask_preserving_newlines(text: str) -> str:
+    return re.sub(r"[^\n]", " ", text)
+
+
+def mask_markdown_code(text: str) -> str:
+    _, body = parse_frontmatter(text)
+    lines = body.splitlines(keepends=True)
+    masked: list[str] = []
+    fence: str | None = None
+    for line in lines:
+        stripped = line.lstrip()
+        if fence:
+            masked.append(mask_preserving_newlines(line))
+            if stripped.startswith(fence):
+                fence = None
+            continue
+        match = re.match(r"(`{3,}|~{3,})", stripped)
+        if match:
+            fence = match.group(1)
+            masked.append(mask_preserving_newlines(line))
+            continue
+        masked.append(line)
+    prose = "".join(masked)
+    prose = re.sub(r"<!--.*?-->", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
+    prose = re.sub(r"(`+)(.*?)\1", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
+    return prose
+
+
+def markdown_prose(text: str) -> str:
+    prose = mask_markdown_code(text)
+    prose = re.sub(r"(!?\[[^\]]*\])\(([^)]+)\)", lambda m: m.group(1) + "(" + mask_preserving_newlines(m.group(2)) + ")", prose)
+    prose = re.sub(r"https?://\S+", lambda m: mask_preserving_newlines(m.group(0)), prose)
+    return prose
+
+
+def check_markdown(path: Path, text: str, contract: dict[str, Any], findings: list[Finding]) -> list[dict[str, str]]:
+    frontmatter, _ = parse_frontmatter(text)
+    for key in contract.get("required_frontmatter", []):
+        if not frontmatter.get(key):
+            add(findings, path, "frontmatter.required", "error", f"Missing required frontmatter field: {key}")
+    status = frontmatter.get("status")
+    if status and status not in VALID_STATUSES:
+        add(findings, path, "frontmatter.status", "error", f"Invalid status {status!r}; expected one of {sorted(VALID_STATUSES)}")
+    headings = re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$", text, flags=re.MULTILINE)
+    normalized = {re.sub(r"[^a-z0-9]+", " ", heading.lower()).strip() for heading in headings}
+    for required in contract.get("required_headings", []):
+        if re.sub(r"[^a-z0-9]+", " ", required.lower()).strip() not in normalized:
+            add(findings, path, "heading.required", "error", f"Missing required heading: {required}")
+    if "final-newline" in contract.get("checks", []) and not text.endswith("\n"):
+        add(findings, path, "file.final-newline", "error", "File must end with a newline")
+    if "local-links" in contract.get("checks", []):
+        link_text = mask_markdown_code(text)
+        definitions = {
+            match.group(1).strip().lower(): match.group(2).strip()
+            for match in re.finditer(r"^\s{0,3}\[([^\]]+)\]:\s*(\S+)", link_text, flags=re.MULTILINE)
+        }
+        targets: list[tuple[str, int]] = []
+        for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", link_text):
+            raw = match.group(1).strip()
+            targets.append((raw.split()[0] if raw else "", match.start()))
+        for match in re.finditer(r"\[[^\]]+\]\[([^\]]+)\]", link_text):
+            target = definitions.get(match.group(1).strip().lower(), "")
+            targets.append((target, match.start()))
+        for match in re.finditer(r"\bhref\s*=\s*[\"']([^\"']+)[\"']", link_text, flags=re.IGNORECASE):
+            targets.append((match.group(1).strip(), match.start()))
+        seen_targets: set[tuple[str, int]] = set()
+        for target, position in targets:
+            if (target, position) in seen_targets:
+                continue
+            seen_targets.add((target, position))
+            if not target or target.startswith(("#", "http://", "https://", "mailto:")) or "://" in target:
+                continue
+            target = target.split("#", 1)[0].split("?", 1)[0].strip("<>")
+            if not target:
+                continue
+            resolved = (path.parent / target).resolve()
+            if not resolved.exists():
+                line = text.count("\n", 0, position) + 1
+                add(findings, path, "link.local", "error", f"Local link target does not exist: {target}", line=line)
+    if contract.get("prose", True):
+        return [{"id": "markdown", "text": markdown_prose(text)}]
+    return []
+
+
+def json_prose_items(value: Any, fields: list[str]) -> list[dict[str, str]]:
+    items: list[dict[str, str]] = []
+
+    def walk(node: Any, path: str, key: str = "") -> None:
+        if isinstance(node, dict):
+            for child_key, child in node.items():
+                walk(child, f"{path}.{child_key}" if path else child_key, child_key)
+        elif isinstance(node, list):
+            for index, child in enumerate(node):
+                walk(child, f"{path}[{index}]", key)
+        elif isinstance(node, str):
+            parts = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", path)
+            if key in NON_PROSE_KEYS or not any(part in fields for part in parts):
+                return
+            if len(node.strip()) < 12 or "://" in node:
+                return
+            items.append({"id": path, "text": node})
+
+    walk(value, "")
+    return items
+
+
+def check_json(path: Path, text: str, contract: dict[str, Any], findings: list[Finding]) -> tuple[Any, list[dict[str, str]]]:
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError as exc:
+        add(findings, path, "json.parse", "error", exc.msg, line=exc.lineno, column=exc.colno)
+        return None, []
+    if not text.endswith("\n"):
+        add(findings, path, "file.final-newline", "error", "File must end with a newline")
+    schema_name = contract.get("schema")
+    if schema_name == "eval-cases.schema.json" and (not isinstance(value, dict) or value.get("schema_version") != 2):
+        add(
+            findings,
+            path,
+            "schema.version",
+            "error",
+            "eval-cases must use schema_version 2; run scripts/migrate.py --contract eval-cases --write <file>",
+            location="$.schema_version",
+        )
+        return value, json_prose_items(value, contract.get("prose_fields", [])) if isinstance(value, dict) else []
+    if schema_name:
+        try:
+            import jsonschema
+        except ImportError:
+            add(
+                findings,
+                path,
+                "dependency.jsonschema",
+                "error",
+                "jsonschema is required for schema validation; install skills/doc-guard/requirements.txt",
+            )
+        else:
+            schema = json.loads((SKILL_DIR / "schemas" / schema_name).read_text(encoding="utf-8"))
+            validator = jsonschema.Draft202012Validator(schema)
+            for error in sorted(validator.iter_errors(value), key=lambda item: list(item.absolute_path)):
+                location = "$" + "".join(f"[{part!r}]" if isinstance(part, int) else f".{part}" for part in error.absolute_path)
+                add(findings, path, "json.schema", "error", error.message, location=location)
+    items = json_prose_items(value, contract.get("prose_fields", [])) if contract.get("prose_fields") else []
+    return value, items
+
+
+def check_csv(path: Path, text: str, contract: dict[str, Any], findings: list[Finding]) -> list[dict[str, str]]:
+    if not text.endswith("\n"):
+        add(findings, path, "file.final-newline", "error", "File must end with a newline")
+    schema_name = contract.get("schema")
+    schema = json.loads((SKILL_DIR / "schemas" / schema_name).read_text(encoding="utf-8")) if schema_name else {}
+    delimiter = schema.get("delimiter", ",")
+    try:
+        rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True))
+    except csv.Error as exc:
+        add(findings, path, "csv.parse", "error", str(exc))
+        return []
+    if not rows:
+        add(findings, path, "csv.empty", "error", "CSV file is empty")
+        return []
+    header = rows[0]
+    if not header or any(not cell.strip() for cell in header):
+        add(findings, path, "csv.header", "error", "CSV header must not contain empty names")
+    duplicates = sorted({name for name in header if header.count(name) > 1})
+    if duplicates:
+        add(findings, path, "csv.header", "error", f"Duplicate CSV columns: {', '.join(duplicates)}")
+    for line_number, row in enumerate(rows[1:], start=2):
+        if len(row) != len(header):
+            add(findings, path, "csv.width", "error", f"Expected {len(header)} columns, found {len(row)}", line=line_number)
+    if schema:
+        by_name = {column["name"]: column for column in schema["columns"]}
+        for column in schema["columns"]:
+            if column.get("required") and column["name"] not in header:
+                add(findings, path, "csv.schema", "error", f"Missing required column: {column['name']}", line=1)
+        for line_number, row in enumerate(rows[1:], start=2):
+            for index, name in enumerate(header):
+                column = by_name.get(name)
+                if not column or index >= len(row):
+                    continue
+                cell = row[index]
+                if column.get("required") and not cell:
+                    add(findings, path, "csv.schema", "error", f"Required value is empty: {name}", line=line_number, location=f"row {line_number}, column {name}")
+                if "enum" in column and cell not in column["enum"]:
+                    add(findings, path, "csv.schema", "error", f"Value for {name} must be one of {column['enum']}: {cell}", line=line_number, location=f"row {line_number}, column {name}")
+                kind = column.get("type")
+                if cell and kind == "integer" and not re.fullmatch(r"-?\d+", cell):
+                    add(findings, path, "csv.schema", "error", f"Value for {name} must be an integer: {cell}", line=line_number, location=f"row {line_number}, column {name}")
+                if cell and kind == "number":
+                    try:
+                        float(cell)
+                    except ValueError:
+                        add(findings, path, "csv.schema", "error", f"Value for {name} must be a number: {cell}", line=line_number, location=f"row {line_number}, column {name}")
+    prose_columns = set(contract.get("prose_columns", []))
+    items = []
+    for line_number, row in enumerate(rows[1:], start=2):
+        for index, name in enumerate(header):
+            if name in prose_columns and index < len(row) and len(row[index].strip()) >= 12:
+                items.append({"id": f"row {line_number}, column {name}", "text": row[index]})
+    return items
+
+
+def lint_prose(items: list[dict[str, str]], findings: list[Finding]) -> None:
+    if not items:
+        return
+    try:
+        proc = subprocess.run(
+            ["node", str(PROSE_SCRIPT)],
+            input=json.dumps({"purpose": "technical", "items": items}, ensure_ascii=False),
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+    except FileNotFoundError:
+        add(findings, Path("."), "dependency.node", "error", "Node.js is required for prose linting")
+        return
+    if proc.returncode != 0:
+        add(findings, Path("."), "prose.engine", "error", f"Prose engine failed: {proc.stderr.strip()}")
+        return
+    try:
+        results = json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        add(findings, Path("."), "prose.engine", "error", f"Prose engine returned invalid JSON: {exc}")
+        return
+    by_id = {item["id"]: item for item in items}
+    for result in results:
+        item = by_id[result["id"]]
+        path = Path(item["path"])
+        for issue in result["issues"]:
+            severity = "error" if issue["severity"] == "strong" else "warning"
+            location = "" if result["id"] == "markdown" else result["id"]
+            suggestion = issue.get("suggestion") or ""
+            message = issue["name"]
+            if issue.get("text"):
+                message += f": {issue['text']}"
+            if issue.get("why"):
+                message += f" ({issue['why']})"
+            add(
+                findings,
+                path,
+                f"prose.{issue['rule']}",
+                severity,
+                message,
+                line=issue.get("line"),
+                column=issue.get("column"),
+                location=location,
+                suggestion=suggestion,
+            )
+
+
+def expand_paths(raw_paths: Iterable[str]) -> list[Path]:
+    paths: list[Path] = []
+    for raw in raw_paths:
+        path = Path(raw)
+        if path.is_dir():
+            paths.extend(sorted(item for item in path.rglob("*") if item.is_file() and item.suffix.lower() in DOC_EXTENSIONS))
+        else:
+            paths.append(path)
+    unique: list[Path] = []
+    seen: set[Path] = set()
+    for path in paths:
+        resolved = path.resolve()
+        rel = resolved.relative_to(REPO_ROOT).as_posix() if resolved.is_relative_to(REPO_ROOT) else ""
+        if "/doc-guard/vendor/" in f"/{rel}" or "/doc-guard/assets/ai-style/" in f"/{rel}":
+            continue
+        if resolved not in seen:
+            seen.add(resolved)
+            unique.append(resolved)
+    return unique
+
+
+def render(findings: list[Finding], output_format: str, fail_on: str) -> None:
+    threshold = SEVERITY_RANK[fail_on]
+    failures = [finding for finding in findings if SEVERITY_RANK[finding.severity] >= threshold]
+    if output_format == "json":
+        print(json.dumps({"summary": {"findings": len(findings), "failures": len(failures), "fail_on": fail_on}, "findings": [asdict(item) for item in findings]}, ensure_ascii=False, indent=2))
+        return
+    for finding in findings:
+        location = finding.path
+        if finding.line is not None:
+            location += f":{finding.line}"
+            if finding.column is not None:
+                location += f":{finding.column}"
+        if finding.location:
+            location += f" [{finding.location}]"
+        message = f"{finding.severity} [{finding.rule}] {finding.message}"
+        if finding.suggestion:
+            message += f" Suggestion: {finding.suggestion}"
+        if output_format == "github":
+            props = f"file={finding.path}"
+            if finding.line is not None:
+                props += f",line={finding.line}"
+            if finding.column is not None:
+                props += f",col={finding.column}"
+            print(f"::{finding.severity} {props}::{message}")
+        else:
+            print(f"{location}: {message}")
+    if output_format != "github":
+        print(f"doc-guard: {len(findings)} finding(s), {len(failures)} at or above {fail_on}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate repository documents and prose")
+    parser.add_argument("paths", nargs="*", help="Files or directories to check")
+    parser.add_argument("--format", choices=["text", "json", "github"], default="text")
+    parser.add_argument("--fail-on", choices=["error", "warning", "suggestion"], default="error")
+    parser.add_argument("--no-prose", action="store_true", help="Skip prose linting")
+    args = parser.parse_args()
+    if not args.paths:
+        parser.error("at least one path is required")
+    contracts = json.loads(CONTRACTS_PATH.read_text(encoding="utf-8"))
+    findings: list[Finding] = []
+    manifest = load_manifest(findings)
+    checked_paths = expand_paths(args.paths)
+    deleted_paths: list[Path] = []
+    for path in checked_paths:
+        if not path.exists():
+            rel = relative_path(path)
+            existed = subprocess.run(
+                ["git", "show", f"HEAD:{rel}"],
+                cwd=REPO_ROOT,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            ).returncode == 0
+            if existed:
+                deleted_paths.append(path)
+                continue
+            add(findings, path, "file.missing", "error", "Path does not exist")
+            continue
+        text = read_text(path, findings)
+        if text is None:
+            continue
+        contract_type, contract = select_contract(path, text, contracts)
+        if contract_type == "unknown":
+            add(findings, path, "contract.unknown", "error", "No document contract matches this file")
+            continue
+        check_directory_policy(path, contract_type, contract, text, manifest, findings)
+        if contract.get("id_required") and not document_id(path, text):
+            add(findings, path, "id.required", "error", "Document contract requires a stable id")
+        items: list[dict[str, str]] = []
+        if path.suffix.lower() in MARKDOWN_EXTENSIONS:
+            items = check_markdown(path, text, contract, findings)
+        elif path.suffix.lower() == ".json":
+            _, items = check_json(path, text, contract, findings)
+        elif path.suffix.lower() == ".csv":
+            items = check_csv(path, text, contract, findings)
+        if not args.no_prose and items:
+            for item in items:
+                item["path"] = str(path)
+            lint_prose(items, findings)
+    check_graph(checked_paths, findings, deleted_paths)
+    render(findings, args.format, args.fail_on)
+    threshold = SEVERITY_RANK[args.fail_on]
+    return 1 if any(SEVERITY_RANK[finding.severity] >= threshold for finding in findings) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

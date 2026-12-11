@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "allowed_formats": ["md", "txt", "json", "csv", "none"],
+    "allowed_types": ["markdown", "json", "csv", "skill", "rules", "documentation-manifest"],
+    "require_owner": false,
+    "generated": false
+  },
+  "directories": [
+    {
+      "path": "docs",
+      "policy": {
+        "owner": "lora-sys",
+        "allowed_formats": ["md", "json", "csv"],
+        "allowed_types": ["markdown", "prd", "adr", "plan", "json"],
+        "require_owner": false,
+        "generated": false
+      }
+    },
+    {
+      "path": "trace-evals",
+      "policy": {
+        "owner": "lora-sys",
+        "allowed_formats": ["md", "json", "csv"],
+        "allowed_types": ["markdown", "eval-cases", "eval-results", "json"],
+        "require_owner": false,
+        "generated": false
+      }
+    },
+    {
+      "path": "skills/*/references",
+      "policy": {
+        "owner": "skill-maintainer",
+        "allowed_formats": ["md", "json"],
+        "allowed_types": ["markdown", "json"],
+        "require_owner": false,
+        "generated": false
+      }
+    }
+  ]
+}

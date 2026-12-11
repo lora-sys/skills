@@ -6,6 +6,7 @@ node_modules/
 .env
 .env.*
 .claude/
+.agents/
 __pycache__/
 
 # lora-mode personal run ledger; never commit this local file.

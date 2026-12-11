@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "formats": {
+    "markdown": {
+      "extensions": [".md", ".txt", ""],
+      "prose": true,
+      "checks": ["utf8", "final-newline", "local-links"]
+    },
+    "json": {
+      "extensions": [".json"],
+      "prose": false,
+      "checks": ["utf8", "json-parse"]
+    },
+    "csv": {
+      "extensions": [".csv"],
+      "prose": false,
+      "checks": ["utf8", "csv-parse"]
+    }
+  },
+  "path_patterns": [
+    { "pattern": "documentation-manifest.json", "type": "documentation-manifest" },
+    { "pattern": "trace-evals/*cases*.json", "type": "eval-cases" },
+    { "pattern": "trace-evals/*.csv", "type": "eval-results" },
+    { "pattern": "skills/*/SKILL.md", "type": "skill" },
+    { "pattern": "AGENTS.md", "type": "rules" },
+    { "pattern": "CLAUDE.md", "type": "rules" },
+    { "pattern": "docs/prd*.md", "type": "prd" },
+    { "pattern": "docs/PRD.md", "type": "prd" },
+    { "pattern": "docs/adr/*.md", "type": "adr" },
+    { "pattern": "docs/adr-*.md", "type": "adr" },
+    { "pattern": "docs/plan*.md", "type": "plan" },
+    { "pattern": "docs/PLAN.md", "type": "plan" }
+  ],
+  "types": {
+    "markdown": {
+      "format": "markdown"
+    },
+    "documentation-manifest": {
+      "format": "json",
+      "schema": "documentation-manifest.schema.json"
+    },
+    "prd": {
+      "format": "markdown",
+      "required_frontmatter": ["doc_type", "id", "owner", "status"],
+      "required_headings": ["Problem", "Goals", "Non-goals", "Acceptance criteria"]
+    },
+    "adr": {
+      "format": "markdown",
+      "required_frontmatter": ["doc_type", "id", "owner", "status"],
+      "required_headings": ["Context", "Decision", "Consequences"]
+    },
+    "plan": {
+      "format": "markdown",
+      "required_frontmatter": ["doc_type", "id", "owner", "status"],
+      "required_headings": ["Goal", "Scope", "Steps", "Verification"]
+    },
+    "rules": {
+      "format": "markdown",
+      "prose": true
+    },
+    "skill": {
+      "format": "markdown",
+      "required_frontmatter": ["name", "description"],
+      "prose": true
+    },
+    "eval-cases": {
+      "format": "json",
+      "schema": "eval-cases.schema.json",
+      "id_required": true,
+      "prose_fields": [
+        "title",
+        "task",
+        "expected_events",
+        "allowed_alternatives",
+        "forbidden",
+        "judge",
+        "notes",
+        "provenance",
+        "status"
+      ]
+    },
+    "eval-results": {
+      "format": "csv",
+      "schema": "eval-results.schema.json",
+      "prose_columns": ["summary", "notes"]
+    }
+  }
+}

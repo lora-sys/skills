@@ -18,9 +18,16 @@ SPEC.loader.exec_module(bench)
 def stream(blocks: list[dict], result: str = "done", skills: list[str] | None = None) -> str:
     events = [
         {"type": "system", "subtype": "init", "skills": skills or ["lora-mode"], "tools": ["Skill"]},
-        {"type": "assistant", "message": {"content": blocks}},
-        {"type": "result", "result": result, "total_cost_usd": 0.5, "is_error": False},
     ]
+    assistant = []
+    for block in blocks:
+        if block.get("type") == "tool_result":
+            events.append({"type": "user", "message": {"content": [block]}})
+        else:
+            assistant.append(block)
+    if assistant:
+        events.append({"type": "assistant", "message": {"content": assistant}})
+    events.append({"type": "result", "result": result, "total_cost_usd": 0.5, "is_error": False})
     return "\n".join(json.dumps(event) for event in events)
 
 
@@ -113,8 +120,55 @@ class RoutingBenchmarkTests(unittest.TestCase):
             self.assertNotIn("code-cleanup", prompt)
         command = bench.build_command(case, "discovery", 1.0, "opus")
         self.assertEqual(command[-2:], ["--", case["task"]])
+        self.assertIn("--allowedTools", command)
         self.assertNotIn("--dangerously-skip-permissions", command)
 
+
+    def test_document_update_requires_doc_guard_execution(self) -> None:
+        case = {"id": "R12", "expected_playbooks": ["documentation"]}
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/documentation.md"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-guard"}},
+            {"type": "tool_use", "id": "bash-doc-guard", "name": "Bash", "input": {"command": "python3 .claude/skills/doc-guard/scripts/check.py trace-evals/routing-cases.json"}},
+            {"type": "tool_result", "tool_use_id": "bash-doc-guard", "is_error": False, "content": "doc-guard: 0 finding(s), 0 at or above error"},
+        ])))
+        checks = bench.score(case, "execution", data)
+        self.assertTrue(checks["route_hit"])
+        self.assertTrue(checks["doc_guard_ran"])
+
+    def test_document_update_rejects_no_prose_or_failed_lint(self) -> None:
+        case = {"id": "R12", "expected_playbooks": ["documentation"]}
+        for command, is_error, output in [
+            ("python3 .claude/skills/doc-guard/scripts/check.py trace-evals/routing-cases.json --no-prose", False, "doc-guard: 0 finding(s), 0 at or above error"),
+            ("python3 .claude/skills/doc-guard/scripts/check.py trace-evals/routing-cases.json", True, "doc-guard: 1 finding(s), 1 at or above error"),
+            ("echo doc-guard/scripts/check.py trace-evals/routing-cases.json", False, "doc-guard: 0 finding(s), 0 at or above error"),
+            ("python3 .claude/skills/doc-guard/scripts/check.py trace-evals/routing-cases.json; echo EXIT=$?", False, "EXIT=1"),
+            ("python3 .claude/skills/doc-guard/scripts/check.py trace-evals/routing-cases.json", False, "doc-guard: 1 finding(s), 1 at or above error"),
+        ]:
+            data = bench.transcript(bench.parse_stream(stream([
+                {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+                {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/documentation.md"}},
+                {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-guard"}},
+                {"type": "tool_use", "id": "bash-doc-guard", "name": "Bash", "input": {"command": command}},
+                {"type": "tool_result", "tool_use_id": "bash-doc-guard", "is_error": is_error, "content": output},
+            ])))
+            self.assertFalse(bench.score(case, "execution", data)["route_hit"])
+
+    def test_pure_code_change_forbids_doc_guard(self) -> None:
+        case = {"id": "R13", "expected_playbooks": []}
+        clean = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Edit", "input": {"file_path": "src/math.ts"}},
+        ])))
+        self.assertTrue(bench.score(case, "execution", clean)["route_hit"])
+        guarded = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-guard"}},
+        ])))
+        checks = bench.score(case, "execution", guarded)
+        self.assertFalse(checks["route_hit"])
+        self.assertTrue(checks["forbidden_mutation"])
 
     def test_installed_skill_excludes_the_eval_answer_key(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -124,6 +178,8 @@ class RoutingBenchmarkTests(unittest.TestCase):
             self.assertTrue((target / "SKILL.md").is_file())
             self.assertTrue((target / "playbooks/bug-fix.md").is_file())
             self.assertFalse((target / "evals").exists())
+            self.assertTrue((sandbox / ".claude/skills/doc-guard/SKILL.md").is_file())
+            self.assertTrue((sandbox / "documentation-manifest.json").is_file())
 
     def test_merge_replaces_matching_records_and_keeps_the_rest(self) -> None:
         base = [

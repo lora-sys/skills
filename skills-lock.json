@@ -1,25 +1,35 @@
 {
-  "version": 1,
   "skills": {
     "council": {
+      "computedHash": "687e7c48be6f24c357a65fcf1ced07735a3790373711af74474d103c61cd68c5",
       "source": ".",
-      "sourceType": "local",
-      "computedHash": "72a6d2cf81f6d2fc5c73e4f1e8976fcf56434fe0bc6240bff8eda80c0f57f24b"
+      "sourceType": "local"
+    },
+    "doc-guard": {
+      "computedHash": "30ac7b183f5763520efe4038a064c912e6cc14149a7358baf2d5e98904d2c156",
+      "source": ".",
+      "sourceType": "local"
     },
     "leaving-pr-comments": {
+      "computedHash": "cc64e5b018b0ceabbe3fdb7010f47356cb054647af72c771c6be595a0140ccbb",
       "source": ".",
-      "sourceType": "local",
-      "computedHash": "997bfed351d32d06ab58eb7bdc3b9b3dd38899997d854190af9aad10c43df944"
+      "sourceType": "local"
+    },
+    "lora-mode": {
+      "computedHash": "cc3d74df9fe32923231b2eaab1d58067c7d171b805f372ef7421759048ee4c40",
+      "source": ".",
+      "sourceType": "local"
     },
     "modernize": {
+      "computedHash": "8a3069a1c034402e9adafe1631dd9ef147db08abcfb07e2fdf637671c873aa5d",
       "source": ".",
-      "sourceType": "local",
-      "computedHash": "946a21ae36782f9ea7b84fe456a295522cf4f276f2d6348afb888ad9b2ea9def"
+      "sourceType": "local"
     },
     "presentation-builder": {
+      "computedHash": "27455757c2cb05139a661995e4ee055beb7414a41403270f9bce38b9c3b2f564",
       "source": ".",
-      "sourceType": "local",
-      "computedHash": "a91e5643382caf5c0c5d6c41dd31c9d991f4a29f3365fc61eb318db988532199"
+      "sourceType": "local"
     }
-  }
+  },
+  "version": 2
 }

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "delimiter": ",",
+  "encoding": "utf-8",
+  "columns": [
+    { "name": "case", "type": "string", "required": true },
+    { "name": "result", "type": "string", "required": true, "enum": ["PASS", "FAIL", "BLOCKED", "SKIP"] },
+    { "name": "summary", "type": "string", "required": true },
+    { "name": "evidence", "type": "string", "required": false },
+    { "name": "notes", "type": "string", "required": false }
+  ]
+}

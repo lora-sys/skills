@@ -35,7 +35,7 @@ jobs:
       - name: Install Vale
         uses: vale-cli/vale-action@v2
         with:
-          config: skills/doc-studio/vale.ini
+          vale_flags: --config=skills/doc-studio/vale.ini
           fail_on_error: false
       - name: Install lychee
         uses: lycheeverse/lychee-action@v2

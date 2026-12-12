@@ -40,8 +40,10 @@ The audit runs `doc-guard`, markdownlint, Vale, lychee, check-jsonschema, and Fr
 
 - Vale ignores Markdown links because this repository uses link lists as navigation, not prose.
 - Google and Microsoft heading capitalization are disabled for Chinese headings.
-- Microsoft terms, avoid-list, and plural rules are disabled because they conflict with developer terminology such as agent and backend.
-- vale-ai-tells noun-string and em-dash rules are disabled because they misfire on Chinese technical prose and Markdown tables. Naturable retains dash-density checks.
-- markdownlint line length and table pipe spacing are disabled; structure and validity rules remain enabled.
+- Microsoft terms, avoid-list, plural, contraction, auto-hyphenation, and negative-number rules are disabled because they conflict with developer terminology such as agent, backend, auto-merge, CLI flags, and compact measurements.
+- Google unit-spacing is disabled because repository prose uses ordinary spaces in mixed Chinese/English text.
+- vale-ai-tells noun-string, em-dash, and double-hyphen rules are disabled because they misfire on Chinese technical prose, Markdown tables, and CLI flags. Naturable retains dash-density checks.
+- AI-tells semicolon, tricolon, staccato, mic-drop, formal-register, forecasting, figurative-fire, and contrastive-formula rules remain enabled as warnings.
+- markdownlint line length, heading punctuation, blockquote blank lines, bare URLs, strong style, and table pipe spacing are disabled; structure and validity rules remain enabled.
 - lychee runs offline and checks local targets only.
 - Tool findings are deterministic signals. They do not replace the semantic rubric or human approval.

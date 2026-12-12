@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 146,
+  "total_files": 145,
   "batches": [
     {
       "directory": "docs",
@@ -65,12 +65,12 @@
     },
     {
       "directory": "skills",
-      "files": 102,
+      "files": 100,
       "issues": {
-        "missing frontmatter doc_type": 101,
-        "missing frontmatter id": 101,
-        "missing frontmatter owner": 101,
-        "missing frontmatter status": 101,
+        "missing frontmatter doc_type": 99,
+        "missing frontmatter id": 99,
+        "missing frontmatter owner": 99,
+        "missing frontmatter status": 99,
         "missing stable id": 1
       },
       "paths": [
@@ -219,26 +219,6 @@
           "type": "json",
           "issues": [
             "missing stable id"
-          ]
-        },
-        {
-          "path": "skills/doc-guard/references/contracts.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
-        {
-          "path": "skills/doc-guard/references/upstream.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
           ]
         },
         {
@@ -1095,13 +1075,13 @@
     },
     {
       "directory": "trace-evals",
-      "files": 39,
+      "files": 40,
       "issues": {
         "missing frontmatter doc_type": 27,
         "missing frontmatter id": 27,
         "missing frontmatter owner": 27,
         "missing frontmatter status": 27,
-        "missing stable id": 12
+        "missing stable id": 13
       },
       "paths": [
         {
@@ -1302,6 +1282,13 @@
             "missing frontmatter id",
             "missing frontmatter owner",
             "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "trace-evals/doc-quality/regression/manifest.json",
+          "type": "json",
+          "issues": [
+            "missing stable id"
           ]
         },
         {

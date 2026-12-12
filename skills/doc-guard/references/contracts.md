@@ -1,3 +1,10 @@
+---
+doc_type: markdown
+id: DOC-SKILLS-DOC-GUARD-REFERENCES-CONTRACTS-MD
+owner: lora-sys
+status: active
+---
+
 # 文档契约
 
 ## 分类维度
@@ -76,6 +83,16 @@ python3 skills/doc-guard/scripts/legacy_report.py --output trace-evals/doc-guard
 ```
 
 报告按目录分组，列出缺失元数据、稳定 ID 或旧 Schema 的文件。CI 只阻断变更文件；删除文档导致未变更文件出现悬空引用时，引用文件也会阻断。未变更文档按报告分批迁移，不要求一次性重写。
+
+## 确定性事实门
+
+有 source packet 时运行：
+
+```bash
+python3 skills/doc-guard/scripts/check.py <candidate.md> --source <source.md>
+```
+
+检查器比较数字、强制情态、否定、标识符和命名实体，并检查数字顺序。缺失、强化、反转或强否定新增即阻断；其他新增项为 warning。该门不证明语义连贯，也不证明所有关系保留；这些仍需语义审查和人工批准。
 
 ## 严重级
 

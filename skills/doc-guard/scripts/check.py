@@ -14,6 +14,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fact_gate import compare as compare_facts
+
 SKILL_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = next(
     (parent for parent in (Path.cwd(), SKILL_DIR, *SKILL_DIR.parents) if (parent / ".git").exists() or (parent / "documentation-manifest.json").exists()),
@@ -661,11 +664,15 @@ def main() -> int:
     parser.add_argument("--format", choices=["text", "json", "github"], default="text")
     parser.add_argument("--fail-on", choices=["error", "warning", "suggestion"], default="error")
     parser.add_argument("--no-prose", action="store_true", help="Skip prose linting")
+    parser.add_argument("--source", type=Path, help="Source packet for deterministic fact preservation checks")
     args = parser.parse_args()
     if not args.paths:
         parser.error("at least one path is required")
+    if args.source and len(args.paths) != 1:
+        parser.error("--source requires exactly one candidate path")
     contracts = json.loads(CONTRACTS_PATH.read_text(encoding="utf-8"))
     findings: list[Finding] = []
+    source_text = read_text(args.source, findings) if args.source else None
     manifest = load_manifest(findings)
     checked_paths = expand_paths(args.paths)
     deleted_paths: list[Path] = []
@@ -701,6 +708,14 @@ def main() -> int:
             _, items = check_json(path, text, contract, findings)
         elif path.suffix.lower() == ".csv":
             items = check_csv(path, text, contract, findings)
+        if source_text is not None:
+            fact_result = compare_facts(source_text, text)
+            for error in fact_result["errors"]:
+                detail = error.get("values", error)
+                add(findings, path, error["rule"], "error", f"Source fact changed: {detail}")
+            for warning in fact_result["warnings"]:
+                detail = warning.get("values", warning)
+                add(findings, path, warning["rule"], "warning", f"Source fact added or changed: {detail}")
         if not args.no_prose and items:
             for item in items:
                 item["path"] = str(path)

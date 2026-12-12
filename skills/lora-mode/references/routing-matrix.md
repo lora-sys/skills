@@ -46,7 +46,8 @@
 | 系统性复盘 | `playbooks/reflect.md`，加载 `skill:reflect` |
 | 捕获用户工作方式 | `skill:automate-me` |
 | 写或改 skill | `playbooks/skill-authoring.md` |
-| 仓库文档创建或修改（Markdown / JSON / CSV / 规则 / PRD / plan / PR 正文） | `playbooks/documentation.md`；定稿前强制 `skill:doc-guard` |
+| 仓库文档起草、改写或语义审查 | `playbooks/document-studio.md` + `skill:doc-studio`；定稿前强制 `skill:doc-guard` |
+| 仓库文档机械修改或最终门禁（Markdown / JSON / CSV / 规则 / PRD / plan / PR 正文） | `playbooks/documentation.md`；起草或改写先走 `playbooks/document-studio.md` |
 | 技术文档 | `skill:technical-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
 | PR、Issue、审查意见与工程文档 | `skill:engineering-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
 | 所有 prose 与回复 | `skill:unslop` |

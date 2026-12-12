@@ -2,7 +2,7 @@
   "schema_version": 1,
   "defaults": {
     "allowed_formats": ["md", "txt", "json", "csv", "none"],
-    "allowed_types": ["markdown", "json", "csv", "skill", "rules", "documentation-manifest"],
+    "allowed_types": ["markdown", "json", "csv", "skill", "rules", "unslop", "documentation-manifest"],
     "require_owner": false,
     "generated": false
   },

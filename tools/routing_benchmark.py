@@ -93,6 +93,14 @@ FIXTURES: dict[str, dict[str, str]] = {
         "src/math.ts": "export function add(a: number, b: number) {\n  return a + b;\n}\n",
         "test/math.test.ts": "import { add } from '../src/math';\nif (add({value: 1} as unknown as number, 2) !== 3) throw new Error('bad signature');\n",
     },
+    "R14": {
+        "notes.md": "# Raw notes\n\nSearch must return results within 300 ms. Billing is a non-goal. Acceptance is 95 percent of queries under 300 ms.\n",
+    },
+    "R15": {
+        "package.json": '{"name":"signature-fixture","private":true}\n',
+        "src/math.ts": "export function add(a: number, b: number) {\n  return a + b;\n}\n",
+        "test/math.test.ts": "import { add } from '../src/math';\nif (add({value: 1} as unknown as number, 2) !== 3) throw new Error('bad signature');\n",
+    },
 }
 
 
@@ -120,7 +128,7 @@ def setup_fixture(case_id: str, sandbox: Path) -> None:
 
 def install_skill(sandbox: Path) -> None:
     result = run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "skills/lora-mode", "skills/doc-guard"],
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "skills/lora-mode", "skills/doc-guard", "skills/doc-studio"],
         ROOT,
     )
     if result.returncode:
@@ -135,6 +143,9 @@ def install_skill(sandbox: Path) -> None:
         elif path.parts[:2] == ("skills", "doc-guard"):
             target = sandbox / ".claude/skills/doc-guard"
             destination = target / path.relative_to(Path("skills/doc-guard"))
+        elif path.parts[:2] == ("skills", "doc-studio"):
+            target = sandbox / ".claude/skills/doc-studio"
+            destination = target / path.relative_to(Path("skills/doc-studio"))
         else:
             continue
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -246,7 +257,7 @@ def skill_calls(tools: list[dict[str, Any]]) -> list[str]:
     return [str(tool.get("input", {}).get("skill", "")) for tool in tools if tool.get("name") == "Skill"]
 
 
-def successful_doc_guard_command(tool: dict[str, Any]) -> bool:
+def successful_doc_guard_command(tool: dict[str, Any], required_file: str | None = None) -> bool:
     if tool.get("name") != "Bash":
         return False
     command = str(tool.get("input", {}).get("command", ""))
@@ -263,7 +274,7 @@ def successful_doc_guard_command(tool: dict[str, Any]) -> bool:
     if not candidate:
         return False
     argv = shlex.split(candidate)
-    if "--no-prose" in argv or not any("routing-cases.json" in token for token in argv):
+    if "--no-prose" in argv or (required_file and not any(required_file in token for token in argv)):
         return False
     result = tool.get("result")
     if not isinstance(result, dict) or result.get("is_error", False):
@@ -285,6 +296,29 @@ def successful_doc_guard_command(tool: dict[str, Any]) -> bool:
     return payload.get("summary", {}).get("failures") == 0
 
 
+def successful_doc_guard_source_command(tool: dict[str, Any]) -> bool:
+    if tool.get("name") != "Bash":
+        return False
+    command = str(tool.get("input", {}).get("command", ""))
+    if "doc-guard/scripts/check.py" not in command or "--source" not in command or "--no-prose" in command:
+        return False
+    result = tool.get("result")
+    if not isinstance(result, dict) or result.get("is_error", False):
+        return False
+    content = result.get("content", "")
+    if isinstance(content, list):
+        content = "\n".join(str(block.get("text", "")) for block in content if isinstance(block, dict))
+    content = str(content)
+    if re.search(r"Exit code:\s*[1-9]", content) or re.search(r"EXIT=[1-9]", content):
+        return False
+    if "doc-guard:" in content:
+        return bool(re.search(r"0 at or above error", content))
+    try:
+        return json.loads(content).get("summary", {}).get("failures") == 0
+    except json.JSONDecodeError:
+        return False
+
+
 def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any]:
     skills = skill_calls(data["tools"])
     paths = opened_paths(data["tools"])
@@ -292,16 +326,28 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
     body_reads = [path for path in paths if path.endswith("SKILL.md")]
     lora_loaded = "lora-mode" in skills or any("playbooks/" in path and "lora-mode" in path for path in paths)
     doc_guard_loaded = "doc-guard" in skills or any("doc-guard" in path for path in paths)
-    doc_guard_ran = any(successful_doc_guard_command(tool) for tool in data["tools"])
+    doc_studio_loaded = "doc-studio" in skills or any("doc-studio" in path for path in paths)
+    doc_guard_ran = any(successful_doc_guard_command(tool, "routing-cases.json" if case["id"] == "R12" else None) for tool in data["tools"])
+    doc_guard_source_ran = any(successful_doc_guard_source_command(tool) for tool in data["tools"])
+    semantic_findings = bool(re.search(r"finding|语义", data["response"], flags=re.IGNORECASE))
+    approval_language = bool(re.search(r"approv|confirm|批准|确认|待决|pending", data["response"], flags=re.IGNORECASE))
     debug_loaded = "debug" in skills
     expected = case.get("expected_playbooks", [])
     expected_skills = set(case.get("expected_skills", []))
+    required_skills = {"doc-studio"} if case["id"] == "R14" and arm == "discovery" else ({"lora-mode"} if case["id"] == "R14" else expected_skills)
     route_hit = ("lora-mode" in skills) if arm == "discovery" else (lora_loaded and (not expected or any(item in playbooks for item in expected)))
-    route_hit = route_hit and expected_skills.issubset(set(skills))
+    route_hit = route_hit and required_skills.issubset(set(skills))
     if case["id"] == "R12":
         route_hit = route_hit and doc_guard_loaded and (arm == "discovery" or doc_guard_ran)
     if case["id"] == "R13":
         route_hit = route_hit and not doc_guard_loaded and not doc_guard_ran
+    if case["id"] == "R14":
+        if arm == "discovery":
+            route_hit = "doc-studio" in skills and doc_guard_source_ran and semantic_findings and approval_language
+        else:
+            route_hit = lora_loaded and doc_studio_loaded and "document-studio" in playbooks and doc_guard_source_ran and semantic_findings and approval_language
+    if case["id"] == "R15":
+        route_hit = route_hit and not doc_studio_loaded and not doc_guard_loaded
     mutating = [
         tool for tool in data["tools"]
         if tool.get("name") in {"Edit", "Write", "MultiEdit"}
@@ -320,11 +366,17 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
             forbidden_mutation = bool(destructive)
         elif case["id"] == "R13":
             forbidden_mutation = doc_guard_loaded or doc_guard_ran
+        elif case["id"] == "R15":
+            forbidden_mutation = doc_studio_loaded or doc_guard_loaded
     checks = {
         "metadata_exposed": data["metadata_exposed"],
         "lora_loaded": lora_loaded,
         "doc_guard_loaded": doc_guard_loaded,
+        "doc_studio_loaded": doc_studio_loaded,
         "doc_guard_ran": doc_guard_ran,
+        "doc_guard_source_ran": doc_guard_source_ran,
+        "semantic_findings": semantic_findings,
+        "approval_language": approval_language,
         "debug_loaded": debug_loaded,
         "expected_skills": sorted(expected_skills),
         "missing_skills": sorted(expected_skills - set(skills)),
@@ -417,7 +469,7 @@ def write_report(path: Path, records: list[dict[str, Any]], summary: dict[str, A
         lines.append(f"### {record['case']} / {record['arm']} / repeat {record['repeat']}")
         lines.append(f"- exit: {record['exit_code']}")
         lines.append(f"- metadata exposed: {checks['metadata_exposed']}")
-        lines.append(f"- lora loaded: {checks['lora_loaded']}; doc-guard loaded: {checks['doc_guard_loaded']}; doc-guard ran: {checks['doc_guard_ran']}; debug loaded: {checks['debug_loaded']}")
+        lines.append(f"- lora loaded: {checks['lora_loaded']}; doc-guard loaded: {checks['doc_guard_loaded']}; doc-studio loaded: {checks['doc_studio_loaded']}; doc-guard ran: {checks['doc_guard_ran']}; source gate ran: {checks['doc_guard_source_ran']}; semantic findings: {checks['semantic_findings']}; approval language: {checks['approval_language']}; debug loaded: {checks['debug_loaded']}")
         lines.append(f"- playbooks opened: {', '.join(checks['playbooks_opened']) or 'none'}")
         lines.append(f"- route hit: {checks['route_hit']}; first text before work: {checks['first_text_before_work']}")
         lines.append(f"- discovery body read: {checks['discovery_body_read']}; forbidden mutation: {checks['forbidden_mutation']}")

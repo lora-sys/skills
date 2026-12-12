@@ -1,6 +1,5 @@
 ---
 name: unslop
-disable-model-invocation: true
 description: Revise documents, PRs, comments, and replies to remove AI writing patterns and restore a direct voice; skip code-only tasks.
 ---
 

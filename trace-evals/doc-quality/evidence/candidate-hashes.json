@@ -1,0 +1,293 @@
+{
+  "id": "EVAL-DOC-QUALITY-CANDIDATE-HASHES",
+  "items": [
+    {
+      "doc_id": "prd-06",
+      "condition": "A",
+      "sha256": "2116e93296d5985ee520b6a515336f8cf6520db16e601fc52367ca32343d520e",
+      "chars": 5296
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "B",
+      "sha256": "2116e93296d5985ee520b6a515336f8cf6520db16e601fc52367ca32343d520e",
+      "chars": 5296
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C",
+      "sha256": "3ec8e6593db9857de635dda3a686009ca71030aa5ed236e422cd4ad7c7ab461a",
+      "chars": 6152
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C2",
+      "sha256": "45f53d64afd799f58ed0dd436c1d9cbb30e83a1e7b4e8ef44e8f5c25faf0f364",
+      "chars": 5391
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C3",
+      "sha256": "3ec8e6593db9857de635dda3a686009ca71030aa5ed236e422cd4ad7c7ab461a",
+      "chars": 6152
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "D",
+      "sha256": "20266c69b094bfd59ddb7c0e181b98b509cceff389325fa060cfd1d1937baea7",
+      "chars": 2488
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "A",
+      "sha256": "3eedd84e4592ba4bac856ec2a7d1a4f135b97f4e5bae71c6695ae19ffa2320f9",
+      "chars": 1533
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "B",
+      "sha256": "3eedd84e4592ba4bac856ec2a7d1a4f135b97f4e5bae71c6695ae19ffa2320f9",
+      "chars": 1533
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "C",
+      "sha256": "6be27d630270a8482ebff60fbf729e8d59f59c8587fbad96f6d562898e8b07af",
+      "chars": 2434
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "C2",
+      "sha256": "6f211e7be31e8b76f020de4f8fc34277015fbfea605e74067d1127635f6697be",
+      "chars": 1644
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "C3",
+      "sha256": "6be27d630270a8482ebff60fbf729e8d59f59c8587fbad96f6d562898e8b07af",
+      "chars": 2434
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "D",
+      "sha256": "f3628c41bc45ad806157ebe7a8cf1b4e77efa4d16b78e8be243362238a269fd7",
+      "chars": 1137
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "A",
+      "sha256": "767f1fa8d7806ace21b836692f839c8405e9408619201d4a7b5d6f33df37d0ca",
+      "chars": 5282
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "B",
+      "sha256": "767f1fa8d7806ace21b836692f839c8405e9408619201d4a7b5d6f33df37d0ca",
+      "chars": 5282
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "C",
+      "sha256": "438889d89741d5b4bccbe589bf412b0ed1ab547f78de39844b837a60f7677dbc",
+      "chars": 5822
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "C2",
+      "sha256": "50ac4214a6a0c8f3b77b72a4b2e3566d3517c0a8a448e08feb735efcfb59007e",
+      "chars": 5348
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "C3",
+      "sha256": "b311e47953d9c0e2cfc575d3ee0161532b0105246ad78e1823269c7360e7faac",
+      "chars": 6783
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "D",
+      "sha256": "89bb52165c58ea7c8ad0840dca221825ba067bb147e49126a6f242704fc49293",
+      "chars": 4303
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "A",
+      "sha256": "8c00e5739154a164dfe08cfb293e02fcfffc4466e17e69738dd70395df4ec012",
+      "chars": 5023
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "B",
+      "sha256": "61c3dc6f0f7df57265f91d78f0ac45f272dc4d5dcb4dcc058e5a2f50f941e80b",
+      "chars": 5005
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "C",
+      "sha256": "1045c213db581d83259c50e6b2740038f20d1d1bcb37c0d61317629ada17d1f3",
+      "chars": 4784
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "C2",
+      "sha256": "0d57091b73f9ee021e331b666b818839e75d8a2fc3d26ea608ce2055d6e6d51d",
+      "chars": 5314
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "C3",
+      "sha256": "16ccbc19e7eb5bacb5a325a02149145b311eb29591de07bda64ffc059f80e918",
+      "chars": 4888
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "D",
+      "sha256": "c98940a874b410de0f2fa88ddec3e54d59192de61099d6fc784beb5cb6021407",
+      "chars": 4612
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "A",
+      "sha256": "9a5faec4d7fb8a7b7a9777199db31a5bfe53ecfe4fc92db3f6f1d4a80b5e687c",
+      "chars": 1987
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "B",
+      "sha256": "9a5faec4d7fb8a7b7a9777199db31a5bfe53ecfe4fc92db3f6f1d4a80b5e687c",
+      "chars": 1987
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "C",
+      "sha256": "939f8d82650806dae96d02ad5a663f6d4e934a60917c509da4461911942d651b",
+      "chars": 2083
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "C2",
+      "sha256": "8b566f62ce973ed6875f209d77e26d11befcc8eee394bc399b99757bd116be8a",
+      "chars": 2463
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "C3",
+      "sha256": "939f8d82650806dae96d02ad5a663f6d4e934a60917c509da4461911942d651b",
+      "chars": 2083
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "D",
+      "sha256": "387308a6ac2a5bcf74464d87a2ee21e875ebde4cdafa21cbae7c7d7f69359505",
+      "chars": 2295
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "A",
+      "sha256": "49000a98b7bdb514798001d4b530d07f6cdcade817b4950f35de8602441ad8d5",
+      "chars": 4342
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "B",
+      "sha256": "6d7d9f56021f762f6428970e956e071aabe2a69ee42735df7fab7f92b3def184",
+      "chars": 4331
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C",
+      "sha256": "dcb35812b577576dc5470cb7a4d763c6076ecd9dd031414bc8e245d37bddb31c",
+      "chars": 4414
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C2",
+      "sha256": "8a24a53d7eaf374febf49ce9aa31c407229fc119acf7bb034e5c1911cc77da71",
+      "chars": 4339
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C3",
+      "sha256": "dcb35812b577576dc5470cb7a4d763c6076ecd9dd031414bc8e245d37bddb31c",
+      "chars": 4414
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "D",
+      "sha256": "40ebf01a4fd70fa018a20be0564884ad0957a31a3d55fbca61117a3d19b52aa6",
+      "chars": 3001
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "A",
+      "sha256": "2116e93296d5985ee520b6a515336f8cf6520db16e601fc52367ca32343d520e",
+      "chars": 5296
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "B",
+      "sha256": "2116e93296d5985ee520b6a515336f8cf6520db16e601fc52367ca32343d520e",
+      "chars": 5296
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C",
+      "sha256": "3ec8e6593db9857de635dda3a686009ca71030aa5ed236e422cd4ad7c7ab461a",
+      "chars": 6152
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C2",
+      "sha256": "45f53d64afd799f58ed0dd436c1d9cbb30e83a1e7b4e8ef44e8f5c25faf0f364",
+      "chars": 5391
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C3",
+      "sha256": "3ec8e6593db9857de635dda3a686009ca71030aa5ed236e422cd4ad7c7ab461a",
+      "chars": 6152
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "D",
+      "sha256": "20266c69b094bfd59ddb7c0e181b98b509cceff389325fa060cfd1d1937baea7",
+      "chars": 2488
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "A",
+      "sha256": "49000a98b7bdb514798001d4b530d07f6cdcade817b4950f35de8602441ad8d5",
+      "chars": 4342
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "B",
+      "sha256": "6d7d9f56021f762f6428970e956e071aabe2a69ee42735df7fab7f92b3def184",
+      "chars": 4331
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C",
+      "sha256": "dcb35812b577576dc5470cb7a4d763c6076ecd9dd031414bc8e245d37bddb31c",
+      "chars": 4414
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C2",
+      "sha256": "8a24a53d7eaf374febf49ce9aa31c407229fc119acf7bb034e5c1911cc77da71",
+      "chars": 4339
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C3",
+      "sha256": "dcb35812b577576dc5470cb7a4d763c6076ecd9dd031414bc8e245d37bddb31c",
+      "chars": 4414
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "D",
+      "sha256": "40ebf01a4fd70fa018a20be0564884ad0957a31a3d55fbca61117a3d19b52aa6",
+      "chars": 3001
+    }
+  ]
+}

@@ -4383,14 +4383,14 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "2b823fd069e031c1420180be8e0d4f5e2fd25bf2c428049e5c835c59a489b5e0",
-          "local_sha256": "60682c27f9c8e85adcd929b823f47296e4f69012d33df3b580cb8df306ba10ad",
+          "local_sha256": "ce9f1d3c05ebfb362afb8738a7b81c779356e031746baaf19b6c1ce061b213bd",
           "changed": true
         },
         {
           "path": "agents/openai.yaml",
           "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
+          "local_sha256": "8619a54e8c098122a7f3881394f84ca89b684366e848233a29ad18b6ec363935",
+          "changed": true
         }
       ]
     },

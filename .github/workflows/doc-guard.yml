@@ -33,10 +33,10 @@ jobs:
       - name: Install doc-studio Python tools
         run: python3 -m pip install -r skills/doc-studio/requirements.txt
       - name: Install Vale
-        uses: vale-cli/vale-action@v2
-        with:
-          vale_flags: --config=skills/doc-studio/vale.ini
-          fail_on_error: false
+        run: |
+          curl -sSL https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_Linux_64-bit.tar.gz -o /tmp/vale.tar.gz
+          tar -xzf /tmp/vale.tar.gz -C /tmp
+          sudo mv /tmp/vale /usr/local/bin/vale
       - name: Install lychee
         uses: lycheeverse/lychee-action@v2
         with:

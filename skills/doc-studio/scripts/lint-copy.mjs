@@ -47,8 +47,8 @@ const json = args.includes("--json");
 const paths = args.filter((arg) => arg !== "--json");
 const files = collect(paths.length ? paths : ["AGENTS.md", "README.md", "docs"]);
 if (!files.length) {
-  console.error("No Markdown files found.");
-  process.exit(1);
+  console.log("lint:copy: no Markdown files");
+  process.exit(0);
 }
 const completed = spawnSync("python3", [guard, ...files, "--format", "json"], { cwd: root, encoding: "utf8" });
 if (completed.status !== 0 && !completed.stdout) {

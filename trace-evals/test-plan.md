@@ -26,7 +26,7 @@ status: active
 > **文档治理路由（2026-12-11）**
 >
 > - 新增 R12/R13，验证“文档变更强制 `doc-guard`”与“纯代码变更不加载文档治理”。两题已接入真实夹具、技能安装和评分器。
-> - 本地确定性验收：`doc-guard` 28 项单元测试通过；治理工具 126 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
+> - 本地确定性验收：`doc-guard` 29 项单元测试通过；`doc-studio` 4 项适配器测试通过；治理工具 126 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
 > - 指定模型为 `auto/deepseek-v4.1-flash[1m]`。首轮 8 次会话路由命中 8/8，但 6 次触及 0.6 USD 预算，且 `acceptEdits` 拒绝 Bash，不能算完成验收。首轮证据保留在 `doc-guard-routing-budget06.json` 与 `routing-traces/budget06/`。
 > - 评测器已显式允许 Bash，仍保留 `acceptEdits` 且不使用 `--dangerously-skip-permissions`。重跑使用每题 1.2 USD、总计 10 USD 预算。
 > - 最终结果：R12/R13 共 8 次干净会话，路由命中 8/8，退出码全部为 0，权限拒绝 0，实际总费用 4.5961 USD。R12 四次都实际运行 `doc-guard`；R13 四次都未加载或运行 `doc-guard`。详见 `doc-guard-routing.md` 与 `doc-guard-routing.json`。
@@ -38,6 +38,8 @@ status: active
 > - C、C2、C3 均未通过阈值：C-B 为 +0.097，95% CI 跨 0；C 事实保留 2.00，低于 B 的 2.58。
 > - 决策：不生产化自动语义改写。新增 `doc-studio`，采用“Agent findings + 人工批准 + 事实门 + doc-guard + 盲评”。
 > - 新增确定性事实门和 6 类型回归夹具；R14/R15 在 `auto/deepseek-v4.1-flash[1m]` 上 4/4 通过，R14 两臂都实际运行 `--source` 事实门，R15 两臂都未加载文档技能。
+> - 2026-12-12 接入 markdownlint-cli2、Vale、lychee、check-jsonschema 和 Frictionless。`AGENTS.md`、`README.md`、`docs/` 的成熟工具审计从 17 条 finding 降到 0；校准后语义审查从 82 条（3 critical）降到 44 条（0 critical）。模型评分有方差，不能替代人类盲评。
+> - 验收基线改为公开标准符合性：加入 Microsoft、proselint、vale-ai-tells 和 `standards-map.md`。高误报规则显式禁用并记录原因；当前仓库文档在扩展后的标准包下仍为 0 finding。
 
 > 目标（两阶段）：**阶段一**提高正确率——基于 trace 评估集 24 题盲测迭代修改技能，保留 held-out 题防过拟合，全过后用 qwen-work + gemini 评审打分；**阶段二**降低 token 消耗——删重复冗长文字、保留必要信息（参考 t3code PR #24635、evals/README.md），每步重测。最终报告对比输入 token、调用次数、耗时、实际花费。
 

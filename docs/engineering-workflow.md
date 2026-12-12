@@ -8,6 +8,10 @@ references: EVAL-TEST-PLAN
 
 # 工程工作流与迁移依据
 
+## 当前流程
+
+局部改动直接执行并做一次真实检查。跨模块或公开契约改动先追入口、调用方和状态所有者。文档改动先走 `doc-studio`，定稿前运行 `doc-guard` 与成熟工具审计。并行工作先分配文件所有权，再从整合后的版本独立审查。
+
 - 已知的局部改动直接执行。用一次真实操作检查结果和相关边界。
 - 公开契约、共享状态和跨模块迁移先从入口追到调用者。需要比较设计时可直接调用 `/architecture-design`。
 - 有可操作入口的功能用 `/functional-verification` 验收。记录操作、观察结果和受阻范围。
@@ -46,7 +50,7 @@ references: EVAL-TEST-PLAN
 
 ## Statechart Lean 实测
 
-2026-12-10 使用 Lean `v4.34.1` 完成真实 CLI 验证。官方发布包 SHA-256 为 `65f22a4f047738ec742667b3247e836a86ebf06eabc12655c3dee00637e37866`，校验通过。`lean --version` 报告 `4.34.1`。
+2026-12-10 使用 Lean `v4.34.1` 完成真实命令行验证。官方发布包 SHA-256 为 `65f22a4f047738ec742667b3247e836a86ebf06eabc12655c3dee00637e37866`，校验通过。`lean --version` 报告 `4.34.1`。
 
 - `LEAN_SYSROOT=<lean-4.34.1-root> node --test skills/statechart/scripts/test/lean-live.test.ts`：18 项通过，0 失败，0 跳过。
 - `LEAN_SYSROOT=<lean-4.34.1-root> npm --prefix skills/statechart/scripts test`：487 项通过，0 失败，0 跳过。
@@ -58,14 +62,14 @@ references: EVAL-TEST-PLAN
 
 | 请求 | 可观察判据 |
 |---|---|
-| 在现有 CLI 局部修改一处输出 | 从实际入口验证输出。无需比较架构方案或派发独立审查。 |
+| 在现有命令行工具局部修改一处输出 | 从实际入口验证输出。无需比较架构方案或派发独立审查。 |
 | 迁移跨模块公开 API | 加载架构技能，定位调用者及状态所有权，描述迁移顺序，命中独立审查条件。 |
-| 验收 CLI 或后台任务 | 执行真实命令，记录退出码、输出、下游效果和相关失败路径。 |
+| 验收命令行工具或后台任务 | 执行真实命令，记录退出码、输出、下游效果和相关失败路径。 |
 | 在宿主直接调用新技能 | 宿主列出技能并按名称调用，且无需先调用 `/lora-mode`。 |
 
 ## Pstack 全量处置
 
-当前策略为完整迁入，不再以重复或产品专属为由排除。60 个上游目录中，59 个迁入，`poteto-mode` 明确排除。逐文件 SHA-256 与本地差异见 `docs/pstack-skill-coverage.md` 和 JSON。
+当前策略为除 `poteto-mode` 外完整迁入，不再以重复或产品专属为由排除。60 个上游目录中 59 个迁入，`poteto-mode` 明确排除。逐文件 SHA-256 与本地差异见 `docs/pstack-skill-coverage.md` 和 JSON。
 
 | 类型 | 处置 |
 |---|---|
@@ -77,4 +81,11 @@ references: EVAL-TEST-PLAN
 | 24 个 `principle-*` | 全部保留为独立技能；工程原则索引只负责按任务选择。 |
 | 重复 playbook 与 decision-log 引用 | 改为加载独立 skill，不保留第二套步骤。 |
 
-所有迁入技能都叠加 Lora runtime overrides：权限、模型、成本、推理等级、审查预算、提交与发布规则以 Lora 为准。上游模型 slug 与默认配置不进入运行路径。
+所有迁入技能都叠加 Lora runtime overrides。以下配置以 Lora 为准：
+
+- 权限与模型。
+- 成本与推理等级。
+- 审查预算。
+- 提交与发布规则。
+
+上游模型 slug 与默认配置不进入运行路径。

@@ -2,6 +2,10 @@
 
 上游：`c1a4e9f5775f9230341c4863b8cbf2be90d668d8`。逐文件 SHA-256 见 [`pstack-skill-coverage.json`](pstack-skill-coverage.json)。
 
+## 结论
+
+60 个上游目录中 59 个已迁入，`poteto-mode` 明确排除。非排除技能共 623 个上游文件，本地无缺失；部分文件因 Lora 权限、模型和宿主覆盖而有意修改。
+
 | 上游 | 本地 | 状态 | 文件 | 变更 |
 |---|---|---|---:|---:|
 | `architect` | `architect` | imported | 2 | 1 changed, 0 missing |

@@ -29,5 +29,9 @@ the LICENSE file inside the skill directory governs. Upstream sources:
   packs from GUCCI-atlasv/naturable-rules at commit
   af81a94b1c22a95ce8dbd3d6040b6a6460d6993d. Engine code is MIT; rule data is
   CC BY 4.0. See LICENSE and LICENSE-DATA.md in the skill directory.
+- skills/doc-studio configures markdownlint-cli2, Vale, Google/Microsoft/
+  write-good/proselint/vale-ai-tells styles, lychee, check-jsonschema, and
+  Frictionless as optional development tools. Versions, sources, and licenses
+  are listed in skills/doc-studio/references/toolchain.md.
 
 All other content is Copyright (c) 2026 lora-sys, MIT.

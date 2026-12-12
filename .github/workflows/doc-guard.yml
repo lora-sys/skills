@@ -9,6 +9,7 @@ on:
       - '**/*.json'
       - '**/*.csv'
       - 'skills/doc-guard/**'
+      - 'skills/doc-studio/**'
       - '.github/workflows/doc-guard.yml'
 
 permissions:
@@ -31,6 +32,8 @@ jobs:
         run: python3 -m pip install -r skills/doc-guard/requirements.txt
       - name: Test doc-guard
         run: python3 -m unittest discover -s skills/doc-guard/tests -v
+      - name: Test doc-studio audit adapters
+        run: python3 -m unittest discover -s skills/doc-studio/tests -v
       - name: Check legacy backlog is current
         run: |
           python3 skills/doc-guard/scripts/legacy_report.py --output /tmp/doc-guard-legacy.json

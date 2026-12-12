@@ -4,9 +4,11 @@
 
 </p>
 
-由 **lora-sys** 维护。每个技能是含 `SKILL.md` 的独立目录，可用 [`skills`](https://github.com/vercel-labs/skills) CLI 安装到agent 里。
+由 **lora-sys** 维护。每个技能是含 `SKILL.md` 的独立目录，可用 [`skills`](https://github.com/vercel-labs/skills) 命令行工具安装到 agent 里。
 
-##  安装提示词
+当前推荐入口：先列出技能，再按名称安装；仓库修改后必须重跑下方维护检查。
+
+## 安装提示词
 
 将以下内容粘贴到 Codex：
 
@@ -88,6 +90,8 @@ python3 tools/check_host_policy.py
 python3 tools/agent_text_inventory.py --check
 python3 tools/ablation_prereg.py --check
 python3 -m unittest discover -s skills/doc-guard/tests -v
+python3 -m unittest discover -s skills/doc-studio/tests -v
+python3 skills/doc-studio/scripts/audit.py AGENTS.md README.md docs
 python3 -m unittest discover -s tools -p 'test_*.py' -v
 npx skills add . --list
 ```
@@ -102,7 +106,7 @@ npx skills add . --list
 - `test-plan.md`：盲测方法（pi subagent 干净会话，加载 `SKILL.md` 全文加沙箱）与逐轮运行记录
 - `final-report.md`：优化前后正确率、token、调用数对比
 - `routing-cases.json`：R01–R15 匿名路由探针，discovery 与 execution 分臂记分
-- `doc-guard-routing*`：R12/R13 的 8 次干净会话结果与首轮失败证据；`doc-quality/`：语料、rubric、试点与回归
+- `doc-guard-routing*`：R12/R13 的 8 次干净会话结果与首轮失败证据；`doc-quality/`：语料、rubric、试点、回归与仓库审计
 - `doc-guard-legacy.json`：旧文档分批迁移 backlog
 - `session-audit-20261206.md` / `.json`：本机会话只读基线；只有聚合、日期和哈希 ID，不含原始 prompt
 - `agent-text-inventory.md` / `.json`：agent-facing 文本清单、策略归属、字节预算与 enforcement 候选

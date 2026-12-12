@@ -9,7 +9,7 @@
 3. **起草。** 按类型加载 `skill:technical-writing` 或 `skill:engineering-writing`；所有 prose 定稿前用 `skill:unslop`。
 4. **语义审查。** 用 `skill:doc-studio` 的 rubric 生成 findings，不自动改稿。
 5. **人工批准。** 文档所有者或用户应用、拒绝或调整 findings。产品目标、设计取舍、风险和例外必须由人批准。
-6. **确定性门禁。** 运行 `skill:doc-guard`。有 source packet 时加 `--source`，阻断项清零。
+6. **确定性门禁。** 运行 `skill:doc-guard`。有 source packet 时加 `--source`；Markdown、JSON、CSV 再运行 `skill:doc-studio` 的 `scripts/audit.py`。阻断项清零。
 7. **盲评与回归。** 按类型抽样，隐藏来源评分。失败样本进入 `trace-evals/doc-quality/regression/`。
 8. **交付。** 报告文件、source packet、findings、人工批准状态、门禁结果和盲评证据。
 

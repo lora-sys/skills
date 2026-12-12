@@ -70,7 +70,7 @@ npx skills list --global --agent codex
 
 ## Skills
 
-每个目录都可独立显式调用；`lora-mode` 按任务加载。全部 60 个 Pstack 目录的迁移状态见 [覆盖清单](docs/pstack-skill-coverage.md)。
+所有目录可显式调用；日常任务由 `lora-mode` 自动路由。完整列表按类别查找；Pstack 迁移状态见 [覆盖清单](docs/pstack-skill-coverage.md)。
 
 - **工程路由与审查**：[lora-mode](skills/lora-mode/) · [lora-help](skills/lora-help/) · [setup-lora-skills](skills/setup-lora-skills/) · [architecture-design](skills/architecture-design/) · [architect](skills/architect/) · [arena](skills/arena/) · [interrogate](skills/interrogate/) · [blast-radius](skills/blast-radius/) · [code-review](skills/code-review/) · [review-loop](skills/review-loop/) · [council](skills/council/) · [modernize](skills/modernize/)
 - **理解与表达**：[in-your-own-words](skills/in-your-own-words/) · [sharpen](skills/sharpen/) · [reframe](skills/reframe/) · [bro](skills/bro/) · [how](skills/how/) · [why](skills/why/) · [teach](skills/teach/) · [recall](skills/recall/) · [ketchup](skills/ketchup/) · [ketchup-video](skills/ketchup-video/) · [technical-writing](skills/technical-writing/) · [engineering-writing](skills/engineering-writing/) · [unslop](skills/unslop/) · [doc-guard](skills/doc-guard/) · [doc-studio](skills/doc-studio/)
@@ -106,7 +106,7 @@ npx skills add . --list
 - `test-plan.md`：盲测方法（pi subagent 干净会话，加载 `SKILL.md` 全文加沙箱）与逐轮运行记录
 - `final-report.md`：优化前后正确率、token、调用数对比
 - `routing-cases.json`：R01–R15 匿名路由探针，discovery 与 execution 分臂记分
-- `doc-guard-routing*`：R12/R13 的 8 次干净会话结果与首轮失败证据；`doc-quality/`：语料、rubric、试点、回归与仓库审计
+- `doc-guard-routing*`：R12/R13 的 8 次干净会话结果与首轮失败证据；`doc-quality/`：文档质量证据与回归
 - `doc-guard-legacy.json`：旧文档分批迁移 backlog
 - `session-audit-20261206.md` / `.json`：本机会话只读基线；只有聚合、日期和哈希 ID，不含原始 prompt
 - `agent-text-inventory.md` / `.json`：agent-facing 文本清单、策略归属、字节预算与 enforcement 候选

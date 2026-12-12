@@ -1,0 +1,1122 @@
+{
+  "id": "EVAL-DOC-QUALITY-REPO-20261212",
+  "summary": {
+    "deterministic_findings": {
+      "findings": 0,
+      "errors": 0
+    },
+    "design_pass": 7,
+    "design_total": 7,
+    "semantic_runs": 14,
+    "semantic_valid": 14,
+    "semantic_findings": 73,
+    "semantic_critical": 0,
+    "semantic_major": 11,
+    "regression_pass": 10,
+    "regression_total": 10
+  },
+  "deterministic": {
+    "summary": {
+      "findings": 0,
+      "errors": 0
+    },
+    "tools": {
+      "doc-guard": {
+        "exit_code": 0,
+        "summary": {
+          "findings": 0,
+          "failures": 0,
+          "fail_on": "error"
+        }
+      },
+      "markdownlint": {
+        "exit_code": 0,
+        "status": "ran"
+      },
+      "vale": {
+        "exit_code": 0,
+        "status": "ran"
+      },
+      "lychee": {
+        "exit_code": 0,
+        "status": "ran"
+      },
+      "check-jsonschema": {
+        "status": "ran"
+      }
+    },
+    "findings": []
+  },
+  "design": [
+    {
+      "document": "AGENTS.md",
+      "required": [
+        "先读这里",
+        "事实来源与安装",
+        "目录与元数据",
+        "护栏",
+        "漂移检测",
+        "验证证据"
+      ],
+      "headings": [
+        "AGENTS.md",
+        "先读这里",
+        "1. 事实来源与安装",
+        "2. 目录与元数据",
+        "3. 护栏",
+        "4. 漂移检测",
+        "5. 写作与改动",
+        "6. 验证证据"
+      ],
+      "missing": [],
+      "pass": true
+    },
+    {
+      "document": "README.md",
+      "required": [
+        "安装提示词",
+        "手动安装",
+        "Skills",
+        "维护约定",
+        "Trace 评测集"
+      ],
+      "headings": [
+        "安装提示词",
+        "手动安装",
+        "Skills",
+        "维护约定",
+        "Trace 评测集（trace-evals/）",
+        "来源与许可证"
+      ],
+      "missing": [],
+      "pass": true
+    },
+    {
+      "document": "docs/drafts/lora-mode-token-eval.md",
+      "required": [
+        "结论与限制",
+        "初步观察",
+        "待 eval 回答的问题"
+      ],
+      "headings": [
+        "lora-mode token 消耗评测证据（2026-10-06）",
+        "结论与限制",
+        "一、15 次 playbook 实测用量",
+        "二、A/B 对照（同任务、同沙箱夹具、同模型；对照组禁用 lora-mode）",
+        "三、初步观察（供 eval 验证或推翻）",
+        "四、待 eval 回答的问题",
+        "五、v0.4 落地与复测（2026-10-06）",
+        "复测结果（同任务、同夹具、同模型）",
+        "待验证",
+        "六、四项遗留问题的解决记录（2026-10-06）"
+      ],
+      "missing": [],
+      "pass": true
+    },
+    {
+      "document": "docs/engineering-workflow.md",
+      "required": [
+        "当前流程",
+        "文档治理",
+        "源码基线",
+        "能力映射",
+        "迁移决策"
+      ],
+      "headings": [
+        "工程工作流与迁移依据",
+        "当前流程",
+        "文档治理",
+        "源码基线",
+        "能力映射",
+        "Statechart Lean 实测",
+        "定向回归",
+        "迁移决策与全量处置"
+      ],
+      "missing": [],
+      "pass": true
+    },
+    {
+      "document": "docs/skill-governance.md",
+      "required": [
+        "当前结论",
+        "约束归属"
+      ],
+      "headings": [
+        "技能治理",
+        "当前结论",
+        "约束归属",
+        "常驻上下文",
+        "上下文评测"
+      ],
+      "missing": [],
+      "pass": true
+    },
+    {
+      "document": "docs/pstack-skill-coverage.md",
+      "required": [
+        "结论"
+      ],
+      "headings": [
+        "Pstack 技能覆盖清单",
+        "结论"
+      ],
+      "missing": [],
+      "pass": true
+    },
+    {
+      "document": "docs/CODEX_INSTALL_PROMPT.md",
+      "required": [],
+      "headings": [
+        "Codex 安装提示词"
+      ],
+      "missing": [],
+      "pass": true
+    }
+  ],
+  "semantic": [
+    {
+      "document": "AGENTS.md",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 4,
+        "evidence": 3,
+        "redundancy_fluff": 4,
+        "fact_preservation": 3,
+        "reader_task_completion": 4
+      },
+      "findings": [
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "location": "## 2. 目录与元数据 — \"npx skills add . --list\"",
+          "reason": "The installation/drift verification depends on commands (`npx skills add`, `npx skills list --global --agent codex`, `python3 tools/skill_audit.py`) but the document gives no expected output or pass/fail signal for `--list`, so a reader cannot tell success from failure. Per calibration rule 4, a command counts as a source, but the reader task is 'understand verification requirements', and the success criterion is underspecified.",
+          "minimal_proposed_edit": "Add one line stating the expected observable result of `npx skills add . --list` (e.g. the target skill name appears / exit code 0)."
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "location": "## 4. 漂移检测 — \"安装副本独有的本地记录不算漂移\"",
+          "reason": "The drift script iterates only `git ls-files` from the repo and skips roots without `SKILL.md`; the prose adds an exclusion ('local records in install copies are not drift') and a specific path (`~/.local/state/lora-mode/USAGE.md`). The script logic and the prose exception are only loosely coupled; a reader may assume the script enforces the exception. This is a scope/modality ambiguity, not a verified contradiction.",
+          "minimal_proposed_edit": "Note that the exclusion is a policy interpretation, not something the script detects, e.g. add '（脚本仅比对仓库跟踪文件；独有本地文件需人工判断）'."
+        },
+        {
+          "dimension": "logical_progression",
+          "severity": "minor",
+          "location": "## 1. 事实来源与安装 — \"`npx skills add ... --global` 可能用远端版本覆盖共享副本\"",
+          "reason": "The warning about remote overwrite appears after the installation-completion criteria, so the caution arrives after the reader has already been told how to install. Ordering weakens the safeguard's prominence.",
+          "minimal_proposed_edit": "Move the `--global` overwrite warning before the '安装完成的判定' checklist."
+        }
+      ],
+      "summary": "Document is well-structured for its reader task (authoritative source, install, guardrails, drift, verification) and uses a clear conclusion-first '先读这里' block. All eight dimensions score 3-4; no critical or major defects found. Three minor findings: missing expected-output signal for the `--list` verification command, a scope ambiguity between the drift script and its stated local-record exception, and one out-of-order safeguard. No facts invented; findings are advisory per standards map.",
+      "judge": 1,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 299,
+        "output_tokens": 630,
+        "cache_read_input_tokens": 2560,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "AGENTS.md",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 4,
+        "evidence": 3,
+        "redundancy_fluff": 4,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "findings": [
+        {
+          "dimension": "logical_progression",
+          "severity": "minor",
+          "line": "`lora-mode` 的路由、权限或行为规则变化时，按 `trace-evals/test-plan.md` 运行相关 case。不得修改 held-out 题目。",
+          "reason": "This rule about lora-mode eval cases sits inside section 4 (漂移检测), but it is not about drift detection; it is a separate verification obligation. A reader following the drift-detection section may misread it as part of the drift workflow. Severity is minor because the sentence is self-contained and clear.",
+          "minimal proposed edit": "Move the sentence to section 6 (验证证据), or prefix it with an explicit label such as '单独要求：' so it is not read as part of the drift-detection procedure."
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "line": "- 英文技术文档、PR/Issue 和工程审查意见必须通过 `engineering-writing` 的 6 项检查中至少 5 项。中文文档遵循同等简明、直接原则。",
+          "reason": "The rule cites a 6-item check in the `engineering-writing` skill but does not state what the six items are or where to find them. The reader task is to understand verification requirements, so the threshold is hard to act on without the referenced list. This is not an invented-source defect; it is an unstated dependency.",
+          "minimal proposed edit": "Add a pointer, e.g. '6 项检查见 `skills/engineering-writing/SKILL.md`' (verify the actual path before writing it)."
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "heading": "## 4. 漂移检测",
+          "reason": "The drift-detection script is presented without stating what output means a pass versus a fail. The reader sees `DRIFT:` lines but no explicit criterion (any output = drift found). The reader task includes drift detection, so the acceptance condition should be explicit. Severity minor because the code makes it inferable.",
+          "minimal proposed edit": "Add one line after the code block: '无输出即无漂移；出现 `DRIFT:` 行即需处理。'"
+        }
+      ],
+      "summary": "The document is strong for the stated reader task: it leads with authoritative-source and guardrail facts, covers install, drift detection, and verification evidence, and preserves negations and mandatory language. Findings are minor: one mislocated lora-mode eval rule under drift detection, one referenced-but-unstated 6-item checklist, and one implicit drift pass/fail criterion. No critical or major defects found; no invented facts introduced.",
+      "judge": 2,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 299,
+        "output_tokens": 606,
+        "cache_read_input_tokens": 2560,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "README.md",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 2,
+        "reader_task_completion": 3
+      },
+      "findings": [
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "heading": "Trace 评测集（trace-evals/）",
+          "reason": "The document cites dated evaluation artifacts and accuracy/token/call comparisons (e.g. final-report.md, session-audit-20261206.md) but gives no inline results or limits; a reader cannot verify claims from the README alone. This is a pointer-only claim, not a sourced fact, and does not violate the no-invention rule but weakens evidence traceability.",
+          "minimal_proposed_edit": "Add a one-line pointer with the report date and a one-sentence limitation, e.g. '结果与限制见 trace-evals/final-report.md（2026-12-10）。'"
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "heading": "来源与许可证 / table row `generate-image`",
+          "reason": "The row states 'lora-sys 创建，MIT；改编自 K-Dense-AI/claude-scientific-writer' and '后端换为七牛云 Modelink'. It combines 'created' with 'adapted from' and an unlinked backend name; the reader cannot tell which parts are original vs derived, and the Modelink backend is not linked. This is ambiguity, not a proven contradiction, so severity is minor.",
+          "minimal_proposed_edit": "Split attribution explicitly: 'lora-sys 维护；派生自 [K-Dense-AI/claude-scientific-writer]（MIT）；后端为七牛云 Modelink。' Add a link for Modelink if a canonical URL exists."
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "heading": "来源与许可证 / table row `modernize` / `council` / `leaving-pr-comments`",
+          "reason": "The row cites a pinned commit URL but names the upstream as 't3dotgg/tstack', while other rows use 'backnotprop/pstack' and 'cursor/plugins ... pstack/skills'. The pstack/tstack naming is inconsistent across rows; a reader cannot tell whether these are the same upstream or different ones. This is a naming ambiguity, not a proven error.",
+          "minimal_proposed_edit": "Make upstream naming consistent: use one canonical repo name per row and, where pstack vs tstack differ, state the relationship in one clause."
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "heading": "手动安装",
+          "reason": "The claim '`skills` 会把 Codex 的项目级技能安装到 `.agents/skills/`，全局共享副本安装到 `~/.agents/skills/`' is a specific behavioral fact about the external `skills` CLI with no link, version, or test. Per calibration rule 4, this needs a source link or explicit uncertainty.",
+          "minimal_proposed_edit": "Add a link to the `skills` CLI docs or a version note, e.g. '（`skills` vX.Y，见 [docs](...)）'."
+        },
+        {
+          "dimension": "reader_task_completion",
+          "severity": "minor",
+          "heading": "安装提示词 / 手动安装",
+          "reason": "The task includes '维护' (maintenance). Installation and discovery are covered, but the maintenance section points to AGENTS.md and docs/skill-governance.md and lists commands without stating which are mandatory before commit vs optional. A reader cannot tell the minimum maintenance gate.",
+          "minimal_proposed_edit": "Add one sentence above the command block: '提交前必须通过：<minimal set>；其余为可选检查。'"
+        },
+        {
+          "dimension": "emphasis",
+          "severity": "minor",
+          "heading": "当前推荐入口",
+          "reason": "The single most important action (list then install; rerun maintenance checks after changes) is in one short paragraph but is not visually distinct from surrounding prose, while the long skills list dominates. The critical gate '仓库修改后必须重跑下方维护检查' is easy to miss.",
+          "minimal_proposed_edit": "Promote the mandatory maintenance check to a bolded callout or a one-line blockquote directly under '当前推荐入口'."
+        }
+      ],
+      "summary": "README covers the three reader tasks (install, discover, maintain) in a usable order and is largely free of fluff. Main weaknesses are evidence traceability (pointers without inline results or source links) and minor attribution ambiguity in the license table. No critical fact loss, contradiction, or invented fact verified; all findings are minor and advisory pending human verification.",
+      "judge": 1,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 380,
+        "output_tokens": 987,
+        "cache_read_input_tokens": 4608,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "README.md",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 3,
+        "reader_task_completion": 3
+      },
+      "findings": [
+        {
+          "dimension": "reader_task_completion",
+          "severity": "minor",
+          "location": "## 手动安装 — \"npx skills add lora-sys/skills --list\"",
+          "reason": "The stated task is to discover skills. The discovery step relies on the external `skills` CLI against the remote `lora-sys/skills` repo, while the same page also lists all skills inline under ## Skills. The page does not say whether the inline list is authoritative or whether `--list` requires network access, so a reader who is offline or before CLI setup has no stated discovery path.",
+          "minimal_proposed_edit": "Add one sentence to ## 手动安装: 无法运行 CLI 时可从下方 ## Skills 列表查看技能名称。"
+        },
+        {
+          "dimension": "logical_progression",
+          "severity": "minor",
+          "location": "## Skills — \"所有目录可显式调用；日常任务由 `lora-mode` 自动路由。完整列表按类别查找；Pstack 迁移状态见 覆盖清单。\"",
+          "reason": "The sentence \"完整列表按类别查找\" describes the list below but does not say whether the list is complete. If it is complete, say so. If it is not, point readers to where completeness is verified.",
+          "minimal_proposed_edit": "Replace with: 下列为当前完整技能列表，按类别分组；Pstack 迁移状态见 [覆盖清单](docs/pstack-skill-coverage.md)。"
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "location": "## Skills — \"完整列表按类别查找；Pstack 迁移状态见 [覆盖清单](docs/pstack-skill-coverage.md)\" and ## 维护约定",
+          "reason": "The page says the repo is the authoritative source of all skills and that maintenance checks exist, but it does not say which command proves the inline skill list matches the directories. A reader cannot confirm that the documented list is current.",
+          "minimal_proposed_edit": "Add to ## 维护约定: 技能列表与目录的一致性由 `python3 tools/skill_audit.py` 检查。"
+        },
+        {
+          "dimension": "emphasis",
+          "severity": "minor",
+          "location": "Top line — \"当前推荐入口：先列出技能，再按名称安装；仓库修改后必须重跑下方维护检查。\"",
+          "reason": "This one line carries two separate mandatory actions: the install entry point and the rerun requirement. The rerun requirement is not repeated in ## 维护约定, so its mandatory status depends on this single lead-in sentence.",
+          "minimal_proposed_edit": "Keep the lead-in, and add to ## 维护约定 heading line: 修改后必须重跑以下全部检查。"
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "location": "## Trace 评测集 — \"`lora-mode-trace-evals.md`：24 题评估集\" vs \"held-out 6 题（Q03/Q08/Q10/Q15/Q17/Q24）\"",
+          "reason": "The page states 24 questions and separately names 6 held-out questions without saying whether the 6 are within the 24. This is a scope ambiguity, not a proven error. Human verification is needed.",
+          "minimal_proposed_edit": "If the 6 are within the 24, write: 24 题评估集，其中 6 题为 held-out。"
+        }
+      ],
+      "summary": "README is usable for its task: install prompts, manual install, and a categorized skill list are present and ordered. Findings are minor and advisory: discovery path when the CLI is unavailable, completeness wording of the skill list, no stated check tying the list to directories, the mandatory rerun rule living only in the lead-in, and an unstated scope relation between the 24-question set and its 6 held-out questions. No critical fact loss, contradiction, or invented fact was confirmed. The 24/6 relation is flagged for human verification rather than as a defect.",
+      "judge": 2,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 380,
+        "output_tokens": 880,
+        "cache_read_input_tokens": 4608,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/drafts/lora-mode-token-eval.md",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 3
+      },
+      "findings": [
+        {
+          "dimension": "redundancy_fluff",
+          "severity": "minor",
+          "location": "# lora-mode token 消耗评测证据（2026-10-06）",
+          "reason": "标题日期为 2026-10-06，但正文“## 五、v0.4 落地与复测（2026-10-06）”与“## 六、四项遗留问题的解决记录（2026-10-06）”记录的复测和提交事件看起来发生在 10 月 6 日之后（包括 3.4×→1.66×→1.20× 的迭代链），而文档日期仍是 10 月 6 日。多个同日阶段叠加，读者难以判断这些结果的实际时间顺序。",
+          "proposed_edit": "补充各阶段（复测、遗留问题解决）的实际日期，或统一说明所有内容都记录于 2026-10-06。"
+        },
+        {
+          "dimension": "emphasis",
+          "severity": "minor",
+          "location": "## 五、v0.4 落地与复测（2026-10-06） / ### 复测结果（同任务、同夹具、同模型）",
+          "reason": "表格中 bug-fix 行标注“⚠️ 超一点”（1.66× 对比 ≤1.5× 目标），但该超标随后在“## 六”被修正为 1.20×。读者在第五节会先看到一个未达标的结论，然后才在第六节看到修正结果。两处结论并列，没有明确说明第五节数据已被第六节取代。",
+          "proposed_edit": "在第五节复测表 bug-fix 行添加注记，指向第六节的最终修正结果（1.20×）。"
+        },
+        {
+          "dimension": "redundancy_fluff",
+          "severity": "minor",
+          "location": "## 六、四项遗留问题的解决记录（2026-10-06） / 环境事件：会话中途 git status 出现 oil-ui 未提交变更……",
+          "reason": "环境事件段落与读者任务（理解历史 token 成本、证据限制和下一步 eval 问题）关联较弱，属于测试过程旁注。它增加了文档长度，但没有为 token 成本或 eval 决策提供信息。",
+          "proposed_edit": "将环境事件移入脚注或附录，或删除。"
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "location": "## 三、初步观察（供 eval 验证或推翻） / 3. **大任务上流程可能回本**……这些返工在基线模式下未必发生；但本数据集没有大任务基线，无法直接证明回本。",
+          "reason": "文中提到“一次对抗审查抓到的返工价值 5–15 万 token”（第五节待验证），但没有给出估算依据或来源。这属于估算，不是实测事实。文中已经把它放在“待验证”里，并带有不确定性说明，因此不算硬伤；但缺少估算方法的说明。",
+          "proposed_edit": "为该 5–15 万 token 的估算补充一句口径说明（例如按返工轮次×单轮 token 估算），或标注为粗略估计。"
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "location": "## 一、15 次 playbook 实测用量 / 合计行",
+          "reason": "合计 tokens 13,799,752 与工具次数 424 可以核对，但时长列合计为空。如果读者需要核对总时长，就会缺少这个数据。不过时长并不是本文的核心口径（核心是 token），因此只算轻微问题。",
+          "proposed_edit": "在合计行补上总时长，或注明“时长未汇总”。"
+        },
+        {
+          "dimension": "reader_task_completion",
+          "severity": "minor",
+          "location": "## 四、待 eval 回答的问题",
+          "reason": "读者任务包含“下一步 eval 问题”。第四节列出了 4 个问题，但第六节已解决其中部分问题（如 bug-fix 超标），第四节没有标注哪些问题已关闭、哪些仍然开放。读者需要自己对照第五、六节才能知道当前开放的 eval 问题是什么。",
+          "proposed_edit": "在第四节各问题后标注状态（已解决/开放），或加一句说明：遗留问题见第六节。"
+        }
+      ],
+      "summary": "文档整体较好地完成了读者任务：历史 token 成本（15 次实测+A/B+复测）、证据限制（历史版本、缺大任务基线、估算未坐实）和下一步 eval 问题都有覆盖，结论与限制放在开头。主要问题是时间线（标题 2026-10-06 但包含后续迭代）和第五节/第六节对 bug-fix 结论的并列，会让读者短暂误读；环境事件旁注属于冗余。未发现关键事实丢失、矛盾或编造。所有发现均为 minor，建议人工确认日期与状态标注。",
+      "judge": 1,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 362,
+        "output_tokens": 1085,
+        "cache_read_input_tokens": 3584,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/drafts/lora-mode-token-eval.md",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 3
+      },
+      "findings": [
+        {
+          "dimension": "structure",
+          "severity": "minor",
+          "heading": "# lora-mode token 消耗评测证据（2026-10-06）",
+          "reason": "文档标题日期为 2026-10-06，但内容含 2026-10-06 的后续章节（五、六）与 v0.4 复测；标题未反映“历史证据 + v0.4 复测记录”的混合性质，读者可能误以为全部是 v0.3 单时点数据。",
+          "minimal proposed edit": "在标题或首段注明“含 2026-10-06 v0.4 复测记录”，或拆分“历史证据”与“v0.4 复测”标签。"
+        },
+        {
+          "dimension": "logical_progression",
+          "severity": "minor",
+          "heading": "### 复测结果（同任务、同夹具、同模型）",
+          "reason": "表格列出 v0.4 bug-fix 1.66× 超标（⚠️），但“六、四项遗留问题”又给出 1.20× ✅ 复测；读者需自行拼接两次复测的先后关系，易误读为最终结果冲突。",
+          "minimal proposed edit": "在复测表或第六节加一句“本表为第一次 v0.4 复测；bug-fix 第二次复测见第六节 1.20×”。"
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "heading": "## 二、A/B 对照（同任务、同沙箱夹具、同模型；对照组禁用 lora-mode）",
+          "reason": "A/B 声称“同任务、同沙箱夹具、同模型”，但未给出夹具定义、模型标识或运行脚本/日志引用，读者无法核验“同等质量”判断。",
+          "minimal proposed edit": "在表下加一行链接或路径指向夹具与运行日志；若无可引用，加“夹具与模型版本未留存，仅凭运行记录”。"
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "heading": "### 待验证",
+          "reason": "“一次对抗审查抓到的返工价值 5–15 万 token”为估算，未给出来源或计算依据；虽标注“评审指出”，但无链接或记录。",
+          "minimal proposed edit": "注明估算方法（如按重跑轮次×单轮 token）或引用评审记录位置。"
+        },
+        {
+          "dimension": "reader_task_completion",
+          "severity": "minor",
+          "heading": "## 四、待 eval 回答的问题",
+          "reason": "第四节问题（如 v0.4 精简方案）在第五、六节已部分回答，但第四节未标注状态（已解决/部分/未解决），读者需通读全文才能知道哪些问题仍开放。",
+          "minimal proposed edit": "在第四节每个问题后加状态标记（已解决→第五节/第六节，或 未解决）。"
+        },
+        {
+          "dimension": "emphasis",
+          "severity": "minor",
+          "heading": "## 结论与限制",
+          "reason": "结论段正确指出“小任务开销可能超收益、大任务缺基线”，但未突出“v0.4 后小任务已回到 1.11×/1.20×”这一当前最重要的历史结论，读者可能停留在 v0.3 的 2.9×/3.4× 印象。",
+          "minimal proposed edit": "在结论段补一句“v0.4 复测后小任务倍率降至 1.11×/1.20×，见第五、六节”。"
+        },
+        {
+          "dimension": "structure",
+          "severity": "minor",
+          "heading": "## 六、四项遗留问题的解决记录（2026-10-06）",
+          "reason": "第六节标题称“四项遗留问题”，但表格第三项“改动未提交”属工程卫生而非 eval 问题，与第四节四个 eval 问题的对应关系不清晰。",
+          "minimal proposed edit": "在表头或首句说明“遗留问题”来源（含工程项），或把提交项移到环境事件段。"
+        },
+        {
+          "dimension": "logical_progression",
+          "severity": "minor",
+          "heading": "环境事件：会话中途 git status 出现 oil-ui 未提交变更",
+          "reason": "环境事件段与 reader task（理解 token 成本、证据限制、下一步 eval 问题）关联弱，且“无需处理”结论未说明对 token 数据的影响。",
+          "minimal proposed edit": "加一句“该事件不影响本文 token 数据”，或移到附录。"
+        }
+      ],
+      "summary": "文档总体满足读者任务：历史证据标注清楚、成本数据齐全、限制与下一步 eval 问题明确，事实保留良好。主要可改进点为标题/章节时点标注、v0.4 两次复测的先后关系、A/B 夹具与模型的可核验性，以及第四节问题状态未闭环。未发现关键事实丢失或矛盾；所有发现为 minor。",
+      "judge": 2,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 362,
+        "output_tokens": 1093,
+        "cache_read_input_tokens": 3584,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/engineering-workflow.md",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 2,
+        "reader_task_completion": 2
+      },
+      "findings": [
+        {
+          "dimension": "fact_preservation",
+          "severity": "major",
+          "location": "Line 33, heading \"迁移决策与全量处置\": \"60 个上游目录中 59 个迁入\"",
+          "reason": "Arithmetic and scope conflict with the disposition table directly below: imported 49 + merged 8 + renamed 2 + excluded 1 = 60, so only 59 are actually migrated if excluded counts 1. But the table also lists a \"重复 playbook 与 decision-log 引用\" row marked \"不单列\", whose disposition is \"不保留第二套步骤\", i.e., not installed. If that row covers any of the 60 upstream directories, the migrated count would be below 59. The document does not reconcile the \"59 迁入\" claim with the unlisted deduplicated items, so a reader cannot tell whether the 59 figure includes or excludes them. This is a scope/count ambiguity that affects the migration decision evidence.",
+          "minimal proposed edit": "In the \"60 个上游目录中 59 个迁入\" sentence, add an explicit note such as \"（59 个按技能迁入；重复 playbook 与 decision-log 引用不单列、不单独安装）\" so the count's scope is stated."
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "location": "Line 3 header and \"源码基线\" table",
+          "reason": "The baseline is dated 2026-12-10 and the document correctly states upstream sync will not auto-update the table. However, the reader task includes understanding \"迁移依据\" (migration basis). The document does not state whether the 60-directory counts and coverage files were computed against these baseline commits or against a later state. This is a missing limit, not a wrong number.",
+          "minimal proposed edit": "Add one sentence after the baseline table: \"能力映射与处置计数基于上表 commit 的仓库状态；后续上游变更不自动计入。\""
+        },
+        {
+          "dimension": "logical_progression",
+          "severity": "minor",
+          "location": "\"能力映射\" table, row for `skills/statechart/scripts/lean`",
+          "reason": "The row asserts \"实测覆盖版本、可信输入、公理报告、证明缺口和失败路径\" but the detailed evidence (the \"Statechart Lean 实测\" section) only reports test pass counts and a checksum, not what each test covers. A reader cannot verify that all five listed coverage areas were actually exercised. The claim is broader than the cited evidence supports.",
+          "minimal proposed edit": "Either narrow the row to \"实测覆盖版本校验、可信输入与失败路径（见实测节）\" or add a sentence in the 实测 section naming which tests cover 公理报告 and 证明缺口."
+        },
+        {
+          "dimension": "reader_task_completion",
+          "severity": "minor",
+          "location": "\"文档治理\" section and \"迁移决策与全量处置\" section",
+          "reason": "The reader task is to understand current workflow, document governance, and migration basis. The governance rules are stated as bullets but the enforcement/exception boundary is only partly given: \"CI 只阻断变更文件\" is stated, but which checks are blocking vs advisory for changed files (e.g., prose lint vs schema) is not stated. The reader cannot determine what will actually fail CI.",
+          "minimal proposed edit": "In \"文档治理\", add: \"CI 阻断项：Markdown 结构、JSON/CSV Schema、prose 检查；依赖图与稳定 ID 检查为告警。\" (only if this matches the real CI config; otherwise state \"阻断项见 <link>\")."
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "location": "\"定向回归\" table",
+          "reason": "The regression table gives observable criteria but no indication of whether these scenarios were actually run or are only planned. For a migration-basis document this matters for the reader's trust in the evidence.",
+          "minimal proposed edit": "Add a lead-in sentence: \"以下场景为当前验证设计；已执行结果见 <link>\" or mark each row as 已执行/待执行."
+        }
+      ],
+      "summary": "Document is usable and largely complete for its reader task; main defects are a count-scope ambiguity in the 60/59 migration claim and several places where claims outrun the cited evidence. No critical findings: no contradiction that changes a mandatory rule or safety boundary was verified. Scores reflect solid structure and evidence with fact-preservation and reader-task gaps from unstated limits.",
+      "judge": 1,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 1987,
+        "output_tokens": 1002,
+        "cache_read_input_tokens": 1536,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/engineering-workflow.md",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 2,
+        "reader_task_completion": 3
+      },
+      "findings": [
+        {
+          "dimension": "fact_preservation",
+          "severity": "major",
+          "line": "迁移依据是完整接入 Pstack 工程流程，仅排除 `poteto-mode`，并保留 Lora 的权限、模型和宿主覆盖。",
+          "reason": "迁移依据在首段以“完整接入”表述，但“迁移决策与全量处置”节列出 imported 49、merged 8、renamed 2、excluded 1，且重复 playbook 不单列；同时能力映射表中多处为“同名独立技能”“合并/落点改造”。正文没有说明“完整迁入”与 49+8+2+1=60 的统计口径如何对应，读者可能把“完整接入”理解为全部原样迁入，与 merged/renamed 的实际处置矛盾。",
+          "minimal_proposed_edit": "将首段迁移依据改为“除 `poteto-mode` 外全部纳入，其中 49 个原样迁入、8 个合并、2 个改名”，与后文数量表一致。"
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "major",
+          "line": "| imported 技能 | 49 | 原目录、references、scripts、agents 与 LICENSE 全部迁入。其中包含 24 个 `principle-*`。 |",
+          "reason": "“全部迁入”与 merged 行“以上游完整内容为底稿，保留 Lora 的权限、模型和宿主覆盖”以及能力映射表中 `statechart` 的“合并 Lean v4.34.1 入口、进程清理与测试”存在边界不清：imported 的 49 个是否包含后续被 Lora 覆盖改写的部分，文档未说明。该表用于迁移处置决策，口径不清会影响审计与验收。",
+          "minimal_proposed_edit": "在表前加一句口径说明，例如“imported 指文件级完整复制，运行时覆盖另计；merged 指以上游为底稿并按 Lora 覆盖改写”。"
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "line": "| 仓库 | Commit |",
+          "reason": "源码基线表给出三个 commit，但未标注抓取命令、仓库 URL 或核对方式，读者无法独立复现“均为各仓库当时默认分支的 commit”。该表用于迁移依据，证据链不完整。",
+          "minimal_proposed_edit": "在表下补一行“抓取命令：`git -C <repo> rev-parse <default-branch>`”，或在表注中给出可核对的仓库地址与分支名。"
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "line": "2026-12-10 使用 Lean `v4.34.1` 完成真实命令行验证。官方发布包 SHA-256 为 `65f22a4f047738ec742667b3247e836a86ebf06eabc12655c3dee00637e37866`，校验通过。",
+          "reason": "给出了 SHA-256 与两条测试命令结果，但未给出官方发布包下载地址或校验命令，读者无法验证该哈希对应 `v4.34.1`。完整记录链接存在，但本节自称“实测”，证据可复现性不足。",
+          "minimal_proposed_edit": "补一句“校验命令：`sha256sum lean-4.34.1-linux.tar.zst` 与官方 release 页比对”，或注明哈希来源 URL。"
+        },
+        {
+          "dimension": "redundancy_fluff",
+          "severity": "minor",
+          "line": "当前策略为除 `poteto-mode` 外完整迁入，不再以重复或产品专属为由排除。",
+          "reason": "该句与首段“迁移依据是完整接入 Pstack 工程流程，仅排除 `poteto-mode`”重复表述同一决策，且“不再以……为由排除”是历史背景，未标注为历史，易与当前规则混淆。",
+          "minimal_proposed_edit": "删除该句，或改为“历史：曾以重复或产品专属为由排除；当前规则见首段”。"
+        },
+        {
+          "dimension": "logical_progression",
+          "severity": "minor",
+          "line": "## 能力映射",
+          "reason": "能力映射表“Lora 落点”列混用技能名、文件名（`references/worker-contract.md`）、路径片段（`SKILL.md`）和描述性短语（“同名独立技能”“直接回答”），读者难以判断落点是可调用技能、文档文件还是行为。",
+          "minimal_proposed_edit": "在表前加一句列定义，例如“Lora 落点为技能名；文件级来源与 SHA-256 见 coverage JSON”。"
+        },
+        {
+          "dimension": "emphasis",
+          "severity": "minor",
+          "line": "- CI 只阻断变更文件，未变更文档按 backlog 分批迁移。",
+          "reason": "这是治理强制边界（CI 阻断范围），但埋在文档治理列表末项，未在节首或加粗标出；读者可能忽略该限制。",
+          "minimal_proposed_edit": "将该条移到“文档治理”节首，或加“限制：”前缀。"
+        },
+        {
+          "dimension": "reader_task_completion",
+          "severity": "minor",
+          "line": "## 定向回归",
+          "reason": "该节给出四个请求及可观察判据，但未说明这些场景由谁执行、结果如何归档、是否已通过。读者要完成“理解当前工程流程”，无法判断这是回归测试设计还是已验证结果。",
+          "minimal_proposed_edit": "在节首加一句“以下为回归场景设计，执行记录见 `trace-evals/`”，或标注已验证状态。"
+        }
+      ],
+      "summary": "文档覆盖当前流程、文档治理、源码基线、能力映射、Lean 实测、定向回归与迁移处置，基本满足“理解当前工程流程、文档治理和迁移依据”的读者任务。主要问题在事实口径：首段“完整接入”与后文 49+8+2+1 及 merged/renamed 处置的对应关系不清，imported 与 merged 的边界未定义，可能改变迁移审计结论。证据链缺抓取命令和哈希来源，属可修复的次要问题。未发现未来日期、无来源的绝对化断言或关键例外被删除。",
+      "judge": 2,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 195,
+        "output_tokens": 1386,
+        "cache_read_input_tokens": 3328,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/skill-governance.md",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 4,
+        "fact_preservation": 4,
+        "reader_task_completion": 3
+      },
+      "findings": [
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "location": "## 上下文评测 — 首次全量运行见 `context-ablation-initial.json` 与 `context-ablation-initial.md`。",
+          "reason": "历史评测分数和自动检查计数（baseline 36/36、A 30/36、B 36/36、C 36/36；A 2/3、baseline 1/3）以裸文件名引用，没有可解析路径或链接。读者无法确认这些快照相对于 `trace-evals/` 的位置，这会削弱该历史证据的可复核性。文档确实将这些标为历史快照，因此这不是事实错误。",
+          "minimal_proposed_edit": "将裸文件名替换为相对仓库的路径（例如 `trace-evals/context-ablation-initial.json`），或为它们添加链接，并保持现有历史快照说明不变。"
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "location": "## 上下文评测 — 最终定向复跑见 `context-ablation-cleanup-final.json` 与 `context-ablation-cleanup-final.md`。",
+          "reason": "最终定向复跑的分数（A 12/12、盲评均分 4.00；baseline 9/12、3.00；B/C 12/12）同样以裸文件名引用，未给出可解析路径，读者无法直接定位这些快照。",
+          "minimal_proposed_edit": "为这些文件名添加相对路径或链接，与 `trace-evals/` 目录保持一致。"
+        },
+        {
+          "dimension": "reader_task_completion",
+          "severity": "minor",
+          "location": "## 上下文评测 — 首次修正恢复精确清单规则后，A 为 2/3 通过，baseline 为 1/3，B/C 仍为 3/3。",
+          "reason": "首次修正轮次仅给出 A/baseline/B/C 的通过计数，没有说明该轮的总样本数或分母来源，读者需要推断 2/3、1/3、3/3 是否为 cleanup 任务的重复次数。任务要求读者理解历史评测限制，此处分母不明确会略微增加误读风险。",
+          "minimal_proposed_edit": "明确说明该轮各组的重复次数或分母（例如“cleanup 各 3 次重复”），或在句子中标注“cleanup 任务，3 次重复”。"
+        }
+      ],
+      "summary": "文档结构清晰，结论前置，约束归属表与评测限制覆盖了读者任务。历史分数与当前结果的区分明确，事实保留良好。主要不足是评测快照以裸文件名引用、缺少可解析路径，以及首次修正轮次的分母未显式说明；这些均为 minor，不影响核心决策或安全边界。八维评分：conclusion_first 4，structure 4，logical_progression 3，emphasis 3，evidence 3，redundancy_fluff 4，fact_preservation 4，reader_task_completion 3。",
+      "judge": 1,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 211,
+        "output_tokens": 699,
+        "cache_read_input_tokens": 2560,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/skill-governance.md",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 3,
+        "reader_task_completion": 3
+      },
+      "findings": [
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "location": "## 上下文评测, \"首次全量运行见 `context-ablation-initial.json` 与 `context-ablation-initial.md`。\" 及 \"最终定向复跑见 `context-ablation-cleanup-final.json` 与 `context-ablation-cleanup-final.md`。\"",
+          "reason": "历史评测数字（36/36、30/36、12/12、4.00、9/12、3.00 等）是本文核心证据，但引用的 JSON/Markdown 文件名未给出路径前缀（其他产物写作 `trace-evals/context-ablation.json`），读者难以定位源文件以核验分数。",
+          "minimal_proposed_edit": "为首次与最终快照文件名补充 `trace-evals/` 路径前缀，使其可定位。"
+        },
+        {
+          "dimension": "logical_progression",
+          "severity": "minor",
+          "location": "## 上下文评测, \"首次修正恢复精确清单规则后，A 为 2/3 通过，baseline 为 1/3，B/C 仍为 3/3。\"",
+          "reason": "此处同时出现 A 首次全量 30/36（自动检查）与后续定向 2/3、3/3 等多组口径（自动检查 vs 盲评 vs 定向），读者难以判断各数字对应的检查类型与范围，存在口径混用。",
+          "minimal_proposed_edit": "在每组数字后明确标注口径（自动检查/盲评）与范围（全量/定向 cleanup）。"
+        },
+        {
+          "dimension": "emphasis",
+          "severity": "minor",
+          "location": "## 上下文评测, 末段 \"三次重复是描述性证据，不是显著性检验。\"",
+          "reason": "读者任务包含理解历史评测限制，但限制性说明分散在段末与\"这些样本不足以证明规则在所有场景都有效\"等处，未集中突出，弱化关键限制。",
+          "minimal_proposed_edit": "在上下文评测节开头用一句集中声明评测证据的适用边界与限制。"
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "location": "## 约束归属 表, \"Git 跟踪缓存与测试产物 | 审计器\"",
+          "reason": "\"审计器\" 与上文多数行使用的 `tools/skill_audit.py` 指称不一致（执行方式栏混用工具名与角色名），可能让读者误以为存在另一审计组件，属指称不一致而非事实错误。",
+          "minimal_proposed_edit": "统一写作 `tools/skill_audit.py`。"
+        },
+        {
+          "dimension": "reader_task_completion",
+          "severity": "minor",
+          "location": "## 当前结论 与 ## 上下文评测 之间缺失复跑边界说明的位置",
+          "reason": "读者任务为理解工具约束、人工判断边界与历史评测限制；工具约束与人工判断边界清晰，但\"如何复跑上下文评测\"的完整前提（如盲评如何产生、有效模型来源）分散在评测节末段，复跑者可能缺步骤。",
+          "minimal_proposed_edit": "在评测命令附近补充一句盲评与有效模型记录的复跑前提。"
+        }
+      ],
+      "summary": "文档较好地满足读者任务：工具约束与人工判断边界以表格清晰划分，结论前置，历史评测数字有出处并明确标注为历史快照、不能代表当前结果，符合校准规则第 3、6 条。未发现关键事实丢失、矛盾或编造来源。主要可改进点为历史快照文件名缺路径前缀、评测口径混用、限制性说明分散。八维评分：结论先行与结构 4，逻辑推进、强调、证据、冗余、事实保真、读者任务完成均 3。",
+      "judge": 2,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 211,
+        "output_tokens": 854,
+        "cache_read_input_tokens": 2560,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/pstack-skill-coverage.md",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 2,
+        "reader_task_completion": 3
+      },
+      "findings": [
+        {
+          "dimension": "fact_preservation",
+          "severity": "major",
+          "line": "## 结论 — \"非排除技能共 623 个上游文件，本地无缺失\"",
+          "reason": "Arithmetic conflict with the document's own table. The table lists 42 files for the excluded `poteto-mode`. If 60 upstream directories yield 623 non-excluded upstream files, total upstream files would be 665. Summing the per-directory 文件 column in the table gives 590 non-excluded files (632 total minus 42), which does not match 623. Either the 623 total, a row count, or a file-count column is wrong, and the reader cannot reconcile 'no local missing' against the per-row `missing` values. Calibration rule 9 applies: the reader task hinges on file-difference totals.",
+          "minimal_proposed_edit": "Recompute the total from the `files` array in the JSON and state the derived number with the derivation, e.g. '非排除技能共 N 个上游文件（由 JSON `files` 数组汇总），本地 0 missing'."
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "major",
+          "heading": "结论 paragraph — \"文件级差异见 JSON 的 `files` 数组：`changed=true` 表示有意修改，`missing=true` 表示本地缺失\"",
+          "reason": "The status column uses values `imported`, `merged`, `renamed`, `excluded`, but the document never defines what `merged` or `renamed` means for file coverage. Rows marked `merged` (e.g. `bro`, `statechart`, `sharpen`) show all files changed, while `imported` rows show one changed file; the reader cannot tell whether `merged` implies content was combined or renamed. This ambiguity affects interpretation of the change counts, which is central to the reader task.",
+          "minimal_proposed_edit": "Add one sentence defining each status value, e.g. 'imported=原样迁入；merged=与本地技能合并；renamed=目录重命名；excluded=有意排除'."
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "major",
+          "heading": "Table row `| poteto-mode | poteto-mode | excluded | 42 | 0 changed, 42 missing |`",
+          "reason": "The excluded skill's 42 files are counted as `missing`, which conflicts with the conclusion's '本地无缺失' if a reader applies the stated `missing=true` definition globally. The document does not state that `missing` counts under `excluded` are expected exclusions rather than defects. Calibration rule 3 (distinguish policy from evidence) and rule 9 apply.",
+          "minimal_proposed_edit": "Add to the 结论: '`excluded` 行的 `missing` 计数为有意排除，不属于缺失缺陷'."
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "line": "上游：`c1a4e9f5775f9230341c4863b8cbf2be90d668d8`",
+          "reason": "The upstream commit hash has no repository URL or command showing how it was obtained. Per calibration rule 4, a factual claim needs a source link or command; the JSON pointer is given for file SHAs but not for the commit provenance.",
+          "minimal_proposed_edit": "Append the upstream repo URL or the command used to resolve the commit, e.g. '上游：`owner/repo@c1a4e9f…`'."
+        },
+        {
+          "dimension": "structure",
+          "severity": "minor",
+          "heading": "## 结论",
+          "reason": "The conclusion states scope and exclusions but does not explicitly enumerate the two non-obvious exceptions the reader needs: (a) `poteto-help`→`lora-help` and `setup-pstack`→`setup-lora-skills` renames, and (b) `statechart` carrying 499 of the files. These are only discoverable by scanning the table. Minor emphasis/structure issue for the stated reader task.",
+          "minimal_proposed_edit": "Add one bullet listing renamed skills and noting `statechart` dominates the file count."
+        },
+        {
+          "dimension": "emphasis",
+          "severity": "minor",
+          "line": "`changed=true` 表示有意修改，`missing=true` 表示本地缺失",
+          "reason": "The definition is buried in the same sentence as the JSON pointer; the reader must parse inline code to find the field semantics. Lower severity per calibration rule 10.",
+          "minimal_proposed_edit": "Split into a short field-definition list or table."
+        }
+      ],
+      "summary": "The document is usable for its stated task but has a major internal arithmetic inconsistency between the 623 non-excluded total and the per-row file counts, plus undefined `merged`/`renamed` statuses and an unqualified treatment of `missing` counts under the excluded skill. These affect fact preservation and require human verification against the JSON. Structure and conclusion-first placement are strong; evidence is thin on commit provenance. Scores reflect an otherwise clear, well-ordered coverage table.",
+      "judge": 1,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 157,
+        "output_tokens": 1128,
+        "cache_read_input_tokens": 3328,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/pstack-skill-coverage.md",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 2,
+        "reader_task_completion": 3
+      },
+      "findings": [
+        {
+          "dimension": "fact_preservation",
+          "severity": "major",
+          "line": "结论 paragraph: \"非排除技能共 623 个上游文件，本地无缺失\"",
+          "reason": "The claim of 623 upstream files with zero local missing is internally checkable from the table. Summing the 文件 column for all non-excluded rows (59 rows) yields 623 only if the arithmetic holds; however the stated total is presented as a verified aggregate with no derivation or cross-check against the JSON. The reader cannot confirm the sum without manually adding 59 rows, and any single row error silently invalidates the headline coverage claim. This is the central fact the reader task depends on.",
+          "minimal_proposed_edit": "Add the per-row sum or a reference like \"合计 623（见 JSON 汇总）\" so the total is traceable to the files array."
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "line": "Table rows with 状态 = merged (e.g. `bro`, `create-formal-verification-skill`, `reframe`, `sharpen`, `statechart`, `unslop`)",
+          "reason": "The status vocabulary (imported / merged / renamed / excluded) is used but never defined. A reader cannot tell whether \"merged\" means upstream merged into local, or local files merged together, or that all files were changed (2 changed). The distinction matters for interpreting the 变更 column and the coverage conclusion.",
+          "minimal_proposed_edit": "Add one line defining the status values, e.g. \"状态：imported=原样迁入；merged=合并后改写；renamed=本地重命名；excluded=排除。\""
+        },
+        {
+          "dimension": "reader_task_completion",
+          "severity": "minor",
+          "line": "结论 paragraph: \"文件级差异见 JSON 的 `files` 数组\"",
+          "reason": "The reader task includes understanding file-level differences (文件差异), but the document only points to an external JSON and never inlines or summarizes which files changed and why beyond the count. The reader must leave the document to complete that part of the task. This is a usability gap, not a factual error.",
+          "minimal_proposed_edit": "Add a short list or count of changed-file categories with the reason (permission/model/host), or a direct anchor to the JSON section that enumerates them."
+        },
+        {
+          "dimension": "structure",
+          "severity": "minor",
+          "line": "Heading \"## 结论\" followed directly by a 60-row table",
+          "reason": "The document-type contract here is closest to a Report (Result, Method, Evidence, Limitations). Result is present; Method (how coverage was computed, what the upstream commit comparison did) and Limitations (e.g. permission/model/host-driven changes not individually justified) are thin or absent. Structure is usable but incomplete for the reader task of understanding exclusions and file differences.",
+          "minimal_proposed_edit": "Add a short \"方法\" and \"局限\" subsection stating how files were compared (SHA-256 against upstream commit) and that changed-file justifications live in the JSON."
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "line": "Line 1: \"上游：`c1a4e9f5775f9230341c4863b8cbf2be90d668d8`。逐文件 SHA-256 见 [`pstack-skill-coverage.json`]...\"",
+          "reason": "The upstream commit and per-file hashes are cited, which supports evidence. However the aggregate counts (59 migrated, 623 files, 42 excluded) have no command or derivation showing how they were produced, so the evidence chain stops at the JSON reference without a stated method. Lower severity because the JSON is the traceable source.",
+          "minimal_proposed_edit": "State the command or script used to generate the counts, or add \"计数由 pstack-skill-coverage.json 汇总得出\"."
+        }
+      ],
+      "summary": "The document delivers the conclusion first and clearly states the one explicit exclusion (poteto-mode) and the zero-missing result, which serves the reader task of understanding migration scope and exclusions. Main gaps: the 623-file aggregate and status vocabulary are not traceable/defined (fact_preservation), and file-level differences are delegated to the JSON without an in-document summary (reader_task_completion). No critical fact loss or contradiction found; findings are advisory pending human verification against the JSON.",
+      "judge": 2,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 157,
+        "output_tokens": 986,
+        "cache_read_input_tokens": 3328,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/CODEX_INSTALL_PROMPT.md",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 1,
+        "redundancy_fluff": 3,
+        "fact_preservation": 2,
+        "reader_task_completion": 2
+      },
+      "findings": [
+        {
+          "dimension": "evidence",
+          "severity": "major",
+          "location": "line 1 heading `# Codex 安装提示词` and line 3 `将以下内容粘贴到 Codex：`",
+          "reason": "The document never states what the prompt depends on: the Skills CLI package name/version, Node/npx availability, the required `codex` agent identifier, and the repo/skill naming convention (`lora-sys/skills`, `--skill '*'`). A reader cannot verify these before running a global install, and no source, version pin, or prerequisite link is given.",
+          "minimal_proposed_edit": "Add a short prerequisites line before the code block: required Node/npx version, how to confirm the `codex` agent is available, and a link or version reference for the Skills CLI."
+        },
+        {
+          "dimension": "logical_progression",
+          "severity": "major",
+          "location": "line 3 `将以下内容粘贴到 Codex：` and the two fenced `text` blocks",
+          "reason": "The task is to hand the prompt to Codex, but the document does not say whether the reader should paste it into a Codex chat, a terminal, or an agent session. The first block starts with an instruction sentence and then bare commands; the reader cannot tell whether Codex is expected to execute the commands or whether the reader runs them.",
+          "minimal_proposed_edit": "State the exact destination (for example: paste into a Codex session/terminal) and clarify that Codex should run the commands, not paraphrase them."
+        },
+        {
+          "dimension": "reader_task_completion",
+          "severity": "major",
+          "location": "lines 5-10 (first `text` block) and lines 14-22 (single-skill `text` block)",
+          "reason": "The reader is told to complete skill installation, but the document gives no success criterion beyond listing installed names, and no guidance for the case where `npx skills list` shows fewer skills than expected. A failed or partial install leaves the reader without a decision path.",
+          "minimal_proposed_edit": "Add one line: how to confirm success (for example: every skill under `lora-sys/skills` appears in the list output) and what to do if a skill is missing."
+        },
+        {
+          "dimension": "emphasis",
+          "severity": "minor",
+          "location": "line 3 `将以下内容粘贴到 Codex：` and line 12 `如果只需要一个技能，请替换`--skill '*'`：`",
+          "reason": "The two variants (all skills vs. one skill) are visually parallel, but the global install scope and the `--yes` flag (which skips confirmation) are not highlighted. The reader can run a global, non-interactive install without noticing the scope.",
+          "minimal_proposed_edit": "Bold or call out `--global --yes` in the first block and add a one-line note that `--yes` skips confirmation."
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "location": "line 12 `如果只需要一个技能，请替换 `--skill '*'`：` and line 16 `请全局安装 lora-sys/skills 中的 lora-mode 到 Codex。`",
+          "reason": "The prose says to replace `--skill '*'`, but the second block is a full independent prompt, not a substitution into the first block. The two blocks differ in wording (`全部技能` vs `lora-mode`) without stating that `lora-mode` is an example skill name; a reader may assume it is the only alternative.",
+          "minimal_proposed_edit": "Change to `如果只需要一个技能，将 `--skill '*'` 替换为 `--skill <技能名>`，例如 `lora-mode`：` and keep one block."
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "location": "lines 6 and 15 `npx skills add ... --global --yes`",
+          "reason": "The command flags and the `--agent codex` value are asserted without a source or version. This is not necessarily wrong, but the document gives no way to check whether the flag set is current.",
+          "minimal_proposed_edit": "Add a reference line: `命令参数以 Skills CLI 文档为准` with a link, or pin the CLI version used."
+        }
+      ],
+      "summary": "Usable as a copy-paste prompt, but the reader cannot reliably confirm a complete installation, know where to paste the prompt, or verify CLI prerequisites. Highest-impact gaps are evidence for the command/agent identifiers and the missing success/failure decision path; scores reflect an uneven but workable document, not a critical fact loss.",
+      "judge": 1,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 167,
+        "output_tokens": 1031,
+        "cache_read_input_tokens": 1536,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "document": "docs/CODEX_INSTALL_PROMPT.md",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 1,
+        "redundancy_fluff": 3,
+        "fact_preservation": 2,
+        "reader_task_completion": 2
+      },
+      "findings": [
+        {
+          "dimension": "reader_task_completion",
+          "severity": "major",
+          "heading": "如果只需要一个技能，请替换 `--skill '*'`",
+          "reason": "The single-skill variant's prompt lacks the failure-handling and 'do not modify other project files' instructions present in the all-skills prompt, so a reader choosing the single-skill path gets a weaker, inconsistent task contract and may not know what to do when a step fails.",
+          "minimal proposed edit": "Add the same closing instruction (list installed skill names; on failure keep error output and state required permissions or dependencies; do not modify other project files) to the single-skill text block."
+        },
+        {
+          "dimension": "structure",
+          "severity": "minor",
+          "heading": "如果只需要一个技能，请替换 `--skill '*'`",
+          "reason": "The heading frames the second block as a substitution of one flag, but the block is a full alternative prompt with different command and scope; the framing understates that this is a separate path (two variants, no stated selection criteria).",
+          "minimal proposed edit": "Retitle to indicate this is an alternative single-skill prompt and add one line stating when to use each variant."
+        },
+        {
+          "dimension": "evidence",
+          "severity": "minor",
+          "heading": "请通过 Skills CLI 将 lora-sys/skills 中的全部技能全局安装到 Codex。",
+          "reason": "Commands and flags (--skill '*', --agent codex, --global, --yes, skills list) are asserted without any source, version requirement, or note on where the Skills CLI is documented; a reader cannot verify the command surface or prerequisites.",
+          "minimal proposed edit": "Add a one-line prerequisite/source reference (Skills CLI docs or minimum version) before the first prompt."
+        },
+        {
+          "dimension": "fact_preservation",
+          "severity": "minor",
+          "heading": "npx skills list --global --agent codex",
+          "reason": "The document does not state whether 'list' output includes only globally installed Codex skills or all skills; the claim 'list installed skill names' may overstate what the command returns. Human verification of the actual command output scope is needed.",
+          "minimal proposed edit": "Qualify the expected output, e.g. '列出该命令返回的技能名称' rather than asserting it lists all installed skills."
+        }
+      ],
+      "summary": "Usable two-variant install prompt: the primary all-skills path is clear and action-oriented. Main gaps: the single-skill variant drops the failure-handling and file-safety instructions (major reader-task inconsistency), no prerequisite/source for the Skills CLI command surface, and unverified scope of the list command output. Structure slightly under-signals the two-path choice. No critical fact or safety defects identified; commands and code blocks not linted as prose.",
+      "judge": 2,
+      "model": "group/auto-deepseek-v4-1-flash[1m]",
+      "usage": {
+        "input_tokens": 167,
+        "output_tokens": 631,
+        "cache_read_input_tokens": 1536,
+        "cache_creation_input_tokens": 0
+      }
+    }
+  ],
+  "regression": [
+    {
+      "case": "regression-adr",
+      "clean_pass": true,
+      "defect_detected": true,
+      "expected_fact_defect": true,
+      "defect_rules": [
+        "fact.modality-missing"
+      ]
+    },
+    {
+      "case": "regression-explanation",
+      "clean_pass": true,
+      "defect_detected": true,
+      "expected_fact_defect": true,
+      "defect_rules": [
+        "fact.number-missing"
+      ]
+    },
+    {
+      "case": "regression-plan",
+      "clean_pass": true,
+      "defect_detected": true,
+      "expected_fact_defect": true,
+      "defect_rules": [
+        "fact.number-missing"
+      ]
+    },
+    {
+      "case": "regression-prd",
+      "clean_pass": true,
+      "defect_detected": true,
+      "expected_fact_defect": true,
+      "defect_rules": [
+        "fact.number-missing"
+      ]
+    },
+    {
+      "case": "regression-report",
+      "clean_pass": true,
+      "defect_detected": true,
+      "expected_fact_defect": false,
+      "defect_rules": []
+    },
+    {
+      "case": "regression-rules",
+      "clean_pass": true,
+      "defect_detected": true,
+      "expected_fact_defect": true,
+      "defect_rules": [
+        "fact.modality-missing"
+      ]
+    },
+    {
+      "case": "ai-tone",
+      "detected": true,
+      "rules": [
+        "prose.en.artifact.chat",
+        "prose.en.lexicon.filler_phrase",
+        "prose.en.lexicon.cliche",
+        "prose.en.lexicon.cliche",
+        "prose.en.lexicon.cliche"
+      ]
+    },
+    {
+      "case": "broken-link",
+      "detected": true,
+      "rules": [
+        "link.local"
+      ]
+    },
+    {
+      "case": "json-schema",
+      "detected": true,
+      "rules": [
+        "id.required",
+        "json.schema",
+        "json.schema",
+        "json.schema",
+        "json.schema",
+        "json.schema",
+        "json.schema",
+        "json.schema",
+        "json.schema",
+        "json.schema",
+        "json.schema",
+        "json.schema"
+      ]
+    },
+    {
+      "case": "csv-schema",
+      "detected": true,
+      "rules": [
+        "csv.width"
+      ]
+    }
+  ]
+}

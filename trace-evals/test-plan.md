@@ -40,6 +40,7 @@ status: active
 > - 新增确定性事实门和 6 类型回归夹具；R14/R15 在 `auto/deepseek-v4.1-flash[1m]` 上 4/4 通过，R14 两臂都实际运行 `--source` 事实门，R15 两臂都未加载文档技能。
 > - 2026-12-12 接入 markdownlint-cli2、Vale、lychee、check-jsonschema 和 Frictionless。`AGENTS.md`、`README.md`、`docs/` 的成熟工具审计从 17 条 finding 降到 0；校准后语义审查从 82 条（3 critical）降到 44 条（0 critical）。模型评分有方差，不能替代人类盲评。
 > - 验收基线改为公开标准符合性：加入 Microsoft、proselint、vale-ai-tells 和 `standards-map.md`。高误报规则显式禁用并记录原因；当前仓库文档在扩展后的标准包下仍为 0 finding。
+> - 2026-12-12 仓库评测：确定性审计 0 finding，组成检查 7/7，回归 10/10，语义审查 14/14 有效、0 critical。两轮语义结果为 73 条 findings，major 在 8–11 间波动，证据维度均分 2.50；结果证明工具链可用，也证明语义评分仍需人工确认。
 
 > 目标（两阶段）：**阶段一**提高正确率——基于 trace 评估集 24 题盲测迭代修改技能，保留 held-out 题防过拟合，全过后用 qwen-work + gemini 评审打分；**阶段二**降低 token 消耗——删重复冗长文字、保留必要信息（参考 t3code PR #24635、evals/README.md），每步重测。最终报告对比输入 token、调用次数、耗时、实际花费。
 

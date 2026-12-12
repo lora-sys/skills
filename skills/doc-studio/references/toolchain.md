@@ -27,8 +27,12 @@ cd skills/doc-studio && vale sync
 ## Audit
 
 ```bash
-python3 skills/doc-studio/scripts/audit.py AGENTS.md README.md docs --format json
+python3 skills/doc-studio/scripts/audit.py --strict AGENTS.md README.md docs --format json
+npm --prefix skills/doc-studio run lint:copy -- AGENTS.md README.md docs
+npm --prefix skills/doc-studio run check:articles -- docs/example.md --source sources/example.md --type report
 ```
+
+`lint:copy` reports file, line, rule, matched example, reason, and rewrite suggestion. Its visible rule catalog is `assets/banned-expressions.json`, generated from the pinned Naturable packs. `check:articles` verifies required headings, local images, alt text, and source fact preservation.
 
 The audit runs `doc-guard`, markdownlint, Vale, lychee, check-jsonschema, and Frictionless when the relevant inputs and tools are available. Missing tools are reported as skipped, not silently ignored.
 

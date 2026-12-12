@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import importlib.util
+import io
+import json
 import subprocess
+import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -40,6 +44,30 @@ class AuditTests(unittest.TestCase):
         self.assertIn("Microsoft", config)
         self.assertIn("proselint", config)
         self.assertIn("ai-tells", config)
+
+    def test_malformed_json_becomes_a_finding(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "broken.json"
+            path.write_text("{broken\n", encoding="utf-8")
+            findings, _ = audit.json_schema([path])
+            self.assertEqual(findings[0]["rule"], "json-parse")
+            self.assertEqual(findings[0]["severity"], "error")
+
+    def test_strict_mode_fails_when_a_tool_is_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "doc.md"
+            path.write_text("# Doc\n\nText.\n", encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(audit, "doc_guard", return_value=([], {"exit_code": 0})), \
+                 patch.object(audit, "markdownlint", return_value=([], {"status": "skipped", "reason": "missing"})), \
+                 patch.object(audit, "vale", return_value=([], {"status": "skipped", "reason": "missing"})), \
+                 patch.object(audit, "lychee", return_value=([], {"status": "skipped", "reason": "missing"})), \
+                 patch.object(sys, "argv", ["audit.py", str(path), "--strict", "--format", "json"]), \
+                 redirect_stdout(output):
+                status = audit.main()
+            self.assertEqual(status, 1)
+            payload = json.loads(output.getvalue())
+            self.assertTrue(any(item["rule"] == "tool.missing" for item in payload["findings"]))
 
     def test_finding_has_stable_shape(self) -> None:
         item = audit.finding("vale", Path("a.md"), "Google.WordList", "warning", "Use plain words", 3, 4)

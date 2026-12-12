@@ -14,7 +14,7 @@ description: 仓库文档起草、改写和语义审查的工作台。用于 PRD
 3. **起草。** 技术文档用 `skill:technical-writing`，PR 和工程文档用 `skill:engineering-writing`。需要机制或理由时用 `skill:how`、`skill:why`。
 4. **语义审查。** 按 `references/rubric.md` 和 `references/calibration.md` 生成 findings，不直接改稿。按 `references/review-lenses.md` 选择成熟方法，按 `references/standards-map.md` 追溯公开标准。每条 finding 必须引用 draft span、source fact 和最小修改建议。
 5. **人工编辑。** 由文档所有者或用户应用、拒绝或调整 findings。产品目标、设计取舍、风险和例外必须由人批准。
-6. **确定性门禁。** 运行 `skill:doc-guard`；有 source packet 时加 `--source`。Markdown、JSON、CSV 再运行 `scripts/audit.py`，接入 markdownlint、Vale、lychee、check-jsonschema 和 Frictionless。阻断项清零后才能交付。
+6. **确定性门禁。** 运行 `skill:doc-guard`；有 source packet 时加 `--source`。Markdown、JSON、CSV 再运行 `scripts/audit.py --strict`，接入 markdownlint、Vale、lychee、check-jsonschema 和 Frictionless。每篇 prose 定稿后必须运行 `npm --prefix skills/doc-studio run lint:copy -- <files>`；有原稿的文章还必须运行 `npm --prefix skills/doc-studio run check:articles -- <article> --source <source> --type <type>`。阻断项清零后才能交付。
 7. **盲评。** 按文档类型抽取样本，隐藏来源评分。路由命中、lint 通过和模型自评都不能替代盲评。
 8. **沉淀。** 有效规则进入 lint 或测试；高误报规则删除或降级；新失败进入回归语料。
 

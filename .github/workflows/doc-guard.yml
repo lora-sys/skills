@@ -28,6 +28,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install doc-studio tools
+        run: npm install --prefix skills/doc-studio
+      - name: Install doc-studio Python tools
+        run: python3 -m pip install -r skills/doc-studio/requirements.txt
+      - name: Install Vale
+        uses: vale-cli/vale-action@v2
+      - name: Install lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --version
+      - name: Sync Vale styles
+        working-directory: skills/doc-studio
+        run: vale sync
       - name: Install doc-guard dependencies
         run: python3 -m pip install -r skills/doc-guard/requirements.txt
       - name: Test doc-guard
@@ -48,3 +61,10 @@ jobs:
         run: |
           mapfile -t files < /tmp/doc-guard-files
           python3 skills/doc-guard/scripts/check.py --format github "${files[@]}"
+          npm --prefix skills/doc-studio run lint:copy -- "${files[@]}"
+          python3 skills/doc-studio/scripts/audit.py --strict --format json "${files[@]}"
+      - name: Check article controls
+        run: |
+          for type in prd adr plan rules report; do
+            npm --prefix skills/doc-studio run check:articles -- "trace-evals/doc-quality/regression/$type/clean.md" --source "trace-evals/doc-quality/regression/$type/source.md" --type "$type"
+          done

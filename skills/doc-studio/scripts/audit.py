@@ -104,8 +104,14 @@ def json_schema(paths: list[Path]) -> tuple[list[dict], dict]:
         return [], {"status": "skipped", "reason": "check-jsonschema is not installed"}
     findings = []
     for path in paths:
-        text = path.read_text(encoding="utf-8")
-        _, contract = guard.select_contract(path, text, json.loads((guard.SKILL_DIR / "references/contracts.json").read_text(encoding="utf-8")))
+        try:
+            text = path.read_text(encoding="utf-8")
+            if path.suffix.lower() == ".json":
+                json.loads(text)
+            _, contract = guard.select_contract(path, text, json.loads((guard.SKILL_DIR / "references/contracts.json").read_text(encoding="utf-8")))
+        except (OSError, json.JSONDecodeError) as exc:
+            findings.append(finding("check-jsonschema" if path.suffix.lower() == ".json" else "frictionless", path, "json-parse" if path.suffix.lower() == ".json" else "csv-parse", "error", str(exc)))
+            continue
         schema_name = contract.get("schema")
         if not schema_name:
             continue
@@ -121,8 +127,14 @@ def csv_schema(paths: list[Path]) -> tuple[list[dict], dict]:
         return [], {"status": "skipped", "reason": "frictionless is not installed"}
     findings = []
     for path in paths:
-        text = path.read_text(encoding="utf-8")
-        _, contract = guard.select_contract(path, text, json.loads((guard.SKILL_DIR / "references/contracts.json").read_text(encoding="utf-8")))
+        try:
+            text = path.read_text(encoding="utf-8")
+            if path.suffix.lower() == ".json":
+                json.loads(text)
+            _, contract = guard.select_contract(path, text, json.loads((guard.SKILL_DIR / "references/contracts.json").read_text(encoding="utf-8")))
+        except (OSError, json.JSONDecodeError) as exc:
+            findings.append(finding("check-jsonschema" if path.suffix.lower() == ".json" else "frictionless", path, "json-parse" if path.suffix.lower() == ".json" else "csv-parse", "error", str(exc)))
+            continue
         schema_name = contract.get("schema")
         if not schema_name:
             continue
@@ -163,6 +175,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("paths", nargs="+")
     parser.add_argument("--format", choices=["text", "json"], default="text")
+    parser.add_argument("--strict", action="store_true", help="Fail when a required tool is skipped")
     args = parser.parse_args()
     paths = expand(args.paths)
     markdown = [path for path in paths if path.suffix.lower() == ".md"]
@@ -183,6 +196,8 @@ def main() -> int:
         result, status = function(inputs)
         findings.extend(result)
         tools[name] = status
+        if args.strict and status.get("status") == "skipped":
+            findings.append(finding(name, Path("."), "tool.missing", "error", status.get("reason", "required tool is unavailable")))
     render(findings, tools, args.format)
     return 1 if any(item["severity"] == "error" for item in findings) else 0
 

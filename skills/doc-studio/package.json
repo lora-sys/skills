@@ -2,6 +2,10 @@
   "name": "doc-studio-tools",
   "private": true,
   "type": "module",
+  "scripts": {
+    "lint:copy": "node scripts/lint-copy.mjs",
+    "check:articles": "node scripts/check-articles.mjs"
+  },
   "devDependencies": {
     "markdownlint-cli2": "0.24.2"
   }

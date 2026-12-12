@@ -1,4 +1,3 @@
-<p align="center">
   <img src="./assets/readme/hero.jpg" width="100%" alt="Lora Skills，可安装、可复用的个人 Agent Skills 集合">
 </p>
 
@@ -102,7 +101,7 @@ python3 tools/ablation_prereg.py --check
 python3 -m unittest discover -s tools -p 'test_*.py' -v
 python3 -m unittest discover -s skills/doc-guard/tests -v
 python3 -m unittest discover -s skills/doc-studio/tests -v
-python3 skills/doc-studio/scripts/audit.py AGENTS.md README.md docs
+python3 skills/doc-studio/scripts/audit.py --strict AGENTS.md README.md docs
 npx skills add . --list
 ```
 
@@ -119,7 +118,3 @@ npx skills add . --list
 ## 来源与许可证
 
 集合元数据与自有技能以 MIT 发布，见 [LICENSE](LICENSE)。第三方技能可能携带自己的许可证或上游归属，以对应技能目录中的 `LICENSE` 为准；完整来源汇总见 [NOTICE 文件](NOTICE)。`oil-ui` 和 `oil-frontend` 以镜像方式跟踪上游，每日由 CI 同步。
-
----
-
-<p align="center"><sub>先验证，再声称完成。</sub></p>

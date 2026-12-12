@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "source": "Naturable rules 1.2.0",
+  "source_url": "https://github.com/GUCCI-atlasv/naturable-rules",
+  "license": "CC-BY-4.0",
+  "languages": {
+    "en": [
+      {
+        "id": "en.hollow.vague_source",
+        "pattern": "\\b(experts (?:believe|say|agree)|studies (?:show|suggest|indicate)|research (?:shows|suggests)|it is widely (?:believed|known|accepted)|many people believe)\\b",
+        "example": "Experts believe this approach works.",
+        "reason": "The attribution cannot be checked as written.",
+        "suggestion": "A 2024 NIST brief found this approach works.",
+        "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.hollow.generic_conclusion",
+        "pattern": "\\b(the future looks bright|the possibilities are endless|only time will tell|the sky['’]s the limit|a brighter tomorrow|transform(?:ing|s)? the way we (?:live|work|think))\\b",
+        "example": "The future looks bright.",
+        "reason": "The ending makes a broad claim without evidence or action.",
+        "suggestion": "Ship the pilot to three teams next quarter.",
+        "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.hollow.fake_certainty",
+        "pattern": "\\b(it is (?:clear|obvious|evident) that|needless to say|without a doubt|there is no doubt that)\\b",
+        "example": "It is clear that adoption will rise.",
+        "reason": "Certainty language stands in for missing proof.",
+        "suggestion": "Adoption rose 12% after the pilot.",
+        "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.hollow.unsourced_everyone",
+        "pattern": "\\b(everyone knows that|as we all know|in today['’]s (?:fast-paced|ever-changing) world)\\b",
+        "example": "As we all know, speed matters.",
+        "reason": "Appeals to an unnamed consensus instead of a fact.",
+        "suggestion": "Speed matters when checkout takes over three seconds.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.hollow.specificity_cover",
+        "pattern": "",
+        "example": "Revenue hit $4.2M. Experts believe growth is strong.",
+        "reason": "A hollow summary sits next to concrete figures that should stay visible.",
+        "suggestion": "Revenue hit $4.2M, up 18% year over year.",
+        "severity": "strong",
+        "match_type": "heuristic"
+      },
+      {
+        "id": "en.structure.not_just_but",
+        "pattern": "\\b(?:it['’]s|it is|this is|that is|is) not (?:just|only|about)\\b[^.!?]{0,120}?\\b(?:it['’]s|it is)\\b",
+        "example": "This technology is not just a tool, it's a pivotal shift.",
+        "reason": "The 'not just X, it is Y' frame often sounds rehearsed.",
+        "suggestion": "The change cuts review time in half.",
+        "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.structure.colon_throat",
+        "pattern": "\\b((?:here['’]s|here is) what you need to know|the (?:key|bottom line|truth) is this|consider the following)\\s*:",
+        "example": "Here's what you need to know: ship weekly.",
+        "reason": "The phrase announces content instead of delivering it.",
+        "suggestion": "Ship weekly.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.structure.list_intro_empty",
+        "pattern": "\\b(there are (?:several|many|numerous) (?:benefits|reasons|ways|factors|things)|the (?:benefits|advantages) (?:are|include) (?:numerous|many))\\b[^.!?]{0,40}:",
+        "example": "There are several benefits:",
+        "reason": "A throat-clearing sentence adds no information before a list.",
+        "suggestion": "(keep the list; drop the intro)",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.structure.signpost",
+        "pattern": "\\b(let['’]s dive in|without further ado|in today['’]s (?:world|landscape|digital (?:age|landscape|world))|at the end of the day)\\b",
+        "example": "In today's digital landscape, teams ship faster.",
+        "reason": "The opening announces content instead of delivering it.",
+        "suggestion": "Teams ship faster when reviews finish same-day.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.structure.adjacent_parallel",
+        "pattern": "",
+        "example": "It improves speed. It improves quality. It improves trust.",
+        "reason": "Neighboring sentences share the same template.",
+        "suggestion": "It improves speed. Quality follows when reviews shrink. Trust rises when numbers stay visible.",
+        "severity": "suggestion",
+        "match_type": "heuristic"
+      },
+      {
+        "id": "en.structure.rule_of_three_slogans",
+        "pattern": "\\b(better|faster|stronger|smarter|simpler),\\s+(better|faster|stronger|smarter|simpler),\\s+and\\s+(better|faster|stronger|smarter|simpler)\\b",
+        "example": "Better, faster, and stronger results await.",
+        "reason": "Three vague adjectives read like marketing filler.",
+        "suggestion": "Median review time dropped from 4 days to 1.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.structure.in_conclusion",
+        "pattern": "\\b(in conclusion|to (?:summarize|sum up|conclude)|all in all|in summary)\\b[,:]?",
+        "example": "In conclusion, ship the smaller release first.",
+        "reason": "The phrase signals a template ending.",
+        "suggestion": "Ship the smaller release first.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.structure.dash_dense",
+        "pattern": "",
+        "example": "The plan — including the dates — is ready — and approved.",
+        "reason": "Frequent em dashes are a common chatbot habit. A few are fine; a steady stream reads as a template.",
+        "suggestion": "The plan, including the dates, is ready and approved.",
+        "severity": "suggestion",
+        "match_type": "heuristic"
+      },
+      {
+        "id": "en.structure.positive_negative_parallel",
+        "pattern": "\\bwhether (?:you['’]re|it['’]s|you are|it is) [^.!?]{3,60}?,? or [^.!?]{3,60}?,\\s*(?:this|it|that) (?:is|can be|remains|will be)",
+        "example": "Whether you're a beginner or an expert, this is essential.",
+        "reason": "Mirrored whether/or frames often pad a thin claim.",
+        "suggestion": "New editors should learn the shortcut first.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.artifact.chat",
+        "pattern": "\\b(Great question[!.]?|I hope this helps[!.]?|let me know if[^.!?]*|feel free to (?:ask|reach out)[^.!?]*|I['’]d be happy to help[^.!?]*)",
+        "example": "Great question! Ship weekly.",
+        "reason": "Leftover assistant phrasing distracts from the document.",
+        "suggestion": "Ship weekly.",
+        "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.artifact.disclaimer",
+        "pattern": "\\b(as of my last (?:update|knowledge cutoff)|based on the available sources|information may be incomplete|as an AI(?: language)? model[^.!]*)\\b",
+        "example": "As of my last update, the API supports streaming.",
+        "reason": "This reads like a model limitation rather than document content.",
+        "suggestion": "The API supports streaming as of March 2026.",
+        "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.artifact.let_me",
+        "pattern": "\\b(let me (?:explain|break (?:this|it) down|walk you through)|here['’]s a (?:quick )?(?:overview|summary) of)\\b",
+        "example": "Let me explain: we ship on Fridays.",
+        "reason": "Assistant staging language is not part of the document voice.",
+        "suggestion": "We ship on Fridays.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.lexicon.filler_phrase",
+        "pattern": "\\b(in order to|due to the fact that|it is important to note that|it is worth noting that|for all intents and purposes)\\b",
+        "example": "In order to finish, cut scope.",
+        "reason": "The phrase adds length without useful meaning.",
+        "suggestion": "To finish, cut scope.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.lexicon.cliche",
+        "pattern": "\\b(delve|tapestry|realm|showcas(?:e|ing)|leverage|myriad|plethora|seamless(?:ly)?|robust|pivotal|foster(?:ing)?|embark|elevate|harness(?:ing)?|underscore(?:s|d|ing)? the importance|landscape|nestled|boasts)\\b",
+        "example": "We leverage a robust solution.",
+        "reason": "This wording is common in polished but nonspecific drafts.",
+        "suggestion": "We use Postgres with read replicas.",
+        "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.lexicon.transition_stack",
+        "pattern": "(^|[.!?\\n]\\s*)(Furthermore|Moreover|Additionally|In addition|Consequently|Hence|Thus|Therefore)\\b",
+        "example": "Furthermore, costs fell.",
+        "reason": "Sentence-initial stock transitions often mark assistant cadence.",
+        "suggestion": "Costs fell.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.lexicon.hedge_stack",
+        "pattern": "\\b(could potentially|may possibly|it (?:could|might) be argued that|tends to somewhat)\\b",
+        "example": "Teams could potentially rethink their work.",
+        "reason": "Multiple qualifiers make the claim vague.",
+        "suggestion": "Teams may rethink their work after the pilot.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.lexicon.play_role",
+        "pattern": "\\b(play(?:s|ed|ing)? a (?:vital|important|key|crucial) role|serves? as a testament to)\\b",
+        "example": "Caching plays a vital role in latency.",
+        "reason": "The idiom asserts importance without describing the action.",
+        "suggestion": "Caching cuts p95 latency by 40%.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.lexicon.journey_unlock",
+        "pattern": "\\b(embark(?:s|ed|ing)? on a (?:journey|quest)|unlock(?:s|ed|ing)? the (?:full )?potential|game-?changer)\\b",
+        "example": "This unlocks the full potential of the team.",
+        "reason": "Motivational cliches hide the actual mechanism.",
+        "suggestion": "This frees two engineers from weekly triage.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      }
+    ],
+    "zh": [
+      {
+        "id": "zh.para.zero_anaphora",
+        "pattern": "",
+        "example": "值得肯定。产品节奏更快了。",
+        "reason": "段首直接下评价却缺少回指，读起来像模板评论。",
+        "suggestion": "这一点值得肯定：产品节奏更快了。",
+        "severity": "suggestion",
+        "match_type": "heuristic"
+      },
+      {
+        "id": "zh.metaphor.ideal_persona",
+        "pattern": "(智慧的导师|不知疲倦的助手|贴心的伙伴|忠诚的卫士|沉默的守望者|智能助手就像[^。！？]{0,20}老师)",
+        "example": "它像一位智慧的导师，指引方向。",
+        "reason": "理想人格式喻体是中文 AI 稿常见空洞修辞。",
+        "suggestion": "值班工程师会在告警后15分钟内接手。",
+        "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.colon.list_intro",
+        "pattern": "(具体(?:来说|而言)|主要包括|有以下几点|可以从以下几个方面|包括以下几点)[:：]",
+        "example": "具体来说：成本下降，速度提升。",
+        "reason": "空转引导句不增加信息，只是在引列表。",
+        "suggestion": "成本下降，速度提升。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.colon.prompt",
+        "pattern": "(核心是|关键在于|重点是|本质上是|简单说就是)[:：]",
+        "example": "核心是：把评审时间压到一天内。",
+        "reason": "冒号前的提示语常是助手腔脚手架。",
+        "suggestion": "把评审时间压到一天内。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.flip.not_but",
+        "pattern": "不是[^。！？；]{1,30}而是[^。！？；]{1,40}",
+        "example": "这不是工具问题，而是流程问题。",
+        "reason": "假对立翻案腔是中文 AI 稿高频结构。",
+        "suggestion": "评审排队拖慢了发布。",
+        "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.opener.filler",
+        "pattern": "(说白了|简单来说|总的来说|值得一提的是|不可否认的是|毋庸置疑的是|需要指出的是)",
+        "example": "说白了，成本已经下降。",
+        "reason": "起首填充语常可直接删掉而不损失信息。",
+        "suggestion": "成本已经下降。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.ordinal.fake_heading",
+        "pattern": "(?:^|[\\n。；])\\s*(第[一二三四五六七八九十1-9]|首先|其次|再次|最后)[，,、]",
+        "example": "首先，提升效率。其次，降低成本。",
+        "reason": "连续序数开段会造成模板提纲感。",
+        "suggestion": "效率先提升；成本也会跟着下降。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.dash.dense",
+        "pattern": "",
+        "example": "方案——包括排期——已经——确认。",
+        "reason": "破折号过密会形成可辨认的模型痕迹（Claude/DeepSeek 更重）。",
+        "suggestion": "方案（含排期）已经确认。",
+        "severity": "suggestion",
+        "match_type": "heuristic"
+      },
+      {
+        "id": "zh.adjacent.parallel",
+        "pattern": "",
+        "example": "它提升了效率。它降低了成本。它改善了体验。",
+        "reason": "相邻句同一模板是中文 AI 稿常见结构问题。",
+        "suggestion": "效率先上去；成本随批量下降。体验则来自更短的等待。",
+        "severity": "suggestion",
+        "match_type": "heuristic"
+      },
+      {
+        "id": "zh.enumeration.dense",
+        "pattern": "",
+        "example": "涵盖效率、质量、体验、成本、安全、合规、扩展。",
+        "reason": "顿号过密会让信息变成清单而不是论述。",
+        "suggestion": "先看效率与质量；成本、安全另开一节。",
+        "severity": "suggestion",
+        "match_type": "heuristic"
+      },
+      {
+        "id": "zh.translationese.passive",
+        "pattern": "(被[^。！？]{0,8}所[^。！？]{1,12}|被进行|被予以)",
+        "example": "方案被团队所认可。",
+        "reason": "欧化被动是翻译腔子类之一。",
+        "suggestion": "团队认可了这套方案。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.translationese.de_stack",
+        "pattern": "([\\u4e00-\\u9fff]{1,6}的){3,}[\\u4e00-\\u9fff]{1,8}",
+        "example": "这是我们团队的非常重要的需要重视的问题。",
+        "reason": "连续“的”字链是翻译腔常见表面特征。",
+        "suggestion": "这个问题需要认真对待。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.translationese.men",
+        "pattern": "(用户们|读者们|开发者们|人们们)",
+        "example": "用户们可以导出结果。",
+        "reason": "不必要的“们”常来自英文复数直译。",
+        "suggestion": "用户可以导出结果。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.translationese.ongoing",
+        "pattern": "(正在进行着?|进行一个|做出一个[^。！？]{0,6}的?(?:决定|选择|改变))",
+        "example": "我们正在进行着评估。",
+        "reason": "进行时垫话多来自英文进行体直译。",
+        "suggestion": "我们在评估。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.translationese.one_of",
+        "pattern": "(最[^。！？]{0,8}之一|之一[^。！？]{0,6}之一)",
+        "example": "这是最重要的挑战之一。",
+        "reason": "“最…之一”常是英文 one of the 直译垫话。",
+        "suggestion": "这是眼下最紧的挑战。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.artifact.chat",
+        "pattern": "(很高兴为你解答[！!]?|希望这对你有所帮助[！!]?|如果你还有任何问题[^。！？!?]*)",
+        "example": "希望这对你有所帮助！成本已下降。",
+        "reason": "这是对话助手残留，不属于正文。",
+        "suggestion": "成本已下降。",
+        "severity": "strong",
+        "match_type": "regex"
+      }
+    ]
+  }
+}

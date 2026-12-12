@@ -36,6 +36,14 @@ class CliTests(unittest.TestCase):
             self.assertIn("原因:", result.stdout)
             self.assertIn("建议:", result.stdout)
 
+    def test_lint_copy_skips_json_only_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "data.json"
+            path.write_text("{}\n", encoding="utf-8")
+            result = self.run_node(LINT, str(path))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("no Markdown files", result.stdout)
+
     def test_lint_copy_accepts_clean_prose(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "clean.md"

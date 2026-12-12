@@ -15,7 +15,7 @@ for (const items of Object.values(catalog.languages)) {
 function collect(paths) {
   const result = [];
   for (const input of paths) {
-    const path = resolve(input);
+    const path = resolve(root, input);
     if (!existsSync(path)) continue;
     const stat = statSync(path);
     if (stat.isDirectory()) {

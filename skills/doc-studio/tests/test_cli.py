@@ -14,6 +14,18 @@ class CliTests(unittest.TestCase):
     def run_node(self, script: Path, *args: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(["node", str(script), *args], text=True, capture_output=True, check=False)
 
+    def test_cli_resolves_paths_from_repository_root(self) -> None:
+        lint = subprocess.run(["node", str(LINT), "README.md"], cwd=SKILL_DIR, text=True, capture_output=True, check=False)
+        self.assertEqual(lint.returncode, 0, lint.stdout + lint.stderr)
+        article = subprocess.run(
+            ["node", str(ARTICLES), "trace-evals/doc-quality/regression/prd/clean.md", "--source", "trace-evals/doc-quality/regression/prd/source.md", "--type", "prd"],
+            cwd=SKILL_DIR,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(article.returncode, 0, article.stdout + article.stderr)
+
     def test_lint_copy_reports_rule_reason_and_suggestion(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "draft.md"

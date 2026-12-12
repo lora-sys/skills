@@ -26,7 +26,7 @@ status: active
 > **文档治理路由（2026-12-11）**
 >
 > - 新增 R12/R13，验证“文档变更强制 `doc-guard`”与“纯代码变更不加载文档治理”。两题已接入真实夹具、技能安装和评分器。
-> - 本地确定性验收：`doc-guard` 29 项单元测试通过；`doc-studio` 12 项适配器与 CLI 测试通过；治理工具 126 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
+> - 本地确定性验收：`doc-guard` 29 项单元测试通过；`doc-studio` 13 项适配器与 CLI 测试通过；治理工具 126 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
 > - 指定模型为 `auto/deepseek-v4.1-flash[1m]`。首轮 8 次会话路由命中 8/8，但 6 次触及 0.6 USD 预算，且 `acceptEdits` 拒绝 Bash，不能算完成验收。首轮证据保留在 `doc-guard-routing-budget06.json` 与 `routing-traces/budget06/`。
 > - 评测器已显式允许 Bash，仍保留 `acceptEdits` 且不使用 `--dangerously-skip-permissions`。重跑使用每题 1.2 USD、总计 10 USD 预算。
 > - 最终结果：R12/R13 共 8 次干净会话，路由命中 8/8，退出码全部为 0，权限拒绝 0，实际总费用 4.5961 USD。R12 四次都实际运行 `doc-guard`；R13 四次都未加载或运行 `doc-guard`。详见 `doc-guard-routing.md` 与 `doc-guard-routing.json`。

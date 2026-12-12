@@ -66,7 +66,7 @@ function defaultSource(article) {
 if (!paths.length) add(root, 1, "args.required", "At least one article path is required");
 
 for (const input of paths) {
-  const article = resolve(input);
+  const article = resolve(root, input);
   if (!existsSync(article)) {
     add(article, 1, "file.missing", "Article does not exist");
     continue;

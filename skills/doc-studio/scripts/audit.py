@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import importlib.util
 import json
 import re
@@ -150,10 +151,15 @@ def csv_schema(paths: list[Path]) -> tuple[list[dict], dict]:
             if constraints:
                 field["constraints"] = constraints
             fields.append(field)
-        with tempfile.TemporaryDirectory() as tmp:
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            header = next(csv.reader(handle), [])
+        fields = [field for field in fields if field["name"] in header]
+        with tempfile.TemporaryDirectory(dir=REPO_ROOT / "trace-evals") as tmp:
             schema_path = Path(tmp) / "table-schema.json"
             schema_path.write_text(json.dumps({"fields": fields}), encoding="utf-8")
-            completed = run([sys.executable, "-m", "frictionless", "validate", str(path), "--schema", str(schema_path)])
+            data_path = path.relative_to(REPO_ROOT).as_posix() if path.is_relative_to(REPO_ROOT) else str(path)
+            schema_arg = schema_path.relative_to(REPO_ROOT).as_posix()
+            completed = run([sys.executable, "-m", "frictionless", "validate", data_path, "--schema", schema_arg])
         if completed.returncode != 0:
             findings.append(finding("frictionless", path, "table-schema", "error", completed.stdout.strip() or completed.stderr.strip()))
     return findings, {"status": "ran"}

@@ -13,7 +13,8 @@ the LICENSE file inside the skill directory governs. Upstream sources:
   See LICENSE in each skill directory.
 - skills/archify — tt-a1i (Archify), MIT. See LICENSE-MIT in the skill directory.
 - skills/modernize, skills/council, skills/leaving-pr-comments — adapted from
-  t3dotgg/tstack (MIT). See LICENSE in each skill directory.
+  t3dotgg/tstack (MIT), pinned at commit
+  1085050f3baed1ac724caa4a8166145fb2ac88af. See LICENSE in each skill directory.
 - All skills listed in docs/pstack-skill-coverage.md, except the excluded
   poteto-mode directory, are imported from or adapted from Cursor Plugins
   pstack at commit c1a4e9f5775f9230341c4863b8cbf2be90d668d8,
@@ -24,10 +25,14 @@ the LICENSE file inside the skill directory governs. Upstream sources:
   generate-image skill (MIT); backend changed to Qiniu Modelink.
 - skills/lora-mode references t3dotgg/tstack takeover and backnotprop/pstack
   practices, rewritten under this repository's own workflow and authorization
-  rules; see README "来源与许可证" for details.
+  rules.
 - skills/doc-guard vendors the Naturable prose engine and English/Chinese rule
   packs from GUCCI-atlasv/naturable-rules at commit
   af81a94b1c22a95ce8dbd3d6040b6a6460d6993d. Engine code is MIT; rule data is
   CC BY 4.0. See LICENSE and LICENSE-DATA.md in the skill directory.
+- skills/doc-studio configures markdownlint-cli2, Vale, Google/Microsoft/
+  write-good/proselint/vale-ai-tells styles, lychee, check-jsonschema, and
+  Frictionless as optional development tools. Versions, sources, and licenses
+  are listed in skills/doc-studio/references/toolchain.md.
 
 All other content is Copyright (c) 2026 lora-sys, MIT.

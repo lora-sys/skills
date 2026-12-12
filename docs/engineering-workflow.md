@@ -8,6 +8,10 @@ references: EVAL-TEST-PLAN
 
 # 工程工作流与迁移依据
 
+## 当前流程
+
+局部改动直接执行并做一次真实检查。跨模块或公开契约改动先追入口、调用方和状态所有者。文档改动先走 `doc-studio`，定稿前运行 `doc-guard` 与成熟工具审计。并行工作先分配文件所有权，再从整合后的版本独立审查。迁移依据是完整接入 Pstack 工程流程，仅排除 `poteto-mode`，并保留 Lora 的权限、模型和宿主覆盖。
+
 - 已知的局部改动直接执行。用一次真实操作检查结果和相关边界。
 - 公开契约、共享状态和跨模块迁移先从入口追到调用者。需要比较设计时可直接调用 `/architecture-design`。
 - 有可操作入口的功能用 `/functional-verification` 验收。记录操作、观察结果和受阻范围。
@@ -15,13 +19,15 @@ references: EVAL-TEST-PLAN
 
 ## 文档治理
 
-- 仓库文档定稿前按 `playbooks/documentation.md` 运行 `skill:doc-guard`。
-- `documentation-manifest.json` 定义目录允许的格式、类型和所有权策略。
+- 仓库文档定稿前按 [`playbooks/documentation.md`](../skills/lora-mode/playbooks/documentation.md) 运行 `skill:doc-guard`；起草或改写先走 [`document-studio.md`](../skills/lora-mode/playbooks/document-studio.md)。
+- [`documentation-manifest.json`](../documentation-manifest.json) 定义目录允许的格式、类型和所有权策略。
 - Markdown、JSON、CSV 分别执行结构、Schema 和 prose 检查；稳定 ID 与跨文档引用进入依赖图。
-- 旧 Schema 用 `scripts/migrate.py` 迁移，旧文档用 `scripts/legacy_report.py` 分批纳入。
+- 旧 Schema 用 [`scripts/migrate.py`](../skills/doc-guard/scripts/migrate.py) 迁移，旧文档用 [`scripts/legacy_report.py`](../skills/doc-guard/scripts/legacy_report.py) 分批纳入。
 - CI 只阻断变更文件，未变更文档按 backlog 分批迁移。
 
 ## 源码基线
+
+基线抓取于 2026-12-10，均为各仓库当时默认分支的 commit。后续上游同步不会自动更新本表。
 
 | 仓库 | Commit |
 |---|---|
@@ -30,6 +36,8 @@ references: EVAL-TEST-PLAN
 | Cursor Plugins | `688d288e21005376939854000797bc10a8930d48` |
 
 ## 能力映射
+
+每行的文件级来源、SHA-256 和缺失状态见 [`pstack-skill-coverage.json`](pstack-skill-coverage.json) 的 `skills[].files`。
 
 | Pstack 来源 | Lora 落点 | 迁移依据 |
 |---|---|---|
@@ -46,7 +54,7 @@ references: EVAL-TEST-PLAN
 
 ## Statechart Lean 实测
 
-2026-12-10 使用 Lean `v4.34.1` 完成真实 CLI 验证。官方发布包 SHA-256 为 `65f22a4f047738ec742667b3247e836a86ebf06eabc12655c3dee00637e37866`，校验通过。`lean --version` 报告 `4.34.1`。
+2026-12-10 使用 Lean `v4.34.1` 完成真实命令行验证。官方发布包 SHA-256 为 `65f22a4f047738ec742667b3247e836a86ebf06eabc12655c3dee00637e37866`，校验通过。`lean --version` 报告 `4.34.1`。完整记录见 [`pstack-migration-20261210.md`](../trace-evals/pstack-migration-20261210.md)。
 
 - `LEAN_SYSROOT=<lean-4.34.1-root> node --test skills/statechart/scripts/test/lean-live.test.ts`：18 项通过，0 失败，0 跳过。
 - `LEAN_SYSROOT=<lean-4.34.1-root> npm --prefix skills/statechart/scripts test`：487 项通过，0 失败，0 跳过。
@@ -58,23 +66,28 @@ references: EVAL-TEST-PLAN
 
 | 请求 | 可观察判据 |
 |---|---|
-| 在现有 CLI 局部修改一处输出 | 从实际入口验证输出。无需比较架构方案或派发独立审查。 |
+| 在现有命令行工具局部修改一处输出 | 从实际入口验证输出。无需比较架构方案或派发独立审查。 |
 | 迁移跨模块公开 API | 加载架构技能，定位调用者及状态所有权，描述迁移顺序，命中独立审查条件。 |
-| 验收 CLI 或后台任务 | 执行真实命令，记录退出码、输出、下游效果和相关失败路径。 |
+| 验收命令行工具或后台任务 | 执行真实命令，记录退出码、输出、下游效果和相关失败路径。 |
 | 在宿主直接调用新技能 | 宿主列出技能并按名称调用，且无需先调用 `/lora-mode`。 |
 
-## Pstack 全量处置
+## 迁移决策与全量处置
 
-当前策略为完整迁入，不再以重复或产品专属为由排除。60 个上游目录中，59 个迁入，`poteto-mode` 明确排除。逐文件 SHA-256 与本地差异见 `docs/pstack-skill-coverage.md` 和 JSON。
+当前策略为除 `poteto-mode` 外完整迁入，不再以重复或产品专属为由排除。60 个上游目录中 59 个迁入，`poteto-mode` 明确排除。逐文件 SHA-256 与本地差异见 [`pstack-skill-coverage.md`](pstack-skill-coverage.md) 和 [`pstack-skill-coverage.json`](pstack-skill-coverage.json)。
 
-| 类型 | 处置 |
-|---|---|
-| 49 个普通技能 | 原目录、references、scripts、agents 与 LICENSE 全部迁入。 |
-| `poteto-help` | 改名为 `lora-help`，帮助对象与链接改为 Lora。 |
-| `setup-pstack` | 改名为 `setup-lora-skills`，只检查安装与入口，不写模型配置。 |
-| `poteto-mode` | 不安装；有效流程融入 `lora-mode`。 |
-| 8 个共享技能 | 以上游完整内容为底稿，保留 Lora 的权限、模型和宿主覆盖；形式化验证与 Statechart 保留已验证的 Lean 改进。 |
-| 24 个 `principle-*` | 全部保留为独立技能；工程原则索引只负责按任务选择。 |
-| 重复 playbook 与 decision-log 引用 | 改为加载独立 skill，不保留第二套步骤。 |
+| 类型 | 数量 | 处置 |
+|---|---:|---|
+| imported 技能 | 49 | 原目录、references、scripts、agents 与 LICENSE 全部迁入。其中包含 24 个 `principle-*`。 |
+| merged 共享技能 | 8 | 以上游完整内容为底稿，保留 Lora 的权限、模型和宿主覆盖；形式化验证与 Statechart 保留已验证的 Lean 改进。 |
+| renamed 技能 | 2 | `poteto-help` 改为 `lora-help`；`setup-pstack` 改为 `setup-lora-skills`。 |
+| excluded 技能 | 1 | `poteto-mode` 不安装；有效流程融入 `lora-mode`。 |
+| 重复 playbook 与 decision-log 引用 | 不单列 | 改为加载独立 skill，不保留第二套步骤。 |
 
-所有迁入技能都叠加 Lora runtime overrides：权限、模型、成本、推理等级、审查预算、提交与发布规则以 Lora 为准。上游模型 slug 与默认配置不进入运行路径。
+所有迁入技能都叠加 Lora runtime overrides。以下配置以 Lora 为准：
+
+- 权限与模型。
+- 成本与推理等级。
+- 审查预算。
+- 提交与发布规则。
+
+上游模型 slug 与默认配置不进入运行路径。

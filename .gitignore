@@ -1,6 +1,7 @@
 .DS_Store
 Thumbs.db
 node_modules/
+skills/doc-studio/styles/
 *.tgz
 *.zip
 .env

@@ -46,7 +46,7 @@ jobs:
         run: |
           curl -sSL "https://github.com/lycheeverse/lychee/releases/download/lychee-v${{ steps.tool-versions.outputs.lychee }}/lychee-x86_64-unknown-linux-gnu.tar.gz" -o /tmp/lychee.tar.gz
           tar -xzf /tmp/lychee.tar.gz -C /tmp
-          sudo mv /tmp/lychee /usr/local/bin/lychee
+          sudo mv /tmp/lychee-x86_64-unknown-linux-gnu/lychee /usr/local/bin/lychee
       - name: Sync Vale styles
         working-directory: skills/doc-studio
         run: vale sync

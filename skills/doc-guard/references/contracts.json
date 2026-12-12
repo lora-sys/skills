@@ -18,6 +18,7 @@
     }
   },
   "path_patterns": [
+    { "pattern": "skills/unslop/SKILL.md", "type": "unslop" },
     { "pattern": "documentation-manifest.json", "type": "documentation-manifest" },
     { "pattern": "trace-evals/*cases*.json", "type": "eval-cases" },
     { "pattern": "trace-evals/*.csv", "type": "eval-results" },
@@ -38,6 +39,10 @@
     "documentation-manifest": {
       "format": "json",
       "schema": "documentation-manifest.schema.json"
+    },
+    "unslop": {
+      "format": "markdown",
+      "prose": false
     },
     "prd": {
       "format": "markdown",

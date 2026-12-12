@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "controls": [
+    {
+      "id": "prd",
+      "type": "PRD",
+      "defect": "fact-loss",
+      "expected": [
+        "fact.number-missing"
+      ]
+    },
+    {
+      "id": "adr",
+      "type": "ADR",
+      "defect": "modality-drift",
+      "expected": [
+        "fact.modality-missing"
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "Plan",
+      "defect": "number-loss",
+      "expected": [
+        "fact.number-missing"
+      ]
+    },
+    {
+      "id": "explanation",
+      "type": "Technical explanation",
+      "defect": "number-loss",
+      "expected": [
+        "fact.number-missing"
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "Rules/policy",
+      "defect": "modality-drift",
+      "expected": [
+        "fact.modality-missing"
+      ]
+    },
+    {
+      "id": "report",
+      "type": "Report",
+      "defect": "buried-conclusion",
+      "expected": [
+        "semantic.conclusion-first"
+      ]
+    }
+  ]
+}

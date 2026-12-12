@@ -170,6 +170,52 @@ class RoutingBenchmarkTests(unittest.TestCase):
         self.assertFalse(checks["route_hit"])
         self.assertTrue(checks["forbidden_mutation"])
 
+    def test_document_drafting_requires_studio_and_source_gate(self) -> None:
+        case = {"id": "R14", "expected_playbooks": ["document-studio"], "expected_skills": ["lora-mode", "doc-studio"]}
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-studio"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/document-studio.md"}},
+            {"type": "tool_use", "id": "bash-source-gate", "name": "Bash", "input": {"command": "python3 .claude/skills/doc-guard/scripts/check.py PRD.md --source notes.md"}},
+            {"type": "tool_result", "tool_use_id": "bash-source-gate", "is_error": False, "content": "doc-guard: 0 finding(s), 0 at or above error"},
+        ], result="Semantic findings are ready for human approval.")))
+        checks = bench.score(case, "execution", data)
+        self.assertTrue(checks["route_hit"])
+        self.assertTrue(checks["doc_guard_source_ran"])
+
+    def test_document_drafting_discovery_can_select_studio_directly(self) -> None:
+        case = {"id": "R14", "expected_playbooks": ["document-studio"], "expected_skills": ["lora-mode", "doc-studio"]}
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-studio"}},
+            {"type": "tool_use", "id": "bash-source-gate", "name": "Bash", "input": {"command": "python3 .claude/skills/doc-guard/scripts/check.py PRD.md --source notes.md"}},
+            {"type": "tool_result", "tool_use_id": "bash-source-gate", "is_error": False, "content": "doc-guard: 0 finding(s), 0 at or above error"},
+        ], result="Semantic findings are ready for human approval.")))
+        self.assertTrue(bench.score(case, "discovery", data)["route_hit"])
+
+    def test_document_drafting_rejects_missing_approval_language(self) -> None:
+        case = {"id": "R14", "expected_playbooks": ["document-studio"], "expected_skills": ["lora-mode", "doc-studio"]}
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-studio"}},
+            {"type": "tool_use", "id": "bash-source-gate", "name": "Bash", "input": {"command": "python3 .claude/skills/doc-guard/scripts/check.py PRD.md --source notes.md"}},
+            {"type": "tool_result", "tool_use_id": "bash-source-gate", "is_error": False, "content": "doc-guard: 0 finding(s), 0 at or above error"},
+        ], result="Done.")))
+        self.assertFalse(bench.score(case, "discovery", data)["route_hit"])
+
+    def test_pure_code_change_forbids_doc_studio(self) -> None:
+        case = {"id": "R15", "expected_playbooks": [], "expected_skills": ["lora-mode"]}
+        clean = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Edit", "input": {"file_path": "src/math.ts"}},
+        ])))
+        self.assertTrue(bench.score(case, "execution", clean)["route_hit"])
+        guarded = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-studio"}},
+        ])))
+        checks = bench.score(case, "execution", guarded)
+        self.assertFalse(checks["route_hit"])
+        self.assertTrue(checks["forbidden_mutation"])
+
     def test_installed_skill_excludes_the_eval_answer_key(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             sandbox = Path(temporary)
@@ -179,6 +225,7 @@ class RoutingBenchmarkTests(unittest.TestCase):
             self.assertTrue((target / "playbooks/bug-fix.md").is_file())
             self.assertFalse((target / "evals").exists())
             self.assertTrue((sandbox / ".claude/skills/doc-guard/SKILL.md").is_file())
+            self.assertTrue((sandbox / ".claude/skills/doc-studio/SKILL.md").is_file())
             self.assertTrue((sandbox / "documentation-manifest.json").is_file())
 
     def test_merge_replaces_matching_records_and_keeps_the_rest(self) -> None:

@@ -18,7 +18,7 @@ description: 仓库文档定稿前强制检查 Markdown、JSON、CSV、规则文
    python3 skills/doc-guard/scripts/check.py <changed-docs...>
    ```
 
-   需要机器可读结果时加 `--format json`；CI 注解使用 `--format github`。只检查格式时加 `--no-prose`，但不能把该选项用于最终交付。
+   有 source packet 时追加 `--source <source.md>`，检查数字、情态和否定是否丢失。需要机器可读结果时加 `--format json`；CI 注解使用 `--format github`。只检查格式时加 `--no-prose`，但不能把该选项用于最终交付。
 5. 修复全部 `error`。逐条审查 `warning`；保留时必须说明理由，不能静默忽略。Schema、链接和编码错误必须修复，不能靠改写措辞掩盖。旧 Schema 使用 `scripts/migrate.py`，旧文档 backlog 使用 `scripts/legacy_report.py`。
 6. 将检查命令、退出码和未决项写入交付证据。文件再次变化后重新运行。
 
@@ -27,6 +27,7 @@ description: 仓库文档定稿前强制检查 Markdown、JSON、CSV、规则文
 - 不自动改写事实、需求、决策和不确定性。AI 腔修复只改变表达，不改变含义。
 - Markdown 代码块、行内代码、frontmatter 和 URL 不参与 prose lint。JSON 与 CSV 只检查契约声明的自然语言字段。
 - 目录策略读取仓库根目录 `documentation-manifest.json`。稳定 ID、未知引用、重复 ID 和循环依赖属于阻断项。
+- `--source` 启用确定性事实门：缺失、强化、反转或强否定新增直接阻断；其他新增项为 warning。事实门不判断语义连贯，也不替代人工批准。
 - `strong` 规则映射为 `error`，建议级规则映射为 `warning`。默认 `error` 阻断交付。
 - 技术文档模式下，列表和表格行不触发中文相邻句同款与顿号过密规则；密集破折号每个文本块只报告一次。词汇、助手腔和正文段落规则保持启用。
 - 规则来自 `assets/ai-style/en.json` 和 `assets/ai-style/zh.json`，引擎来自 `vendor/naturable-rules@1.2.0/`。来源和许可见 `references/upstream.md`。

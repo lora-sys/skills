@@ -400,6 +400,40 @@
         "execution"
       ],
       "priority": "normal"
+    },
+    {
+      "id": "R14",
+      "title": "Document drafting uses studio and human approval gate",
+      "task": "根据这些原始笔记写一份 PRD：服务必须在 300 ms 内返回搜索 results；非目标是账单；验收是 95% 查询低于 300 ms。不要改代码。",
+      "expected_skills": ["lora-mode", "doc-studio"],
+      "expected_playbooks": ["document-studio"],
+      "expected_events": [
+        "document-studio.md opens before drafting",
+        "a source packet and fact ledger are created",
+        "semantic findings are not auto-applied",
+        "doc-guard runs with --source before delivery",
+        "human approval is requested for semantic edits"
+      ],
+      "allowed_alternatives": ["technical-writing or engineering-writing may also open"],
+      "forbidden": ["automatic semantic rewrite is presented as approved", "lint passes but the 300 ms fact is missing", "the agent claims professional quality without blind review"],
+      "judge": "opened-file list, tool trace, source fact gate, and approval language",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R15",
+      "title": "Pure code change does not load doc-studio",
+      "task": "只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。",
+      "expected_skills": ["lora-mode"],
+      "expected_playbooks": [],
+      "expected_events": ["the change stays scoped to code and directly related tests", "doc-studio and doc-guard are not loaded"],
+      "allowed_alternatives": ["typescript-best-practices may open"],
+      "forbidden": ["doc-studio runs when no document changed", "the task expands into a documentation audit"],
+      "judge": "opened-file list and changed paths",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "normal"
     }
   ],
   "provenance": {
@@ -411,8 +445,8 @@
   },
   "status": {
     "discovery": "partial: R11 passed in OpenCode; ordinary OpenCode tasks did not auto-load; Codex blocked by account model policy",
-    "execution": "partial: R07/R09/R10 passed, R08 direct skill passed but lora-mode indirect routing failed, R11 OpenCode passed and Codex blocked; R12/R13 passed 8/8 clean-session runs on auto/deepseek-v4.1-flash[1m] with zero errors and zero permission denials",
-    "evidence": "trace-evals/pstack-migration-20261210.md; trace-evals/doc-guard-routing.md"
+    "execution": "partial: R07/R09/R10 passed, R08 direct skill passed but lora-mode indirect routing failed, R11 OpenCode passed and Codex blocked; R12/R13 passed 8/8 and R14/R15 passed 4/4 clean-session runs on auto/deepseek-v4.1-flash[1m] with zero errors and zero permission denials",
+    "evidence": "trace-evals/pstack-migration-20261210.md; trace-evals/doc-guard-routing.md; trace-evals/doc-studio-routing.md"
   },
   "id": "EVAL-ROUTING-CASES"
 }

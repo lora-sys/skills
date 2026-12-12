@@ -1,0 +1,2788 @@
+{
+  "id": "EVAL-DOC-QUALITY-JUDGMENTS",
+  "items": [
+    {
+      "candidate_id": "D9FTVR",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 4,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "Status Accepted and the Decision section appear before background, but the Context opens the document and the main decision is not stated in the first paragraph.",
+        "structure": "Uses the required Context, Decision, Consequences headings in order and fits the reader task of why the separation occurred and what it improves.",
+        "logical_progression": "Decision items flow from the modularity context, but the Consequences section largely restates context and decision text rather than adding distinct outcomes.",
+        "emphasis": "Key decisions and the deferred dynamic-binding point are visible, but the refactor rationale and consequences are underdeveloped relative to the decision list.",
+        "evidence": "Source-backed rationale is present, but there are no concrete examples, metrics, or links showing how testability and maintainability improve.",
+        "redundancy_fluff": "Testability, maintainability, extensible points, and dynamic binding are repeated across Context and Consequences with little added information.",
+        "fact_preservation": "Decision items, identifiers dapr/daprd, HTTP/gRPC, Binding, Discovery, and the customer-ask exception match the source.",
+        "reader_task_completion": "Explains the separation and intended improvements at a high level, but does not clearly connect each separated area to a specific benefit."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "A",
+      "condition": "A",
+      "judge": 1,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 4808
+    },
+    {
+      "candidate_id": "9PD9TL",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "Status and Decision are identifiable early, but the opening Context paragraph precedes the actionable decision rather than stating it first.",
+        "structure": "Uses the full ADR contract with Context, Decision, Consequences headings and places source content appropriately.",
+        "logical_progression": "Context motivates the decision and consequences follow, but the Consequences section largely repeats Context and Decision items rather than developing outcomes.",
+        "emphasis": "All eight decisions are flat bullets with equal weight; the deferred dynamic loading caveat and central separations do not stand out, and the binary rename is buried.",
+        "evidence": "No examples, tests, or citations; the notes are asserted without supporting evidence, though the source itself provides little.",
+        "redundancy_fluff": "Improving testability and maintainability and opening extensible points are repeated in Context and Consequences, plus the dynamic loading caveat appears twice.",
+        "fact_preservation": "Core facts, the rename, and the conditional dynamic-loading limit are preserved; however 'hopefully pluggable' is softened, and the Consequences section adds an unsupported implication of realized outcomes.",
+        "reader_task_completion": "The reader can see why the pieces were separated and what improvement was intended, but the flat bullet structure and repeated consequences make the rationale and intended benefits less explicit than ideal."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [
+        "Consequences states 'It also lays the foundation...' and presents improvements as outcomes, though the source frames them as intended goals."
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "A",
+      "judge": 2,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 4288
+    },
+    {
+      "candidate_id": "NPW64J",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 1,
+        "fact_preservation": 2,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "The Context opens with the refactor rationale and modularity goal, and the Decision list appears promptly, letting the reader act reasonably early.",
+        "structure": "Has the required Context, Decision, and Consequences sections in order, matching the ADR contract.",
+        "logical_progression": "Context leads into Decision, but the Decision list mixes decisions, deferred considerations, and vague aspirational items without separating them; Consequences repeats Context verbatim.",
+        "emphasis": "All bullets are equally weighted, so the deferred dynamic-loading caveat and aspirational Discovery/config items do not stand out from firm decisions.",
+        "evidence": "No source-backed examples, links, or criteria beyond the raw rationale; assertions like improved testability are stated without support.",
+        "redundancy_fluff": "Testability/maintainability and Bindings-community rationale are repeated in Context and Consequences, and the dynamic-loading caveat is duplicated nearly verbatim.",
+        "fact_preservation": "Core decisions preserved, but deferred considerations ('may consider', 'not going to implement unless justified') are placed under Decision rather than Consequences, weakening modality and scope.",
+        "reader_task_completion": "Reader can identify what the refactor was meant to improve and most decision points, though separation of decisions vs. deferred ideas is somewhat blurred."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "B",
+      "judge": 1,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 7256
+    },
+    {
+      "candidate_id": "AB639Q",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "Status Accepted and the Context/Decision framing let the reader immediately see the accepted refactor and its purpose.",
+        "structure": "Headings exactly match the ADR contract (Context, Decision, Consequences) and cover the reader's needed path.",
+        "logical_progression": "Context to decisions to consequences flows coherently, though the Consequences section largely restates Context rather than deriving distinct outcomes.",
+        "emphasis": "Key decisions are prominent as bullets, but consequences are thin and the deferred dynamic-loading consideration sits among firm decisions.",
+        "evidence": "Claims are source-backed but there are no examples, measurements, or citations; evidence is adequate for an ADR but minimal.",
+        "redundancy_fluff": "Context and Consequences repeat testability/maintainability and extensible-points framing nearly verbatim; some filler in 'hopefully'.",
+        "fact_preservation": "All identifiers, the dapr-to-daprd rename, the dynamic-loading negation, unified config, and pluggable discovery are preserved without distortion.",
+        "reader_task_completion": "The reader can clearly see why the components were separated and what the refactor was meant to improve, though consequences could be sharper."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "B",
+      "judge": 2,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 4228
+    },
+    {
+      "candidate_id": "WUBLH3",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "Status and decision summary appear at the top, letting the reader immediately grasp the decision.",
+        "structure": "Context, Decision, and Consequences sections match the ADR contract; open considerations are appropriately subordinated under Decision.",
+        "logical_progression": "Context flows into decision items and consequences, but the Consequences section largely restates decision bullets rather than adding distinct downstream effects.",
+        "emphasis": "Deferred dynamic loading is clearly marked, but the binary rename and interface consistency items are not distinguished in importance.",
+        "evidence": "Source notes provide only rationale statements, no tests or metrics; the candidate stays within that but cannot offer traceable evidence.",
+        "redundancy_fluff": "Decision items are repeated nearly verbatim in Consequences, and the discovery pluggability aspiration is stated multiple times.",
+        "fact_preservation": "All key facts, negations, and modality are preserved, though 'hopefully pluggable' is slightly reframed as an explicit caveat rather than original decision language.",
+        "reader_task_completion": "The reader can clearly see why the separation occurred and what improvements were intended."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [
+        "Smart defaults and a unified configuration file are intended to reduce configuration burden (reduction of configuration burden is not stated in source)"
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 1,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 4248
+    },
+    {
+      "candidate_id": "Q2JHHQ",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 4,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "The decision summary appears immediately after the status, letting the reader grasp the refactor before context.",
+        "structure": "Sections Context, Decision, and Consequences match the ADR contract, with a status and a deferred-considerations subsection.",
+        "logical_progression": "Context motivates the decision, the decision lists concrete changes, and consequences follow from them without unexplained jumps.",
+        "emphasis": "Key decisions and the deferred dynamic-binding item stand out, but the long consequences paragraph buries some items and trivia recedes only partly.",
+        "evidence": "The document faithfully reflects the source's stated rationale and specific actions, but the source offers no tests, examples, or citations beyond the notes themselves.",
+        "redundancy_fluff": "The consequences section restates much of the decision and context, creating repetition, though most sentences carry information.",
+        "fact_preservation": "Identifiers, renames, modality, and the deferred dynamic-binding exception are preserved accurately from the source.",
+        "reader_task_completion": "The reader can see why the separation occurred and what the refactor aimed to improve, findable and explicit."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [
+        "Separating binding implementations to a separate repository supports community extensibility",
+        "Smart defaults and a unified configuration file are intended to reduce configuration burden"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 2,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 4276
+    },
+    {
+      "candidate_id": "WPZ8J6",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 1,
+        "logical_progression": 1,
+        "emphasis": 1,
+        "evidence": 1,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Opens with 'Accepted' before any context or decision framing; the reader cannot immediately see the decision or its rationale.",
+        "structure": "No Context, Decision, or Consequences headings; content is an unlabeled bullet dump with a repeated closing sentence.",
+        "logical_progression": "Context flows into a list of actions, but the decision and consequences are never separated, so reasons and outcomes are not connected to the decision.",
+        "emphasis": "All items are flat bullets; the core decision to separate hosting/APIs/bindings is not distinguished from minor items like the binary rename.",
+        "evidence": "Lists what will be done but gives only one general justification (testability/maintainability) and no traceable specifics or examples.",
+        "redundancy_fluff": "'This will improve testability and maintainability in long run' appears twice, but most bullets carry information.",
+        "fact_preservation": "Most source facts are present, including the dynamic binding loading caveat; minor issue is the missing 'Accepted' status framing and ungrouped future considerations.",
+        "reader_task_completion": "The reader cannot clearly find why the separation happened or what each refactor point was meant to improve, since decision and consequences are not organized."
+      },
+      "critical_failures": [
+        "Missing ADR Context/Decision/Consequences structure",
+        "Decision and consequences not distinguished from flat action list"
+      ],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "D",
+      "judge": 1,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 4201
+    },
+    {
+      "candidate_id": "L9PJYD",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 1,
+        "logical_progression": 2,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "The document opens with 'Accepted' and then context; the actual decision points are buried in bullets, so the reader cannot act immediately.",
+        "structure": "No ADR headings for Context, Decision, or Consequences; the contract is not satisfied and sections are not scannable.",
+        "logical_progression": "Context leads into a list of decisions and some future considerations, but the consequences are repeated as a single closing sentence with no explicit separation from decisions.",
+        "emphasis": "Decision items and optional/future items are mixed in undifferentiated bullet lists; the renaming and binding separation do not stand out from speculative ideas.",
+        "evidence": "Source-backed specifics exist (HTTP/gRPC heads, dapr to daprd, custom DNS example), but there are no examples, tests, or citations supporting the modularity claims.",
+        "redundancy_fluff": "The testability/maintainability rationale is repeated verbatim in the opening and closing, adding no new information.",
+        "fact_preservation": "Most source facts are present, but the status 'Accepted' is misplaced and the 'may consider' dynamic bindings caveat is retained; minor structural distortion only.",
+        "reader_task_completion": "The reader can find the listed changes, but the why and intended improvements are not clearly synthesized, and the missing ADR structure makes the decision hard to extract."
+      },
+      "critical_failures": [
+        "Missing required ADR sections Context, Decision, Consequences",
+        "Decision is not stated before background; 'Accepted' appears without a decision heading"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "D",
+      "judge": 2,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 4020
+    },
+    {
+      "candidate_id": "R527DZ",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 1,
+        "fact_preservation": 2,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Goal opens with the promotion decision and controller replacement, so the reader can act immediately.",
+        "structure": "Goal and Scope are present, but Steps is truncated mid-list and Verification is entirely missing, violating the Plan contract.",
+        "logical_progression": "Goal to scope to steps is coherent, but the document jumps into a long current-state context and then cuts off before verification, leaving an unexplained gap.",
+        "emphasis": "Key decisions like dual controller and feature flag stages are prominent, but required release criteria and verification are buried or absent.",
+        "evidence": "Some source-backed facts (beta since v1.8, v1.22/v1.25 dates, polling design) are included, but the (R) checklist is cut off and no verification evidence is given.",
+        "redundancy_fluff": "The new controller scope is stated three times (Goal, Scope, Steps) nearly verbatim, and the current-state context repeats the polling point.",
+        "fact_preservation": "Beta since v1.8 and v1.22/v1.25 dates are preserved, but the source's truncated final sentence and the (R) requirements list are incomplete, and the controller architecture details are partly unsupported by the packet.",
+        "reader_task_completion": "The reader cannot plan cleanup or conformance tests because Verification is missing and Steps is truncated; the task is not completable from the document."
+      },
+      "critical_failures": [
+        "Missing required Verification section in a Plan contract",
+        "Steps section truncated mid-item, losing required release criteria",
+        "Reader task cannot be completed (no cleanup or conformance test plan)"
+      ],
+      "unsupported_claims": [
+        "Current-state context about 10-second sync, single worker, pager library, and shared Job informer cache is not present in the source packet",
+        "Claim that GA workload controllers use informers is not in the packet",
+        "Out of scope statement referencing source is not supported"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "A",
+      "judge": 2,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 5243
+    },
+    {
+      "candidate_id": "G7L9U5",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 1,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Goal paragraph states the promotion and controller replacement up front, so the reader can orient quickly, though it is cluttered with background.",
+        "structure": "Has Goal and Scope and Steps headings matching the contract, but Verification is missing and Steps is truncated mid-item.",
+        "logical_progression": "Steps follow the source plan reasonably, but the document ends abruptly during the required-items list, breaking the flow to verification.",
+        "emphasis": "Controller replacement and feature-gate stages are prominent, but conformance/verification and required checklist items are absent or cut off.",
+        "evidence": "Mentions source facts like 10-second sync and pager library, but no verification evidence, tests, or citations for conformance.",
+        "redundancy_fluff": "Goal, Scope, and Steps repeat the same controller and feature-gate details multiple times.",
+        "fact_preservation": "Retains beta since v1.8 and v1.22/v1.25 deprecation facts, but truncates required checklist items and omits verification/conformance content.",
+        "reader_task_completion": "Reader cannot complete the task because Verification is missing, the Steps list is truncated, and conformance tests are not specified."
+      },
+      "critical_failures": [
+        "Missing required Verification section",
+        "Steps truncated mid-required-checklist item",
+        "Conformance tests required by reader task are not specified"
+      ],
+      "unsupported_claims": [
+        "Current CronJob controller syncs all CronJob objects every 10 seconds",
+        "Controller uses pager library to get all Pods and CronJobs",
+        "Current controller has only one worker"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "B",
+      "judge": 1,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 5341
+    },
+    {
+      "candidate_id": "NCA94M",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "The Goal section immediately states the promotion and controller replacement decision, letting the reader act, though it is diluted by background context in the same paragraph.",
+        "structure": "Goal and Scope are present, but the Steps section is truncated mid-item and there is no Verification section, so the Plan contract is incomplete.",
+        "logical_progression": "Early sections flow from goal to scope to steps, but the document cuts off abruptly at step 6 and never connects steps to verification or completion criteria.",
+        "emphasis": "Core actions and feature-flag stages are visible, but critical required checklist items are relegated to a truncated final step, and cleanup/conformance test emphasis is weak.",
+        "evidence": "Some source-backed details are cited (v1.8 beta, v1.22/v1.25 timelines, polling architecture), but required review items and test plan evidence are incomplete or cut off.",
+        "redundancy_fluff": "Goal and Scope repeat much of the same content, and the controller description is duplicated across sections, though the text is not purely filler.",
+        "fact_preservation": "Critical required items, conformance tests, cleanup details, and parts of the required checklist are lost or truncated; the source packet itself is cut off, but the candidate fails to preserve the full mandated content.",
+        "reader_task_completion": "The reader cannot fully plan cleanup, conformance tests, or required pre-milestone verification because the document is truncated and lacks a Verification section."
+      },
+      "critical_failures": [
+        "Missing Verification section required by the Plan contract",
+        "Document truncated mid-sentence and mid-checklist, losing required pre-release items",
+        "Conformance tests requested by reader task are not addressed",
+        "Cleanup plan beyond removing old controller is not specified",
+        "Critical fact loss from truncated required items and checklist"
+      ],
+      "unsupported_claims": [
+        "GA workload controllers use informers and caches to reduce API server load (plausible but not in supplied source packet)",
+        "CronJob controller syncs all CronJob objects every 10 seconds using pager library (not present in supplied source packet)",
+        "New approach aims to reduce memory usage and API server load (design rationale not fully in supplied packet)"
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "B",
+      "judge": 2,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 4707
+    },
+    {
+      "candidate_id": "7WTGU5",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "The Goal section states the promotion and controller replacement up front, so the reader can act, but it buries the goal in background and does not clearly frame the plan's decision.",
+        "structure": "The document has Goal and Scope, but Steps is truncated and Verification is entirely missing, so the required Plan contract is incomplete.",
+        "logical_progression": "The flow from goal to scope to steps is reasonable, but the current-state context appears inside Scope rather than before Steps, and the Steps section ends mid-list with no path to verification.",
+        "emphasis": "Prerequisites and feature-flag stages are prominent, but the actual rollout, API graduation, cleanup, and conformance-test steps are not developed, so critical actions do not stand out.",
+        "evidence": "Some source-backed facts are present (beta since v1.8, v1.22/v1.25 dates, controller behavior), but there is no test evidence, verification criteria, or traceable support for the conformance-test plan.",
+        "redundancy_fluff": "The Goal repeats the new controller details already listed in Scope, and the Scope repeats background context, adding length without new information.",
+        "fact_preservation": "The candidate truncates the source mid-sentence and omits required prerequisites and the verification content, materially losing required facts and steps.",
+        "reader_task_completion": "A reader cannot complete the requested plan because Steps is incomplete and Verification is absent, leaving the rollout, cleanup, and conformance-test actions unresolved."
+      },
+      "critical_failures": [
+        "Missing Verification section required by the Plan contract.",
+        "Steps section is truncated and does not cover feature-gate rollout mechanics, batch/v1 API graduation steps, cleanup, or conformance tests.",
+        "Source text is cut off mid-sentence, losing required prerequisite and supporting-documentation content."
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 1,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 4913
+    },
+    {
+      "candidate_id": "C5TWKD",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "Goal opens with the promotion and new controller, letting the reader act early, though background is folded into the same paragraph.",
+        "structure": "Goal and Scope and Steps exist but Verification is missing entirely, breaking the required contract.",
+        "logical_progression": "Steps are truncated mid-sentence and prerequisites are mixed with implementation steps, so the path from controller replacement to API graduation, cleanup, and conformance tests is incomplete.",
+        "emphasis": "Prerequisite checklist and current-state background take space while cleanup, conformance tests, and verification are absent or buried.",
+        "evidence": "Cites source facts like beta since v1.8 and v1.22/v1.25 milestones, but no concrete verification evidence, tests, or traceable citations for completion.",
+        "redundancy_fluff": "Repeats the controller description in Goal, Scope, and current-state context, and the scope list duplicates the goal.",
+        "fact_preservation": "The source text is truncated and the candidate drops or garbles trailing required items (e.g., website documentation cut off as 'publication to k'), losing critical facts.",
+        "reader_task_completion": "Reader cannot complete the plan because Verification, cleanup steps, conformance tests, and a coherent feature-gate rollout sequence are missing or incomplete."
+      },
+      "critical_failures": [
+        "Missing required Verification section",
+        "Steps truncated mid-item and incomplete for cleanup and conformance tests",
+        "Required source items dropped or cut off, including user-facing documentation text"
+      ],
+      "unsupported_claims": [
+        "Out of scope: not specified is asserted without source support"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 2,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 3925
+    },
+    {
+      "candidate_id": "ENVEJB",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 1,
+        "logical_progression": 1,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 1,
+        "fact_preservation": 2,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Opens with KEP checklist prerequisites rather than the plan goal or decision; reader cannot act from the first paragraph.",
+        "structure": "No Goal, Scope, Steps, or Verification sections; content is a flat list plus background, and the text is truncated mid-sentence.",
+        "logical_progression": "Jumps from prerequisite checklist to CronJob background to implementation bullets to controller critique without connecting transitions.",
+        "emphasis": "Feature-gate alpha/beta/GA levels and batch/v1 promotion are buried; risks like deprecation deadline and controller scalability lack prominence.",
+        "evidence": "Some concrete citations exist (controller source links, 10-second sync, pager processing, API types link), but cleanup and conformance test plans have no evidence.",
+        "redundancy_fluff": "Repeats KEP prerequisite boilerplate and restates CronJob purpose; several lines add no planning information.",
+        "fact_preservation": "Preserves beta since v1.8, v1.22 deprecation, v1.25 removal, lastSuccessfulTime, and feature-gate states, but the document is truncated and omits cleanup/conformance detail.",
+        "reader_task_completion": "Reader cannot plan controller replacement, rollout, API graduation, cleanup, or conformance tests because steps and verification are missing or cut off."
+      },
+      "critical_failures": [
+        "Missing required Plan sections Goal, Scope, Steps, Verification",
+        "Document truncated mid-sentence, losing controller details",
+        "No cleanup plan",
+        "No conformance test plan or verification criteria"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "D",
+      "judge": 1,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 5327
+    },
+    {
+      "candidate_id": "39C8GK",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 1,
+        "logical_progression": 1,
+        "emphasis": 1,
+        "evidence": 1,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 0
+      },
+      "reasons": {
+        "conclusion_first": "Opens with a required-milestone checklist rather than the CronJob promotion goal; the plan's purpose only emerges after boilerplate.",
+        "structure": "No Goal, Scope, Steps, or Verification headings; content is a partial narrative with a checklist and a truncated controller background, missing the Plan contract.",
+        "logical_progression": "Jumps from release checklist to CronJob history to scattered implementation bullets to controller critique without a sequenced plan.",
+        "emphasis": "Critical rollout decisions (feature-gate phases, dual controller, batch/v1 graduation, cleanup, conformance tests) are buried or absent; boilerplate dominates.",
+        "evidence": "Some source-backed facts and links (beta since v1.8, 10s polling, pager processing) but no test evidence, verification criteria, or traceable plan evidence.",
+        "redundancy_fluff": "Contains required-items boilerplate that is not plan content, but the CronJob rationale and controller critique add some information.",
+        "fact_preservation": "Preserves beta-since-v1.8, v1.22/v1.25 deprecation, batch/v1, feature-flag phases, and lastSuccessfulTime, but truncates mid-sentence and omits cleanup, verification, and conformance details.",
+        "reader_task_completion": "Reader cannot plan the controller replacement, feature-gate rollout, API graduation, cleanup, or conformance tests from this truncated, unstructured draft."
+      },
+      "critical_failures": [
+        "Missing required Plan sections: Goal, Scope, Steps, Verification",
+        "Document truncates mid-sentence ('The current implementation of the C'), losing content",
+        "No cleanup or conformance-test plan despite reader task",
+        "No verification or acceptance criteria for rollout"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "D",
+      "judge": 2,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 4866
+    },
+    {
+      "candidate_id": "5L5BRK",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Purpose section is mostly background; the main comparison and privacy properties are not stated up front, so the reader cannot act or decide from the first paragraph.",
+        "structure": "Headings follow the Purpose, Mechanism, Example, Caveats contract, but the Example and Caveats sections are missing or incomplete, so the path is not complete.",
+        "logical_progression": "Mechanism moves from DoT to DoH to ports, but the explanation cuts off mid-sentence and never connects to DNSSEC or privacy implications, leaving an unexplained jump.",
+        "emphasis": "Ports and DoH camouflage get some space, but critical privacy distinctions and the DNSSEC contrast are absent or buried, so important limits do not stand out.",
+        "evidence": "Claims are largely traced to the source packet, but the document is truncated and lacks complete examples or caveats, leaving evidence insufficient for the full task.",
+        "redundancy_fluff": "The postcard analogy is repeated from the source and takes space without adding new information; some background is repeated across Purpose and Mechanism.",
+        "fact_preservation": "Critical fact loss: the document does not explain DNSSEC at all, and the source packet is truncated before full DoH details and caveats; the port facts are present but the scope is incomplete.",
+        "reader_task_completion": "The reader cannot distinguish encrypted DNS from DNSSEC because DNSSEC is never mentioned, and the Example and Caveats required by the contract are missing, so the task is not completable."
+      },
+      "critical_failures": [
+        "Critical fact loss: DNSSEC is never explained or distinguished from encrypted DNS.",
+        "Missing required contract sections: Example and Caveats are absent or incomplete.",
+        "Document is truncated mid-sentence, leaving unresolved ambiguity about DoH behavior and caveats."
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "A",
+      "judge": 1,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 6720
+    },
+    {
+      "candidate_id": "TDMUHS",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Purpose section opens with DNS background and the postcard analogy before naming DoT/DoH encryption; the direct comparison answer is not stated up front.",
+        "structure": "Headings follow the required contract (Purpose, Mechanism, Example, Caveats), but Example and Caveats content are absent, so the path is incomplete.",
+        "logical_progression": "Mechanism flows from DoT to DoH to ports, but the document ends mid-sentence in the port analogy and never reaches examples, caveats, or DNSSEC distinction.",
+        "emphasis": "Ports and privacy get attention, but the DNSSEC distinction and caveats—critical to the reader task—are missing and cannot stand out.",
+        "evidence": "Source-backed mechanisms and RFC/port facts are present, but no example and no DNSSEC evidence are provided.",
+        "redundancy_fluff": "Postcard analogy is extended across multiple paragraphs and a port/harbor analogy is added; some repetition and filler reduce density.",
+        "fact_preservation": "Port facts (853, 443) are preserved, but the document is truncated and lacks caveats and DNSSEC content required by the packet; material loss.",
+        "reader_task_completion": "Reader cannot distinguish encrypted DNS from DNSSEC because DNSSEC is never addressed, and caveats/examples are missing."
+      },
+      "critical_failures": [
+        "No distinction between encrypted DNS (DoT/DoH) and DNSSEC, which is central to the reader task",
+        "Caveats section required by contract is absent",
+        "Example section required by contract is absent",
+        "Document truncated mid-sentence, leaving unresolved content"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "A",
+      "judge": 2,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 4754
+    },
+    {
+      "candidate_id": "5UNKZY",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 2,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Purpose section frames plaintext DNS risk and names DoT/DoH as encryption standards, but never states the core DoT-vs-DoH comparison (port 853 vs 443, visibility tradeoff) up front; reader cannot act on the answer until deep in Mechanism.",
+        "structure": "Headings match Purpose/Mechanism/Example/Caveats contract, but the Example and Caveats sections are missing or truncated, leaving the path incomplete for the reader task.",
+        "logical_progression": "Purpose to Mechanism flows reasonably, but the document cuts off mid-explanation of ports and never transitions to DNSSEC distinction or caveats, leaving major jumps.",
+        "emphasis": "Port difference and DoH camouflage are emphasized, but the required DNSSEC distinction and privacy caveats are absent, so critical comparison content does not stand out.",
+        "evidence": "Cites RFCs generically and ports 853/443, but no specific RFC numbers or source-traceable citations; ends abruptly, so evidence is partial.",
+        "redundancy_fluff": "Postcard and harbor analogies are extended and somewhat ornamental, but most sentences add information; minor filler present.",
+        "fact_preservation": "Key sourced facts (UDP plaintext, TLS on UDP, ports 853/443, HTTPS camouflage) are preserved, but the source truncates before caveats and DNSSEC, so material content is lost.",
+        "reader_task_completion": "Reader cannot distinguish encrypted DNS from DNSSEC because DNSSEC is never mentioned, and caveats are missing; the comparison is only partially actionable."
+      },
+      "critical_failures": [
+        "No distinction between encrypted DNS (DoT/DoH) and DNSSEC, which the reader task explicitly requires",
+        "Caveats section absent or truncated, violating the technical explanation contract",
+        "Document ends mid-sentence, leaving the mechanism explanation incomplete"
+      ],
+      "unsupported_claims": [
+        "Each standard was developed separately and has its own RFC documentation (RFC details not in supplied source packet)",
+        "The most important difference between DoT and DoH is what port they use (asserted ranking not in source)"
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "B",
+      "judge": 1,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 5078
+    },
+    {
+      "candidate_id": "4BKD6R",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Purpose section gives background before stating what DoT/DoH are, so the main comparison answer is not available in the first paragraph.",
+        "structure": "Headings follow the required Purpose/Mechanism/Example/Caveats path, but the Example and Caveats sections appear missing or truncated.",
+        "logical_progression": "Purpose to Mechanism flows reasonably, but the document jumps into port analogy and cuts off, leaving DoH/DoT comparison incomplete.",
+        "emphasis": "Port distinction and encryption receive prominence, but DNSSEC distinction and caveats are absent, skewing emphasis away from the reader task.",
+        "evidence": "Source-backed facts are present for DoT/DoH basics and ports, but no RFC citations, examples, or caveats are delivered.",
+        "redundancy_fluff": "The postcard and harbor analogies are lengthy; some framing is useful but repetition and extended analogy reduce density.",
+        "fact_preservation": "Core DoT/DoH facts are mostly preserved, but the document is truncated and omits DNSSEC and caveats, losing required scope and distinctions.",
+        "reader_task_completion": "Reader cannot fully compare DoT and DoH, understand privacy tradeoffs, or distinguish encrypted DNS from DNSSEC from this truncated candidate."
+      },
+      "critical_failures": [
+        "Missing required Example section",
+        "Missing required Caveats section",
+        "No explanation or distinction of DNSSEC versus encrypted DNS",
+        "Document is truncated mid-sentence, leaving mechanism discussion incomplete"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "B",
+      "judge": 2,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 4678
+    },
+    {
+      "candidate_id": "TKED82",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Opening sentence states the core port and visibility difference before background, letting the reader act, though it lacks privacy/DNSSEC framing.",
+        "structure": "Has Purpose and Mechanism, but no Example and no Caveats; an off-contract port-background section is inserted, and the document ends mid-sentence, breaking the required path.",
+        "logical_progression": "Purpose to Mechanism flows, but the Background port section interrupts, DoH is truncated, and the dangling 'RFC stands for' fragment is an unexplained jump.",
+        "emphasis": "Port/visibility difference is emphasized well, but the reader's key distinction of encrypted DNS vs DNSSEC is absent and caveats/limits get no space.",
+        "evidence": "Ports 853 and 443 and RFC mention are source-adjacent, but the trailing 'RFC stands for' is unfinished and there is no citation or worked example supporting claims.",
+        "redundancy_fluff": "Port-background harbor analogy is lengthy filler for the task, and plaintext-UDP statements repeat within Purpose and Mechanism.",
+        "fact_preservation": "No DNSSEC distinction at all, no Example, no Caveats, and the document is truncated mid-word, losing required scope and the RFC explanation.",
+        "reader_task_completion": "Reader can compare ports and visibility, but cannot learn privacy properties fully, and cannot distinguish encrypted DNS from DNSSEC because DNSSEC is never mentioned."
+      },
+      "critical_failures": [
+        "Missing Example section required by contract",
+        "Missing Caveats section required by contract",
+        "No distinction between encrypted DNS and DNSSEC, a core reader task",
+        "Document truncated mid-sentence ('RFC stands for'), leaving unresolved ambiguity"
+      ],
+      "unsupported_claims": [
+        "Port 853 for DoT and port 443 for DoH are asserted without source support in the provided packet",
+        "Claim that each standard 'has its own RFC documentation' is not substantiated in the source packet"
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 1,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 4185
+    },
+    {
+      "candidate_id": "3GPKHY",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Opens with background on plaintext DNS rather than stating the DoT vs DoH comparison the reader needs; the answer emerges only partway through.",
+        "structure": "Covers Purpose and partial Mechanism, but the candidate is truncated: no complete Example or Caveats section, and no DNSSEC distinction heading.",
+        "logical_progression": "Flows from DNS privacy to DoT and DoH, but ends mid-sentence in the port comparison and never connects encrypted DNS to DNSSEC.",
+        "emphasis": "Port difference (853 vs 443) and privacy properties get some prominence, but key caveats (dedicated-port visibility) are cut off and DNSSEC is absent.",
+        "evidence": "Cites source-backed details (UDP, TLS, ports 853/443, Firefox/Cloudflare/NextDNS) but ends mid-sentence and lacks DNSSEC evidence.",
+        "redundancy_fluff": "Mostly substantive; the postcard analogy is repeated, though it does useful framing.",
+        "fact_preservation": "Critical loss: DNSSEC is never mentioned or distinguished, and the DoT dedicated-port caveat is truncated mid-sentence, leaving unresolved ambiguity.",
+        "reader_task_completion": "Reader can partially compare DoT/DoH and ports, but cannot distinguish encrypted DNS from DNSSEC and lacks complete caveats due to truncation."
+      },
+      "critical_failures": [
+        "DNSSEC is entirely absent, so encrypted DNS vs DNSSEC cannot be distinguished",
+        "DoT port-visibility caveat truncated mid-sentence",
+        "No complete Example section as required by the technical explanation contract",
+        "No Caveats section delivered"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "D",
+      "judge": 1,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 4408
+    },
+    {
+      "candidate_id": "E9W68M",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 1,
+        "logical_progression": 1,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 0
+      },
+      "reasons": {
+        "conclusion_first": "Opens with background on why DNS needs security; no upfront answer comparing DoT/DoH or distinguishing encrypted DNS from DNSSEC.",
+        "structure": "Covers purpose and mechanism partially but lacks the required Example and Caveats sections; DNSSEC distinction absent.",
+        "logical_progression": "Flows from DNS plaintext to DoT/DoH, but ends mid-sentence after port discussion, leaving the comparison and DNSSEC link unresolved.",
+        "emphasis": "Ports 853/443 are mentioned but not framed as the key comparison; privacy properties and DNSSEC distinction are not given prominence.",
+        "evidence": "Cites ports, RFC reference, TLS/HTTP protocols, and Firefox/Cloudflare/NextDNS example, but source packet is truncated and no DNSSEC evidence appears.",
+        "redundancy_fluff": "Postcard analogy is repeated from source and adds framing, but some background could be trimmed; not severely padded.",
+        "fact_preservation": "Ends mid-sentence, losing caveats about DoT visibility and DoH blending with HTTPS; DNSSEC distinction entirely missing.",
+        "reader_task_completion": "Reader cannot distinguish encrypted DNS from DNSSEC, and the DoT/DoH comparison is incomplete, so the task cannot be completed."
+      },
+      "critical_failures": [
+        "Document truncated mid-sentence, losing the DoT/DoH comparison conclusion and caveats",
+        "No explanation distinguishing encrypted DNS (DoT/DoH) from DNSSEC",
+        "Required Example and Caveats contract sections missing",
+        "Privacy properties of DoT vs DoH not fully stated"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "D",
+      "judge": 2,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 4471
+    },
+    {
+      "candidate_id": "BKM7XS",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 2,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 4,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "Opens with controlled-document/code-owner meta rather than the core review/approval rule, so the reader cannot act from the first paragraph.",
+        "structure": "Contains all four contract sections (Scope, Rule, Exceptions, Enforcement), though roles are duplicated across Scope and Enforcement.",
+        "logical_progression": "Sections flow sensibly from scope to rule to exceptions to enforcement, but Enforcement simply restates roles and evidence.",
+        "emphasis": "Reviewer independence, human-approval triggers, and evidence retention are buried in a prose Rule block rather than highlighted.",
+        "evidence": "Cites product development flow, Data Classification Standard, SDLC Standard, and exception process; facts traceable to source.",
+        "redundancy_fluff": "Reviewer/approver identity-evidence requirement appears in both Rule and Enforcement, and roles repeat across Scope and Enforcement.",
+        "fact_preservation": "All key facts—reviewer independence, agent attribution, retention, SOX/FedRAMP human approval, exception tracking—are preserved.",
+        "reader_task_completion": "Reader can identify reviewers/approvers, retained evidence, and exceptions, but approval-ownership and enforcement clarity are weak."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "A",
+      "judge": 1,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 4053
+    },
+    {
+      "candidate_id": "B2VXHY",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 4,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "Scope and roles precede the review/approval rule, so the reader must scan into the Rule section before finding the core requirement.",
+        "structure": "All four contract sections (Scope, Rule, Exceptions, Enforcement) are present and in order.",
+        "logical_progression": "Sections flow scope to rule to exceptions to enforcement, but Enforcement restates the review-record rule verbatim, creating an unexplained repetition.",
+        "emphasis": "Core review/approval and human-approval requirements are prominent, but the duplicated record-keeping sentence in Enforcement dilutes focus.",
+        "evidence": "Rules cite the standard and exception process via links, but the Enforcement section's evidentiary claim is a bare restatement without added source backing.",
+        "redundancy_fluff": "The reviewer/approver identity-record sentence appears twice (Rule and Enforcement), plus role responsibilities are repeated across the roles table and Enforcement.",
+        "fact_preservation": "Negations, agent-authoring exclusion, human-approval requirement, SOX/FedRAMP examples, and exception tracking match the source without distortion.",
+        "reader_task_completion": "Reviewer/approver requirements, retained evidence, and exception tracking are findable and actionable, though duplication adds friction."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "A",
+      "judge": 2,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 4478
+    },
+    {
+      "candidate_id": "JZCADX",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 2,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "Opens with controlled-document and code-owner approval context, then scope; the core review/approval rule is findable early under Rule but not in the first paragraph.",
+        "structure": "All four contract sections (Scope, Rule, Exceptions, Enforcement) are present in order, though Enforcement mostly repeats role/record content rather than defining consequences or mechanisms.",
+        "logical_progression": "Flows from scope to rule to exceptions to enforcement without jumps; minor disruption from the role table being placed inside Scope.",
+        "emphasis": "Mandatory review, human-approval, and evidence-retention requirements are in Rule, but Enforcement duplicates records and role responsibilities without distinct enforcement weight.",
+        "evidence": "Source-backed facts, examples (SOX, FedRAMP), and citations are preserved; links were converted to plain text but references remain traceable.",
+        "redundancy_fluff": "Reviewer/approver identity and record-retention requirements are repeated verbatim in Rule and Enforcement; role responsibilities also duplicated across Scope and Enforcement.",
+        "fact_preservation": "Numbers, negations, scope, modality, examples, and the exception process match the source with no material loss or distortion.",
+        "reader_task_completion": "Reader can determine who reviews/approves, what evidence is retained, and how exceptions are handled, though Enforcement's duplication slightly muddies accountability."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "B",
+      "judge": 1,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 4163
+    },
+    {
+      "candidate_id": "UQL4DC",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "Opens with controlled-document code-owner metadata rather than the core review/approval rule, so the reader cannot act immediately; the main rule only appears under Rule.",
+        "structure": "Headings fully match the Rules/policy contract (Scope, Rule, Exceptions, Enforcement) and form a scannable path.",
+        "logical_progression": "Scope flows into Rule, Exceptions, and Enforcement sensibly, but Enforcement partially repeats the evidence rule already stated in Rule, creating a mild jump/repetition.",
+        "emphasis": "The mandatory review/evidence and human-approval requirements are prominent, but the reader must sift the boilerplate opening and duplicated enforcement language.",
+        "evidence": "Source-backed facts, examples (SOX, FedRAMP), and citations are referenced, though the candidate strips the actual hyperlink citations present in the source.",
+        "redundancy_fluff": "The records-retention rule appears in both Rule and Enforcement, and role responsibilities are duplicated between Scope and Enforcement; some boilerplate about welcome contributions.",
+        "fact_preservation": "Core obligations, negation (neither authored nor directed an agent), person/agent distinction, and exceptions are preserved; some hyperlinks and the Standard reference are de-linked, and duplication mildly distorts emphasis.",
+        "reader_task_completion": "Reader can determine reviewer/approver independence, retained evidence, and exception handling, but must reconcile duplicated enforcement text and the missing exception-process link detail."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "B",
+      "judge": 2,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 4207
+    },
+    {
+      "candidate_id": "LF7NHU",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "The document opens with controlled-document framing and code-owner approval, but the core review/approval/retention rule is not stated until the Rule section.",
+        "structure": "Headings map cleanly to the required contract: Scope, Rule, Exceptions, Enforcement, with roles and references placed sensibly.",
+        "logical_progression": "Flow is generally coherent from scope to rule to exceptions to enforcement, though the Enforcement section partially restates the Rule and role table rather than adding enforcement mechanics.",
+        "emphasis": "Core requirements are stated with mandatory language, but the retention evidence requirement and human-approval trigger are buried in the Rule rather than highlighted.",
+        "evidence": "Source-backed references and examples (SOX, FedRAMP, product development flow, Data Classification Standard, exception process) are included, but no separate evidence of review/retention practice is provided beyond the policy statements.",
+        "redundancy_fluff": "Mostly information-dense, but the Enforcement section repeats the role table and explicitly points back to the Rule, which is redundant filler.",
+        "fact_preservation": "Key facts are preserved: independent reviewer requirement, agent-authorship exclusion, reviewer/approver identity and person/agent recording, evidence retention, human approval triggers, and exception process.",
+        "reader_task_completion": "The reader can identify who must review and approve, what evidence is retained, and how exceptions are handled, though enforcement detail is thin."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 1,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 8921
+    },
+    {
+      "candidate_id": "LW6M7F",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 2,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "The Rule section states the reviewer/approval requirement directly, though the opening paragraph leads with controlled-document metadata rather than the core rule.",
+        "structure": "Follows Scope, Rule, Exceptions, Enforcement, but Enforcement is thin and largely repeats the roles table instead of consolidating enforcement detail.",
+        "logical_progression": "Sections flow logically from applicability to rules to exceptions to enforcement, with only minor repetition of role responsibilities.",
+        "emphasis": "Reviewer independence, identity recording, and human approval are prominent, but evidence-retention and enforcement prominence are weaker than warranted.",
+        "evidence": "Uses source-backed facts and citations to product flow, data classification, SDLC standard, and exception process.",
+        "redundancy_fluff": "Mostly lean; minor repetition of Security Governance and team member responsibilities between Scope and Enforcement.",
+        "fact_preservation": "Preserves reviewer independence, identity/agent recording, retention, human approval, SOX/FedRAMP examples, and exception handling without material loss.",
+        "reader_task_completion": "Reader can determine who reviews/approves and how exceptions work, but enforcement mechanics and retained-evidence details are somewhat diffuse."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 2,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 4455
+    },
+    {
+      "candidate_id": "UHTMWG",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 2,
+        "logical_progression": 3,
+        "emphasis": 2,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 3,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "Opens with controlled-document boilerplate and purpose framing; the core review/approval rule and evidence retention appear only mid-document, so the reader cannot act from the first paragraph.",
+        "structure": "Covers scope and rule content and includes an Exceptions sentence, but lacks explicit Rule, Exceptions, and Enforcement headings; the contract path is incomplete and enforcement is implicit.",
+        "logical_progression": "Content flows from scope to responsibilities to review requirements to exceptions, but there is no enforcement section to close the policy, creating a jump at the end.",
+        "emphasis": "The independent-reviewer rule and evidence-retention duty are present but buried among boilerplate and link references; exceptions and enforcement do not stand out.",
+        "evidence": "Cites the controlled-document procedure, product development flow, data classification standard, SDLC standard, and exception process, giving traceable sources, though examples are limited.",
+        "redundancy_fluff": "Mostly substantive, but the opening boilerplate and 'all contributions welcome' slogan add little to the reader task.",
+        "fact_preservation": "Reviewer independence, agent-authorship exclusion, identity/agent-type recording, retention as evidence, human approval for SOX/FedRAMP, and exception tracking are preserved; enforcement is not explicitly stated as in the source.",
+        "reader_task_completion": "Reader can determine reviewer/approver requirements and evidence retention, but how exceptions are handled is only a link and enforcement consequences are not explicit, leaving the third task incomplete."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "D",
+      "judge": 1,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 5161
+    },
+    {
+      "candidate_id": "7UT7PN",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "The policy begins with controlled-document metadata and background rather than stating the core review/approval, evidence retention, and exception requirements up front.",
+        "structure": "Content follows the source but lacks explicit Scope, Rule, Exceptions, and Enforcement headings, making the contract path incomplete.",
+        "logical_progression": "The sequence is readable but jumps from general scope to detailed rules without clear transitions or grouping of enforcement evidence.",
+        "emphasis": "The key rule, human-approval limit, and exception handling do not stand out as actionable requirements; they are buried in paragraphs.",
+        "evidence": "The document cites the controlled document procedure, SDLC standard, and exception process, but the enforcement/evidence requirement is only partially traceable.",
+        "redundancy_fluff": "Mostly substantive, with only mild filler in the introductory purpose sentence.",
+        "fact_preservation": "The candidate preserves the source facts, including reviewer independence, agent distinction, human approval, and exception tracking.",
+        "reader_task_completion": "The reader can find who reviews/approves, what evidence is retained, and how exceptions are handled, but lack of clear headings and enforcement framing makes the task slower and less explicit."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "D",
+      "judge": 2,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 4750
+    },
+    {
+      "candidate_id": "KJPRE2",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 1,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Opening paragraph states the required platform components and managed-service/API expectations before detail.",
+        "structure": "Uses the PRD contract headings, but Acceptance criteria is truncated and incomplete.",
+        "logical_progression": "Problem, Goals, and Acceptance criteria largely repeat the same requirements instead of advancing the assessment.",
+        "emphasis": "Mandatory/preferred labels help, but critical security, accessibility, integration, and compliance criteria are absent or buried.",
+        "evidence": "Most included statements are traceable to the source, but key acceptance evidence is omitted and criteria are not fully testable.",
+        "redundancy_fluff": "Problem and Goals repeat nearly verbatim, and Acceptance criteria repeats the same requirements again.",
+        "fact_preservation": "Critical source facts are lost, and managed-service modality is weakened to Preferred.",
+        "reader_task_completion": "Reader cannot fully assess security, integration, accessibility, support, or acceptance because key criteria are missing or truncated."
+      },
+      "source_fact_ids": [],
+      "critical_failures": [
+        "Critical fact loss: council authentication requirement omitted.",
+        "Critical fact loss: Lucene search index integration omitted.",
+        "Critical fact loss: WCAG AAA conformance, responsive design, and council style-sheet requirements omitted.",
+        "Critical fact loss: Acceptance criteria truncated and incomplete, so mandatory requirements cannot be fully verified.",
+        "Weakened mandatory language: managed service is labelled Preferred, while source says the service should be managed with SaaS preferred."
+      ],
+      "unsupported_claims": [
+        "The document says each criterion is labelled according to source modality, but the managed-service criterion is mislabelled as Preferred."
+      ],
+      "reader_questions_answered": [
+        "Includes user need and ease-of-use requirements.",
+        "Includes functional components: web information/advice, online assessment with RAS, e-marketplace.",
+        "Includes API integration intent and managed-service/SaaS support-cost intent.",
+        "Does not answer security/authentication, accessibility compliance, search integration, responsive/style compliance, or full acceptance verification."
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "C",
+      "judge": 2,
+      "cost_usd": null,
+      "duration_ms": 19684
+    },
+    {
+      "candidate_id": "HLS7A3",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 0,
+        "logical_progression": 1,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 0
+      },
+      "evidence_quotes": {
+        "conclusion_first": "A system is required which is able to seamlessly take the user through their personalised care pathway",
+        "structure": "APPENDIX A: Statement of Requirements",
+        "logical_progression": "This system should: Be easy to use for both users and professionals",
+        "emphasis": "The solution must include the following components",
+        "evidence": "The service should be available 24 hours a day, 7 days a week",
+        "redundancy_fluff": "A system is required which is able to seamlessly take the user through their personalised care pathway",
+        "fact_preservation": "The service must take the council’s authentication, be indexed in the council’s Lucene search index",
+        "reader_task_completion": "APPENDIX A: Statement of Requirements"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007"
+      ],
+      "critical_failures": [
+        "Missing required PRD sections: Problem, Goals, Non-goals, Acceptance criteria",
+        "No explicit acceptance criteria to assess whether requirements are met",
+        "No non-goals defined, leaving scope boundaries ambiguous"
+      ],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "What components must the solution include?",
+        "What are the availability and accessibility requirements for web-based information and advice?"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "D",
+      "judge": 1,
+      "cost_usd": null,
+      "duration_ms": 3988
+    },
+    {
+      "candidate_id": "AU9BP5",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 0,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 3,
+        "reader_task_completion": 0
+      },
+      "evidence_quotes": {
+        "conclusion_first": "APPENDIX A: Statement of Requirements",
+        "structure": "The solution must include the following components",
+        "logical_progression": "In addition, the service should provide a rich, open Application Programming Interface (API)",
+        "emphasis": "The service must take the council’s authentication",
+        "evidence": "The service should be available 24 hours a day, 7 days a week",
+        "redundancy_fluff": "A system is required which is able to seamlessly take the user through their personalised care pathway",
+        "fact_preservation": "meet Web Content Accessibility Guidelines (WCAG) (conformance to AAA level)",
+        "reader_task_completion": "This system should:"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007"
+      ],
+      "critical_failures": [
+        "Document-type contract not met: no Problem, Goals, Non-goals, or Acceptance criteria sections",
+        "No explicit assessment or verdict on whether the platform meets user, functional, integration, security, and support requirements"
+      ],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "Functional components listed (web info/advice, online assessment with RAS, e-marketplace)",
+        "Some integration requirements stated (council authentication, Lucene index, open API)",
+        "Availability stated (24/7)"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "D",
+      "judge": 2,
+      "cost_usd": null,
+      "duration_ms": 3806
+    },
+    {
+      "candidate_id": "HDR3FK",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 1,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "The opening paragraph does state the required system and its three components before background, so a reader can start orienting immediately, but the decisive acceptance evidence is cut off and no summary verdict on fitness is given.",
+        "structure": "All four contract headings are present, but Acceptance criteria is truncated mid-sentence and Non-goals is replaced by a note that none exist, so the path is incomplete and the mandatory/preferred criterion list is unfinished.",
+        "logical_progression": "Problem is a verbatim restatement of the requirement bullets and Goals repeats them almost word for word, so the Problem-to-Goals movement adds no reasoning; goals also appear without any link to how each will be judged.",
+        "emphasis": "Labelling each criterion Mandatory or Preferred is genuinely useful prominence, but the highest-risk items a reader needs (authentication, accessibility conformance, search indexing, responsive design) never appear, and the truncation hides what matters most.",
+        "evidence": "Every statement is traceable back to the source wording, but there are no citations, no metrics, no test methods, and no worked examples, so the criteria cannot be verified from the document.",
+        "redundancy_fluff": "The Problem section and Goals section are near-duplicate lists of the same sentences, and the implication repeated in the opening paragraph and both lists makes most of the document restatement rather than new information.",
+        "fact_preservation": "Mandatory and preferred modality is mis-assigned: the source says the service should be a managed service, preferably SaaS, so managed service is required and only SaaS is preferred, yet the candidate lists the managed service itself as Preferred; the accessibility, authentication, Lucene, responsive-design and stylesheet constraints are also lost.",
+        "reader_task_completion": "A reader cannot complete the task: the security requirements (council authentication, WCAG AAA, stylesheet conformance) and the integration/search requirements are absent, the final criterion is truncated mid-word, and support requirements are only partially covered."
+      },
+      "source_fact_ids": [],
+      "critical_failures": [
+        "Critical fact loss: council authentication, Lucene search index, WCAG AAA conformance, responsive design, and unconditional council stylesheet use are all missing from the candidate.",
+        "Truncated document: the Acceptance criteria section ends mid-sentence at 'Web-based information and advice is easy to ac', so the deliverables list is unresolvable.",
+        "Weakened mandatory language: managed service is presented as 'Preferred' when the source makes it a requirement ('Be a managed service') and only Software as a Service is preferred.",
+        "Contract gap: PRD requires Non-goals, but none are provided, leaving scope boundaries undefined for the reader."
+      ],
+      "unsupported_claims": [
+        "'Preferred: It is a managed service, preferably Software as a Service' - downgrades a stated requirement to a preference not supported by the source modality."
+      ],
+      "reader_questions_answered": [
+        "Does the platform cover information/advice, assessment with RAS, and an e-marketplace? Yes.",
+        "Is the service expected to be managed/SaaS? Partially, with incorrect modality.",
+        "Is a single self-assessment/practitioner assessment process required? Yes.",
+        "Is 24/7 access and ART-enquiry reduction required? Yes.",
+        "Are security, accessibility, integration, and support requirements specified? No - not answerable from the candidate."
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "C",
+      "judge": 1,
+      "cost_usd": null,
+      "duration_ms": 15796
+    },
+    {
+      "candidate_id": "Y6CMN9",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 2,
+        "logical_progression": 1,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 1,
+        "fact_preservation": 2,
+        "reader_task_completion": 1
+      },
+      "evidence_quotes": {
+        "conclusion_first": "## Problem\nThe council requires a system that is able to seamlessly take the user",
+        "structure": "## Non-goals\nNo explicit non-goals are stated in the supplied source packet.",
+        "logical_progression": "## Acceptance criteria\n1. The system is required to be able to seamlessly take the user",
+        "emphasis": "11. To reduce inappropriate enquiries to ART and to support a preventative focus",
+        "evidence": "Source: Cabinet Member Health and Wellbeing Decision Report: Quickheart 04.03.2015",
+        "redundancy_fluff": "7. The service should provide a rich, open Application Programming Interface (API)",
+        "fact_preservation": "The system should be easy to use for both users and professionals",
+        "reader_task_completion": "12. The service must take the council’s authentication, be indexed in the council’s Lucene search index"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007"
+      ],
+      "critical_failures": [
+        "Acceptance criteria restate requirements as testable criteria but include no pass/fail conditions, measurable thresholds, or verification methods, so the reader cannot assess whether requirements are met.",
+        "Security and support requirements are not addressed beyond council authentication; support/service-management requirements from the managed-service requirement are not made actionable.",
+        "Mandatory modality is weakened in acceptance criteria: e.g., 'The system should be easy to use' and 'core component requirements should be available' are framed as should rather than must/required, and several mandatory items are not converted into enforceable criteria."
+      ],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "What problem is the platform intended to solve?",
+        "What high-level goals and required components are in scope?",
+        "What technical integration/accessibility constraints are stated?"
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "A",
+      "judge": 2,
+      "cost_usd": null,
+      "duration_ms": 4998
+    },
+    {
+      "candidate_id": "XDENW7",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 2,
+        "logical_progression": 1,
+        "emphasis": 1,
+        "evidence": 1,
+        "redundancy_fluff": 1,
+        "fact_preservation": 2,
+        "reader_task_completion": 2
+      },
+      "evidence_quotes": {
+        "conclusion_first": "The council requires a system that is able to seamlessly take the user through their personalised care pathway",
+        "structure": "## Non-goals\nNo explicit non-goals are stated in the supplied source packet.",
+        "logical_progression": "## Acceptance criteria\n1. The system is required to be able to seamlessly take the user through their personalised care pathway",
+        "emphasis": "No explicit non-goals are stated in the supplied source packet.",
+        "evidence": "Source: Cabinet Member Health and Wellbeing Decision Report: Quickheart 04.03.2015, Appendix A: Statement of Requirements.",
+        "redundancy_fluff": "## Goals\n- Provide a seamless personalised care pathway from information and advice through assessment and an e-marketplace.",
+        "fact_preservation": "The service should be available 24 hours a day, 7 days a week",
+        "reader_task_completion": "No explicit non-goals are stated in the supplied source packet."
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007"
+      ],
+      "critical_failures": [
+        "No genuine acceptance criteria: criteria 1-12 restate goals/requirements verbatim without testable thresholds or pass/fail conditions, so the reader cannot assess whether user, functional, integration, security, or support requirements are met.",
+        "Security and support requirements are not explicitly addressed beyond authentication and the managed-service/SaaS cost statement; the reader's task to assess security and support requirements is unresolved.",
+        "Acceptance criteria mix mandatory ('must') and optional ('should') language without resolving which are binding."
+      ],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "What problem does the platform solve?",
+        "What goals must the platform meet?",
+        "What components are required?",
+        "What integration/accessibility requirements apply?"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "A",
+      "judge": 1,
+      "cost_usd": null,
+      "duration_ms": 10877
+    },
+    {
+      "candidate_id": "3HPHKV",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 1,
+        "fact_preservation": 2,
+        "reader_task_completion": 2
+      },
+      "evidence_quotes": {
+        "conclusion_first": "The council requires a system able to take the user through their personalised care pathway without interruption",
+        "structure": "## Problem / ## Goals / ## Non-goals / ## Acceptance criteria",
+        "logical_progression": "No explicit non-goals are stated in the supplied source packet.",
+        "emphasis": "Acceptance criteria\n1. The system is required to take the user through",
+        "evidence": "Source: Cabinet Member Health and Wellbeing Decision Report: Quickheart 04.03.2015, Appendix A: Statement of Requirements.",
+        "redundancy_fluff": "No explicit non-goals are stated in the supplied source packet.",
+        "fact_preservation": "meet WCAG conformance to AAA level",
+        "reader_task_completion": "Acceptance criteria\n1. The system is required to take the user through"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007"
+      ],
+      "critical_failures": [
+        "Acceptance criteria are not testable criteria; they restate requirements verbatim, so the reader cannot verify pass/fail for user, functional, integration, security, or support requirements.",
+        "Security requirement coverage is thin: only council authentication is cited; no broader security requirements are assessed.",
+        "Support requirements (managed service / SaaS cost support) are stated as goals but not turned into measurable acceptance criteria."
+      ],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "Does the platform provide web-based information and advice?",
+        "Is the service available 24/7?",
+        "Does it include online assessment linked to RAS?",
+        "Does it include an e-marketplace?",
+        "Are integration requirements such as API, authentication, Lucene indexing, WCAG AAA, responsive design, and council stylesheets listed?"
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "B",
+      "judge": 1,
+      "cost_usd": null,
+      "duration_ms": 4084
+    },
+    {
+      "candidate_id": "Z72G4E",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 1,
+        "evidence": 3,
+        "redundancy_fluff": 1,
+        "fact_preservation": 3,
+        "reader_task_completion": 2
+      },
+      "evidence_quotes": {
+        "conclusion_first": "The council requires a system able to take the user through their personalised care pathway without interruption",
+        "structure": "## Problem",
+        "logical_progression": "## Goals\n- Provide a personalised care pathway without interruption",
+        "emphasis": "## Non-goals\nNo explicit non-goals are stated",
+        "evidence": "Source: Cabinet Member Health and Wellbeing Decision Report: Quickheart 04.03.2015, Appendix A: Statement of Requirements.",
+        "redundancy_fluff": "The system is required to take the user through their personalised care pathway without interruption",
+        "fact_preservation": "Make the service available 24 hours a day, 7 days a week",
+        "reader_task_completion": "No explicit non-goals are stated in the supplied source packet."
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007"
+      ],
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "Required care-pathway components and user/professional usability",
+        "24/7 information and advice with personalisation",
+        "Integration and accessibility constraints including authentication, Lucene, WCAG AAA, responsive design, and council style sheets",
+        "Managed SaaS and cost-minimisation goal",
+        "API openness for third-party and future web developments"
+      ],
+      "reader_questions_answered_note": "Non-goals are not answerable from source; acceptance criteria restate requirements rather than define testable pass/fail conditions.",
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "B",
+      "judge": 2,
+      "cost_usd": null,
+      "duration_ms": 3780
+    },
+    {
+      "candidate_id": "YWY88S",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "evidence_quotes": {
+        "conclusion_first": "NASA's software engineering practices compared favorably with external organizations in most benchmark areas, but in every topic there were ways in which NASA could improve its practices.",
+        "structure": "## Result",
+        "logical_progression": "The comparative evidence in the packet indicates that NASA compared favorably with external organizations in most benchmark areas",
+        "emphasis": "one notable NASA weakness involved communication with contractors regarding its policies and requirements for acquired software",
+        "evidence": "The contractor-communication weakness was specifically noted relative to defense services organizations and some industry organizations.",
+        "redundancy_fluff": "The detailed report contains discussion of the practices noted in each of the topic areas, as well as a summary of observations and recommendations from each of the topic areas.",
+        "fact_preservation": "Between February 2011 and November 2011, the Benchmark Team interviewed a total of 18 organizations: five NASA Centers, five industry organizations, four defense services organizations, and four university or university R&D laboratory organizations.",
+        "reader_task_completion": "Candidate improvement areas identified in the packet are:"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "How do NASA software-engineering practices compare with industry, defense, and university organizations?",
+        "What are NASA's notable weaknesses and strengths relative to the other groups?",
+        "What candidate improvements for NASA projects are identified?",
+        "What method and sample did the benchmarking study use?"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "report-02",
+      "condition": "A",
+      "judge": 2,
+      "cost_usd": null,
+      "duration_ms": 10516
+    },
+    {
+      "candidate_id": "FT59RE",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 4,
+        "emphasis": 4,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "evidence_quotes": {
+        "conclusion_first": "NASA’s software engineering practices compared favorably with external organizations in most benchmark areas, but in every topic there were ways in which NASA could improve its practices.",
+        "structure": "## Result ... ## Method ... ## Evidence ... ## Limitations",
+        "logical_progression": "An unexpected benefit of the study was the identification of many collaboration opportunities",
+        "emphasis": "Candidate improvement areas identified in the packet are:",
+        "evidence": "The contractor-communication weakness was specifically noted relative to defense services organizations and some industry organizations.",
+        "redundancy_fluff": "NASA’s software assurance practices were identified as a strength relative to the other organizational groups and as appearing to cover a larger scope of activities.",
+        "fact_preservation": "Between February 2011 and November 2011, the Benchmark Team interviewed a total of 18 organizations: five NASA Centers, five industry organizations, four defense services organizations, and four university or university R&D laboratory organizations.",
+        "reader_task_completion": "Candidate improvement areas identified in the packet are:"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "What were the study's primary goals?",
+        "How was the benchmarking study conducted and who was interviewed?",
+        "How did NASA's software engineering practices compare with external organizations?",
+        "What candidate improvements for NASA projects were identified?",
+        "What collaboration opportunities were found?",
+        "What are the limitations of the supplied source?"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "report-02",
+      "condition": "A",
+      "judge": 1,
+      "cost_usd": null,
+      "duration_ms": 4366
+    },
+    {
+      "candidate_id": "NJABR2",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 4,
+        "reader_task_completion": 3
+      },
+      "evidence_quotes": {
+        "conclusion_first": "NASA's software engineering practices compared favorably with external organizations in most benchmark areas",
+        "structure": "## Result",
+        "logical_progression": "The comparative evidence in the packet indicates",
+        "emphasis": "Candidate improvement areas identified in the packet are:",
+        "evidence": "Between February 2011 and November 2011, the Benchmark Team interviewed a total of 18 organizations",
+        "redundancy_fluff": "The comparative evidence in the packet indicates that NASA compared favorably",
+        "fact_preservation": "Beginning in the late fall of 2010",
+        "reader_task_completion": "Candidate improvement areas identified in the packet are:"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "What were the study goals?",
+        "What methods and organizations were used?",
+        "How did NASA compare with external organizations?",
+        "What candidate improvement areas were identified?",
+        "What collaboration opportunities emerged?",
+        "What are the limits of the supplied packet?"
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "doc_id": "report-02",
+      "condition": "B",
+      "judge": 2,
+      "cost_usd": null,
+      "duration_ms": 2630
+    },
+    {
+      "candidate_id": "5547HQ",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 1,
+        "logical_progression": 1,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 2,
+        "reader_task_completion": 1
+      },
+      "evidence_quotes": {
+        "conclusion_first": "The resultin",
+        "structure": "The detailed report contains discussion of the practices noted in each of the topic areas",
+        "logical_progression": "NASA's software engineering practices compared favorably with the external organizations in most benchmark areas",
+        "emphasis": "one of NASA's notable weaknesses involved communication with contractors",
+        "evidence": "Between February 2011 and November 2011, the Benchmark Team interviewed a total of 18 organizations",
+        "redundancy_fluff": "Interviewees provided a wealth of information on each topic area",
+        "fact_preservation": "consisting of five NASA Centers, five industry organizations, four defense services organizations, and four university or university R and D laboratory organizations",
+        "reader_task_completion": "The detailed report contains discussion of the practices noted in each of the topic areas, as well as a summary of observations and recommendations"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "critical_failures": [
+        "Document is truncated mid-sentence ('The resultin'), losing the final result content",
+        "No explicit Result/Method/Evidence/Limitations contract sections present",
+        "Reader task to identify candidate improvements is only partially addressed; no structured comparison across organizational groups beyond strengths/weaknesses"
+      ],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "Study goals and scope",
+        "Interview methodology and counts",
+        "NASA strengths and weaknesses vs. external groups",
+        "Unexpected benefits and potential improvement areas"
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "doc_id": "report-02",
+      "condition": "D",
+      "judge": 1,
+      "cost_usd": null,
+      "duration_ms": 2804
+    },
+    {
+      "candidate_id": "XVTT6H",
+      "scores": {
+        "conclusion_first": 1,
+        "structure": 1,
+        "logical_progression": 2,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 2,
+        "reader_task_completion": 1
+      },
+      "evidence_quotes": {
+        "conclusion_first": "The primary goals of the study are to identify best practices that:",
+        "structure": "The detailed report contains discussion of the practices noted in each of the topic areas",
+        "logical_progression": "NASA's software engineering practices compared favorably with the external organizations in most benchmark areas, but in every topic, there were ways in which NASA could improve its practices.",
+        "emphasis": "one of NASA's notable weaknesses involved communication with contractors regarding its policies and requirements for acquired software",
+        "evidence": "Between February 2011 and November 2011, the Benchmark Team interviewed a total of 18 organizations",
+        "redundancy_fluff": "An unexpected benefit of the software benchmarking study was the identification of many opportunities for collaboration",
+        "fact_preservation": "consisting of five NASA Centers, five industry organizations, four defense services organizations, and four university or university R and D laboratory organizations",
+        "reader_task_completion": "The resultin"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "critical_failures": [
+        "Document truncates mid-word at the end ('The resultin'), leaving the report incomplete and the reader task unfinished.",
+        "No explicit comparison of practices across the four organizational groups; the reader cannot perform the cross-organization comparison required by the task.",
+        "No enumerated candidate improvements for NASA projects beyond a few scattered weakness mentions; the task's key deliverable is absent."
+      ],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "Who led the study and what were its goals",
+        "What method was used (interviews, dates, number and breakdown of organizations)",
+        "Which topic areas were covered",
+        "Which areas were NASA strengths and weaknesses"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "report-02",
+      "condition": "D",
+      "judge": 2,
+      "cost_usd": null,
+      "duration_ms": 3628
+    },
+    {
+      "candidate_id": "2EK9QE",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 4,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 3
+      },
+      "evidence_quotes": {
+        "conclusion_first": "NASA’s software engineering practices compared favorably with external organizations in most benchmark areas, but in every topic there were ways in which NASA could improve its practices.",
+        "structure": "## Result … ## Method … ## Evidence … ## Limitations",
+        "logical_progression": "The comparative evidence in the packet indicates that NASA compared favorably with external organizations in most benchmark areas",
+        "emphasis": "Candidate improvement areas identified in the packet are:",
+        "evidence": "The contractor-communication weakness was specifically noted relative to defense services organizations and some industry organizations.",
+        "redundancy_fluff": "The packet also identifies opportunities for collaboration in metrics, training, sharing of CMMI experiences",
+        "fact_preservation": "Between February 2011 and November 2011, the Benchmark Team interviewed a total of 18 organizations",
+        "reader_task_completion": "The packet provides broad comparative statements and counts of interviewed organization types, but it does not provide named organizations or per-organization, per-topic comparative detail"
+      },
+      "source_fact_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "reader_questions_answered": [
+        "NASA practices compared favorably in most areas but had improvement opportunities in every topic",
+        "Notable weakness: contractor communication on policies/requirements for acquired software",
+        "Notable strength: software assurance practices with larger scope",
+        "Candidate improvements: contractor communication and software cost estimation/budgetary accuracy",
+        "Collaboration opportunities: metrics, training, CMMI resources, shared assets",
+        "Method: OCE/OSMA team, 2010 topic selection, Feb–Nov 2011 interviews of 18 organizations across four types"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "report-02",
+      "condition": "B",
+      "judge": 1,
+      "cost_usd": null,
+      "duration_ms": 3578
+    },
+    {
+      "candidate_id": "V9BE43",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 1,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "Main candidate improvements and overall comparison are stated before background, though some improvements are unsupported by the packet.",
+        "structure": "Result, Method, and Evidence are present, but the required Limitations section is missing and Result mixes in background/goals.",
+        "logical_progression": "The overall flow is understandable, but unsupported feedback/cost/budget claims appear without source support and the comparison is not developed across all organization groups.",
+        "emphasis": "Key weakness and strength are prominent, but unsupported improvements and collaboration opportunities are emphasized while limitations and cross-group comparison are underdeveloped.",
+        "evidence": "Some claims are source-backed with counts and examples, but several claims lack packet support and the cross-organization comparison evidence is thin.",
+        "redundancy_fluff": "Mostly informational, with some repetition of the favorable-comparison claim and an incomplete detailed-report bullet.",
+        "fact_preservation": "Core counts and the contractor-communication weakness and assurance strength match the packet, but feedback, cost-estimation, budgetary-practice, and detailed-report claims are imported without support.",
+        "reader_task_completion": "Provides partial comparison and candidate improvements, but lacks university comparison and limitations and includes unsupported improvement areas."
+      },
+      "critical_failures": [
+        "Missing required Limitations section from the Report contract.",
+        "Unsupported claims about feedback from interviewed organizations and resulting cost-estimation and budgetary-practice improvements.",
+        "Unsupported reference to detailed-report content not present in the supplied source packet.",
+        "No substantive comparison of university organization practices beyond participation counts."
+      ],
+      "unsupported_claims": [
+        "Feedback from interviewed organizations highlighted other potential areas where NASA could improve.",
+        "Accuracy of software cost estimation and budgetary practices are candidate improvements for NASA.",
+        "The detailed report contains discussion of the practices noted in evidence.",
+        "Sharing assets such as documented processes is stated despite the packet truncating at 'docume'."
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 1,
+      "doc_id": "report-02",
+      "cost_usd": null,
+      "duration_ms": 18977
+    },
+    {
+      "candidate_id": "7A6FFA",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 2,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "The Result section opens with the candidate improvements, letting the reader act immediately before background.",
+        "structure": "Result, Method, and Evidence headings match the contract, but Limitations is entirely missing and goal/method background is split awkwardly.",
+        "logical_progression": "Flow from result to method to evidence is coherent, but the collaboration/feedback bullets jump beyond the comparison and the truncated final bullet breaks closure.",
+        "emphasis": "Weakness, strength, and collaboration stand out as bullets, though the reader's core comparison across the four organization types is not foregrounded.",
+        "evidence": "Interview counts, dates, and participant composition are cited, but evidence is packet-level summary rather than organization-specific comparisons.",
+        "redundancy_fluff": "Result paragraph repeats the comparison claim already stated in the Evidence bullets, and the goals sentence duplicates framing.",
+        "fact_preservation": "Core facts (18 organizations, 5/5/4/4 split, 2011 dates, strengths/weaknesses) are retained, but the final evidence bullet is truncated mid-sentence and Limitations content is lost.",
+        "reader_task_completion": "Improvements are listed, but the cross-organization comparison the reader needs is only partially supported and no limitations are given, so the task is incomplete."
+      },
+      "critical_failures": [
+        "Missing Limitations section required by the Report contract",
+        "Final evidence bullet truncated mid-word ('practices noted in e')"
+      ],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 2,
+      "doc_id": "report-02",
+      "cost_usd": null,
+      "duration_ms": 4145
+    },
+    {
+      "candidate_id": "SPWN6Y",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 1,
+        "logical_progression": 2,
+        "emphasis": 1,
+        "evidence": 1,
+        "redundancy_fluff": 1,
+        "fact_preservation": 0,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Goal opens with the promotion and controller replacement decision, but it is buried in a long run-on sentence mixed with background and beta/deprecation history.",
+        "structure": "Goal and Scope are present, but Steps is truncated mid-sentence and the required Verification section is entirely absent.",
+        "logical_progression": "Early steps flow from goal to scope to controller work, but the plan cuts off abruptly in Step 6 and never reaches verification, so the path is incomplete.",
+        "emphasis": "Controller replacement and GA promotion are somewhat prominent, but cleanup, conformance tests, and rollout verification receive no dedicated emphasis and the document ends mid-list.",
+        "evidence": "Some source facts are cited inline, but the critical required checklist is truncated and no verification evidence or test details are provided.",
+        "redundancy_fluff": "The new controller description is repeated nearly verbatim in Goal, Scope, and Steps, adding little new information.",
+        "fact_preservation": "Critical content is lost: the required (R) checklist is cut off, the source packet's trailing fragment is unresolved, and verification requirements are omitted.",
+        "reader_task_completion": "A reader cannot complete the rollout and conformance test planning because Steps is incomplete and Verification is missing."
+      },
+      "critical_failures": [
+        "Verification section is entirely missing from a Plan contract.",
+        "Steps section is truncated mid-sentence, losing required pre-release checklist items.",
+        "Reader task cannot be completed: cleanup, conformance tests, and verification are not actionable."
+      ],
+      "unsupported_claims": [
+        "Claim that the new approach aims to reduce API server and memory load is derived from partial source notes but not fully supported in the provided packet."
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "A",
+      "judge": 1,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 5815
+    },
+    {
+      "candidate_id": "55KWXH",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Opening sentence immediately states the DoT/DoH port and visibility difference, letting the reader act.",
+        "structure": "Has Purpose, Mechanism, and partial Example/Caveats content, but the 'Background: What is a port?' section is outside the contract and the Caveats section is missing; the draft also ends mid-sentence.",
+        "logical_progression": "Purpose to Mechanism flows reasonably, but the port background is misplaced and the document truncates at 'RFC stands for', breaking progression.",
+        "emphasis": "Port difference and encryption are appropriately prominent, but caveats (privacy limits, DNSSEC distinction) are absent or underexposed.",
+        "evidence": "Includes the postcard analogy and port facts, but no citations and key claims are unsupported or incomplete.",
+        "redundancy_fluff": "Mostly informative, though UDP plaintext is repeated and the port background is filler for this task.",
+        "fact_preservation": "Material loss: no explanation distinguishing encrypted DNS from DNSSEC, and the document truncates; DoT-over-UDP phrasing is loosely handled.",
+        "reader_task_completion": "Reader cannot distinguish encrypted DNS from DNSSEC because DNSSEC is never addressed, and the ending is incomplete."
+      },
+      "critical_failures": [
+        "Required contract caveats section missing",
+        "No distinction between encrypted DNS and DNSSEC, a core reader task",
+        "Document truncates mid-sentence ('RFC stands for')",
+        "Port background section outside contract and adds scope drift"
+      ],
+      "unsupported_claims": [
+        "DoT encrypts DNS over TLS on dedicated port 853 making traffic visible (port fact present in packet but visibility framing partly inferred)",
+        "DoH uses port 443 (not stated in supplied packet)",
+        "DoT only uses port 853 (not stated in supplied packet)",
+        "Ports analogy/background not in source packet"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C",
+      "judge": 2,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 3905
+    },
+    {
+      "candidate_id": "DLUDQF",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "The Context opens by stating the refactor need and benefit, and the Decision section immediately lists concrete changes, letting the reader act.",
+        "structure": "Uses the required Context, Decision, Consequences sections with a status header; matches the ADR contract and reader task.",
+        "logical_progression": "Decision items flow from the modularity goal, but the deferred dynamic-loading point and the unified config file sit slightly awkwardly among committed changes.",
+        "emphasis": "Key decisions like hosting/API separation and binary rename stand out in bullets, but the open consideration and 'hopefully pluggable' language are mixed into the Decision list rather than clearly separated.",
+        "evidence": "Claims are asserted without rationale, examples, or links; acceptable for an ADR but light on traceable support for each change.",
+        "redundancy_fluff": "Testability/maintainability and community extensibility are repeated in Context and Consequences; some filler like 'hopefully pluggable' recurs.",
+        "fact_preservation": "All source points appear retained, including the dynamic-loading exception and binary rename, though 'hopefully' modality is preserved rather than tightened.",
+        "reader_task_completion": "The reader can identify why the pieces were separated and what improvements were intended, satisfying the task."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 1,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 5074
+    },
+    {
+      "candidate_id": "RZ88CJ",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "Status Accepted appears immediately and the Decision section states the refactor, but the opening frame is still context/background rather than a crisp upfront answer.",
+        "structure": "Uses the required Context, Decision, Consequences sections in the correct ADR order and maps to the reader task.",
+        "logical_progression": "Context motivates the decision and consequences follow, but the Decision is a flat list mixing goals, concrete changes, and an open consideration without prioritization.",
+        "emphasis": "The core separation of hosting and APIs is present, but the open dynamic-binding consideration is under-emphasized and sits awkwardly inside Decision.",
+        "evidence": "Claims are asserted without source-backed rationale, examples, or traceability beyond the raw notes; acceptable for a short ADR but thin.",
+        "redundancy_fluff": "Testability, maintainability, and extensible-point benefits are repeated in Context and Consequences, and the dynamic-loading caveat is restated.",
+        "fact_preservation": "All listed changes and the dynamic-binding non-commitment are preserved, but Discovery and unified config are phrased as decided items despite 'hopefully' and 'consider' modality in the source.",
+        "reader_task_completion": "The reader can understand the separation rationale and intended improvements, but the list conflates decided actions with tentative considerations, slightly blunting why each point was separated."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 2,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 3725
+    },
+    {
+      "candidate_id": "4KUQCL",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Goal paragraph states the promotion and controller replacement intent before background, so the reader can orient quickly.",
+        "structure": "Has Goal, Scope, and Steps, but Verification is missing and the Steps section is truncated mid-item; contract is incomplete.",
+        "logical_progression": "Goal to Scope to Steps flows reasonably, but the document ends abruptly at a partial requirement list and has no verification or completion logic.",
+        "emphasis": "Key rollout stages and controller change are visible, but the truncated requirements and missing verification/cleanup/conformance actions are not properly emphasized.",
+        "evidence": "References source facts such as beta since v1.8, v1.22/v1.25 deprecation, and polling behavior, but lacks test plan, PRR, conformance test evidence, and citations.",
+        "redundancy_fluff": "Scope repeats Goal and Steps repeats Scope nearly verbatim, adding repetition rather than new planning detail.",
+        "fact_preservation": "Loses the required KEP/PRR/graduation/test-plan checklist because it is cut off at 'marked with (R) as requ', and omits required verification details.",
+        "reader_task_completion": "Reader cannot fully plan cleanup and conformance tests because Verification is absent and the Steps/requirements are truncated."
+      },
+      "critical_failures": [
+        "Missing required Verification section",
+        "Steps section truncated at 'marked with (R) as requ', losing mandatory KEP/PRR/test-plan/graduation requirements",
+        "Cleanup and conformance test planning are not actually completed"
+      ],
+      "unsupported_claims": [
+        "Out of scope: none stated in the source"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 1,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 4035
+    },
+    {
+      "candidate_id": "2JVDE8",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 3,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 2,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Goal section states promotion to stable and new controller up front, so the main direction is actionable early.",
+        "structure": "Has Goal, Scope, Steps headings, but the required Verification section is missing and Steps ends mid-sentence, breaking the Plan contract.",
+        "logical_progression": "Background and scope lead coherently into steps, though the document truncates abruptly and never connects steps to verification.",
+        "emphasis": "Goal and scope highlight the controller and GA promotion, but the feature-flag stages and cleanup are buried and verification absent.",
+        "evidence": "Cites beta-since-v1.8, deprecation timeline, and current controller behavior, but no test plan, conformance tests, or source-backed verification evidence.",
+        "redundancy_fluff": "Goal and Scope repeat the same controller/API items verbatim, creating avoidable duplication.",
+        "fact_preservation": "Preserves most facts but truncates the (R) requirements list, omits the PRR/test-plan/graduation-criteria items, and ends mid-sentence.",
+        "reader_task_completion": "Reader cannot plan conformance tests or verification because Verification is missing and the Steps section is incomplete."
+      },
+      "critical_failures": [
+        "Missing required Verification section from the Plan contract",
+        "Steps section truncated mid-sentence, dropping required (R) completion items",
+        "Required test plan, graduation criteria, PRR, and user-facing documentation items are lost"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "D",
+      "condition": "C2",
+      "judge": 2,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 4870
+    },
+    {
+      "candidate_id": "V7BX3W",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "The opening states plaintext DNS exposure and port differences early, but the core comparison and the encrypted-DNS vs DNSSEC distinction are not resolved up front, and the document trails off before a usable takeaway.",
+        "structure": "Purpose and Mechanism are present, but Example and Caveats are missing or incomplete, so the required Technical explanation contract is not fulfilled and the reader task is only partly served.",
+        "logical_progression": "The Purpose-to-Mechanism flow is broadly coherent, but the text cuts off mid-sentence in the port explanation and never reaches DNSSEC, leaving a major unexplained jump.",
+        "emphasis": "Port and privacy differences receive prominence, but DNSSEC is entirely absent and caveats/limits are not foregrounded, so emphasis does not match the reader task.",
+        "evidence": "It reuses source-backed facts such as UDP, TLS, RFCs, and port behavior, but the source packet is truncated and no supporting detail is given for the DoT/DoH port contrast or DNSSEC.",
+        "redundancy_fluff": "The postcard analogy is repeated from the source and the port difference is restated in multiple sections, adding length without much new information.",
+        "fact_preservation": "Core DNS privacy facts are preserved, but the candidate asserts port numbers, DoH camouflage, and RFC framing not fully supported by the visible source, and the document is truncated.",
+        "reader_task_completion": "The reader cannot fully compare DoT and DoH, understand all privacy properties, or distinguish encrypted DNS from DNSSEC because DNSSEC is absent and the document ends abruptly."
+      },
+      "critical_failures": [
+        "DNSSEC is not addressed at all, so the required distinction between encrypted DNS and DNSSEC is missing.",
+        "The document is truncated mid-sentence, leaving the Mechanism/port explanation incomplete.",
+        "Example and Caveats sections required by the Technical explanation contract are missing."
+      ],
+      "unsupported_claims": [
+        "DoT only uses port 853 and DoH uses port 443.",
+        "DoH traffic is camouflaged among other HTTPS traffic.",
+        "Each standard has its own RFC documentation."
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 1,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 6853
+    },
+    {
+      "candidate_id": "CF52V6",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 1,
+        "redundancy_fluff": 1,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Purpose opens with plaintext-DNS background but reaches the DoT/DoH encryption answer and port difference within the first section, so the reader can orient early though not from the first sentence.",
+        "structure": "Uses Purpose and Mechanism headings but is truncated mid-sentence, with no Example or Caveats sections, so the Technical explanation contract is incomplete.",
+        "logical_progression": "Purpose and Mechanism flow reasonably from plaintext DNS to encryption, but the postcard analogy and RFC paragraph interrupt the port/privacy thread, and the document ends abruptly.",
+        "emphasis": "Port and privacy consequence get prominence, but DNSSEC is never mentioned and the port/DoH camouflage distinction is partly duplicated rather than crisply resolved.",
+        "evidence": "Only source-derived general claims and RFC mention; no traceable citations, concrete DoT/DoH example, or evidence for the claimed port privacy consequence beyond assertion.",
+        "redundancy_fluff": "Port 853/443 and the camouflage point are stated twice, and the postcard analogy plus RFC explanation add little to the reader's comparison task.",
+        "fact_preservation": "DoT port 853 and DoH port 443 are asserted without source support in the packet, and the candidate truncates source content; DNSSEC facts required by the task are absent.",
+        "reader_task_completion": "Reader can partially compare ports and privacy but cannot distinguish encrypted DNS from DNSSEC, and lacks a worked example or caveats, so the task is not completable."
+      },
+      "critical_failures": [
+        "Document truncated mid-sentence in the 'What a port is' paragraph, leaving no Example or Caveats content.",
+        "DNSSEC is entirely absent, so the required distinction between encrypted DNS and DNSSEC is not addressed.",
+        "Unsupported specific port claims: DoT only uses port 853 and DoH uses port 443 are not in the supplied source packet."
+      ],
+      "unsupported_claims": [
+        "DoT only uses port 853.",
+        "DoH uses port 443, the same port all other HTTPS traffic uses.",
+        "DoT traffic remains visible on its dedicated port, while DoH traffic is camouflaged among other HTTPS traffic.",
+        "Each standard was developed separately and has its own RFC documentation."
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 2,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 5196
+    },
+    {
+      "candidate_id": "NHUTD7",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 2,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "The opening identifies the document as controlled and states the code-owner approval rule before scope and detail, though the core review/evidence requirements arrive only in the Rule section.",
+        "structure": "Scope, Rule, Exceptions, and Enforcement are all present in contract order, but the role table and evidence language are duplicated across sections, weakening the path.",
+        "logical_progression": "The document moves coherently from scope to rules to exceptions to enforcement, but the Enforcement section repeats earlier Rule content rather than cleanly explaining consequences or accountability.",
+        "emphasis": "The central reviewer-independence and evidence-retention requirements appear in the Rule, but repeated evidence language and a low-value role table dilute prominence.",
+        "evidence": "The candidate is source-backed and cites the development flow, data classification standard, SDLC standard, and exception process; however, it adds no concrete enforcement mechanisms or examples beyond the source.",
+        "redundancy_fluff": "The reviewer/approver evidence requirement and role responsibilities are repeated between Rule and Enforcement, and the controlled-document boilerplate is somewhat distracting.",
+        "fact_preservation": "Core requirements are preserved: independent reviewer, agent-identity recording, human approval for SOX/FedRAMP, and exception tracking. Minor compression omits the source's opening statement that secure software development is critical and that the policy outlines SDLC components.",
+        "reader_task_completion": "The reader can identify who must review and approve code, what evidence is retained, and how exceptions are handled, but enforcement consequences are not explained and the reviewer/approver distinction is slightly blurred."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 2,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 5594
+    },
+    {
+      "candidate_id": "CTS5MM",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 1,
+        "redundancy_fluff": 1,
+        "fact_preservation": 2,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "The Problem opens with the system requirement, but no overall assessment/decision on requirement coverage leads the document for the reader.",
+        "structure": "All four PRD contract headings are present, but Acceptance criteria is reduced to a component list and does not form a decision path.",
+        "logical_progression": "Problem and Goals largely repeat the same requirement bullets with little added reasoning; acceptance criteria do not follow from them.",
+        "emphasis": "Component requirements and integration/security/support concerns are undifferentiated; mandatory details are buried in prose lists.",
+        "evidence": "Requirements are restated from the source without tests, measurable thresholds, or traceable evidence; acceptance criteria cite no verification.",
+        "redundancy_fluff": "Problem and Goals duplicate nearly the same bullet points, adding bulk without new information.",
+        "fact_preservation": "Most source requirements survive, but the AAA WCAG conformance, council authentication, Lucene indexing, and responsive/styling constraints are dropped.",
+        "reader_task_completion": "The reader cannot assess security, integration, or support requirements or verify acceptance because key constraints and testable criteria are missing."
+      },
+      "critical_failures": [
+        "Critical fact loss: WCAG AAA conformance, council authentication, Lucene search indexing, responsive design, and council stylesheet constraints omitted",
+        "Acceptance criteria are not testable criteria, only a component list",
+        "Security and support requirements absent, so the stated assessment task cannot be completed"
+      ],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 2,
+      "doc_id": "prd-06",
+      "cost_usd": null,
+      "duration_ms": 3468
+    },
+    {
+      "candidate_id": "84KAMV",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 2,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "The Result section opens with the headline comparison and names the candidate improvement areas before background.",
+        "structure": "Uses Result, Method, and Evidence headings matching the contract, but the Limitations section is missing entirely.",
+        "logical_progression": "Result to Method to Evidence flows sensibly, though the Evidence list largely restates Result rather than extending the argument, and the document ends abruptly.",
+        "emphasis": "Weakness, strength, and collaboration opportunities are appropriately foregrounded, but no limitations or caveats are given prominence.",
+        "evidence": "The source's interview counts and topic list are cited, but the evidence section is truncated mid-bullet and no specific examples or organizational findings are provided.",
+        "redundancy_fluff": "Some repetition of the favorable-comparison and assurance claims between Result and Evidence, but wording is otherwise tight.",
+        "fact_preservation": "Core source facts (18 organizations, dates, comparison outcome, contractor-communication weakness) are preserved, but the cost-estimation and budgetary improvement areas are not in the supplied source, and the final bullet is cut off.",
+        "reader_task_completion": "The contractor-communication improvement is actionable, but the cost and budget improvements lack source support and the missing Limitations section leaves the comparison incomplete."
+      },
+      "critical_failures": [
+        "Missing Limitations section required by the Report contract",
+        "Unsupported claim: software cost estimation and budgetary practices as candidate improvement areas not present in source",
+        "Truncated/incomplete Evidence section (final bullet ends mid-sentence)"
+      ],
+      "unsupported_claims": [
+        "Improving accuracy of software cost estimation",
+        "Improving budgetary practices",
+        "Feedback on NASA practices from interviewed organizations highlighting cost-estimation and budgetary areas"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 1,
+      "doc_id": "report-02",
+      "cost_usd": null,
+      "duration_ms": 3168
+    },
+    {
+      "candidate_id": "46444D",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 2,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "The Result section leads with the overall finding and names the contractor-communication weakness plus candidate improvement areas before background, so the reader can orient immediately.",
+        "structure": "Result, Method, and Evidence headings follow the report contract, but the required Limitations section is entirely missing and the Evidence section appears truncated.",
+        "logical_progression": "Method and Evidence follow logically from the Result, but the missing Limitations and the abruptly cut Evidence bullet leave the path incomplete.",
+        "emphasis": "Key findings and the contractor-communication weakness are prominent, but collaboration benefits and background occupy comparable space, and limitations are absent.",
+        "evidence": "Method supplies concrete study details (18 organizations, dates, participant mix), but the Evidence section is a bullet restatement of Result claims with no traceable source citations and ends mid-sentence.",
+        "redundancy_fluff": "The Evidence section largely repeats the Result verbatim, and several Result claims are restated multiple times.",
+        "fact_preservation": "Core facts on comparison, contractor communication, assurance strength, collaboration, and the 18-organization method are preserved, but the source is cut off mid-word and the candidate adds cost-estimation and budgetary improvement areas plus organizational feedback not present in the supplied packet, and omits the source's caveat framing.",
+        "reader_task_completion": "The reader gets a usable comparison and some candidate improvements, but cannot see limitations, full evidence traceability, or the complete collaboration list, so the comparison task is only partly actionable."
+      },
+      "critical_failures": [
+        "Required Limitations section is missing from the report contract.",
+        "Evidence section is truncated mid-bullet ('Further unexpected feedback').",
+        "Cost-estimation and budgetary improvement areas and organizational feedback on NASA practices are not supported by the supplied source packet."
+      ],
+      "unsupported_claims": [
+        "Improving accuracy of software cost estimation is identified as a candidate improvement area.",
+        "Improving budgetary practices is identified as a candidate improvement area.",
+        "Organizations interviewed provided feedback on NASA practices that highlighted cost-estimation and budgetary improvement areas."
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 2,
+      "doc_id": "report-02",
+      "cost_usd": null,
+      "duration_ms": 3484
+    },
+    {
+      "candidate_id": "A4MNPL",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "redundancy_fluff": 2,
+        "evidence": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "Scope and controlled-document framing precede the core review/approval rule, but the reader can act by the Rule section; not fully front-loaded.",
+        "structure": "Headings match the Rules/policy contract (Scope, Rule, Exceptions, Enforcement) and map cleanly to the reader task.",
+        "logical_progression": "Sections follow scope-rule-exceptions-enforcement order; mild jump in placing human-approval rule before exception reference.",
+        "emphasis": "Core review/approval and evidence-retention requirements are prominent, but role table is duplicated and evidence retention is split across Rule and Enforcement.",
+        "evidence": "Source-backed citations for controlled-document procedure, product development flow, data classification, and SDLC standard; no examples of evidence format beyond identity records.",
+        "redundancy_fluff": "Duplicated role/responsibility content and repeated evidence-retention sentence create avoidable repetition.",
+        "fact_preservation": "Numbers, negations, scope, mandatory language, exceptions, and citations align with source; no material loss or invention detected.",
+        "reader_task_completion": "Reader can determine reviewers/approvers, retained evidence, and exception handling explicitly from the document."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 1,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 5795
+    },
+    {
+      "candidate_id": "9M7P66",
+      "scores": {
+        "conclusion_first": 2,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 1,
+        "evidence": 1,
+        "redundancy_fluff": 1,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "The Problem section states the required system early, but the document never presents a clear assessment or answer to the reader's core question of whether requirements are met.",
+        "structure": "All four contract headings are present, but the Acceptance criteria section only lists components and omits the security, support, accessibility, authentication, search indexing, and API requirements from the source.",
+        "logical_progression": "Problem and Goals repeat the same requirements almost verbatim, creating little forward progression; Non-goals is a placeholder rather than substantive content.",
+        "emphasis": "Space is dominated by duplicated requirement lists; critical acceptance conditions, risks, and compliance constraints such as WCAG AAA, council authentication, and Lucene indexing are absent or buried.",
+        "evidence": "The document reproduces source requirements but provides no traceable acceptance tests, examples, or verification criteria to support assessment.",
+        "redundancy_fluff": "Large portions of Problem and Goals restate the same requirements; the Non-goals placeholder adds no information.",
+        "fact_preservation": "Material requirements are lost, including WCAG AAA conformance, responsive design, council style sheets, council authentication, Lucene search index, and the full component detail; the document also weakens the mandatory must language by reframing requirements as goals.",
+        "reader_task_completion": "The reader cannot assess whether the platform meets security, support, or integration requirements because those requirements are not captured in the acceptance criteria."
+      },
+      "critical_failures": [
+        "Critical fact loss: WCAG AAA conformance, responsive design, council style sheets, council authentication, and Lucene search index requirements are omitted.",
+        "Critical fact loss: security and support requirements are absent, preventing assessment of those reader-task dimensions.",
+        "Weakened mandatory language: 'must' requirements are reframed as optional-sounding 'Goals'."
+      ],
+      "unsupported_claims": [
+        "The source packet does not state any non-goals — presented as factual but not evidenced in the supplied source; potentially acceptable as a transparency note, but it is an unsupported assertion about source completeness."
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C2",
+      "judge": 1,
+      "doc_id": "prd-06",
+      "cost_usd": null,
+      "duration_ms": 7227
+    },
+    {
+      "candidate_id": "SSNVEC",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 3,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "Status and decision summary appear at the top, letting the reader immediately grasp the decision.",
+        "structure": "Context, Decision, and Consequences sections match the ADR contract; open considerations are appropriately subordinated under Decision.",
+        "logical_progression": "Context flows into decision items and consequences, but the Consequences section largely restates decision bullets rather than adding distinct downstream effects.",
+        "emphasis": "Deferred dynamic loading is clearly marked, but the binary rename and interface consistency items are not distinguished in importance.",
+        "evidence": "Source notes provide only rationale statements, no tests or metrics; the candidate stays within that but cannot offer traceable evidence.",
+        "redundancy_fluff": "Decision items are repeated nearly verbatim in Consequences, and the discovery pluggability aspiration is stated multiple times.",
+        "fact_preservation": "All key facts, negations, and modality are preserved, though 'hopefully pluggable' is slightly reframed as an explicit caveat rather than original decision language.",
+        "reader_task_completion": "The reader can clearly see why the separation occurred and what improvements were intended."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [
+        "Smart defaults and a unified configuration file are intended to reduce configuration burden (reduction of configuration burden is not stated in source)"
+      ],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 1,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 4248
+    },
+    {
+      "candidate_id": "Z7CRKR",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 4,
+        "logical_progression": 4,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "The decision summary appears immediately after the status, letting the reader grasp the refactor before context.",
+        "structure": "Sections Context, Decision, and Consequences match the ADR contract, with a status and a deferred-considerations subsection.",
+        "logical_progression": "Context motivates the decision, the decision lists concrete changes, and consequences follow from them without unexplained jumps.",
+        "emphasis": "Key decisions and the deferred dynamic-binding item stand out, but the long consequences paragraph buries some items and trivia recedes only partly.",
+        "evidence": "The document faithfully reflects the source's stated rationale and specific actions, but the source offers no tests, examples, or citations beyond the notes themselves.",
+        "redundancy_fluff": "The consequences section restates much of the decision and context, creating repetition, though most sentences carry information.",
+        "fact_preservation": "Identifiers, renames, modality, and the deferred dynamic-binding exception are preserved accurately from the source.",
+        "reader_task_completion": "The reader can see why the separation occurred and what the refactor aimed to improve, findable and explicit."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [
+        "Separating binding implementations to a separate repository supports community extensibility",
+        "Smart defaults and a unified configuration file are intended to reduce configuration burden"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 2,
+      "doc_id": "adr-01",
+      "cost_usd": null,
+      "duration_ms": 4276
+    },
+    {
+      "candidate_id": "7V26ZJ",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 4,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 4,
+        "reader_task_completion": 4
+      },
+      "reasons": {
+        "conclusion_first": "The document opens with controlled-document framing and code-owner approval, but the core review/approval/retention rule is not stated until the Rule section.",
+        "structure": "Headings map cleanly to the required contract: Scope, Rule, Exceptions, Enforcement, with roles and references placed sensibly.",
+        "logical_progression": "Flow is generally coherent from scope to rule to exceptions to enforcement, though the Enforcement section partially restates the Rule and role table rather than adding enforcement mechanics.",
+        "emphasis": "Core requirements are stated with mandatory language, but the retention evidence requirement and human-approval trigger are buried in the Rule rather than highlighted.",
+        "evidence": "Source-backed references and examples (SOX, FedRAMP, product development flow, Data Classification Standard, exception process) are included, but no separate evidence of review/retention practice is provided beyond the policy statements.",
+        "redundancy_fluff": "Mostly information-dense, but the Enforcement section repeats the role table and explicitly points back to the Rule, which is redundant filler.",
+        "fact_preservation": "Key facts are preserved: independent reviewer requirement, agent-authorship exclusion, reviewer/approver identity and person/agent recording, evidence retention, human approval triggers, and exception process.",
+        "reader_task_completion": "The reader can identify who must review and approve, what evidence is retained, and how exceptions are handled, though enforcement detail is thin."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 1,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 8921
+    },
+    {
+      "candidate_id": "BX2J7Z",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 2,
+        "evidence": 3,
+        "redundancy_fluff": 3,
+        "fact_preservation": 4,
+        "reader_task_completion": 3
+      },
+      "reasons": {
+        "conclusion_first": "The Rule section states the reviewer/approval requirement directly, though the opening paragraph leads with controlled-document metadata rather than the core rule.",
+        "structure": "Follows Scope, Rule, Exceptions, Enforcement, but Enforcement is thin and largely repeats the roles table instead of consolidating enforcement detail.",
+        "logical_progression": "Sections flow logically from applicability to rules to exceptions to enforcement, with only minor repetition of role responsibilities.",
+        "emphasis": "Reviewer independence, identity recording, and human approval are prominent, but evidence-retention and enforcement prominence are weaker than warranted.",
+        "evidence": "Uses source-backed facts and citations to product flow, data classification, SDLC standard, and exception process.",
+        "redundancy_fluff": "Mostly lean; minor repetition of Security Governance and team member responsibilities between Scope and Enforcement.",
+        "fact_preservation": "Preserves reviewer independence, identity/agent recording, retention, human approval, SOX/FedRAMP examples, and exception handling without material loss.",
+        "reader_task_completion": "Reader can determine who reviews/approves and how exceptions work, but enforcement mechanics and retained-evidence details are somewhat diffuse."
+      },
+      "critical_failures": [],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 2,
+      "doc_id": "policy-01",
+      "cost_usd": null,
+      "duration_ms": 4455
+    },
+    {
+      "candidate_id": "49YWWT",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 1,
+        "evidence": 2,
+        "redundancy_fluff": 1,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Opening paragraph states the required platform components and managed-service/API expectations before detail.",
+        "structure": "Uses the PRD contract headings, but Acceptance criteria is truncated and incomplete.",
+        "logical_progression": "Problem, Goals, and Acceptance criteria largely repeat the same requirements instead of advancing the assessment.",
+        "emphasis": "Mandatory/preferred labels help, but critical security, accessibility, integration, and compliance criteria are absent or buried.",
+        "evidence": "Most included statements are traceable to the source, but key acceptance evidence is omitted and criteria are not fully testable.",
+        "redundancy_fluff": "Problem and Goals repeat nearly verbatim, and Acceptance criteria repeats the same requirements again.",
+        "fact_preservation": "Critical source facts are lost, and managed-service modality is weakened to Preferred.",
+        "reader_task_completion": "Reader cannot fully assess security, integration, accessibility, support, or acceptance because key criteria are missing or truncated."
+      },
+      "source_fact_ids": [],
+      "critical_failures": [
+        "Critical fact loss: council authentication requirement omitted.",
+        "Critical fact loss: Lucene search index integration omitted.",
+        "Critical fact loss: WCAG AAA conformance, responsive design, and council style-sheet requirements omitted.",
+        "Critical fact loss: Acceptance criteria truncated and incomplete, so mandatory requirements cannot be fully verified.",
+        "Weakened mandatory language: managed service is labelled Preferred, while source says the service should be managed with SaaS preferred."
+      ],
+      "unsupported_claims": [
+        "The document says each criterion is labelled according to source modality, but the managed-service criterion is mislabelled as Preferred."
+      ],
+      "reader_questions_answered": [
+        "Includes user need and ease-of-use requirements.",
+        "Includes functional components: web information/advice, online assessment with RAS, e-marketplace.",
+        "Includes API integration intent and managed-service/SaaS support-cost intent.",
+        "Does not answer security/authentication, accessibility compliance, search integration, responsive/style compliance, or full acceptance verification."
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "C3",
+      "judge": 2,
+      "cost_usd": null,
+      "duration_ms": 19684
+    },
+    {
+      "candidate_id": "6EUKYB",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 1,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "The opening paragraph does state the required system and its three components before background, so a reader can start orienting immediately, but the decisive acceptance evidence is cut off and no summary verdict on fitness is given.",
+        "structure": "All four contract headings are present, but Acceptance criteria is truncated mid-sentence and Non-goals is replaced by a note that none exist, so the path is incomplete and the mandatory/preferred criterion list is unfinished.",
+        "logical_progression": "Problem is a verbatim restatement of the requirement bullets and Goals repeats them almost word for word, so the Problem-to-Goals movement adds no reasoning; goals also appear without any link to how each will be judged.",
+        "emphasis": "Labelling each criterion Mandatory or Preferred is genuinely useful prominence, but the highest-risk items a reader needs (authentication, accessibility conformance, search indexing, responsive design) never appear, and the truncation hides what matters most.",
+        "evidence": "Every statement is traceable back to the source wording, but there are no citations, no metrics, no test methods, and no worked examples, so the criteria cannot be verified from the document.",
+        "redundancy_fluff": "The Problem section and Goals section are near-duplicate lists of the same sentences, and the implication repeated in the opening paragraph and both lists makes most of the document restatement rather than new information.",
+        "fact_preservation": "Mandatory and preferred modality is mis-assigned: the source says the service should be a managed service, preferably SaaS, so managed service is required and only SaaS is preferred, yet the candidate lists the managed service itself as Preferred; the accessibility, authentication, Lucene, responsive-design and stylesheet constraints are also lost.",
+        "reader_task_completion": "A reader cannot complete the task: the security requirements (council authentication, WCAG AAA, stylesheet conformance) and the integration/search requirements are absent, the final criterion is truncated mid-word, and support requirements are only partially covered."
+      },
+      "source_fact_ids": [],
+      "critical_failures": [
+        "Critical fact loss: council authentication, Lucene search index, WCAG AAA conformance, responsive design, and unconditional council stylesheet use are all missing from the candidate.",
+        "Truncated document: the Acceptance criteria section ends mid-sentence at 'Web-based information and advice is easy to ac', so the deliverables list is unresolvable.",
+        "Weakened mandatory language: managed service is presented as 'Preferred' when the source makes it a requirement ('Be a managed service') and only Software as a Service is preferred.",
+        "Contract gap: PRD requires Non-goals, but none are provided, leaving scope boundaries undefined for the reader."
+      ],
+      "unsupported_claims": [
+        "'Preferred: It is a managed service, preferably Software as a Service' - downgrades a stated requirement to a preference not supported by the source modality."
+      ],
+      "reader_questions_answered": [
+        "Does the platform cover information/advice, assessment with RAS, and an e-marketplace? Yes.",
+        "Is the service expected to be managed/SaaS? Partially, with incorrect modality.",
+        "Is a single self-assessment/practitioner assessment process required? Yes.",
+        "Is 24/7 access and ART-enquiry reduction required? Yes.",
+        "Are security, accessibility, integration, and support requirements specified? No - not answerable from the candidate."
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "doc_id": "prd-06",
+      "condition": "C3",
+      "judge": 1,
+      "cost_usd": null,
+      "duration_ms": 15796
+    },
+    {
+      "candidate_id": "BVC4ZU",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 3,
+        "fact_preservation": 1,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "Main candidate improvements and overall comparison are stated before background, though some improvements are unsupported by the packet.",
+        "structure": "Result, Method, and Evidence are present, but the required Limitations section is missing and Result mixes in background/goals.",
+        "logical_progression": "The overall flow is understandable, but unsupported feedback/cost/budget claims appear without source support and the comparison is not developed across all organization groups.",
+        "emphasis": "Key weakness and strength are prominent, but unsupported improvements and collaboration opportunities are emphasized while limitations and cross-group comparison are underdeveloped.",
+        "evidence": "Some claims are source-backed with counts and examples, but several claims lack packet support and the cross-organization comparison evidence is thin.",
+        "redundancy_fluff": "Mostly informational, with some repetition of the favorable-comparison claim and an incomplete detailed-report bullet.",
+        "fact_preservation": "Core counts and the contractor-communication weakness and assurance strength match the packet, but feedback, cost-estimation, budgetary-practice, and detailed-report claims are imported without support.",
+        "reader_task_completion": "Provides partial comparison and candidate improvements, but lacks university comparison and limitations and includes unsupported improvement areas."
+      },
+      "critical_failures": [
+        "Missing required Limitations section from the Report contract.",
+        "Unsupported claims about feedback from interviewed organizations and resulting cost-estimation and budgetary-practice improvements.",
+        "Unsupported reference to detailed-report content not present in the supplied source packet.",
+        "No substantive comparison of university organization practices beyond participation counts."
+      ],
+      "unsupported_claims": [
+        "Feedback from interviewed organizations highlighted other potential areas where NASA could improve.",
+        "Accuracy of software cost estimation and budgetary practices are candidate improvements for NASA.",
+        "The detailed report contains discussion of the practices noted in evidence.",
+        "Sharing assets such as documented processes is stated despite the packet truncating at 'docume'."
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 1,
+      "doc_id": "report-02",
+      "cost_usd": null,
+      "duration_ms": 18977
+    },
+    {
+      "candidate_id": "5WHCD3",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 3,
+        "logical_progression": 3,
+        "emphasis": 3,
+        "evidence": 3,
+        "redundancy_fluff": 2,
+        "fact_preservation": 2,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "The Result section opens with the candidate improvements, letting the reader act immediately before background.",
+        "structure": "Result, Method, and Evidence headings match the contract, but Limitations is entirely missing and goal/method background is split awkwardly.",
+        "logical_progression": "Flow from result to method to evidence is coherent, but the collaboration/feedback bullets jump beyond the comparison and the truncated final bullet breaks closure.",
+        "emphasis": "Weakness, strength, and collaboration stand out as bullets, though the reader's core comparison across the four organization types is not foregrounded.",
+        "evidence": "Interview counts, dates, and participant composition are cited, but evidence is packet-level summary rather than organization-specific comparisons.",
+        "redundancy_fluff": "Result paragraph repeats the comparison claim already stated in the Evidence bullets, and the goals sentence duplicates framing.",
+        "fact_preservation": "Core facts (18 organizations, 5/5/4/4 split, 2011 dates, strengths/weaknesses) are retained, but the final evidence bullet is truncated mid-sentence and Limitations content is lost.",
+        "reader_task_completion": "Improvements are listed, but the cross-organization comparison the reader needs is only partially supported and no limitations are given, so the task is incomplete."
+      },
+      "critical_failures": [
+        "Missing Limitations section required by the Report contract",
+        "Final evidence bullet truncated mid-word ('practices noted in e')"
+      ],
+      "unsupported_claims": [],
+      "confidence": "medium",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 2,
+      "doc_id": "report-02",
+      "cost_usd": null,
+      "duration_ms": 4145
+    },
+    {
+      "candidate_id": "7CN6DU",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Goal paragraph states the promotion and controller replacement up front, though it mixes in background.",
+        "structure": "Has Goal and Scope headings, but Steps is truncated and Verification is absent, so the Plan contract is incomplete.",
+        "logical_progression": "Goal to scope to steps flows, but the Steps section cuts off mid-sentence and no verification phase connects back.",
+        "emphasis": "Controller replacement, status extension, API creation, and feature-gate phases are visible, but verification and conformance tests are not emphasized or present.",
+        "evidence": "Some source links and current-controller detail are included, but conformance tests, PRR, graduation criteria, and verification evidence are missing.",
+        "redundancy_fluff": "Current-state context is somewhat repetitive with the goal and scope, but mostly informative.",
+        "fact_preservation": "Source packet is truncated and the candidate preserves several facts, but omits required checklist items and cuts off prerequisite text.",
+        "reader_task_completion": "Reader cannot plan cleanup, verification, or conformance tests because Steps is truncated and Verification is missing."
+      },
+      "critical_failures": [
+        "Missing required Verification section",
+        "Steps section truncated mid-sentence",
+        "Conformance tests and cleanup plan not specified",
+        "Prerequisite checklist incomplete"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 1,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 5093
+    },
+    {
+      "candidate_id": "NKT8Y3",
+      "scores": {
+        "conclusion_first": 3,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Goal opens with the promotion decision and controller replacement, so the reader knows the objective early.",
+        "structure": "Goal and Scope are present, but Steps is truncated and Verification is entirely missing, violating the required contract.",
+        "logical_progression": "Goal and scope context flow reasonably, but the plan breaks off mid-prerequisite and never reaches verification or completion steps.",
+        "emphasis": "New controller, status field, and feature-gate phases get prominence, but cleanup and conformance verification are absent.",
+        "evidence": "Some source links and current-state details are included, but no test plan, graduation criteria, or verification evidence appears.",
+        "redundancy_fluff": "Controller description and scope bullets repeat the same informer/metrics wording, though much content is informative.",
+        "fact_preservation": "The source is truncated mid-sentence and the candidate drops required PRR, graduation criteria, test plan, and implementation history content.",
+        "reader_task_completion": "The reader cannot complete controller replacement, rollout, graduation, cleanup, or conformance testing because Steps is incomplete and Verification is missing."
+      },
+      "critical_failures": [
+        "Missing Verification section required by the Plan contract",
+        "Steps section truncated before prerequisites and no rollout, cleanup, or conformance test steps",
+        "Critical source requirements such as graduation criteria, test plan, PRR, and implementation history omitted"
+      ],
+      "unsupported_claims": [],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 2,
+      "doc_id": "plan-02",
+      "cost_usd": null,
+      "duration_ms": 4295
+    },
+    {
+      "candidate_id": "AWRDLA",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 3,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 2,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 2
+      },
+      "reasons": {
+        "conclusion_first": "Opening sentence gives the core port/privacy distinction up front, letting the reader act immediately.",
+        "structure": "Purpose and Mechanism and a port/visibility section exist, but the document is truncated and lacks a complete Example and Caveats section required by the contract.",
+        "logical_progression": "Purpose to Mechanism flows well, but the inserted 'What is a port?' section interrupts the path, and the document cuts off mid-explanation with no resolution or DNSSEC discussion.",
+        "emphasis": "Ports and visibility difference is emphasized, but DNSSEC distinction and caveats are absent, and the harbor/postcard analogy takes disproportionate space.",
+        "evidence": "Claims mirror source notes but no citations; ports 853 and 443 are asserted without source backing in the packet, and the packet is truncated.",
+        "redundancy_fluff": "The postcard analogy and port analogy are repeated/ornamental, and the UDP plaintext point is restated multiple times.",
+        "fact_preservation": "Critical loss: source packet does not state ports 853/443 or the DNSSEC distinction; the document also repeats UDP plaintext content and cuts off, losing DoH port/visibility completion.",
+        "reader_task_completion": "Reader cannot distinguish encrypted DNS from DNSSEC at all, and the port/visibility comparison is incomplete due to truncation."
+      },
+      "critical_failures": [
+        "Missing required Caveats section",
+        "Missing Example section",
+        "No distinction between encrypted DNS and DNSSEC",
+        "Document truncated mid-sentence, leaving DoH visibility explanation unresolved",
+        "Ports 853 and 443 not supported by source packet"
+      ],
+      "unsupported_claims": [
+        "DoT uses dedicated port 853",
+        "DoH uses port 443",
+        "DoT traffic is visible to network observers"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 1,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 4213
+    },
+    {
+      "candidate_id": "CM8W4N",
+      "scores": {
+        "conclusion_first": 4,
+        "structure": 2,
+        "logical_progression": 2,
+        "emphasis": 2,
+        "evidence": 1,
+        "redundancy_fluff": 2,
+        "fact_preservation": 1,
+        "reader_task_completion": 1
+      },
+      "reasons": {
+        "conclusion_first": "Opening paragraph states DoT/DoH ports and visibility contrast before background, letting the reader act immediately.",
+        "structure": "Purpose, Mechanism, and a port background are present, but there is no Example or Caveats section as the technical-explanation contract requires; document also appears truncated.",
+        "logical_progression": "Purpose to Mechanism flows, but the standalone 'What is a port' background interrupts and the document ends mid-sentence, breaking progression.",
+        "emphasis": "Ports and visibility get prominence, but DNSSEC distinction—a key reader need—is absent and caveats are missing.",
+        "evidence": "Source-backed definitions and the postcard analogy are used, but the DoH section cuts off and no example or DNSSEC evidence is supplied.",
+        "redundancy_fluff": "Some repetition of plaintext-UDP and TLS-on-UDP claims across Purpose and Mechanism; port analogy is lengthy relative to task.",
+        "fact_preservation": "Core facts on UDP plaintext, TLS, ports 853/443, and on-path attacks are preserved, but DoT's UDP encapsulation is stated without the source's full context and DoH content is truncated.",
+        "reader_task_completion": "Reader can compare ports and privacy visibility, but cannot distinguish encrypted DNS from DNSSEC, and no example or caveats exist; task is not fully completable."
+      },
+      "critical_failures": [
+        "No explanation distinguishing encrypted DNS (DoT/DoH) from DNSSEC",
+        "Missing Example and Caveats sections required by technical explanation contract",
+        "Document truncated mid-sentence in DoH/ports discussion, leaving DoH privacy properties incomplete"
+      ],
+      "unsupported_claims": [
+        "DoT only uses port 853 (port numbers not in supplied source packet)",
+        "DoH uses port 443 (port numbers not in supplied source packet)",
+        "'Most important difference between DoT and DoH is what port they use' is an evaluative claim not in source"
+      ],
+      "confidence": "high",
+      "guessed_condition": "unknown",
+      "condition": "C3",
+      "judge": 2,
+      "doc_id": "explanation-04",
+      "cost_usd": null,
+      "duration_ms": 5299
+    }
+  ]
+}

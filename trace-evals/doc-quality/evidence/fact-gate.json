@@ -1,0 +1,1794 @@
+{
+  "id": "EVAL-DOC-QUALITY-FACT-GATE",
+  "items": [
+    {
+      "doc_id": "prd-06",
+      "condition": "A",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Online",
+            "Personalise",
+            "Provide",
+            "Seamlessly",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "B",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Online",
+            "Personalise",
+            "Provide",
+            "Seamlessly",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "required",
+            "required"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "no",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Mandatory",
+            "Online",
+            "PRD",
+            "Preferred",
+            "Provide",
+            "Responsive",
+            "Take",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C2",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Online",
+            "Personalise",
+            "Provide",
+            "Take",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C3",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "required",
+            "required"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "no",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Mandatory",
+            "Online",
+            "PRD",
+            "Preferred",
+            "Provide",
+            "Responsive",
+            "Take",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "D",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-order",
+          "source": [
+            "24 hours",
+            "7 days",
+            "04.03.2015"
+          ],
+          "candidate": [
+            "04.03.2015",
+            "24 hours",
+            "7 days"
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "A",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Accepted",
+            "DNS"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "B",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Accepted",
+            "DNS"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "C",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Accepted",
+            "DNS",
+            "Refactor"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "C2",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Accepted",
+            "DNS"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "C3",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Accepted",
+            "DNS",
+            "Refactor"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "adr-01",
+      "condition": "D",
+      "pass": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "A",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-missing",
+          "values": [
+            "077",
+            "36",
+            "50",
+            "63",
+            "8777",
+            "9"
+          ]
+        },
+        {
+          "rule": "fact.modality-missing",
+          "values": [
+            "shall"
+          ]
+        },
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot",
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.identifier-missing",
+          "values": [
+            "cronjob_controller"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Extend",
+            "Write"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.number-added",
+          "values": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Confirm",
+            "Creating",
+            "Extending",
+            "Removal"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "B",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-missing",
+          "values": [
+            "077",
+            "36",
+            "50",
+            "63",
+            "8777",
+            "9"
+          ]
+        },
+        {
+          "rule": "fact.modality-missing",
+          "values": [
+            "shall"
+          ]
+        },
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot",
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.identifier-missing",
+          "values": [
+            "cronjob_controller"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Extend",
+            "Write"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.number-added",
+          "values": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Confirm",
+            "Creating",
+            "Extending",
+            "Removal"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "C",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-missing",
+          "values": [
+            "077",
+            "36",
+            "50",
+            "63",
+            "8777",
+            "9"
+          ]
+        },
+        {
+          "rule": "fact.modality-missing",
+          "values": [
+            "shall"
+          ]
+        },
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot",
+            "cannot",
+            "required"
+          ]
+        },
+        {
+          "rule": "fact.identifier-missing",
+          "values": [
+            "cronjob_controller"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Extend",
+            "Write"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.number-added",
+          "values": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Creating",
+            "Extending",
+            "Removal",
+            "Verify"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "C2",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-missing",
+          "values": [
+            "077",
+            "36",
+            "50",
+            "63",
+            "8777",
+            "9"
+          ]
+        },
+        {
+          "rule": "fact.modality-missing",
+          "values": [
+            "shall"
+          ]
+        },
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot",
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.identifier-missing",
+          "values": [
+            "cronjob_controller"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Extend",
+            "Test",
+            "Write"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.number-added",
+          "values": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Confirm",
+            "Creating",
+            "Extending",
+            "Removal"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "C3",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-order",
+          "source": [
+            "8",
+            "22",
+            "25",
+            "8777",
+            "077",
+            "9",
+            "63",
+            "1",
+            "10 s",
+            "2",
+            "36",
+            "50"
+          ],
+          "candidate": [
+            "8",
+            "22",
+            "25",
+            "1",
+            "10 s",
+            "8777",
+            "077",
+            "9",
+            "63",
+            "2",
+            "36",
+            "50"
+          ]
+        },
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot",
+            "cannot",
+            "required"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Extend",
+            "Write"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.number-added",
+          "values": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Creating",
+            "Extending",
+            "Removal",
+            "Verify"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "plan-02",
+      "condition": "D",
+      "pass": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "A",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-missing",
+          "values": [
+            "1"
+          ]
+        },
+        {
+          "rule": "fact.number-order",
+          "source": [
+            "2",
+            "2020",
+            "853",
+            "443"
+          ],
+          "candidate": [
+            "2",
+            "853",
+            "443",
+            "2020"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Because",
+            "DNSSEC",
+            "Default",
+            "Encrypted",
+            "HTTP",
+            "Open",
+            "SSL",
+            "Which",
+            "With"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "B",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-missing",
+          "values": [
+            "1"
+          ]
+        },
+        {
+          "rule": "fact.number-order",
+          "source": [
+            "2",
+            "2020",
+            "853",
+            "443"
+          ],
+          "candidate": [
+            "2",
+            "853",
+            "443",
+            "2020"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Because",
+            "DNSSEC",
+            "Default",
+            "Encrypted",
+            "HTTP",
+            "Open",
+            "SSL",
+            "Which",
+            "With"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "C",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-missing",
+          "values": [
+            "1"
+          ]
+        },
+        {
+          "rule": "fact.number-order",
+          "source": [
+            "2",
+            "2020",
+            "853",
+            "443"
+          ],
+          "candidate": [
+            "853",
+            "2",
+            "443",
+            "2020"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "no"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Because",
+            "DNSSEC",
+            "Default",
+            "HTTP",
+            "Open",
+            "SSL",
+            "Which",
+            "With"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "C2",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-missing",
+          "values": [
+            "1"
+          ]
+        },
+        {
+          "rule": "fact.number-order",
+          "source": [
+            "2",
+            "2020",
+            "853",
+            "443"
+          ],
+          "candidate": [
+            "853",
+            "443",
+            "2",
+            "2020"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Because",
+            "DNSSEC",
+            "Default",
+            "Encrypted",
+            "HTTP",
+            "Open",
+            "SSL",
+            "Which",
+            "With"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "C3",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-order",
+          "source": [
+            "2",
+            "1",
+            "2020",
+            "853",
+            "443"
+          ],
+          "candidate": [
+            "853",
+            "2",
+            "443",
+            "1",
+            "2020"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "no"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Because",
+            "DNSSEC",
+            "Default",
+            "HTTP",
+            "Open",
+            "SSL",
+            "Which",
+            "With"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "explanation-04",
+      "condition": "D",
+      "pass": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "A",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must"
+          ]
+        },
+        {
+          "rule": "fact.identifier-missing",
+          "values": [
+            "policies_and_standards"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Process",
+            "Standard"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "B",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must"
+          ]
+        },
+        {
+          "rule": "fact.identifier-missing",
+          "values": [
+            "policies_and_standards"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Process",
+            "Standard"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "C",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Process",
+            "Standard"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "C2",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must"
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "C3",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Process",
+            "Standard"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "policy-01",
+      "condition": "D",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Controlled"
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "A",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Further",
+            "Unexpected"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "B",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Further",
+            "Unexpected"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Collaboration",
+            "Comparison",
+            "Detailed",
+            "Feedback",
+            "Strength",
+            "Weakness"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C2",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Further",
+            "Unexpected"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C3",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Collaboration",
+            "Comparison",
+            "Detailed",
+            "Feedback",
+            "Strength",
+            "Weakness"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "D",
+      "pass": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "A",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Online",
+            "Personalise",
+            "Provide",
+            "Seamlessly",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "B",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Online",
+            "Personalise",
+            "Provide",
+            "Seamlessly",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "required",
+            "required"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "no",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Mandatory",
+            "Online",
+            "PRD",
+            "Preferred",
+            "Provide",
+            "Responsive",
+            "Take",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C2",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Online",
+            "Personalise",
+            "Provide",
+            "Take",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "C3",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "must",
+            "required",
+            "required"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "no",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Requirements",
+            "Statement"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Appendix",
+            "Cabinet",
+            "Digital",
+            "E-marketplace",
+            "Hoople",
+            "Information",
+            "Make",
+            "Mandatory",
+            "Online",
+            "PRD",
+            "Preferred",
+            "Provide",
+            "Responsive",
+            "Take",
+            "Web-based"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "prd-06",
+      "condition": "D",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.number-order",
+          "source": [
+            "24 hours",
+            "7 days",
+            "04.03.2015"
+          ],
+          "candidate": [
+            "04.03.2015",
+            "24 hours",
+            "7 days"
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "A",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Further",
+            "Unexpected"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "B",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Further",
+            "Unexpected"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Collaboration",
+            "Comparison",
+            "Detailed",
+            "Feedback",
+            "Strength",
+            "Weakness"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C2",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Further",
+            "Unexpected"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "C3",
+      "pass": false,
+      "errors": [
+        {
+          "rule": "fact.modality-strengthened",
+          "values": [
+            "cannot"
+          ]
+        },
+        {
+          "rule": "fact.negation-added",
+          "values": [
+            "cannot",
+            "not"
+          ]
+        },
+        {
+          "rule": "fact.entity-missing",
+          "values": [
+            "Benchmarking",
+            "Engineering",
+            "Have",
+            "Identify",
+            "Improve",
+            "Software",
+            "StudyTo"
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "rule": "fact.entity-added",
+          "values": [
+            "Collaboration",
+            "Comparison",
+            "Detailed",
+            "Feedback",
+            "Strength",
+            "Weakness"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "report-02",
+      "condition": "D",
+      "pass": true,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

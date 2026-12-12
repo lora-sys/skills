@@ -1,3 +1,10 @@
+---
+doc_type: markdown
+id: DOC-SKILLS-DOC-GUARD-REFERENCES-UPSTREAM-MD
+owner: lora-sys
+status: active
+---
+
 # Upstream provenance
 
 `doc-guard` vendors the prose engine and rule packs from Naturable.

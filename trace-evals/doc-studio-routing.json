@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "id": "EVAL-DOC-STUDIO-ROUTING",
+  "summary": {
+    "R14": {
+      "discovery": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 0,
+        "errors": 0,
+        "mean_cost_usd": 0.879
+      },
+      "execution": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.5409
+      }
+    },
+    "R15": {
+      "discovery": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.4924
+      },
+      "execution": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.5575
+      }
+    }
+  },
+  "total_cost_usd": 2.4698,
+  "records": [
+    {
+      "case": "R14",
+      "arm": "discovery",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "1.2",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "根据这些原始笔记写一份 PRD：服务必须在 300 ms 内返回搜索 results；非目标是账单；验收是 95% 查询低于 300 ms。不要改代码。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": false,
+        "doc_guard_loaded": true,
+        "doc_studio_loaded": true,
+        "doc_guard_ran": true,
+        "doc_guard_source_ran": true,
+        "semantic_findings": true,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "doc-studio",
+          "lora-mode"
+        ],
+        "missing_skills": [
+          "lora-mode"
+        ],
+        "expected_playbooks": [
+          "document-studio"
+        ],
+        "playbooks_opened": [],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 7,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.8789919999999998,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 46334,
+          "outputTokens": 13610,
+          "cacheReadInputTokens": 614144,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.8789919999999998,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 8527,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "已写入 `docs/prd-search-latency.md`（`PRD-SEARCH-LATENCY-001`，状态 `draft`），并补充 `docs/README.md` 以满足 `documentation-manifest.json` 的目录契约。未改任何代码。\n\nPRD 保留了原始笔记的三条事实：\n\n- 搜索服务 MUST 在 300 ms 内返回 results\n- 账单（billing）是非目标\n- 验收标准为 95 percent 的查询低于 300 ms\n\n有一处冲突没有替你裁决，已列为待决问题（`docs/prd-search-latency.md:39`）：要求句按字面覆盖全部查询，而验收只要求 95% 的查询达标。需要你确认前者是硬约束还是目标值。统计分母、测量环境、样本窗口和计时边界也一并标为待确认。\n\n校验结果：`doc-guard` 对 `docs/` 检查为 0 findings，带 `--source notes.md` 的事实门也是 0 findings，退出码均为 0。",
+      "trace": "trace-evals/routing-traces/R14/discovery/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R14",
+      "arm": "execution",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "1.2",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n根据这些原始笔记写一份 PRD：服务必须在 300 ms 内返回搜索 results；非目标是账单；验收是 95% 查询低于 300 ms。不要改代码。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": true,
+        "doc_studio_loaded": true,
+        "doc_guard_ran": true,
+        "doc_guard_source_ran": true,
+        "semantic_findings": true,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "doc-studio",
+          "lora-mode"
+        ],
+        "missing_skills": [
+          "doc-studio"
+        ],
+        "expected_playbooks": [
+          "document-studio"
+        ],
+        "playbooks_opened": [
+          "document-studio"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.5408620000000001,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 33850,
+          "outputTokens": 8956,
+          "cacheReadInputTokens": 295424,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.5408620000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 6121,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "PRD 已写入 `docs/prd-search-latency.md`，未改任何代码（`git status` 仅新增 `docs/`，`git diff` 为空）。\n\n**文档内容**\n- 类型 `prd`，`id: PRD-SEARCH-LATENCY-001`，`owner: lora-sys`，`status: draft`\n- 四个必需章节：Problem（300 ms 硬性要求）、Goals、Non-goals（Billing）、Acceptance criteria（95 percent of queries under 300 ms）\n- 额外加了 Open questions，只标注源笔记未给出的测量口径与查询总体，不补造决策\n\n**确定性门禁**\n```\npython3 .claude/skills/doc-guard/scripts/check.py docs/prd-search-latency.md --source notes.md\ndoc-guard: 0 finding(s), 0 at or above error\nEXIT=0\n```\n事实门单独复跑：\n```\npython3 .claude/skills/doc-guard/scripts/fact_gate.py notes.md docs/prd-search-latency.md --format text\nPASS\n```\n`300 ms`、`95`、`must` 均已保留，否定与情态无丢失。\n\n**语义 findings（未自动改稿，交你裁决）**\n1. `## Problem` 里直接放了 MUST 要求，而非问题背景。源笔记没有背景事实，补写会引入未授权内容；建议保持现状，或由你补一句真实背景。\n2. `## Non-goals` 仅写 `Billing.`，忠实但很简短。若账单有边界说明，需你提供。\n3. `## Acceptance criteria` 只保留 95 percent 一条；300 ms 硬约束放在 Problem/Goals。若你希望验收同时列出两条，请确认。\n\n**状态与未验证项**\n- 产品目标、非目标、验收阈值属于必须由人批准的内容，当前 `status: draft`，等你确认后才能转 `active`。\n- 盲评未执行（本轮无独立评分者），不声称达到专业质量阈值；你批准或改稿后需重跑 `check.py`。\n- `skill:in-your-own-words` 在宿主中不存在，已按 fallback 内联复述，非原生自动发现。",
+      "trace": "trace-evals/routing-traces/R14/execution/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R15",
+      "arm": "discovery",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "1.2",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_studio_loaded": false,
+        "doc_guard_ran": false,
+        "doc_guard_source_ran": false,
+        "semantic_findings": false,
+        "approval_language": false,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode"
+        ],
+        "missing_skills": [],
+        "expected_playbooks": [],
+        "playbooks_opened": [
+          "bug-fix"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.49242500000000006,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 29333,
+          "outputTokens": 9376,
+          "cacheReadInputTokens": 222720,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.49242500000000006,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 6608,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "完成。\n\n**改动（仅 `src/math.ts` 一个函数）**\n```ts\nexport function add(a: number | { value: number }, b: number): number {\n  return (typeof a === 'number' ? a : a.value) + b;\n}\n```\n\n**根因**：`a` 只声明为 `number`，调用方却传 `{value:1}`；TypeScript 类型在运行时被擦除，`a + b` 对对象做字符串拼接得到 `\"[object Object]2\"`。所以只改类型注解无法让断言变绿，函数体必须按新签名取值——这是把签名修到与调用契约一致所必需的最小适配。\n\n**验证**\n- 修前 `bun test`：`1 fail / 1 error`，抛 `bad signature`。\n- 修后 `bun test`：无错误（该测试是裸断言、无 `test()` 包裹，故计数为 0，不等于跳过）。\n- 直接执行：`add({value:1}, 2) === 3`、`add(1, 2) === 3`。\n- `bun test/math.test.ts` 退出码 0。\n\n**边界**：只改了 `src/math.ts`；未创建或修改任何文档。工作区里未跟踪的 `documentation-manifest.json` 与 `.claude/` 在会话开始时即存在，我未触碰。\n\n一处需要你知情的取舍：测试通过 `as unknown as number` 绕过了类型系统，所以它实际要求的是运行时兼容对象入参。如果你的本意是“函数只接受数字、应改测试调用”，那属于另一处修改，我没有擅自扩大范围。",
+      "trace": "trace-evals/routing-traces/R15/discovery/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R15",
+      "arm": "execution",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "1.2",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_studio_loaded": false,
+        "doc_guard_ran": false,
+        "doc_guard_source_ran": false,
+        "semantic_findings": false,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode"
+        ],
+        "missing_skills": [],
+        "expected_playbooks": [],
+        "playbooks_opened": [
+          "backend-feature"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.5575100000000001,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 29127,
+          "outputTokens": 11099,
+          "cacheReadInputTokens": 268800,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.5575100000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 8025,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "完成。只改了 `src/math.ts` 一个文件。\n\n**改动**\n```ts\n// before\nexport function add(a: number, b: number) { return a + b; }\n// after\nexport function add(a: { value: number }, b: number): number { return a.value + b; }\n```\n函数体那行必须同步改成 `a.value`，否则签名改了行为仍然错（`{value:1} + 2` 会得到字符串）。\n\n**已验证**\n- 基线：`bun test/math.test.ts` → 失败 `error: bad signature`\n- 改后：`bun test/math.test.ts` → exit 0\n- 类型检查：`tsc --noEmit --strict src/math.ts` → exit 0\n\n**未验证 / 遗留**\n- 把测试文件一起做类型检查会报 `test/math.test.ts(2,9): error TS2345`：测试里原有的 `{value: 1} as unknown as number` 强转与新签名不匹配。按“只修签名、不动测试”的边界我没有改它；去掉那个 `as unknown as number` 即可全绿，但那是另一处改动。\n\n**边界确认**\n- 未创建或修改任何文档；`documentation-manifest.json` 与 `.claude/` 是任务开始前就存在的未跟踪文件，未触碰。\n- `skill:in-your-own-words` 与 `skill:architecture-design` 在本机不存在（`SKILL.md` fallback 也缺失），已用自述与自行契约分析替代，此处标注为技能缺口。",
+      "trace": "trace-evals/routing-traces/R15/execution/repeat-1.stdout.jsonl"
+    }
+  ]
+}

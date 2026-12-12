@@ -1,6 +1,8 @@
 # documentation: 仓库文档创建、修改与验收
 
 > **适用**：新建或修改仓库文档时使用。格式与类型契约见 `skill:doc-guard`；PR 正文同样适用。**主导 skill**：`skill:doc-guard`。
+>
+> 起草、改写或实质编辑先移交 `playbooks/document-studio.md`。本 playbook 只负责机械修改、格式修复和最终门禁。
 
 ## 步骤
 

@@ -53,6 +53,27 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(findings[0]["rule"], "json-parse")
             self.assertEqual(findings[0]["severity"], "error")
 
+    def test_csv_adapter_validates_trace_eval_results(self) -> None:
+        root = audit.REPO_ROOT
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".csv", dir=root / "trace-evals", delete=False, encoding="utf-8") as handle:
+            handle.write("case,result,summary\nR01,PASS,The check ran\n")
+            path = Path(handle.name)
+        try:
+            findings, status = audit.csv_schema([path])
+        finally:
+            path.unlink(missing_ok=True)
+        self.assertEqual(status["status"], "ran")
+        self.assertEqual(findings, [])
+
+    def test_csv_adapter_rejects_missing_required_column(self) -> None:
+        root = audit.REPO_ROOT
+        with tempfile.TemporaryDirectory(dir=root / "trace-evals") as tmp:
+            path = Path(tmp) / "results.csv"
+            path.write_text("case,summary\nR01,The check ran\n", encoding="utf-8")
+            findings, status = audit.csv_schema([path])
+        self.assertEqual(status["status"], "ran")
+        self.assertTrue(any(item["rule"] == "table-schema" for item in findings))
+
     def test_strict_mode_fails_when_a_tool_is_skipped(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "doc.md"

@@ -19,28 +19,34 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
+      - name: Read CI tool versions
+        id: tool-versions
+        run: |
+          echo "vale=$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["vale"])')" >> "$GITHUB_OUTPUT"
+          echo "lychee=$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["lychee"])')" >> "$GITHUB_OUTPUT"
       - name: Install doc-studio tools
-        run: npm install --prefix skills/doc-studio
+        run: npm ci --prefix skills/doc-studio
       - name: Install doc-studio Python tools
         run: python3 -m pip install -r skills/doc-studio/requirements.txt
       - name: Install Vale
         run: |
-          curl -sSL https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_Linux_64-bit.tar.gz -o /tmp/vale.tar.gz
+          curl -sSL "https://github.com/vale-cli/vale/releases/download/v${{ steps.tool-versions.outputs.vale }}/vale_${{ steps.tool-versions.outputs.vale }}_Linux_64-bit.tar.gz" -o /tmp/vale.tar.gz
           tar -xzf /tmp/vale.tar.gz -C /tmp
           sudo mv /tmp/vale /usr/local/bin/vale
       - name: Install lychee
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: --version
+        run: |
+          curl -sSL "https://github.com/lycheeverse/lychee/releases/download/lychee-v${{ steps.tool-versions.outputs.lychee }}/lychee-x86_64-unknown-linux-gnu.tar.gz" -o /tmp/lychee.tar.gz
+          tar -xzf /tmp/lychee.tar.gz -C /tmp
+          sudo mv /tmp/lychee-x86_64-unknown-linux-gnu/lychee /usr/local/bin/lychee
       - name: Sync Vale styles
         working-directory: skills/doc-studio
         run: vale sync
@@ -63,11 +69,4 @@ jobs:
         if: steps.docs.outputs.count != '0'
         run: |
           mapfile -t files < /tmp/doc-guard-files
-          python3 skills/doc-guard/scripts/check.py --format github "${files[@]}"
-          npm --prefix skills/doc-studio run lint:copy -- "${files[@]}"
-          python3 skills/doc-studio/scripts/audit.py --strict --format json "${files[@]}"
-      - name: Check article controls
-        run: |
-          for type in prd adr plan rules report; do
-            npm --prefix skills/doc-studio run check:articles -- "trace-evals/doc-quality/regression/$type/clean.md" --source "trace-evals/doc-quality/regression/$type/source.md" --type "$type"
-          done
+          python3 skills/doc-studio/scripts/audit.py --strict --base-sha "${{ github.event.pull_request.base.sha }}" --format json "${files[@]}"

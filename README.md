@@ -102,6 +102,7 @@ python3 -m unittest discover -s tools -p 'test_*.py' -v
 python3 -m unittest discover -s skills/doc-guard/tests -v
 python3 -m unittest discover -s skills/doc-studio/tests -v
 python3 skills/doc-studio/scripts/audit.py --strict AGENTS.md README.md docs
+tools/run_doc_guard_ci.sh --skip-install
 npx skills add . --list
 ```
 

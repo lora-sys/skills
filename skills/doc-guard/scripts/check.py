@@ -299,7 +299,7 @@ def iter_repository_documents() -> Iterable[Path]:
                 yield path
 
 
-def check_graph(paths: list[Path], findings: list[Finding], deleted_paths: list[Path] | None = None) -> None:
+def check_graph(paths: list[Path], findings: list[Finding], deleted_paths: list[Path] | None = None, base_sha: str = "HEAD") -> None:
     deleted_paths = deleted_paths or []
     changed_paths = {path.resolve() for path in [*paths, *deleted_paths]}
     index: dict[str, list[Path]] = {}
@@ -315,7 +315,7 @@ def check_graph(paths: list[Path], findings: list[Finding], deleted_paths: list[
     for path in deleted_paths:
         rel = relative_path(path)
         result = subprocess.run(
-            ["git", "show", f"HEAD:{rel}"],
+            ["git", "show", f"{base_sha}:{rel}"],
             cwd=REPO_ROOT,
             text=True,
             capture_output=True,
@@ -668,6 +668,7 @@ def main() -> int:
     parser.add_argument("--fail-on", choices=["error", "warning", "suggestion"], default="error")
     parser.add_argument("--no-prose", action="store_true", help="Skip prose linting")
     parser.add_argument("--source", type=Path, help="Source packet for deterministic fact preservation checks")
+    parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
     args = parser.parse_args()
     if not args.paths:
         parser.error("at least one path is required")
@@ -683,7 +684,7 @@ def main() -> int:
         if not path.exists():
             rel = relative_path(path)
             existed = subprocess.run(
-                ["git", "show", f"HEAD:{rel}"],
+                ["git", "show", f"{base_sha}:{rel}"],
                 cwd=REPO_ROOT,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
@@ -723,7 +724,7 @@ def main() -> int:
             for item in items:
                 item["path"] = str(path)
             lint_prose(items, findings)
-    check_graph(checked_paths, findings, deleted_paths)
+    check_graph(checked_paths, findings, deleted_paths, args.base_sha)
     render(findings, args.format, args.fail_on)
     threshold = SEVERITY_RANK[args.fail_on]
     return 1 if any(SEVERITY_RANK[finding.severity] >= threshold for finding in findings) else 0

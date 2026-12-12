@@ -11,12 +11,23 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
+      - name: Read CI tool versions
+        id: tool-versions
+        run: |
+          echo "actionlint=$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["actionlint"])')" >> "$GITHUB_OUTPUT"
+      - name: Install actionlint
+        run: |
+          curl -sSL "https://github.com/rhysd/actionlint/releases/download/v${{ steps.tool-versions.outputs.actionlint }}/actionlint_${{ steps.tool-versions.outputs.actionlint }}_linux_amd64.tar.gz" -o /tmp/actionlint.tar.gz
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp
+          sudo mv /tmp/actionlint /usr/local/bin/actionlint
+      - name: Lint GitHub Actions workflows
+        run: actionlint .github/workflows/*.yml
       - name: Test governance tools
         run: python3 -m unittest discover -s tools -p 'test_*.py' -v
       - name: Audit skills and context budgets
@@ -37,7 +48,7 @@ jobs:
       - name: Run fixture regression
         working-directory: trace-evals/fixtures/q01-tool
         run: PYTHONPATH=. python3 -m unittest discover -s tests -v
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
       - name: Verify skills CLI discovery

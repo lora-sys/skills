@@ -241,15 +241,21 @@ class DocGuardTests(unittest.TestCase):
             (root / "changed.md").write_text("# Changed\n", encoding="utf-8")
             subprocess.run(["git", "add", "."], cwd=root, check=True)
             subprocess.run(["git", "commit", "-qm", "fixture"], cwd=root, check=True)
+            base_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
             (root / "a.md").unlink()
             old_root = check.REPO_ROOT
             check.REPO_ROOT = root
             try:
                 findings: list[check.Finding] = []
                 check.check_graph([root / "changed.md"], findings, [root / "a.md"])
+                self.assertTrue(any(finding.rule == "graph.unknown-reference" and finding.path.endswith("b.md") for finding in findings))
+                subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+                subprocess.run(["git", "commit", "-qm", "delete"], cwd=root, check=True)
+                committed_findings: list[check.Finding] = []
+                check.check_graph([root / "changed.md"], committed_findings, [root / "a.md"], base_sha)
+                self.assertTrue(any(finding.rule == "graph.unknown-reference" and finding.path.endswith("b.md") for finding in committed_findings))
             finally:
                 check.REPO_ROOT = old_root
-            self.assertTrue(any(finding.rule == "graph.unknown-reference" and finding.path.endswith("b.md") for finding in findings))
 
     def test_csv_schema_rejects_bad_result_and_width(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -5,7 +5,7 @@ owner: lora-sys
 status: active
 ---
 
-Review the supplied draft against the source packet, document-type contract, reader task, and rubric. Return findings only as JSON. Do not rewrite the document.
+Review the supplied draft against the source packet, document-type contract, reader task, and rubric. Apply `calibration.md` before reporting. Use the current date from the environment. Return findings only as JSON. Do not rewrite the document.
 
 Each finding must include:
 

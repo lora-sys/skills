@@ -2,6 +2,14 @@
 
 本文件只记录本仓库特有、代价高且不能由代码直接表达的事实。通用工程规则写在全局配置中；可检查规则由 `tools/skill_audit.py` 与 CI 执行。
 
+## 先读这里
+
+- 权威源是 `lora-sys/skills`；安装目录只是副本。
+- 修改技能后必须更新安装副本，并核对 Claude Code、Codex、OpenCode 和项目级入口。
+- 不手动改 `oil-frontend`、`oil-ui`，不提交凭据、缓存、测试截图或临时产物。
+- 审计失败就修复，不放宽阈值。未获要求不提交、不推送。
+- 文档改动先走 `doc-studio`，定稿前运行 `doc-guard` 和成熟工具审计。
+
 ## 1. 事实来源与安装
 
 - `lora-sys/skills` 是所有技能的权威事实来源。`~/.agents/skills/`、`~/.codex/skills/` 等只是安装副本。

@@ -9,6 +9,7 @@ on:
       - '**/*.json'
       - '**/*.csv'
       - 'skills/doc-guard/**'
+      - 'skills/doc-studio/**'
       - '.github/workflows/doc-guard.yml'
 
 permissions:
@@ -27,10 +28,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install doc-studio tools
+        run: npm install --prefix skills/doc-studio
+      - name: Install doc-studio Python tools
+        run: python3 -m pip install -r skills/doc-studio/requirements.txt
+      - name: Install Vale
+        run: |
+          curl -sSL https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_Linux_64-bit.tar.gz -o /tmp/vale.tar.gz
+          tar -xzf /tmp/vale.tar.gz -C /tmp
+          sudo mv /tmp/vale /usr/local/bin/vale
+      - name: Install lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --version
+      - name: Sync Vale styles
+        working-directory: skills/doc-studio
+        run: vale sync
       - name: Install doc-guard dependencies
         run: python3 -m pip install -r skills/doc-guard/requirements.txt
       - name: Test doc-guard
         run: python3 -m unittest discover -s skills/doc-guard/tests -v
+      - name: Test doc-studio audit adapters
+        run: python3 -m unittest discover -s skills/doc-studio/tests -v
       - name: Check legacy backlog is current
         run: |
           python3 skills/doc-guard/scripts/legacy_report.py --output /tmp/doc-guard-legacy.json
@@ -45,3 +64,10 @@ jobs:
         run: |
           mapfile -t files < /tmp/doc-guard-files
           python3 skills/doc-guard/scripts/check.py --format github "${files[@]}"
+          npm --prefix skills/doc-studio run lint:copy -- "${files[@]}"
+          python3 skills/doc-studio/scripts/audit.py --strict --format json "${files[@]}"
+      - name: Check article controls
+        run: |
+          for type in prd adr plan rules report; do
+            npm --prefix skills/doc-studio run check:articles -- "trace-evals/doc-quality/regression/$type/clean.md" --source "trace-evals/doc-quality/regression/$type/source.md" --type "$type"
+          done

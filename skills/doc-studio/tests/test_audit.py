@@ -1,0 +1,80 @@
+from __future__ import annotations
+
+import importlib.util
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+SKILL_DIR = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("doc_studio_audit", SKILL_DIR / "scripts" / "audit.py")
+assert SPEC and SPEC.loader
+audit = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(audit)
+
+
+class AuditTests(unittest.TestCase):
+    def test_expand_finds_markdown_json_and_csv(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a.md").write_text("# A\n", encoding="utf-8")
+            (root / "b.json").write_text("{}\n", encoding="utf-8")
+            (root / "c.csv").write_text("a,b\n1,2\n", encoding="utf-8")
+            (root / "d.py").write_text("pass\n", encoding="utf-8")
+            self.assertEqual({path.suffix for path in audit.expand([str(root)])}, {".md", ".json", ".csv"})
+
+    def test_markdownlint_parses_findings_from_stderr(self) -> None:
+        completed = subprocess.CompletedProcess([], 1, "", "../../README.md:9:4 error MD019/no-multiple-space-atx Multiple spaces after hash\n")
+        with patch.object(audit, "run", return_value=completed), patch.object(audit, "MARKDOWN_BIN") as binary:
+            binary.exists.return_value = True
+            findings, status = audit.markdownlint([Path("README.md")])
+        self.assertEqual(status["exit_code"], 1)
+        self.assertEqual(findings[0]["rule"], "MD019/no-multiple-space-atx")
+        self.assertEqual(findings[0]["severity"], "error")
+        self.assertEqual(findings[0]["line"], 9)
+
+    def test_standards_map_and_vale_pack_are_present(self) -> None:
+        self.assertTrue((SKILL_DIR / "references/standards-map.md").is_file())
+        config = (SKILL_DIR / "vale.ini").read_text(encoding="utf-8")
+        self.assertIn("Microsoft", config)
+        self.assertIn("proselint", config)
+        self.assertIn("ai-tells", config)
+
+    def test_malformed_json_becomes_a_finding(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "broken.json"
+            path.write_text("{broken\n", encoding="utf-8")
+            findings, _ = audit.json_schema([path])
+            self.assertEqual(findings[0]["rule"], "json-parse")
+            self.assertEqual(findings[0]["severity"], "error")
+
+    def test_strict_mode_fails_when_a_tool_is_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "doc.md"
+            path.write_text("# Doc\n\nText.\n", encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(audit, "doc_guard", return_value=([], {"exit_code": 0})), \
+                 patch.object(audit, "markdownlint", return_value=([], {"status": "skipped", "reason": "missing"})), \
+                 patch.object(audit, "vale", return_value=([], {"status": "skipped", "reason": "missing"})), \
+                 patch.object(audit, "lychee", return_value=([], {"status": "skipped", "reason": "missing"})), \
+                 patch.object(sys, "argv", ["audit.py", str(path), "--strict", "--format", "json"]), \
+                 redirect_stdout(output):
+                status = audit.main()
+            self.assertEqual(status, 1)
+            payload = json.loads(output.getvalue())
+            self.assertTrue(any(item["rule"] == "tool.missing" for item in payload["findings"]))
+
+    def test_finding_has_stable_shape(self) -> None:
+        item = audit.finding("vale", Path("a.md"), "Google.WordList", "warning", "Use plain words", 3, 4)
+        self.assertEqual(item["tool"], "vale")
+        self.assertEqual(item["line"], 3)
+        self.assertEqual(item["column"], 4)
+
+
+if __name__ == "__main__":
+    unittest.main()

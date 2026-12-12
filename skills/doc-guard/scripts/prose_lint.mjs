@@ -19,7 +19,8 @@ const output = input.items.map((item) => {
   const seenDenseDash = { value: false };
   const filteredIssues = result.issues.filter((issue) => {
     const text = issue.text || "";
-    if (purpose === "technical" && /^\s*(?:\|\s*|>\s*-\s*|-\s)/.test(text) && ["zh.adjacent.parallel", "zh.enumeration.dense"].includes(issue.rule.id)) return false;
+    if (purpose === "technical" && /^\s*(?:\|\s*|>\s*-\s*|>\s?|-\s)/.test(text) && ["zh.adjacent.parallel", "zh.enumeration.dense"].includes(issue.rule.id)) return false;
+    if (issue.rule.id === "zh.adjacent.parallel" && text.includes("## ")) return false;
     if (issue.rule.id === "en.structure.dash_dense") {
       if (/^[-—–\s]+$/.test(text)) return false;
       if (seenDenseDash.value) return false;
@@ -36,7 +37,7 @@ const output = input.items.map((item) => {
   };
   const issues = filteredIssues.map((issue) => ({
     rule: issue.rule.id,
-    name: issue.rule.language === "zh" ? issue.rule.name_zh : issue.rule.name_en,
+    name: issue.rule.name_zh || issue.rule.name_en || issue.rule.id,
     severity: issue.rule.severity,
     category: issue.rule.category,
     text: issue.text,

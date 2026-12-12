@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 145,
+  "total_files": 148,
   "batches": [
     {
       "directory": "docs",
@@ -65,12 +65,12 @@
     },
     {
       "directory": "skills",
-      "files": 100,
+      "files": 103,
       "issues": {
-        "missing frontmatter doc_type": 99,
-        "missing frontmatter id": 99,
-        "missing frontmatter owner": 99,
-        "missing frontmatter status": 99,
+        "missing frontmatter doc_type": 102,
+        "missing frontmatter id": 102,
+        "missing frontmatter owner": 102,
+        "missing frontmatter status": 102,
         "missing stable id": 1
       },
       "paths": [
@@ -219,6 +219,36 @@
           "type": "json",
           "issues": [
             "missing stable id"
+          ]
+        },
+        {
+          "path": "skills/doc-studio/references/calibration.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/doc-studio/references/review-lenses.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/doc-studio/references/toolchain.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
           ]
         },
         {

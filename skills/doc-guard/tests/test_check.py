@@ -62,6 +62,10 @@ class DocGuardTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("link.local", result.stdout)
 
+    def test_indented_code_is_not_prose_linted(self) -> None:
+        text = "# Example\n\n    Great question. This is code.\n"
+        self.assertNotIn("Great question", check.markdown_prose(text))
+
     def test_inline_code_link_example_is_not_checked(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "inline.md"

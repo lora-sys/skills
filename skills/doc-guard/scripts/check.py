@@ -369,6 +369,9 @@ def mask_markdown_code(text: str) -> str:
     fence: str | None = None
     for line in lines:
         stripped = line.lstrip()
+        if line.startswith("    ") or line.startswith("\t"):
+            masked.append(mask_preserving_newlines(line))
+            continue
         if fence:
             masked.append(mask_preserving_newlines(line))
             if stripped.startswith(fence):

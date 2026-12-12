@@ -17,8 +17,17 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
+      - name: Read CI tool versions
+        id: tool-versions
+        run: |
+          echo "actionlint=$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["actionlint"])')" >> "$GITHUB_OUTPUT"
+      - name: Install actionlint
+        run: |
+          curl -sSL "https://github.com/rhysd/actionlint/releases/download/v${{ steps.tool-versions.outputs.actionlint }}/actionlint_${{ steps.tool-versions.outputs.actionlint }}_linux_amd64.tar.gz" -o /tmp/actionlint.tar.gz
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp
+          sudo mv /tmp/actionlint /usr/local/bin/actionlint
       - name: Lint GitHub Actions workflows
-        uses: rhysd/actionlint@v1.7.12
+        run: actionlint .github/workflows/*.yml
       - name: Test governance tools
         run: python3 -m unittest discover -s tools -p 'test_*.py' -v
       - name: Audit skills and context budgets

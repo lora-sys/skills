@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -23,11 +24,18 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("npm ci --prefix skills/doc-studio", workflow)
         self.assertNotIn("npm install --prefix skills/doc-studio", workflow)
 
-    def test_local_ci_mirror_exists_and_is_executable(self) -> None:
-        script = ROOT / "tools/run_doc_guard_ci.sh"
-        self.assertTrue(script.is_file())
-        self.assertTrue(script.stat().st_mode & 0o111)
-
+    def test_local_ci_mirror_matches_workflow_tool_versions(self) -> None:
+        versions = json.loads((ROOT / "tools/ci-tool-versions.json").read_text(encoding="utf-8"))
+        script = (ROOT / "tools/run_doc_guard_ci.sh").read_text(encoding="utf-8")
+        workflow = (WORKFLOWS / "doc-guard.yml").read_text(encoding="utf-8")
+        governance = (WORKFLOWS / "skill-governance.yml").read_text(encoding="utf-8")
+        self.assertIn("tools/ci-tool-versions.json", script)
+        self.assertIn(f'vale_${{{{ steps.tool-versions.outputs.vale }}}}_Linux_64-bit.tar.gz', workflow)
+        self.assertIn(f'lychee-v${{{{ steps.tool-versions.outputs.lychee }}}}/lychee-x86_64-unknown-linux-gnu.tar.gz', workflow)
+        self.assertIn(f'actionlint_${{{{ steps.tool-versions.outputs.actionlint }}}}_linux_amd64.tar.gz', governance)
+        self.assertNotIn("lychee-action@", workflow)
+        self.assertNotIn("rhysd/actionlint@", governance)
+        self.assertEqual(set(versions), {"vale", "lychee", "actionlint"})
 
 if __name__ == "__main__":
     unittest.main()

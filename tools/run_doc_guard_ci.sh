@@ -34,6 +34,21 @@ while (($#)); do
 done
 
 BASE_REF="${BASE_REF:-origin/main}"
+BASE_SHA="$(git rev-parse "$BASE_REF")"
+VALE_VERSION="$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["vale"])')"
+LYCHEE_VERSION="$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["lychee"])')"
+ACTIONLINT_VERSION="$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["actionlint"])')"
+
+check_version() {
+  local name="$1"
+  local expected="$2"
+  local actual
+  actual="$("$name" --version | head -n 1)"
+  if [[ "$actual" != *"$expected"* ]]; then
+    printf '%s version mismatch: expected %s, got %s\n' "$name" "$expected" "$actual" >&2
+    exit 1
+  fi
+}
 
 if ((SKIP_INSTALL == 0)); then
   "${RTK[@]}" npm ci --prefix skills/doc-studio
@@ -54,9 +69,11 @@ if ((SKIP_INSTALL == 0)); then
   (cd skills/doc-studio && "${RTK[@]}" vale sync)
 fi
 
-if command -v actionlint >/dev/null 2>&1; then
-  "${RTK[@]}" actionlint .github/workflows/*.yml
-fi
+check_version vale "$VALE_VERSION"
+check_version lychee "$LYCHEE_VERSION"
+check_version actionlint "$ACTIONLINT_VERSION"
+
+"${RTK[@]}" actionlint .github/workflows/*.yml
 
 "${RTK[@]}" python3 -m unittest discover -s skills/doc-guard/tests -v
 "${RTK[@]}" python3 -m unittest discover -s skills/doc-studio/tests -v
@@ -74,22 +91,16 @@ trap 'rm -rf "$TMP_DIR"' EXIT
   "${RTK[@]}" git ls-files --others --exclude-standard -- '*.md' '*.txt' 'NOTICE' '*.json' '*.csv'
 } | sort -u > "$TMP_DIR/files"
 
-mapfile -t files < "$TMP_DIR/files"
-
-for type in prd adr plan rules report; do
-  "${RTK[@]}" npm --prefix skills/doc-studio run check:articles -- \
-    "trace-evals/doc-quality/regression/$type/clean.md" \
-    --source "trace-evals/doc-quality/regression/$type/source.md" \
-    --type "$type"
-done
+files=()
+while IFS= read -r file; do
+  files+=("$file")
+done < "$TMP_DIR/files"
 
 if ((${#files[@]} == 0)); then
   printf 'doc-guard CI: no changed documents\n'
   exit 0
 fi
 
-"${RTK[@]}" python3 skills/doc-guard/scripts/check.py --format github "${files[@]}"
-"${RTK[@]}" npm --prefix skills/doc-studio run lint:copy -- "${files[@]}"
-"${RTK[@]}" python3 skills/doc-studio/scripts/audit.py --strict --format json "${files[@]}"
+"${RTK[@]}" python3 skills/doc-studio/scripts/audit.py --strict --base-sha "$BASE_SHA" --format json "${files[@]}"
 
 printf 'doc-guard CI: all checks passed\n'

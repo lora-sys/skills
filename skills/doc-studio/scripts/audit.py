@@ -46,8 +46,8 @@ def finding(tool: str, path: Path, rule: str, severity: str, message: str, line:
     return {"tool": tool, "path": str(path), "rule": rule, "severity": severity, "message": message, "line": line, "column": column}
 
 
-def doc_guard(paths: list[Path]) -> tuple[list[dict], dict]:
-    completed = run(["python3", str(DOC_GUARD), *map(str, paths), "--format", "json"])
+def doc_guard(paths: list[Path], base_sha: str = "HEAD") -> tuple[list[dict], dict]:
+    completed = run(["python3", str(DOC_GUARD), *map(str, paths), "--base-sha", base_sha, "--format", "json"])
     try:
         payload = json.loads(completed.stdout)
     except json.JSONDecodeError:
@@ -153,6 +153,9 @@ def csv_schema(paths: list[Path]) -> tuple[list[dict], dict]:
             fields.append(field)
         with path.open("r", encoding="utf-8", newline="") as handle:
             header = next(csv.reader(handle), [])
+        required_names = {column["name"] for column in source_schema.get("columns", []) if column.get("required")}
+        for name in sorted(required_names - set(header)):
+            findings.append(finding("frictionless", path, "table-schema", "error", f"Missing required column: {name}"))
         fields = [field for field in fields if field["name"] in header]
         with tempfile.TemporaryDirectory(dir=REPO_ROOT / "trace-evals") as tmp:
             schema_path = Path(tmp) / "table-schema.json"
@@ -182,6 +185,7 @@ def main() -> int:
     parser.add_argument("paths", nargs="+")
     parser.add_argument("--format", choices=["text", "json"], default="text")
     parser.add_argument("--strict", action="store_true", help="Fail when a required tool is skipped")
+    parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
     args = parser.parse_args()
     paths = expand(args.paths)
     markdown = [path for path in paths if path.suffix.lower() == ".md"]
@@ -190,7 +194,7 @@ def main() -> int:
     findings = []
     tools = {}
     for name, function, inputs in [
-        ("doc-guard", doc_guard, paths),
+        ("doc-guard", lambda inputs: doc_guard(inputs, args.base_sha), paths),
         ("markdownlint", markdownlint, markdown),
         ("vale", vale, markdown),
         ("lychee", lychee, markdown),

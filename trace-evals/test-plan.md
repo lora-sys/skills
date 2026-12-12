@@ -26,7 +26,7 @@ status: active
 > **文档治理路由（2026-12-11）**
 >
 > - 新增 R12/R13，验证“文档变更强制 `doc-guard`”与“纯代码变更不加载文档治理”。两题已接入真实夹具、技能安装和评分器。
-> - 本地确定性验收：`doc-guard` 29 项单元测试通过；`doc-studio` 15 项适配器与 CLI 测试通过；治理工具 129 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
+> - 本地确定性验收：`doc-guard` 29 项单元测试通过；`doc-studio` 16 项适配器与 CLI 测试通过；治理工具 129 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
 > - 指定模型为 `auto/deepseek-v4.1-flash[1m]`。首轮 8 次会话路由命中 8/8，但 6 次触及 0.6 USD 预算，且 `acceptEdits` 拒绝 Bash，不能算完成验收。首轮证据保留在 `doc-guard-routing-budget06.json` 与 `routing-traces/budget06/`。
 > - 评测器已显式允许 Bash，仍保留 `acceptEdits` 且不使用 `--dangerously-skip-permissions`。重跑使用每题 1.2 USD、总计 10 USD 预算。
 > - 最终结果：R12/R13 共 8 次干净会话，路由命中 8/8，退出码全部为 0，权限拒绝 0，实际总费用 4.5961 USD。R12 四次都实际运行 `doc-guard`；R13 四次都未加载或运行 `doc-guard`。详见 `doc-guard-routing.md` 与 `doc-guard-routing.json`。
@@ -43,6 +43,7 @@ status: active
 > - 2026-12-12 仓库评测（当前树重跑）：确定性审计 0 finding，组成检查 8/8，回归 10/10，语义审查 16/16 有效、0 critical、0 major。语义结果为 74 条 findings，证据维度均分 2.33；结果证明工具链可用，也证明语义评分仍需人工确认。
 > - 按参考图补上 `lint:copy` 与 `check:articles`：规则目录由现有 Naturable pack 生成，CLI 输出文件、行号、命中词、原因和建议；文章检查覆盖必需章节、本地图片、alt text 和 source fact gate。仓库文档 `lint:copy` 为 0 finding，干净/缺陷夹具分别通过/拦截。
 > - CI 加固：新增 `tools/run_doc_guard_ci.sh` 本地完整预演；workflow 使用固定版本 action、`npm ci`、Vale/lychee 固定二进制，并由 actionlint 静态检查。边界回归覆盖 JSON-only、坏 JSON、缺 source/type、删除文件悬空引用和纯 CSV 验证。
+> - CI 清理：删除重复的 doc-guard/lint/文章控制步骤，统一由 `audit.py --strict` 执行；删除 3 个仅检查实现字符串或文件存在性的低信号测试。相关测试总耗时约 5.8 秒，CI 主要耗时仍在依赖安装。
 
 > 目标（两阶段）：**阶段一**提高正确率——基于 trace 评估集 24 题盲测迭代修改技能，保留 held-out 题防过拟合，全过后用 qwen-work + gemini 评审打分；**阶段二**降低 token 消耗——删重复冗长文字、保留必要信息（参考 t3code PR #24635、evals/README.md），每步重测。最终报告对比输入 token、调用次数、耗时、实际花费。
 

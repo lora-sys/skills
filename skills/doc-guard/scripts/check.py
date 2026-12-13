@@ -684,7 +684,7 @@ def main() -> int:
         if not path.exists():
             rel = relative_path(path)
             existed = subprocess.run(
-                ["git", "show", f"{base_sha}:{rel}"],
+                ["git", "show", f"{args.base_sha}:{rel}"],
                 cwd=REPO_ROOT,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,

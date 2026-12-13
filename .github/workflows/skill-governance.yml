@@ -40,6 +40,8 @@ jobs:
         run: python3 tools/check_skill_routes.py
       - name: Require every agent-facing text file to have a policy entry
         run: python3 tools/agent_text_inventory.py --check
+      - name: Check root documentation references
+        run: python3 tools/check_doc_references.py
       - name: Validate the frozen ablation pre-registration
         run: python3 tools/ablation_prereg.py --check
       - name: Reject manual upstream mirror changes

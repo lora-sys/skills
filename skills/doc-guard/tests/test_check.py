@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
@@ -256,6 +258,30 @@ class DocGuardTests(unittest.TestCase):
                 self.assertTrue(any(finding.rule == "graph.unknown-reference" and finding.path.endswith("b.md") for finding in committed_findings))
             finally:
                 check.REPO_ROOT = old_root
+
+    def test_committed_deletion_does_not_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=root, check=True)
+            path = root / "gone.md"
+            path.write_text("# Gone\n", encoding="utf-8")
+            subprocess.run(["git", "add", "gone.md"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "fixture"], cwd=root, check=True)
+            path.unlink()
+            old_root = check.REPO_ROOT
+            old_argv = sys.argv
+            check.REPO_ROOT = root
+            sys.argv = ["check.py", str(path)]
+            try:
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    code = check.main()
+            finally:
+                check.REPO_ROOT = old_root
+                sys.argv = old_argv
+            self.assertEqual(code, 0, output.getvalue())
 
     def test_csv_schema_rejects_bad_result_and_width(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

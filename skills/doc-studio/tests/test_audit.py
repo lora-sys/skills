@@ -90,6 +90,29 @@ class AuditTests(unittest.TestCase):
             payload = json.loads(output.getvalue())
             self.assertTrue(any(item["rule"] == "tool.missing" for item in payload["findings"]))
 
+    def test_deleted_paths_reach_only_doc_guard(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            deleted = Path(tmp) / "deleted.md"
+            seen: dict[str, list[Path]] = {}
+
+            def capture(name: str, paths: list[Path]) -> tuple[list, dict]:
+                seen[name] = paths
+                return [], {"status": "ran"}
+
+            output = io.StringIO()
+            with patch.object(audit, "doc_guard", side_effect=lambda paths, base_sha: capture("doc-guard", paths)), \
+                 patch.object(audit, "markdownlint", side_effect=lambda paths: capture("markdownlint", paths)), \
+                 patch.object(audit, "vale", side_effect=lambda paths: capture("vale", paths)), \
+                 patch.object(audit, "lychee", side_effect=lambda paths: capture("lychee", paths)), \
+                 patch.object(sys, "argv", ["audit.py", str(deleted), "--format", "json"]), \
+                 redirect_stdout(output):
+                status = audit.main()
+        self.assertEqual(status, 0)
+        self.assertEqual(seen["doc-guard"], [deleted.resolve()])
+        self.assertEqual(seen.get("markdownlint", []), [])
+        self.assertEqual(seen.get("vale", []), [])
+        self.assertEqual(seen.get("lychee", []), [])
+
     def test_finding_has_stable_shape(self) -> None:
         item = audit.finding("vale", Path("a.md"), "Google.WordList", "warning", "Use plain words", 3, 4)
         self.assertEqual(item["tool"], "vale")

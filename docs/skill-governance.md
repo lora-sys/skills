@@ -19,6 +19,8 @@
 | 常驻规则逐字重复 | 审计器；只检查策略中列出的文件 |
 | Git 跟踪缓存与测试产物 | 审计器 |
 | 人工修改上游镜像 | PR CI 对比 `origin/<base>` |
+| 根文档中的内联路径与命令入口 | `tools/check_doc_references.py`；skill-governance CI 执行 |
+| 安装副本漂移 | `tools/check_skill_drift.py`；本地安装后执行 |
 | 工具回归、夹具回归、命令行工具发现 | `.github/workflows/skill-governance.yml` |
 | 路由、任务规模、权限和删除确认 | 人判断；保留在 `AGENTS.md` 与相关技能中 |
 | `lora-mode` bug-fix 取证门槛与上游 `skill:debug` 的关系 | 人判断；决定见 `skills/lora-mode/playbooks/bug-fix.md` 第 1 步 |

@@ -188,9 +188,10 @@ def main() -> int:
     parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
     args = parser.parse_args()
     paths = expand(args.paths)
-    markdown = [path for path in paths if path.suffix.lower() == ".md"]
-    json_paths = [path for path in paths if path.suffix.lower() == ".json"]
-    csv_paths = [path for path in paths if path.suffix.lower() == ".csv"]
+    existing = [path for path in paths if path.exists()]
+    markdown = [path for path in existing if path.suffix.lower() == ".md"]
+    json_paths = [path for path in existing if path.suffix.lower() == ".json"]
+    csv_paths = [path for path in existing if path.suffix.lower() == ".csv"]
     findings = []
     tools = {}
     for name, function, inputs in [

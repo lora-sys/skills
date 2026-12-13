@@ -1,29 +1,19 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 148,
+  "total_files": 147,
   "batches": [
     {
       "directory": "docs",
-      "files": 5,
+      "files": 4,
       "issues": {
-        "missing frontmatter doc_type": 4,
-        "missing frontmatter id": 4,
-        "missing frontmatter owner": 4,
-        "missing frontmatter status": 4,
+        "missing frontmatter doc_type": 3,
+        "missing frontmatter id": 3,
+        "missing frontmatter owner": 3,
+        "missing frontmatter status": 3,
         "missing stable id": 1
       },
       "paths": [
-        {
-          "path": "docs/CODEX_INSTALL_PROMPT.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
         {
           "path": "docs/drafts/lora-mode-token-eval.md",
           "type": "markdown",

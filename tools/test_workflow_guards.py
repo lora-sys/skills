@@ -24,6 +24,10 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("npm ci --prefix skills/doc-studio", workflow)
         self.assertNotIn("npm install --prefix skills/doc-studio", workflow)
 
+    def test_governance_checks_root_doc_references(self) -> None:
+        workflow = (WORKFLOWS / "skill-governance.yml").read_text(encoding="utf-8")
+        self.assertIn("python3 tools/check_doc_references.py", workflow)
+
     def test_local_ci_mirror_matches_workflow_tool_versions(self) -> None:
         versions = json.loads((ROOT / "tools/ci-tool-versions.json").read_text(encoding="utf-8"))
         script = (ROOT / "tools/run_doc_guard_ci.sh").read_text(encoding="utf-8")

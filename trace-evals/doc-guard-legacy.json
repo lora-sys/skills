@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 147,
+  "total_files": 149,
   "batches": [
     {
       "directory": "docs",
@@ -55,12 +55,12 @@
     },
     {
       "directory": "skills",
-      "files": 103,
+      "files": 105,
       "issues": {
-        "missing frontmatter doc_type": 102,
-        "missing frontmatter id": 102,
-        "missing frontmatter owner": 102,
-        "missing frontmatter status": 102,
+        "missing frontmatter doc_type": 104,
+        "missing frontmatter id": 104,
+        "missing frontmatter owner": 104,
+        "missing frontmatter status": 104,
         "missing stable id": 1
       },
       "paths": [
@@ -1063,6 +1063,26 @@
         },
         {
           "path": "skills/oil-ui/skills/oil-motion-effect/references/stacks.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-write/references/interview.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-write/references/outline.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",

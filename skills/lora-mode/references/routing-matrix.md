@@ -49,6 +49,7 @@
 | 仓库文档起草、改写或语义审查 | `playbooks/document-studio.md` + `skill:doc-studio`；定稿前强制 `skill:doc-guard` |
 | 仓库文档机械修改或最终门禁（Markdown / JSON / CSV / 规则 / PRD / plan / PR 正文） | `playbooks/documentation.md`；起草或改写先走 `playbooks/document-studio.md` |
 | 技术文档 | `skill:technical-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
+| 作者本人观点文章、教程、长帖（从零采访） | `skill:oil-write`；润色按该技能的 Lora 集成契约用受限 `skill:unslop`；写入仓库文档另走 `playbooks/document-studio.md` |
 | PR、Issue、审查意见与工程文档 | `skill:engineering-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
 | 所有 prose 与回复 | `skill:unslop` |
 | 显式深化或重写任务 | `skill:sharpen` |

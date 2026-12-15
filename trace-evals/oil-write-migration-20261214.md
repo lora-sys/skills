@@ -162,7 +162,7 @@ status: active
 | `python3 tools/check_pstack_coverage.py` | 0 errors |
 | `python3 tools/check_skill_routes.py` | 0 errors |
 | `python3 tools/ablation_prereg.py --check` | pre-registration valid |
-| `python3 tools/agent_text_inventory.py --check` | 466 files；unclassified 为空 |
+| `python3 tools/agent_text_inventory.py --check` | 467 files；unclassified 为空 |
 | `python3 tools/check_doc_references.py` | 0 issues |
 | `git diff --check` | 无输出 |
 | `python3 -m unittest discover -s skills/doc-guard/tests -v` | 30 tests，OK |

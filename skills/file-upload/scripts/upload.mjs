@@ -8,6 +8,8 @@ import { validateUploadRequest, mimeFor } from "../shared/policy.mjs";
 const MAX_ATTEMPTS = 3;
 const BASE_BACKOFF_MS = 1000;
 const HTTP_TIMEOUT_MS = 30_000;
+const KEYCHAIN_READ_TIMEOUT_MS = 120_000;
+const KEYCHAIN_NOT_FOUND_EXIT = 44;
 const DEFAULT_UPLOAD_SIGNER_URL =
   "https://asset-upload-signer.3526039967.workers.dev";
 const KEYCHAIN_SERVICE = "lora-file-upload";
@@ -27,10 +29,18 @@ let query: [String: Any] = [
   kSecUseAuthenticationContext as String: context,
 ]
 var item: CFTypeRef?
-guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
-      let data = item as? Data,
+let status = SecItemCopyMatching(query as CFDictionary, &item)
+guard status == errSecSuccess else {
+  if status == errSecItemNotFound {
+    exit(${KEYCHAIN_NOT_FOUND_EXIT})
+  }
+  FileHandle.standardError.write(Data("SecItemCopyMatching failed with OSStatus \(status)".utf8))
+  exit(1)
+}
+guard let data = item as? Data,
       let token = String(data: data, encoding: .utf8),
       !token.isEmpty else {
+  FileHandle.standardError.write(Data("Keychain item has an empty or non-UTF8 token".utf8))
   exit(1)
 }
 print(token)
@@ -52,34 +62,61 @@ if (
   process.env.NODE_USE_ENV_PROXY = "1";
 }
 
-let keychainTokenRead = false;
-let keychainTokenValue = "";
+let keychainResult;
 
-function readKeychainToken() {
-  if (keychainTokenRead) return keychainTokenValue;
-  keychainTokenRead = true;
-  if (process.platform !== "darwin") return "";
+export function readKeychainToken({
+  exec = execFileSync,
+  platform = process.platform,
+  timeoutMs = KEYCHAIN_READ_TIMEOUT_MS,
+} = {}) {
+  if (platform !== "darwin") return { ok: false, kind: "not-found" };
 
   try {
-    keychainTokenValue = execFileSync("/usr/bin/swift", ["-e", KEYCHAIN_READ_SCRIPT], {
+    const token = exec("/usr/bin/swift", ["-e", KEYCHAIN_READ_SCRIPT], {
       encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-      timeout: 20_000,
+      stdio: ["ignore", "pipe", "pipe"],
+      timeout: timeoutMs,
     }).trim();
-  } catch {
-    keychainTokenValue = "";
+    if (!token) {
+      return { ok: false, kind: "failed", message: "swift reader returned an empty token" };
+    }
+    return { ok: true, token };
+  } catch (err) {
+    if (err.code === "ETIMEDOUT") {
+      return {
+        ok: false,
+        kind: "failed",
+        message: `swift reader timed out after ${Math.round(timeoutMs / 1000)}s`,
+      };
+    }
+    if (err.status === KEYCHAIN_NOT_FOUND_EXIT) {
+      return { ok: false, kind: "not-found" };
+    }
+    const detail = String(err.stderr ?? "").trim() || err.message;
+    return { ok: false, kind: "failed", message: `swift reader failed: ${detail}` };
   }
-  return keychainTokenValue;
+}
+
+function keychainToken() {
+  if (!keychainResult) keychainResult = readKeychainToken();
+  return keychainResult;
 }
 
 function env(name) {
   let v = process.env[name];
   if (!v && name === "UPLOAD_SIGNER_URL") v = DEFAULT_UPLOAD_SIGNER_URL;
-  if (!v && name === "UPLOAD_TOKEN") v = readKeychainToken();
-  if (!v) {
-    const source = name === "UPLOAD_TOKEN" ? ` or macOS Keychain item ${KEYCHAIN_SERVICE}` : "";
-    fail(`missing environment variable ${name}${source} (see references/setup.md)`);
+  if (!v && name === "UPLOAD_TOKEN") {
+    const result = keychainToken();
+    if (result.ok) {
+      v = result.token;
+    } else if (result.kind === "not-found") {
+      const source = process.platform === "darwin" ? ` or macOS Keychain item ${KEYCHAIN_SERVICE}` : "";
+      fail(`missing environment variable ${name}${source} (see references/setup.md)`);
+    } else {
+      fail(`failed to read macOS Keychain item ${KEYCHAIN_SERVICE}: ${result.message} (see references/setup.md)`);
+    }
   }
+  if (!v) fail(`missing environment variable ${name} (see references/setup.md)`);
   return v;
 }
 
@@ -123,6 +160,8 @@ function parseArgs(argv) {
 
 async function requestPresign({ file, size, retention }) {
   const url = env("UPLOAD_SIGNER_URL").replace(/\/$/, "") + "/presign";
+  const token = env("UPLOAD_TOKEN");
+  const releaseToken = retention === "release" ? env("UPLOAD_RELEASE_TOKEN") : null;
   const body = JSON.stringify({
     filename: basename(file),
     size,
@@ -134,10 +173,10 @@ async function requestPresign({ file, size, retention }) {
     try {
       const headers = {
         "content-type": "application/json",
-        authorization: `Bearer ${env("UPLOAD_TOKEN")}`,
+        authorization: `Bearer ${token}`,
       };
       if (retention === "release") {
-        headers["x-release-token"] = env("UPLOAD_RELEASE_TOKEN");
+        headers["x-release-token"] = releaseToken;
       }
       const res = await fetch(url, {
         method: "POST",

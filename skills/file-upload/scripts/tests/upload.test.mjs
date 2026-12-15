@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { run } from "../upload.mjs";
+import { run, readKeychainToken } from "../upload.mjs";
 
 function tempFile(name, content) {
   const dir = mkdtempSync(join(tmpdir(), "fu-test-"));
@@ -132,6 +132,64 @@ test("run(): non-retryable signer error (401) fails fast without PUT", async () 
   } finally {
     restore();
   }
+});
+
+test("readKeychainToken(): returns the stored token with a cold-compile-safe timeout", () => {
+  let seen;
+  const result = readKeychainToken({
+    platform: "darwin",
+    exec: (file, args, opts) => {
+      seen = { file, args, opts };
+      return " stored-token\n";
+    },
+  });
+  assert.deepEqual(result, { ok: true, token: "stored-token" });
+  assert.equal(seen.file, "/usr/bin/swift");
+  assert.equal(seen.args[0], "-e");
+  assert.equal(seen.opts.timeout, 120_000);
+});
+
+test("readKeychainToken(): timeout is a read failure, not missing credentials", () => {
+  const timeoutError = new Error("spawnSync /usr/bin/swift ETIMEDOUT");
+  timeoutError.code = "ETIMEDOUT";
+  const result = readKeychainToken({
+    platform: "darwin",
+    timeoutMs: 120_000,
+    exec: () => {
+      throw timeoutError;
+    },
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.kind, "failed");
+  assert.match(result.message, /timed out after 120s/);
+  assert.doesNotMatch(result.message, /missing/i);
+});
+
+test("readKeychainToken(): distinguishes missing item from reader failure", () => {
+  const notFoundError = new Error("Command failed");
+  notFoundError.status = 44;
+  assert.deepEqual(
+    readKeychainToken({
+      platform: "darwin",
+      exec: () => {
+        throw notFoundError;
+      },
+    }),
+    { ok: false, kind: "not-found" },
+  );
+
+  const compileError = new Error("Command failed");
+  compileError.status = 1;
+  compileError.stderr = "error: unable to load standard library";
+  const failed = readKeychainToken({
+    platform: "darwin",
+    exec: () => {
+      throw compileError;
+    },
+  });
+  assert.equal(failed.ok, false);
+  assert.equal(failed.kind, "failed");
+  assert.match(failed.message, /unable to load standard library/);
 });
 
 test("run(): re-signs once on expired (403) PUT", async () => {

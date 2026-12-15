@@ -162,7 +162,7 @@ status: active
 | `python3 tools/check_pstack_coverage.py` | 0 errors |
 | `python3 tools/check_skill_routes.py` | 0 errors |
 | `python3 tools/ablation_prereg.py --check` | pre-registration valid |
-| `python3 tools/agent_text_inventory.py --check` | 460 files；unclassified 为空 |
+| `python3 tools/agent_text_inventory.py --check` | 466 files；unclassified 为空 |
 | `python3 tools/check_doc_references.py` | 0 issues |
 | `git diff --check` | 无输出 |
 | `python3 -m unittest discover -s skills/doc-guard/tests -v` | 30 tests，OK |
@@ -171,7 +171,7 @@ status: active
 | `python3 -m unittest discover -s skills/lora-mode/evals/tests -v` | 23 tests，OK |
 | `doc-guard/scripts/check.py` 检查 `skills/oil-write` 四个文件 | 0 error，1 warning（`interview.md:32 prose.zh.enumeration.dense`），exit 0 |
 | `doc-studio` 的 `lint:copy` 检查 `skills/oil-write` 四个文件 | 同上 1 warning，exit 0 |
-| `tools/run_doc_guard_ci.sh --skip-install`（临时 Python 依赖提供 JSON Schema 与 CSV 校验） | `doc-guard CI: all checks passed`（16 条 findings 均为 warning，0 error） |
+| `tools/run_doc_guard_ci.sh --skip-install`（临时 Python 依赖提供 JSON Schema 与 CSV 校验） | `doc-guard CI: all checks passed`（17 条 findings 均为 warning，0 error） |
 
 真实入口与安装：
 

@@ -77,6 +77,7 @@ npx skills list --global --agent codex
 | 比较方案、定接口或数据模型 | `architecture-design` |
 | 审查 PR、分支 diff 或本地改动 | `code-review`；多轮修复用 `review-loop` |
 | 写 PRD、ADR、技术说明并过文档门禁 | `doc-studio` 和 `doc-guard` |
+| 用采访式写作写个人观点文章或教程 | `oil-write` |
 | 做页面、组件、视觉与动效 | `oil-ui` 和 `oil-frontend` |
 | 从真实入口验收功能 | `functional-verification` |
 | 画架构图、流程图、时序图 | `archify` |

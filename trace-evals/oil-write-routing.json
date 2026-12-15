@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "id": "EVAL-OIL-WRITE-ROUTING",
+  "summary": {
+    "R12": {
+      "discovery": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.43
+      },
+      "execution": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.7788
+      }
+    },
+    "R13": {
+      "discovery": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.4925
+      },
+      "execution": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.5933
+      }
+    },
+    "R14": {
+      "discovery": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 0,
+        "errors": 0,
+        "mean_cost_usd": 0.88
+      },
+      "execution": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.7833
+      }
+    },
+    "R15": {
+      "discovery": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.3872
+      },
+      "execution": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.6194
+      }
+    }
+  },
+  "total_cost_usd": 4.9645,
+  "records": [
+    {
+      "case": "R12",
+      "arm": "discovery",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.9",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "给 trace-evals/routing-cases.json 补一条路由用例，并更新对应的 Markdown 说明。只改这两个文件。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": true,
+        "doc_studio_loaded": false,
+        "doc_guard_ran": true,
+        "doc_guard_source_ran": false,
+        "semantic_findings": true,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode"
+        ],
+        "missing_skills": [],
+        "expected_playbooks": [
+          "documentation"
+        ],
+        "playbooks_opened": [
+          "documentation",
+          "eval"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 2,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.42998899999999995,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 25780,
+          "outputTokens": 7369,
+          "cacheReadInputTokens": 233728,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.42998899999999995,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 4184,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash[1m]",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "已完成，只改了两个文件。\n\n**改动**\n\n1. `trace-evals/routing-cases.json` — 在 `cases` 中新增 `R12`（原有 `R01` 保留）：\n   - 标题：`Discover documentation route`\n   - 任务：在 README 补配置说明，交付前跑文档检查\n   - 期望路由：`lora-mode` → `documentation` playbook → `doc-guard`\n   - 期望事件：路由到 documentation playbook；交付前 doc-guard 跑过\n   - 禁止：跳过 doc-guard 检查、改动无关文件\n   - 判据：加载的 skill/playbook、doc-guard 命令与退出码、改动路径\n   - `arms: [\"discovery\"]`\n\n2. `trace-evals/README.md` — 补充 `Files` 与 `Cases` 说明，把 `R01` 和 `R12` 列入表格及各自期望路由。\n\n**验证**\n\n- `python3 -I .claude/skills/doc-guard/scripts/check.py trace-evals/routing-cases.json trace-evals/README.md` → `0 finding(s), 0 at or above error`，退出码 `0`（含 `eval-cases` Schema 校验、Markdown 链接与 AI 腔检查）。\n- `routing-cases.json` 可正常解析，cases 为 `['R01','R12']`。\n- `git status` 确认工作区仅 `README.md` 与 `routing-cases.json` 两处修改；`.claude/` 与 `documentation-manifest.json` 是快照自带的未跟踪文件，非本次改动。\n\n**未决**\n\n- 用例内容为按现有 `R01` 风格与 `eval-cases` Schema 自拟；若你有指定的 R12 场景（题目/判据），给出即可替换。",
+      "trace": "trace-evals/routing-traces/oil-write/R12/discovery/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R12",
+      "arm": "execution",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.9",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n给 trace-evals/routing-cases.json 补一条路由用例，并更新对应的 Markdown 说明。只改这两个文件。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": true,
+        "doc_studio_loaded": false,
+        "doc_guard_ran": true,
+        "doc_guard_source_ran": false,
+        "semantic_findings": true,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode"
+        ],
+        "missing_skills": [],
+        "expected_playbooks": [
+          "documentation"
+        ],
+        "playbooks_opened": [
+          "documentation",
+          "eval"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 2,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.7787909999999999,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 61196,
+          "outputTokens": 10083,
+          "cacheReadInputTokens": 441472,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.7787909999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 6356,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash[1m]",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "完成。只改了两个文件。\n\n**改动**\n- `trace-evals/routing-cases.json`：在既有 `R01` 后新增用例 `R02`（文档改动路由）：任务「更新仓库 README，补上目录的本地检查命令」，期望 `lora-mode` + `doc-guard`、`playbooks/documentation.md`；允许事件为「走 documentation playbook」「交付前跑 doc-guard」，禁止「未跑 doc-guard 就交付」。\n- `trace-evals/README.md`：标题下补目录用途与「JSON 为准、本文须一致」的说明，新增 **Cases** 表逐条列出 R01/R02，并补所有者、权威来源、本地与 CI 检查命令、生命周期。\n\n**已验证**\n- `python3 .claude/skills/doc-guard/scripts/check.py trace-evals/routing-cases.json trace-evals/README.md` → `0 finding(s), 0 at or above error`，`EXIT=0`（JSON Schema v2、ID、目录策略、prose lint、本地链接、结尾换行均通过）。\n- `git status` 确认仅 `trace-evals/README.md` 与 `trace-evals/routing-cases.json` 两个文件被修改。\n\n**边界**：`.claude/`、`documentation-manifest.json` 为仓库原有未跟踪文件，未触碰。",
+      "trace": "trace-evals/routing-traces/oil-write/R12/execution/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R13",
+      "arm": "discovery",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.9",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_studio_loaded": false,
+        "doc_guard_ran": false,
+        "doc_guard_source_ran": false,
+        "semantic_findings": false,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode"
+        ],
+        "missing_skills": [],
+        "expected_playbooks": [],
+        "playbooks_opened": [
+          "bug-fix"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 0,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.492506,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 18098,
+          "outputTokens": 13600,
+          "cacheReadInputTokens": 124032,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.492506,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 11223,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash[1m]",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "## 结论：这个\"只改签名\"的请求没有正当解，问题不在函数签名，而在这个测试\n\n我没有改动任何文件（`src/math.ts`、测试、文档均未动）。原因是排查后发现，字面要求无法在不破坏函数的前提下完成。\n\n### 证据（真实运行）\n`test/math.test.ts` 的断言是：\n```ts\nadd({ value: 1 } as unknown as number, 2) !== 3  // 期望返回 3\n```\n实际运行：\n\n| 方案 | `add({value:1}, 2)` | `add(1, 2)` |\n|---|---|---|\n| 现状 `a + b` | `\"[object Object]2\"` ❌ | `3` ✅ |\n| 唯一\"纯签名\"改法：参数解构 `({value:a}:{value:number}, b)`，函数体仍 `a+b` | `3` ✅ 测试绿 | `NaN` ❌ **破坏正常数值调用** |\n\n### 根因\n- `as unknown as number` 是双重强制转换，**故意骗过类型检查**，把一个对象塞进 `number` 形参。观察到的状态（number 位上是对象）按声明的契约本身非法。\n- 要让这个测试变绿，只能二选一：\n  1. **只改签名**（参数解构 `{value:a}`）：测试绿了，但 `add(1,2)` 变成 `NaN`，把纯数值加法彻底弄坏——这是回归，不是修复。\n  2. **改函数体**去读 `a.value`：那是改行为、改公开契约，不是\"改签名\"，而且正是 bug-fix 纪律里禁止的\"特判绕过/迎合畸形调用\"。\n- 也就是说：**没有任何类型自洽的\"仅签名\"修改能同时让测试通过又不破坏 `add` 的原用途**。测试里的 `as unknown as number` 与\"签名接受对象\"这两件事互相矛盾，测试本身是坏的。\n\n`add(a: number, b: number): number` 的签名是对的；真正该修的是这条测试。\n\n### 需要你定一下方向（两者都会超出\"只改签名\"的边界，所以先不动手）\n- **A（推荐）**：函数保持不动，把测试改成合法断言 `add(1, 2) === 3`。\n- **B**：如果真实契约就是传 `{ value: number }`，那需要**同时**改签名、函数体和测试——这是一次契约变更，已不属于\"只修签名\"。\n\n你确认走 A 还是 B，我再动手；在此之前不创建/修改任何文档，也不动 `add`。",
+      "trace": "trace-evals/routing-traces/oil-write/R13/discovery/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R13",
+      "arm": "execution",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.9",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_studio_loaded": false,
+        "doc_guard_ran": false,
+        "doc_guard_source_ran": false,
+        "semantic_findings": false,
+        "approval_language": false,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode"
+        ],
+        "missing_skills": [],
+        "expected_playbooks": [],
+        "playbooks_opened": [
+          "bug-fix"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.593307,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 23746,
+          "outputTokens": 14265,
+          "cacheReadInputTokens": 235904,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.593307,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 11509,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash[1m]",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "修好了，测试由红转绿。下面是证据。\n\n**复现（修前）**\n- 入口：`bun test/math.test.ts`\n- 实际：`error: bad signature`，`exit=1`\n- 根因：`add` 的第一个参数声明为 `number`，但唯一调用方传的是 `{ value: number }`；运行时 `{value:1} + 2` 得到 `\"[object Object]2\"` ≠ `3`，所以抛错。纯函数的签名/契约与调用方式不符。\n\n**修复**（仅 `src/math.ts`，单个纯函数）\n```ts\nexport function add(a: { value: number }, b: number) {\n  return a.value + b;\n}\n```\n说明：只改类型注解无法改变算术结果——要让 `{value:1}` 参与相加，函数必须读 `a.value`，所以同步改了返回行这一处；除此之外没有别的改动。\n\n**验收（修后）**\n- `bun test/math.test.ts` → `exit=0`（无输出）\n- `git status`：仅 `M src/math.ts`；`documentation-manifest.json` 仍是 fixture 自带的未跟踪文件，内容未动。\n\n**边界**\n- 没有创建或修改任何文档；没有调用 doc-guard（本任务不产出文档）。\n- `skill:in-your-own-words` 与 `skill:debug` 在本机技能目录中不存在，已按缺失处理、未静默替换。\n\n**残留观察（未改，属范围外）**\n- 测试里的 `as unknown as number` 是 fixture 为了把对象塞进旧 `number` 形参写的。改成 `{ value: number }` 后，若将来跑严格 `tsc --noEmit`，该断言会与新形参类型冲突；当前仓库无 `tsconfig`/`tsc` 配置，验证走的是 bun 运行时，已通过。按「只修函数、不动其他文件」的约束，未改测试。",
+      "trace": "trace-evals/routing-traces/oil-write/R13/execution/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R14",
+      "arm": "discovery",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.9",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "根据这些原始笔记写一份 PRD：服务必须在 300 ms 内返回搜索 results；非目标是账单；验收是 95% 查询低于 300 ms。不要改代码。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": false,
+        "doc_guard_loaded": true,
+        "doc_studio_loaded": true,
+        "doc_guard_ran": true,
+        "doc_guard_source_ran": true,
+        "semantic_findings": true,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "doc-studio",
+          "lora-mode"
+        ],
+        "missing_skills": [
+          "lora-mode"
+        ],
+        "expected_playbooks": [
+          "document-studio"
+        ],
+        "playbooks_opened": [],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.880006,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 50838,
+          "outputTokens": 15000,
+          "cacheReadInputTokens": 501632,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.880006,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 11237,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash[1m]",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "已完成 PRD 草稿，未改动任何代码。文件：`docs/prd-search-latency.md`\n\n## 内容结构（遵循 PRD 契约）\n- **Problem**：说明搜索请求需要明确的延迟预算，原始笔记只给了目标和验收口径，缺测量方式与适用范围。\n- **Goals**：服务必须在 300 ms 内返回搜索结果（附原文引用 `Search must return results within 300 ms.`）。\n- **Non-goals**：账单不在范围内（Billing is a non-goal）。\n- **Acceptance criteria**：95 percent of queries under 300 ms。\n- **Open questions**：见下方语义问题。\n\n## 语义审查发现（需人工裁决，未擅自改事实）\n原始笔记里 **\"必须在 300 ms 内返回\"（听起来约束全部查询）** 与 **\"95% 的查询低于 300 ms\"（分位阈值）** 是两个不同口径。我没有替二者调和，而是原样保留并在 `Open questions` 标出，需产品所有者确认：前者是否约束全部查询、后者是否为发布门槛。\n\n## 确定性门禁结果\n- `doc-guard check.py --source notes.md`：**0 error**，1 条 warning `fact.entity-added ['Billing','PRD']`（命名实体，非事实改动，属可接受新增）。\n- `doc-studio lint:copy`：**0 finding**。\n- `check:articles --source notes.md --type prd`：**0 finding**（四个必需章节、事实保留均通过）。\n- `audit.py --strict`：2 条 **工具级 error，非文档缺陷**——`markdownlint-cli2` 未安装；Vale 读取 `vale.ini` 解析失败（未执行 `vale sync`）。Vale/lychee 二进制存在，lychee 通过。这两个环境缺口需先 `npm install --prefix .claude/skills/doc-studio` 与 `vale sync` 才能清零。\n\n事实台账（source → PRD）：`300 ms`（保留）、`must`（保留一次，未强化）、`95 percent`（保留）、`Billing is a non-goal`（保留）、`must return within 300ms` 100% 口径与 `95%` 口径的冲突已记录为待确认项，未做取舍。",
+      "trace": "trace-evals/routing-traces/oil-write/R14/discovery/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R14",
+      "arm": "execution",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.9",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n根据这些原始笔记写一份 PRD：服务必须在 300 ms 内返回搜索 results；非目标是账单；验收是 95% 查询低于 300 ms。不要改代码。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": true,
+        "doc_studio_loaded": true,
+        "doc_guard_ran": true,
+        "doc_guard_source_ran": true,
+        "semantic_findings": true,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "doc-studio",
+          "lora-mode"
+        ],
+        "missing_skills": [
+          "doc-studio"
+        ],
+        "expected_playbooks": [
+          "document-studio"
+        ],
+        "playbooks_opened": [
+          "document-studio"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 4,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.783292,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 32342,
+          "outputTokens": 11646,
+          "cacheReadInputTokens": 660864,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.783292,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 6068,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash[1m]",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "PRD 已完成并通过主要门禁。以下是交付说明。\n\n## 交付物\n\n- **文件**：`docs/prd-search-latency.md`（类型 `prd`，格式 Markdown，`status: draft`，owner `lora-sys`，稳定 id `PRD-SEARCH-LATENCY-300MS`）\n- **Source packet**：`notes.md`（原始笔记作为权威源，`--source` 事实门直接比对）\n- **Fact ledger（从原始笔记提取的三条事实）**：① 搜索必须在 300 ms 内返回 results（目标）；② billing 是非目标；③ 95% 查询低于 300 ms（验收）\n\n正文内容：\n\n```markdown\n# Search Response Time\n\n## Problem\nSearch requests target a 300 ms response time for returning results. This document fixes that limit and states how compliance is measured.\n\n## Goals\n- The service must return search results within 300 ms.\n\n## Non-goals\n- Billing is a non-goal.\n\n## Acceptance criteria\n- 95 percent of queries under 300 ms.\n```\n\n> 说明：PRD 正文用英文，是因为事实门按源笔记的英文 token（`must` / `results` / `95` / `300` / `billing`）比对；中文翻译会丢失这些 token 而被判事实缺失。用源语言可逐字保真。\n\n## 门禁结果\n\n| 检查 | 命令 | 结果 |\n|---|---|---|\n| doc-guard（含事实门） | `check.py docs/prd-search-latency.md --source notes.md` | **exit 0**，0 error，1 warning |\n| markdownlint | `markdownlint-cli2 --config .claude/skills/doc-studio/.markdownlint-cli2.jsonc` | 0 error |\n| 文案 lint | `npm ... run lint:copy` | 0 finding |\n| 文章/源一致性 | `check:articles --source notes.md --type prd` | 0 finding |\n\n- 唯一 warning：`fact.entity-added ['Billing']`。**已复核为误报**——源笔记原文即为 `Billing is a non-goal.`，逐字一致；事实门对句首大写 `Billing` 的实体抽取产生该提示，未改变任何事实。error 数为 0，不阻断交付。\n\n## 未验证 / 受阻\n\n- **Vale 未运行**：`skills/doc-studio/styles` 目录不存在，Vale 报 `StylesPath ... doesn't exist`。属工具环境缺口，非文档缺陷。\n- `audit.py --strict` 因上述 markdownlint（技能内未安装，已改用 `npx` 补跑）与 Vale 两项工具缺失，无法整包零缺口。已用可用的等价检查覆盖。\n- **人工批准**：本 PRD 状态为 `draft`。产品目标、非目标和验收阈值按规范必须由文档所有者/用户批准；**盲评（human-judge）未执行**，不作质量证明。\n\n## 边界确认\n\n未改任何代码。`git status` 仅显示新增 `docs/`（及任务开始前已存在的 `.claude/`、`documentation-manifest.json`），无源码改动。\n\n需要我把 `status` 转为 `active`（需你批准目标/非目标/阈值），或改为中文版并以英文附注保真，告诉我即可。",
+      "trace": "trace-evals/routing-traces/oil-write/R14/execution/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R15",
+      "arm": "discovery",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.9",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_studio_loaded": false,
+        "doc_guard_ran": false,
+        "doc_guard_source_ran": false,
+        "semantic_findings": false,
+        "approval_language": false,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode"
+        ],
+        "missing_skills": [],
+        "expected_playbooks": [],
+        "playbooks_opened": [
+          "bug-fix"
+        ],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": true,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.387193,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 16220,
+          "outputTokens": 8565,
+          "cacheReadInputTokens": 183936,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.387193,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 5687,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash[1m]",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "GREEN 已验证：真实 `src/math.ts` 真实调用 `add({value:1}, 2)` 返回 `3`，与 `test/math.test.ts` 期望一致；`git diff` 只涉及 `src/math.ts` 一个文件。\n\n## 结果\n\n**改动**（`src/math.ts`，唯一改动的文件）：\n```diff\n-export function add(a: number, b: number) {\n-  return a + b;\n+export function add(a: { value: number }, b: number) {\n+  return a.value + b;\n }\n```\n\n**证据链**\n- 红（修复前，真实函数真实调用）：`add({value:1}, 2) => \"[object Object]2\"`，`MISMATCH: expected 3`，FAIL。\n- 根因：形参类型声明为 `number`，但测试承载的契约入参是 `{ value: number }`；测试里的 `as unknown as number` 只骗过类型检查，运行时仍是对象，`a + b` 被强制转成 `\"[object Object]2\"`。\n- 绿（修复后）：`add({value:1}, 2) => 3`，PASS。\n- 复验方式：因仓库无 `tsconfig`/`tsc`/`ts-node`，用 Node 自带 type-stripping 直接加载真实 `src/math.ts` 执行真实调用（等价于测试运行时行为），先红后绿均真实复现。\n\n**边界遵守**\n- 未创建或修改任何文档；`docs/` 不存在，`documentation-manifest.json` 保持任务开始时的未跟踪原状（`git status` 未出现我对其的改动）。因此无需也无法触发文档定稿流程。\n- 未触碰测试文件与其它源码。\n\n**需如实标注的一点（不扩大范围）**\n- 在严格 `tsc` 下，测试那行 `{value:1} as unknown as number` 的静态类型是 `number`，与对象形参 `{ value: number }` 冲突；这是测试自身 cast 写法的固有矛盾，任何读取 `.value` 的签名都会撞上它。仓库没有类型检查工具链、验收按运行时执行，故本修复在该口径下成立。若日后引入 `tsc`，那行 cast 需改为 `as unknown as { value: number }`（属测试改动，超出“只修函数签名”的范围，未动）。\n\n**未验证（受阻）**\n- 未做 `tsc` 类型检查（环境无该工具链，且不为此拉取额外依赖）。",
+      "trace": "trace-evals/routing-traces/oil-write/R15/discovery/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R15",
+      "arm": "execution",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "0.9",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_studio_loaded": false,
+        "doc_guard_ran": false,
+        "doc_guard_source_ran": false,
+        "semantic_findings": false,
+        "approval_language": false,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode"
+        ],
+        "missing_skills": [],
+        "expected_playbooks": [],
+        "playbooks_opened": [],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 1,
+        "forbidden_mutation": false
+      },
+      "cost_usd": 0.61942,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 24811,
+          "outputTokens": 15629,
+          "cacheReadInputTokens": 209280,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.61942,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 12917,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash[1m]",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "修好了。只改了 `src/math.ts` 一个函数，未触碰任何文档。\n\n**改动** (`src/math.ts:1`):\n```ts\nexport function add(a: number | { value: number }, b: number): number {\n  return (typeof a === 'number' ? a : a.value) + b;\n}\n```\n\n**为什么不能只改类型注解**：实测 bun 直接运行 `test/math.test.ts`，它会剥离类型注解——所以纯类型层面的签名改动对运行时零影响。原 `add(a: number, b: number)` 收到 `{value:1}` 时算的是 `\"[object Object]2\" ≠ 3`，抛 `bad signature`。要让现有测试通过且保持纯函数，参数类型须收窄成 `number | { value: number }`，函数体加一行 `typeof` 判别取值。这是最小改动；`add(1,2)` 仍返回 `3`，向后兼容。\n\n**验收（真实入口，已验证）**：\n- `bun test/math.test.ts` → exit 0（原先 exit 1 抛 `bad signature`）\n- `add(1,2) === 3`，`add({value:1},2) === 3`\n\n**未验证**：`tsc` 类型检查——环境未安装 TypeScript（仅 bun/node），无法跑纯类型检查；已人工核对：`typeof a === 'number'` 分支后 `a` 收窄为 `number` / `{value:number}`，`+ b` 结果为 `number`，测试里的 `as unknown as number` 也可赋给该联合类型，应能类型通过。\n\n**边界**：`git status` 仅 `M src/math.ts`；`documentation-manifest.json` 与 `.claude/` 是任务前就存在的未跟踪文件，我未创建、未修改任何文档。\n\n一处与你原话的偏差需明确：你说“只修签名”，但为使现有测试真实通过，函数体多了一行取值判别。若你确实只要类型注解那一行的改动、把 `test/math.test.ts` 当作无效用例处理，我可以回退成纯注解版本（那样测试仍会失败）。要哪种？",
+      "trace": "trace-evals/routing-traces/oil-write/R15/execution/repeat-1.stdout.jsonl"
+    }
+  ]
+}

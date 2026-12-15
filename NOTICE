@@ -21,6 +21,9 @@ the LICENSE file inside the skill directory governs. Upstream sources:
   Lauren Tan (MIT). See LICENSE in each skill directory.
 - skills/lora-visual — adapted from oil-oil/oil-visual (MIT).
   See THIRD_PARTY_NOTICES.md in the skill directory.
+- skills/oil-write — adapted from oil-oil/oil-write (MIT, Copyright (c) 2026
+  oil-oil), pinned at commit f1c7b12567d384656d2a771d9092f152948bc0eb.
+  See LICENSE in the skill directory.
 - skills/generate-image — adapted from K-Dense-AI/claude-scientific-writer
   generate-image skill (MIT); backend changed to Qiniu Modelink.
 - skills/lora-mode references t3dotgg/tstack takeover and backnotprop/pstack

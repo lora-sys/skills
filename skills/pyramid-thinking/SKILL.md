@@ -1,6 +1,6 @@
 ---
 name: pyramid-thinking
-description: "Structure complex analysis and conclusion-first communication with the Pyramid Principle. Use for reports, articles, decision memos, proposals, investigations, diagnoses, recommendations, presentations, or answers that need a governing conclusion, MECE branches, logical grouping, and evidence. Triggers include 'pyramid principle', 'MECE', 'SCQA', 'conclusion first', 'structure this analysis', 'why is this happening', and 'what should we do'. Not for simple factual replies, routine status updates, or code-only edits with no explanatory deliverable."
+description: "Structure complex analysis and conclusion-first communication with the Pyramid Principle. Use for reports, articles, decision memos, proposals, investigations, diagnoses, recommendations, presentations, or answers that need a governing conclusion, MECE branches, logical grouping, and evidence. In Lora, use it as the default thinking layer for non-trivial reasoning at input, analysis, validation, expression, and presentation. Triggers include 'pyramid principle', 'MECE', 'SCQA', 'conclusion first', 'structure this analysis', 'why is this happening', and 'what should we do'. Not for simple factual replies, routine status updates, mechanical edits, or code-only edits with no explanatory deliverable."
 ---
 
 # Pyramid thinking
@@ -17,12 +17,24 @@ These directions are iterative. If evidence defeats the conclusion, revise it. D
 
 ## Lora runtime overrides
 
-- Follow `skill:lora-mode` for routing, permissions, evidence, and completion. It overrides conflicting defaults.
+- Follow `skill:lora-mode` for routing, permissions, evidence, and completion. It overrides conflicting defaults. Read the [pyramid-thinking playbook](../lora-mode/playbooks/pyramid-thinking.md) before applying the method; it schedules this skill across the task.
 - Use the active host model, cost, reasoning, review budget, and delegation limits. Do not switch models for this method.
 - Use repository evidence and the user's facts. Do not invent numbers, sources, certainty, or approvals to complete a pyramid.
 - This skill changes reasoning and expression, not authorization. Do not commit, push, publish, deploy, or write outside the assigned scope.
 - A concise answer that passes the gate is enough. Do not expose the full worksheet unless the reader needs it.
 - Use `skill:show-me-your-work` when the active workflow requires a decision trail. Keep that trail outside the deliverable unless requested.
+
+## Select the smallest useful mode
+
+| Mode | Purpose | Use when |
+|---|---|---|
+| `frame` | Define the problem and reader's question | Starting non-trivial work, clarifying a request, or changing scope |
+| `analyze` | Organize evidence, test causes, form a conclusion | Investigating, comparing options, or planning a solution |
+| `express` | State and support the answer | Writing a conclusion, recommendation, explanation, or article |
+| `present` | Match the visual form to the argument | Producing a document, chart, slide deck, or spoken report |
+| `full` | Run all modes | A complex decision, complete report, or explicit request for the full method |
+
+Use one mode when it covers the task. Re-enter `analyze` whenever new evidence changes the question or defeats the conclusion.
 
 ## Non-triggers
 
@@ -34,47 +46,18 @@ Skip this workflow for:
 - Creative writing where a delayed reveal is the chosen form.
 - Mechanical edits with no analytical claim.
 
-When uncertain, ask whether the reader must make a decision or follow a multi-step argument. If not, answer directly.
+When uncertain, decide whether the reader must make a decision or follow a multi-step argument. If not, answer directly. An explicit request for pyramid thinking overrides this exemption.
 
-## The structure test
+## Four operations that must not be confused
 
-A pyramid has one governing thought at the top. The level below it must respond to the question that thought raises. Every group supports one insight.
+1. **Grouping answers “How is the information organized?”** Put like with like by cause, implication, structure, or decision use. A group is not yet a conclusion.
+2. **Induction answers “What do these findings say together?”** Draw a common insight from related facts and state the similarity that matters.
+3. **Insight extraction forms the upper level.** Replace labels such as “three reasons” with a statement that explains what the reasons mean.
+4. **Deduction answers “What follows if the premises hold?”** Derive a conclusion through a valid chain and verify each disputed premise.
 
-Check both directions.
+Apply MECE both when grouping information and when decomposing a problem. It applies only to a declared scope; state partial coverage instead of claiming completeness.
 
-- Vertical Q&A. Read a parent statement, then ask why, how, or what follows. Its children must respond to that exact question. Read the children and infer their parent. If the inferred parent differs, regroup or rewrite.
-- Horizontal grouping. Children at the same level must be logically alike, mutually exclusive as a group, and collectively exhaustive for the parent. MECE means no overlap and no missing part of the stated scope.
-- Insight, not label. "Three reasons" is not an insight. State what the reasons mean together, such as "Adoption is limited by setup cost, unclear value, and weak team habits."
-- Order. Put the most decision-relevant point first unless chronology or another explicit order helps the reader.
-
-MECE applies to a defined scope. Say when a branch is partial or when an "other" category needs evidence.
-
-## Inductive and deductive grouping
-
-Use the relationship that fits the argument.
-
-| Form | Lower level | Parent | Test |
-|---|---|---|---|
-| Inductive | Closely related findings or examples | An insight drawn from their similarity | Does the parent explain why these findings belong together? |
-| Deductive | Premises in a logical chain | A conclusion that follows if all premises are true | Is each step valid? Is a contested premise supported? |
-
-Do not mix both forms in one group without making the relationship explicit. Do not call a list of topics induction.
-
-### Logical ordering
-
-Choose an order that serves the parent question:
-
-1. Time for stages, history, or a sequence of events.
-2. Structure for parts of a system, organization, or object.
-3. Rank for priorities, severity, impact, or recommendation strength.
-4. Compare for alternatives against the same criteria.
-5. Deductive sequence when one claim depends on the preceding claim.
-
-State the ordering principle when several orders are plausible.
-
-## Thinking workflow
-
-### 1. Define the problem before analyzing it
+## Frame: Define the problem before analyzing it
 
 Write one sentence that specifies the decision or question, the affected scope, and the desired outcome. Record the audience, constraints, deadline, and what is unknown.
 
@@ -85,11 +68,15 @@ Use SCQA to expose the reader's question:
 - Question. What must the reader decide or understand?
 - Answer. What is the current conclusion, recommendation, or uncertainty?
 
-Distinguish a symptom from the problem to solve. "Activation fell" is an observation. "Which onboarding barrier should we remove to recover activation for new teams?" is an analyzable question.
+Distinguish a symptom from the problem to solve. “Activation fell” is an observation. “Which onboarding barrier should we remove to recover activation for new teams?” is an analyzable question.
+
+## Analyze: Group, synthesize, decompose, and test
+
+### 1. Collect and label evidence
+
+Collect only relevant evidence. Label each item as fact, inference, assumption, or unknown. Keep source, scope, and date when they affect interpretation.
 
 ### 2. Synthesize bottom-up
-
-Collect only relevant evidence. Label each item as fact, inference, assumption, or unknown.
 
 Group facts that share a cause, implication, or decision use. Write the insight implied by each group. Repeat until a small set of insights supports one governing conclusion.
 
@@ -97,19 +84,19 @@ Draft the conclusion even when evidence is incomplete. Mark its confidence and t
 
 ### 3. Decompose top-down
 
-Turn the governing conclusion into an issue tree of independent subquestions. Prefer testable hypotheses when a likely answer exists. Prefer open questions when the answer is unknown.
+Turn the governing conclusion into an issue tree of independent subquestions. Prefer testable hypotheses when a likely answer exists. Use open questions when the answer is unknown.
 
-For each branch, specify:
+For each branch:
 
-- The question or hypothesis.
-- The evidence needed to answer or test it.
-- The analysis or source that will supply it.
-- The owner, time box, or next action when work is shared.
-- The priority based on decision impact and ability to act.
+- State the question or hypothesis.
+- Identify evidence that answers or tests it.
+- Specify the analysis or source that will supply it.
+- Assign an owner, time box, or next action for shared work.
+- Order branches by decision impact and ability to act.
 
 Stop branching when a specific piece of evidence can answer the question. Keep branches at the same level of abstraction.
 
-### 4. Analyze causes without jumping
+### 4. Test causes without jumping
 
 For a diagnosis or failure:
 
@@ -123,30 +110,53 @@ Do not turn the first plausible cause into the conclusion. State what would disp
 
 ### 5. Validate a solution
 
-Compare viable alternatives against the same criteria. For the proposed solution, specify:
+Compare viable alternatives against the same criteria. For the proposed solution:
 
-- The mechanism by which it addresses the cause.
-- Evidence that it works in this context.
-- Assumptions that must hold.
-- Cost, risk, dependencies, and reversal path.
-- Success measure, threshold, observation window, and owner.
-- A small test or pilot when uncertainty remains.
+- Explain the mechanism that addresses the cause.
+- Cite evidence that it works in this context.
+- Name assumptions that must hold.
+- Record cost, risk, dependencies, and reversal path.
+- Define the success measure, threshold, observation window, and owner.
+- Run a small test or pilot when uncertainty remains.
 
 A recommendation is a claim about expected outcomes. Keep that claim separate from observed results.
 
-### 6. Run the five-question gate
+## Evidence is a cross-stage obligation
 
-Answer each question in one line. If an answer is missing, gather evidence, narrow the claim, or state the uncertainty.
+At every mode boundary, ask:
 
-1. What problem am I actually trying to solve?
-2. Can I state the core conclusion in one sentence?
-3. What independent subproblems does it decompose into?
-4. What facts/evidence support each argument?
-5. Is there duplication, omission, or a logical jump?
+1. Is each central claim supported by a source or described test?
+2. Does the evidence cover the stated population, period, environment, and version?
+3. Have correlations become causal claims without a mechanism?
+4. What evidence would falsify the conclusion, and was it sought?
+5. Does the proposed action address the supported cause, with an observable success test?
 
-Then check that the conclusion still follows from the evidence. A coherent structure cannot repair a false premise.
+When evidence conflicts, narrow the claim, gather more evidence, or return to `analyze`. A coherent structure cannot repair a false premise. Never remove counterevidence to preserve the pyramid.
 
-## Expression workflow
+## Structure test
+
+A pyramid has one governing thought at the top. The level below it must respond to the question that thought raises. Every group supports one insight.
+
+Check both directions.
+
+- Vertical Q&A. Read a parent statement, then ask why, how, or what follows. Its children must respond to that exact question. Read the children and infer their parent. If the inferred parent differs, regroup or rewrite.
+- Horizontal grouping. Children at the same level must be logically alike, mutually exclusive as a group, and collectively exhaustive for the parent.
+- Insight, not label. “Three reasons” is not an insight. State what the reasons mean together.
+- Order. Put the most decision-relevant point first unless chronology or another explicit order helps the reader.
+
+### Logical ordering
+
+Choose an order that serves the parent question:
+
+1. Time for stages, history, or a sequence of events.
+2. Structure for parts of a system, organization, or object.
+3. Rank for priorities, severity, impact, or recommendation strength.
+4. Compare for alternatives against the same criteria.
+5. Deductive sequence when one claim depends on the preceding claim.
+
+State the ordering principle when several orders are plausible.
+
+## Express: Answer in the reader's order
 
 1. Lead with the conclusion or recommended decision. Include the key condition or uncertainty.
 2. Give only enough context to make the conclusion understandable. Use SCQA when the reader needs the problem framed.
@@ -156,27 +166,23 @@ Then check that the conclusion still follows from the evidence. A coherent struc
 6. End with the action, owner, timing, and success test when a decision is required.
 7. Re-run the vertical and horizontal tests after editing.
 
-Use informative headings. A heading should convey the section's message or question, not merely its topic. Prefer `Setup cost is the largest onboarding barrier` over `Onboarding`.
+Use informative headings. A heading should convey the section's message or question, not merely its topic. Prefer “Model inference is the current performance bottleneck” over “Performance analysis” when the evidence supports it.
 
 For a short reply, compress the pyramid into a direct answer plus the minimum support. Do not add a report structure to a simple answer.
 
-## Evidence and inference separation
+## Present: Match visual structure to logical structure
 
-Use explicit labels when the distinction affects the decision.
+Use a visual only when it answers a question faster than prose. Each visual unit should express one point from the pyramid.
 
-| Label | Meaning | Example |
-|---|---|---|
-| Fact | Directly observed or cited evidence | "Six of ten interviewed teams stopped at the import step." |
-| Inference | A conclusion drawn from facts | "The import step is a likely activation barrier." |
-| Assumption | A condition not yet verified | "Teams will complete setup if import becomes optional." |
-| Unknown | Missing evidence | "Whether paid users abandon at the same rate." |
-| Recommendation | A proposed action based on the above | "Test optional import before rebuilding the dashboard." |
+| Form | Rule |
+|---|---|
+| Document | Headings state findings; body text supplies evidence; section order follows the argument |
+| Slides | One governing point per page; the page title states that point |
+| Chart | Choose the form for the comparison; title states the takeaway |
+| Spoken report | Conclusion first, then reasons; transitions answer the question raised by the previous point |
+| Technical report | Sections mirror the problem decomposition; facts, inferences, and recommendations remain separate |
 
-For every central claim, cite its source or describe the test. Include scope and date when they affect interpretation. Do not present a small sample as a population result. Do not present a hypothesis as a finding.
-
-## Charts and tables
-
-Use a visual only when it answers a question faster than prose.
+For charts and tables:
 
 - Put the takeaway in the title.
 - Choose the chart for the comparison: trend, composition, distribution, relationship, or sequence.
@@ -186,13 +192,35 @@ Use a visual only when it answers a question faster than prose.
 - State the implication below the chart when it is not obvious.
 - Use a table for exact comparisons, not to avoid making a decision.
 
+Presentation cannot repair a failed argument. Re-run the structure and evidence checks after visual editing.
+
+## Five-question gate
+
+Answer each question in one line. If an answer is missing, gather evidence, narrow the claim, or state the uncertainty.
+
+1. What problem am I actually trying to solve?
+2. Can I state the core conclusion in one sentence?
+3. What independent subproblems does it decompose into?
+4. What facts/evidence support each argument, and what would contradict them?
+5. Is there duplication, omission, or a logical jump?
+
+## Evidence and inference separation
+
+Use explicit labels when the distinction affects the decision.
+
+| Label | Meaning | Example |
+|---|---|---|
+| Fact | Directly observed or cited evidence | “Six of ten interviewed teams stopped at the import step.” |
+| Inference | A conclusion drawn from facts | “The import step is a likely activation barrier.” |
+| Assumption | A condition not yet verified | “Teams will complete setup if import becomes optional.” |
+| Unknown | Missing evidence | “Whether paid users abandon at the same rate.” |
+| Recommendation | A proposed action based on the above | “Test optional import before rebuilding the dashboard.” |
+
+Do not present a small sample as a population result. Do not present a hypothesis as a finding.
+
 ## Report and article outlines
 
-Read [references/report-template.md](references/report-template.md) when preparing a decision memo, analysis report, or recommendation.
-
-Read [references/article-outline.md](references/article-outline.md) when writing an explanatory or persuasive article.
-
-Read [references/sources.md](references/sources.md) when checking the framework's provenance or adapting it. The five-question gate and workflow are operational adaptations, not verbatim Minto rules.
+For a decision memo, analysis report, or recommendation, read [references/report-template.md](references/report-template.md). For an explanatory or persuasive article, read [references/article-outline.md](references/article-outline.md). Check provenance and adaptations in [references/sources.md](references/sources.md). The five-question gate and workflow are operational adaptations, not verbatim Minto rules.
 
 ## Completion check
 
@@ -203,5 +231,6 @@ Deliver only when:
 - Groups are alike, non-overlapping, complete for their scope, and ordered.
 - Evidence supports each inference and contradicts plausible alternatives where needed.
 - Assumptions and unknowns are visible.
-- The recommendation has a validation path.
-- The opening states the answer before the supporting detail.
+- Include a validation path for the recommendation.
+- State the answer before supporting detail.
+- The visual structure, when present, matches the thinking structure.

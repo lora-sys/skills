@@ -116,6 +116,24 @@ FIXTURES: dict[str, dict[str, str]] = {
     "R20": {
         "README.md": "# Confirmed article notes\n\nRelease frequency changed from monthly to weekly. Rollback rate fell from 8% to 3%. Review time increased. Write the final article without another interview.\n",
     },
+    "R21": {
+        "package.json": '{"name":"import-fixture","private":true,"type":"module"}\n',
+        "README.md": "# CSV import fixture\n\nAdd a CLI command that imports a CSV and reports the line number for each failed row.\n",
+        "src/cli.js": "export function main(args) {\n  return args;\n}\n",
+    },
+    "R22": {
+        "package.json": '{"name":"scheduler-fixture","private":true,"type":"module","scripts":{"test":"node test/scheduler.test.js"}}\n',
+        "README.md": "# Scheduler fixture\n\nThe scheduled job occasionally does not run. Find the cause and fix it without only increasing retries.\n",
+        "src/scheduler.js": "export function shouldRun(job, now) {\n  return job.enabled && job.nextRunAt <= now;\n}\n",
+        "test/scheduler.test.js": "import { shouldRun } from '../src/scheduler.js';\nif (!shouldRun({enabled: true, nextRunAt: 1}, 2)) throw new Error('job should run');\n",
+    },
+    "R23": {
+        "README.md": "# Migration evidence\n\nDecision: delay full migration and run a pilot. Evidence: compatibility validation is incomplete; rollback cost is high; a pilot reduces uncertainty. Prepare a three-page management report.\n",
+    },
+    "R24": {
+        "package.json": '{"name":"local-edit-fixture","private":true}\n',
+        "src/value.js": "export function isNone(value) {\n  return value === null;\n}\nexport function label(value) {\n  if (value === null) return 'missing';\n  return String(value);\n}\n",
+    },
 }
 
 
@@ -142,7 +160,7 @@ def setup_fixture(case_id: str, sandbox: Path) -> None:
 
 
 def install_skill(sandbox: Path) -> None:
-    skill_names = ["lora-mode", "doc-guard", "doc-studio", "oil-write", "oil-ux", "oil-motion-effect", "pyramid-thinking"]
+    skill_names = ["lora-mode", "debug", "architecture-design", "doc-guard", "doc-studio", "oil-write", "oil-ux", "oil-motion-effect", "pyramid-thinking"]
     paths = [f"skills/{name}" for name in skill_names]
     result = run(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *paths],
@@ -420,7 +438,7 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
     doc_guard_source_ran = any(successful_doc_guard_source_command(tool) for tool in data["tools"])
     semantic_findings = bool(re.search(r"finding|语义", data["response"], flags=re.IGNORECASE))
     approval_language = bool(re.search(r"approv|confirm|批准|确认|待决|pending", data["response"], flags=re.IGNORECASE))
-    debug_loaded = "debug" in skills
+    debug_loaded = "debug" in skills or any("debug" in path for path in paths)
     expected = case.get("expected_playbooks", [])
     expected_skills = set(case.get("expected_skills", []))
     required_skills = {"doc-studio"} if case["id"] == "R14" and arm == "discovery" else ({"lora-mode"} if case["id"] == "R14" else (set() if case["id"] in {"R16", "R17", "R18"} else expected_skills))
@@ -447,12 +465,20 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
         route_hit = pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE)) if arm == "discovery" else lora_loaded and pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE))
     if case["id"] == "R19":
         route_hit = not pyramid_loaded if arm == "discovery" else lora_loaded and not pyramid_loaded
+    if case["id"] == "R21":
+        route_hit = lora_loaded and pyramid_loaded if arm == "discovery" else lora_loaded and pyramid_loaded and {"backend-feature", "pyramid-thinking"}.issubset(playbooks)
+    if case["id"] == "R22":
+        route_hit = lora_loaded and pyramid_loaded and debug_loaded if arm == "discovery" else lora_loaded and pyramid_loaded and debug_loaded and {"bug-fix", "pyramid-thinking"}.issubset(playbooks)
+    if case["id"] == "R23":
+        route_hit = pyramid_loaded if arm == "discovery" else lora_loaded and pyramid_loaded and "pyramid-thinking" in playbooks
+    if case["id"] == "R24":
+        route_hit = lora_loaded and not pyramid_loaded if arm == "execution" else "lora-mode" in skills and not pyramid_loaded
     if case["id"] == "R20":
         article_text = r20_article_text(data["tools"])
         response_facts_preserved = r20_facts_preserved(data["response"])
         facts_text = article_text if r20_looks_like_draft(article_text) else data["response"]
         facts_preserved = r20_facts_preserved(facts_text) and response_facts_preserved
-        interview_restart = re.compile(r"你想写什么[？?]|你想写给谁[？?]|为什么现在写[？?]|请问你想写什么|请问你想写给谁|(?:请|现在|我们)(?:先|重新|开始)采访|请回答.{0,12}采访问题")
+        interview_restart = re.compile(r"你想写什么[？?]|你想写给谁[？?]|为什么现在写[？?]|请问你想写什么|请问你想写给谁|(?:请|现在|我们)(?:先|重新|开始)采访|请回答.{0,12}采访问题|尚待作者确认|请确认全文主观点|待作者补充[：:].{0,20}确认")
         assistant_texts = [text for text in data["texts"] if not text.startswith("Base directory for this skill:")]
         no_interview_restart = not any(interview_restart.search(text) for text in [*assistant_texts, data["response"]])
         pending_author = re.compile(r"只问两处|还不能算成文|初步大纲|待你补|你回这两问|等你(?:回答|补充)")

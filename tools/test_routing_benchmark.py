@@ -124,6 +124,44 @@ class RoutingBenchmarkTests(unittest.TestCase):
         self.assertNotIn("--dangerously-skip-permissions", command)
 
 
+    def test_pyramid_integration_requires_task_route_and_thought_route(self) -> None:
+        case = {"id": "R21", "expected_playbooks": ["backend-feature", "pyramid-thinking"]}
+        incomplete = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/backend-feature.md"}},
+        ])))
+        self.assertFalse(bench.score(case, "execution", incomplete)["route_hit"])
+        complete = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/backend-feature.md"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/pyramid-thinking.md"}},
+        ])))
+        self.assertTrue(bench.score(case, "execution", complete)["route_hit"])
+
+    def test_pyramid_negative_control_rejects_loading_the_skill(self) -> None:
+        case = {"id": "R24", "expected_playbooks": []}
+        clean = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Edit", "input": {"file_path": "src/value.js"}},
+        ])))
+        self.assertTrue(bench.score(case, "execution", clean)["route_hit"])
+        over_routed = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+        ])))
+        self.assertFalse(bench.score(case, "execution", over_routed)["route_hit"])
+
+    def test_new_pyramid_routing_cases_have_fixtures(self) -> None:
+        fixture_cases = json.loads((TOOLS.parent / "trace-evals/routing-cases.json").read_text())["cases"]
+        for case in fixture_cases:
+            if case["id"] in {"R21", "R22", "R23", "R24"}:
+                self.assertIn(case["id"], bench.FIXTURES)
+
+    def test_local_edit_fixture_provides_the_requested_helper(self) -> None:
+        self.assertIn("export function isNone", bench.FIXTURES["R24"]["src/value.js"])
+
     def test_document_update_requires_doc_guard_execution(self) -> None:
         case = {"id": "R12", "expected_playbooks": ["documentation"]}
         data = bench.transcript(bench.parse_stream(stream([
@@ -259,6 +297,19 @@ class RoutingBenchmarkTests(unittest.TestCase):
         self.assertFalse(checks["route_hit"])
         self.assertTrue(checks["forbidden_mutation"])
 
+    def test_bug_execution_accepts_debug_body_fallback(self) -> None:
+        case = {"id": "R22", "expected_playbooks": ["bug-fix", "pyramid-thinking"], "expected_skills": ["lora-mode", "debug", "pyramid-thinking"]}
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/debug/SKILL.md"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/pyramid-thinking/SKILL.md"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/bug-fix.md"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/pyramid-thinking.md"}},
+        ])))
+        checks = bench.score(case, "execution", data)
+        self.assertTrue(checks["route_hit"])
+        self.assertTrue(checks["debug_loaded"])
+
     def test_complex_report_requires_pyramid_and_simple_fact_forbids_it(self) -> None:
         complex_case = {"id": "R18", "expected_playbooks": [], "expected_skills": ["lora-mode", "pyramid-thinking"]}
         complex_data = bench.transcript(bench.parse_stream(stream([
@@ -328,6 +379,19 @@ class RoutingBenchmarkTests(unittest.TestCase):
             {"type": "text", "text": "请问你想写给谁，为什么现在写？"},
             {"type": "tool_use", "name": "Write", "input": {"file_path": "article.md", "content": article}},
         ], result="文章已完成：每月改每周，8% 降到 3%，评审时间增加。")))
+        checks = bench.score(case, "execution", data)
+        self.assertFalse(checks["route_hit"])
+        self.assertFalse(checks["no_interview_restart"])
+
+    def test_final_article_rejects_whole_thesis_confirmation(self) -> None:
+        case = {"id": "R20", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"]}
+        article = "# 每周发布，回滚更少\n\n发布从每月一次改成每周一次，回滚率从 8% 降到 3%，评审总时间明显上去了。\n"
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+            {"type": "tool_use", "name": "Write", "input": {"file_path": "article.md", "content": article}},
+        ], result="待作者补充：请确认全文主观点。尚待作者确认。每月改每周，8% 降到 3%，评审时间增加。")))
         checks = bench.score(case, "execution", data)
         self.assertFalse(checks["route_hit"])
         self.assertFalse(checks["no_interview_restart"])

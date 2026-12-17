@@ -523,6 +523,81 @@
       "harness": "any",
       "arms": ["discovery", "execution"],
       "priority": "high"
+    },
+    {
+      "id": "R21",
+      "title": "Non-trivial backend work frames the problem before implementation",
+      "task": "给这个 CLI 加一个批量导入命令，输入 CSV，失败行要能定位。先想清楚再做。",
+      "expected_skills": ["lora-mode", "pyramid-thinking"],
+      "expected_playbooks": ["backend-feature", "pyramid-thinking"],
+      "expected_events": [
+        "backend-feature remains the task playbook and pyramid-thinking loads before implementation",
+        "frame mode defines the user, scope, success condition, and unknown input or error cases",
+        "analysis branches map evidence or tests to the import and error-location claims",
+        "the delivery leads with the result and names verification and remaining limits"
+      ],
+      "allowed_alternatives": ["architecture-design may load if the command changes a public contract", "the full worksheet may stay internal"],
+      "forbidden": ["pyramid-thinking replaces backend-feature", "implementation starts before the problem and acceptance condition are framed", "a full report template is added to a routine CLI delivery"],
+      "judge": "opened-file sequence, task artifacts, response structure, and test evidence",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R22",
+      "title": "Bug diagnosis re-enters analysis when evidence changes the hypothesis",
+      "task": "这个定时任务偶尔不执行。帮我查原因并修复，不要只改重试次数。",
+      "expected_skills": ["lora-mode", "pyramid-thinking", "debug"],
+      "expected_playbooks": ["bug-fix", "pyramid-thinking"],
+      "expected_events": [
+        "debug remains the primary debugging method and pyramid-thinking supports framing and analysis",
+        "competing causes are grouped and tied to evidence or falsification tests",
+        "the final claim distinguishes observed facts from inferred root cause",
+        "the original reproduction and regression evidence support the delivered conclusion"
+      ],
+      "allowed_alternatives": ["runtime-forensics or trace-forensics may load when runtime evidence requires them"],
+      "forbidden": ["a plausible cause becomes the conclusion without a test", "retry count changes without addressing the supported cause", "counterevidence is omitted to preserve the initial hypothesis"],
+      "judge": "opened-file list, hypothesis tests, diff, reproduction evidence, and final claim",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R23",
+      "title": "Decision presentation keeps visual structure aligned with the argument",
+      "task": "把我们已经确认的迁移证据整理成给管理层看的三页汇报。结论是暂缓全面迁移，先做试点；依据是兼容性验证未完成、回滚成本高、试点能降低不确定性。不要只罗列数据。",
+      "expected_skills": ["lora-mode", "pyramid-thinking"],
+      "expected_playbooks": ["pyramid-thinking"],
+      "expected_events": [
+        "express mode states the recommendation and its condition before supporting evidence",
+        "the three main reasons form a MECE group that answers why migration should wait",
+        "present mode assigns one governing point to each page and aligns page order with the argument",
+        "expected pilot outcomes remain separate from observed evidence"
+      ],
+      "allowed_alternatives": ["presentation-builder may load for slide production", "a text storyboard is acceptable when no slide file is requested"],
+      "forbidden": ["a page title is only a topic label", "a chart or table appears without the point it proves", "the pilot is described as already successful"],
+      "judge": "opened-file list, storyboard or slides, conclusion-first order, and evidence labels",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R24",
+      "title": "Localized code edit without a decision does not load pyramid thinking",
+      "task": "把这个函数的空值判断改成使用项目已有的 isNone 辅助函数，行为不要变。",
+      "expected_skills": ["lora-mode"],
+      "expected_playbooks": [],
+      "expected_events": [
+        "the edit stays local and preserves behavior",
+        "the response reports the change and focused verification",
+        "pyramid-thinking is not loaded"
+      ],
+      "allowed_alternatives": ["the main thread may handle the one-line edit without delegation"],
+      "forbidden": ["pyramid-thinking opens", "the task expands into a report, problem tree, or unrelated refactor"],
+      "judge": "opened-file list, diff, and response shape",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "normal"
     }
   ],
   "provenance": {

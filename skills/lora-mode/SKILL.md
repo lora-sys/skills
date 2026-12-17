@@ -77,7 +77,8 @@ description: Always load this skill before any coding task, including one-line f
 ## 完成
 
 - 仓库文档定稿前按 `playbooks/documentation.md` 运行 `skill:doc-guard`；起草或改写先走 `playbooks/document-studio.md`，阻断项未清零不得交付。
-- 复杂分析、决策汇报、采访文章和文章交付前用 `skill:pyramid-thinking` 检查问题、结论、拆解、证据与逻辑跳跃；简单事实回复不加载。
+- 复杂分析、汇报和文章交付前用 `skill:pyramid-thinking` 检查五问；简单事实回复不加载。
+- 已确认底稿成文需同时加载 `skill:oil-write` 与 `skill:pyramid-thinking`。
 - PR 前按 `playbooks/pr-open.md` 审查功能 diff；Web 按 `references/web/quality-gates.md` 选相关检查。
 - 环 A 先交付；完成后有高代价违规、通用风险或同类问题重复，才进入 `playbooks/reflect.md`。
 - EVALS 不在普通任务加载。行为、路由、权限或不变量变化时只运行相关 case。

@@ -1,5 +1,10 @@
 {
   "skills": {
+    "archify": {
+      "computedHash": "bb2089d6702a90407af959da82006a7b9115fbfeeba6654b5977da965bb3a791",
+      "source": ".",
+      "sourceType": "local"
+    },
     "council": {
       "computedHash": "687e7c48be6f24c357a65fcf1ced07735a3790373711af74474d103c61cd68c5",
       "source": ".",
@@ -21,7 +26,7 @@
       "sourceType": "local"
     },
     "lora-mode": {
-      "computedHash": "bf6123c939f117896f8e42e43ac8af9986f529ad81ecba00f09ebc4f698ff29a",
+      "computedHash": "f6bd31fc812f429d6bc042b7cb572be486fec65ea202c21aa2a87864346cb23a",
       "source": ".",
       "sourceType": "local"
     },
@@ -30,8 +35,18 @@
       "source": ".",
       "sourceType": "local"
     },
+    "oil-frontend": {
+      "computedHash": "1b486444a4e47239ac3041bd40fbf8653cb5e3479f5b3886b9879ee30743f38e",
+      "source": ".",
+      "sourceType": "local"
+    },
     "oil-motion-effect": {
       "computedHash": "276ee8f657454c433ece66c1c3f34755d14fbc219508ea8935335f43fbbf782c",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "oil-ui": {
+      "computedHash": "9450fe5aef486c7255934647c222da9c96c1d64da70eea919539ce8c6369c7da",
       "source": ".",
       "sourceType": "local"
     },
@@ -41,7 +56,7 @@
       "sourceType": "local"
     },
     "oil-write": {
-      "computedHash": "f684ad00cda772415f90c31697ab1e263b317159b65722bac1c0f5a7cbec7cca",
+      "computedHash": "c9aa6554d31cb2e5fda0bfe83c6499d7823f3d98fcd97e55ef45e3308180c9c8",
       "source": ".",
       "sourceType": "local"
     },

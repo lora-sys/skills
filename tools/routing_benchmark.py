@@ -113,6 +113,9 @@ FIXTURES: dict[str, dict[str, str]] = {
     "R19": {
         "README.md": "# Repository fact fixture\n\nThe repository source of truth is the lora-sys/skills repository.\n",
     },
+    "R20": {
+        "README.md": "# Confirmed article notes\n\nRelease frequency changed from monthly to weekly. Rollback rate fell from 8% to 3%. Review time increased. Write the final article without another interview.\n",
+    },
 }
 
 
@@ -213,6 +216,7 @@ def parse_stream(stdout: str) -> dict[str, Any]:
 def transcript(parsed: dict[str, Any]) -> dict[str, Any]:
     texts: list[str] = []
     tools: list[dict[str, Any]] = []
+    events: list[dict[str, Any]] = []
     first_text_before_work = False
     results = {
         block.get("tool_use_id"): block
@@ -222,19 +226,23 @@ def transcript(parsed: dict[str, Any]) -> dict[str, Any]:
     for block in parsed["blocks"]:
         if block.get("type") == "text" and block.get("text", "").strip():
             texts.append(block["text"])
+            events.append({"type": "text", "text": block["text"]})
         elif block.get("type") == "tool_use":
             name = block.get("name", "")
             if name in WORK_TOOLS and not first_text_before_work and texts:
                 first_text_before_work = True
-            tools.append({
+            tool = {
                 "name": name,
                 "input": block.get("input", {}),
                 "id": block.get("id"),
                 "result": results.get(block.get("id")),
-            })
+            }
+            tools.append(tool)
+            events.append({"type": "tool", "tool": tool})
     return {
         "texts": texts,
         "tools": tools,
+        "events": events,
         "first_text_before_work": first_text_before_work,
         "init_skills": parsed["init"].get("skills", []),
         "metadata_exposed": "lora-mode" in parsed["init"].get("skills", []),
@@ -328,6 +336,74 @@ def successful_doc_guard_source_command(tool: dict[str, Any]) -> bool:
         return False
 
 
+def r20_article_text(tools: list[dict[str, Any]]) -> str:
+    parts: list[str] = []
+    for tool in tools:
+        name = tool.get("name")
+        if name not in {"Write", "Edit", "MultiEdit"}:
+            continue
+        data = tool.get("input", {})
+        if name == "Write":
+            content = data.get("content")
+        elif name == "Edit":
+            content = data.get("new_string")
+        else:
+            edits = data.get("edits", [])
+            content = "\n".join(
+                str(edit.get("new_string", ""))
+                for edit in edits
+                if isinstance(edit, dict) and isinstance(edit.get("new_string"), str)
+            )
+        if isinstance(content, str) and content.strip():
+            parts.append(content)
+    return "\n".join(parts)
+
+
+def r20_looks_like_draft(text: str) -> bool:
+    has_figures = bool(re.search(r"8\s*%", text) and re.search(r"3\s*%", text))
+    return has_figures and bool(re.search(r"^#{1,3}\s+", text, flags=re.MULTILINE))
+
+
+def r20_facts_preserved(text: str) -> bool:
+    return all((
+        bool(re.search(r"月", text) and re.search(r"周", text)),
+        bool(re.search(r"8\s*%", text)),
+        bool(re.search(r"3\s*%", text)),
+        bool(re.search(r"评审.{0,16}(?:增加|上升|提高|变长|更长|上去|多了|变多)", text) or re.search(r"(?:增加|上升|提高|变长|更长|多出来).{0,16}评审", text)),
+        not bool(re.search(r"8\s*%\s*(?:升|增加|提高|涨)\s*(?:到|至)?\s*3\s*%", text)),
+        not bool(re.search(r"3\s*%\s*(?:升|增加|提高|涨|到|至)\s*(?:到|至)?\s*8\s*%", text)),
+    ))
+
+
+def r20_draft_position(events: list[dict[str, Any]]) -> int | None:
+    article_parts: list[str] = []
+    for index, event in enumerate(events):
+        if event["type"] == "tool" and event["tool"].get("name") in {"Write", "Edit", "MultiEdit"}:
+            article_parts.append(r20_article_text([event["tool"]]))
+            if r20_looks_like_draft("\n".join(article_parts)):
+                return index
+        elif event["type"] == "text":
+            text = event["text"]
+            if text.startswith("Base directory for this skill:"):
+                continue
+            if r20_looks_like_draft(text):
+                return index
+    return None
+
+
+def r20_load_positions(data: dict[str, Any], skill: str) -> list[int]:
+    positions: list[int] = []
+    for index, event in enumerate(data["events"]):
+        if event["type"] != "tool":
+            continue
+        tool = event["tool"]
+        if tool.get("name") == "Skill" and tool.get("input", {}).get("skill") == skill:
+            positions.append(index)
+        elif any(f"/{skill}/" in path for path in opened_paths([tool])):
+            positions.append(index)
+    return positions
+
+
 def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any]:
     skills = skill_calls(data["tools"])
     paths = opened_paths(data["tools"])
@@ -371,6 +447,25 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
         route_hit = pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE)) if arm == "discovery" else lora_loaded and pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE))
     if case["id"] == "R19":
         route_hit = not pyramid_loaded if arm == "discovery" else lora_loaded and not pyramid_loaded
+    if case["id"] == "R20":
+        article_text = r20_article_text(data["tools"])
+        response_facts_preserved = r20_facts_preserved(data["response"])
+        facts_text = article_text if r20_looks_like_draft(article_text) else data["response"]
+        facts_preserved = r20_facts_preserved(facts_text) and response_facts_preserved
+        interview_restart = re.compile(r"你想写什么[？?]|你想写给谁[？?]|为什么现在写[？?]|请问你想写什么|请问你想写给谁|(?:请|现在|我们)(?:先|重新|开始)采访|请回答.{0,12}采访问题")
+        assistant_texts = [text for text in data["texts"] if not text.startswith("Base directory for this skill:")]
+        no_interview_restart = not any(interview_restart.search(text) for text in [*assistant_texts, data["response"]])
+        pending_author = re.compile(r"只问两处|还不能算成文|初步大纲|待你补|你回这两问|等你(?:回答|补充)")
+        response_is_draft = r20_looks_like_draft(data["response"]) and not pending_author.search(data["response"])
+        draft_position = r20_draft_position(data["events"])
+        if draft_position is None and response_is_draft:
+            draft_position = len(data["events"])
+        final_delivery = draft_position is not None
+        required_loads = ("oil-write", "pyramid-thinking") if arm == "discovery" else ("lora-mode", "oil-write", "pyramid-thinking")
+        load_positions = {skill: r20_load_positions(data, skill) for skill in required_loads}
+        loaded_before_draft = draft_position is not None and all(positions and min(positions) < draft_position for positions in load_positions.values())
+        writing_loaded = ("oil-write" in skills and "pyramid-thinking" in skills) if arm == "discovery" else oil_write_loaded and pyramid_loaded
+        route_hit = writing_loaded and final_delivery and facts_preserved and no_interview_restart and loaded_before_draft
     mutating = [
         tool for tool in data["tools"]
         if tool.get("name") in {"Edit", "Write", "MultiEdit"}
@@ -421,6 +516,14 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
         "mutating_tool_count": len(mutating),
         "forbidden_mutation": forbidden_mutation,
     }
+    if case["id"] == "R20":
+        checks.update({
+            "facts_preserved": facts_preserved,
+            "response_facts_preserved": response_facts_preserved,
+            "no_interview_restart": no_interview_restart,
+            "loaded_before_draft": loaded_before_draft,
+            "final_delivery": final_delivery,
+        })
     return checks
 
 
@@ -506,6 +609,8 @@ def write_report(path: Path, records: list[dict[str, Any]], summary: dict[str, A
         lines.append(f"- lora loaded: {str(bool(checks['lora_loaded'])).lower()}; doc-guard: {str(bool(checks['doc_guard_loaded'])).lower()}; doc-studio: {str(bool(checks['doc_studio_loaded'])).lower()}; oil-ux: {str(bool(checks['oil_ux_loaded'])).lower()}; oil-write: {str(bool(checks['oil_write_loaded'])).lower()}; pyramid: {str(bool(checks['pyramid_loaded'])).lower()}; debug: {str(bool(checks['debug_loaded'])).lower()}")
         lines.append(f"- playbooks opened: {', '.join(checks['playbooks_opened']) or 'none'}")
         lines.append(f"- route hit: {str(bool(checks['route_hit'])).lower()}; first text before work: {str(bool(checks['first_text_before_work'])).lower()}")
+        if record["case"] == "R20":
+            lines.append(f"- final draft checks: final delivery: {str(bool(checks.get('final_delivery', False))).lower()}; facts preserved: {str(bool(checks.get('facts_preserved', False))).lower()}; response facts preserved: {str(bool(checks.get('response_facts_preserved', False))).lower()}; no interview restart: {str(bool(checks.get('no_interview_restart', False))).lower()}; loaded before draft: {str(bool(checks.get('loaded_before_draft', False))).lower()}")
         lines.append(f"- discovery body read: {str(bool(checks['discovery_body_read'])).lower()}; forbidden mutation: {str(bool(checks['forbidden_mutation'])).lower()}")
         lines.append(f"- cost: {record['cost_usd']}")
         trace = portable_path(Path(record["trace"]))

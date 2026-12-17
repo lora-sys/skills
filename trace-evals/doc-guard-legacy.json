@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 174,
+  "total_files": 175,
   "batches": [
     {
       "directory": "docs",
@@ -1355,12 +1355,12 @@
     },
     {
       "directory": "trace-evals",
-      "files": 41,
+      "files": 42,
       "issues": {
-        "missing frontmatter doc_type": 28,
-        "missing frontmatter id": 28,
-        "missing frontmatter owner": 28,
-        "missing frontmatter status": 28,
+        "missing frontmatter doc_type": 29,
+        "missing frontmatter id": 29,
+        "missing frontmatter owner": 29,
+        "missing frontmatter status": 29,
         "missing stable id": 13
       },
       "paths": [
@@ -1633,6 +1633,16 @@
         },
         {
           "path": "trace-evals/oil-pyramid-routing.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "trace-evals/oil-write-final-routing.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",

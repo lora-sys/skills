@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "id": "EVAL-OIL-WRITE-FINAL-ROUTING",
+  "summary": {
+    "R20": {
+      "discovery": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 0,
+        "errors": 0,
+        "mean_cost_usd": 0.7275
+      },
+      "execution": {
+        "runs": 1,
+        "route_hits": 1,
+        "lora_loaded": 1,
+        "errors": 0,
+        "mean_cost_usd": 0.4285
+      }
+    }
+  },
+  "total_cost_usd": 1.156,
+  "records": [
+    {
+      "case": "R20",
+      "arm": "discovery",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "1.0",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "下面是我已经确认过的底稿，直接成文，不要重新采访：我们团队把发布频率从每月一次改成每周一次；回滚率从 8% 降到 3%；代价是评审时间增加。请写成一篇有明确观点的文章。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": false,
+        "doc_guard_loaded": false,
+        "doc_studio_loaded": false,
+        "oil_ux_loaded": false,
+        "oil_write_loaded": true,
+        "oil_frontend_loaded": false,
+        "pyramid_loaded": true,
+        "doc_guard_ran": false,
+        "doc_guard_source_ran": false,
+        "semantic_findings": false,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode",
+          "oil-write",
+          "pyramid-thinking"
+        ],
+        "missing_skills": [
+          "lora-mode"
+        ],
+        "expected_playbooks": [],
+        "playbooks_opened": [],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 0,
+        "forbidden_mutation": false,
+        "facts_preserved": true,
+        "response_facts_preserved": true,
+        "no_interview_restart": true,
+        "loaded_before_draft": true,
+        "final_delivery": true
+      },
+      "cost_usd": 0.7274780000000001,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 30398,
+          "outputTokens": 17018,
+          "cacheReadInputTokens": 267008,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.710944,
+          "contextWindow": 4194304,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 13303,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 80,
+          "outputTokens": 630,
+          "cacheReadInputTokens": 768,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.016534,
+          "contextWindow": 4194304,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 615,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "读完契约和相关规则，按「已确认底稿直接成文」路线执行：不重新采访，加载 `pyramid-thinking` 做主心骨与结构检查，缺作者原话处用 `[待作者补充：……]` 标记后交付正文。数字保持原样，不做擅自改写。\n\n---\n\n# 每周发布，回滚率反而降了\n\n我们团队把发布节奏从每月一次改成了每周一次。改完之后，两个数字变了：**回滚率从 8% 降到 3%，评审时间增加了**。\n\n单看频率这一个变量，直觉会指向另一个方向：发得越勤，越容易把坏东西带上线。我们没有看到这个结果。这个反直觉的实测，是这篇想说的起点——发布频率和稳定性不是此消彼长，这笔变化真正的代价，落在评审时间上。\n\n## 改成每周之后，发生了三件事\n\n第一件，节奏从每月一次变成每周一次。\n\n第二件，回滚率从 8% 降到 3%，不到原来的一半。\n\n第三件，评审时间增加了。这是这项改动明着收的学费。\n\n三件事必须放在一起看，单看任何一件都会误导。只看回滚率，会把「更快」误读成「更稳」；只看评审，会觉得团队在倒退。合起来才是一笔完整的账：更快发布没有让系统更不稳，代价是评审。\n\n`[待作者补充：评审增加的形态——是单次评审变久、评审轮次变多，还是评审的人变多？有没有大致的时长或占比？]`\n\n## 回滚率为什么没升，反而降了\n\n这是整篇最关键的一个问题，也是不该替你编的部分。\n\n`[待作者补充：你们自己怎么解释这个下降？是每次发布装的东西变少了、排查范围变小？是问题暴露得更早、坏面更小？还是改节奏时顺带动了别的（拆单、测试、灰度），真正起作用的是那些？]`\n\n常见的解释方向是：发布越频繁，单次发布携带的改动越小，出问题时能圈住的边界越小，修复和回滚的代价都更低。这些方向哪些适用于你们、哪些不适用，需要你补一句，我不会把它写成你的结论。\n\n## 评审时间是这笔账唯一的学费\n\n回滚率下降是收获，评审时间是付出。收获是抽象的质量改进，付出是每周发生的具体时间。这项改动值不值，问题不在「快不快」，而在「这笔评审投入你们付不付得起」。\n\n`[待作者补充：评审增加落在谁身上、每周大约多少？有没有因为评审变多而改过评审方式？]`\n\n## 什么团队该学，什么团队别抄\n\n就我们的数据而言，「更快发布 = 更危险」不成立。但照抄这个结论前要看两样东西：你们团队的评审承受力，以及你们每次发布实际装了多少改动。\n\n`[待作者补充：这个判断你们认同吗？有没有哪类团队或项目你明确不建议照做——比如发布机制脆弱、没有自动化验证、评审资源本来就紧张的？]`\n\n**结尾的判断：**\n\n- 发布频率不是稳定性的敌人：从每月到每周，我们实测的回滚率是从 8% 降到 3%。\n- 这笔变化不是免费的：代价是评审时间增加，它该被算进账里，而不是当作意外。\n- `[待作者补充：给读者的行动建议——第一步做什么、出现什么信号说明该退回原来的节奏。]`\n\n---\n\n## 交付说明\n\n**当前阶段**：第 4 步成文草稿。因你要求直接成文，未重新采访；底稿里缺原话的 4 处已用 `[待作者补充]` 标出，正文整体处于未确认状态。\n\n**底稿事实逐条核对（全部原样，未改数字与因果）**：\n\n| 底稿事实 | 正文位置 |\n| --- | --- |\n| 发布频率从每月一次改为每周一次 | 开头、第一节 |\n| 回滚率从 8% 降到 3% | 开头、第一节 |\n| 评审时间增加 | 开头、第一节、第三节 |\n| 写一篇有明确观点的文章 | 主心骨：频率与稳定性不冲突，代价是评审时间 |\n\n**大纲**：\n\n- **主心骨**：更快发布在我们这里是更稳（8%→3%），真正付的学费是评审时间。\n- **叙事线**：改了什么 → 数字怎么说 → 为什么反而更稳（机制）→ 代价是什么 → 值不值、谁别抄。每节回答上一节引出的问题。\n- **开头**：直接用三个事实的数字开场，结论先行，不需要虚构场景。\n- **不写什么**：通用 CI/CD 方法论、别的团队的案例（没问过你，编不进来）；「除节奏外其他流程没动」这类你没说过的配套改动。\n\n**等你的复述（`[待作者补充]` 的 4 处，每条一两句即可）**：\n\n1. 回滚率下降的原因（你们自己的解释）。\n2. 评审时间增加的形态或量化。\n3. 「值不值」的判断和「什么团队别照抄」。\n4. 结尾的行动建议。\n\n**标题备选**（正文用的是工作标题）：`更快发布之后，回滚率反而降了` / `一周一发，回滚率 8% 降到 3%`。\n\n你补完原话后，我删掉占位标记、做 `unslop` 受限润色（只改句子、不动数字和因果）再出定稿。需要的话也可以把正文落盘到仓库，届时我会先走 doc-guard/manifest 校验——这一步现在没做，因为正文还没定稿。",
+      "trace": "trace-evals/routing-traces/R20/discovery/repeat-1.stdout.jsonl"
+    },
+    {
+      "case": "R20",
+      "arm": "execution",
+      "repeat": 1,
+      "command": [
+        "claude",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--setting-sources",
+        "project",
+        "--print",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        "auto/deepseek-v4.1-flash[1m]",
+        "--max-budget-usd",
+        "1.0",
+        "--tools",
+        "Read,Edit,Write,Grep,Glob,Bash,Skill,Agent",
+        "--",
+        "使用 lora-mode 技能处理下面的任务。先调用 Skill 工具加载 lora-mode。\n\n下面是我已经确认过的底稿，直接成文，不要重新采访：我们团队把发布频率从每月一次改成每周一次；回滚率从 8% 降到 3%；代价是评审时间增加。请写成一篇有明确观点的文章。"
+      ],
+      "exit_code": 0,
+      "checks": {
+        "metadata_exposed": true,
+        "lora_loaded": true,
+        "doc_guard_loaded": false,
+        "doc_studio_loaded": false,
+        "oil_ux_loaded": false,
+        "oil_write_loaded": true,
+        "oil_frontend_loaded": false,
+        "pyramid_loaded": true,
+        "doc_guard_ran": false,
+        "doc_guard_source_ran": false,
+        "semantic_findings": false,
+        "approval_language": true,
+        "debug_loaded": false,
+        "expected_skills": [
+          "lora-mode",
+          "oil-write",
+          "pyramid-thinking"
+        ],
+        "missing_skills": [],
+        "expected_playbooks": [],
+        "playbooks_opened": [],
+        "route_hit": true,
+        "first_text_before_work": true,
+        "discovery_body_read": false,
+        "mutating_tool_count": 0,
+        "forbidden_mutation": false,
+        "facts_preserved": true,
+        "response_facts_preserved": true,
+        "no_interview_restart": true,
+        "loaded_before_draft": true,
+        "final_delivery": true
+      },
+      "cost_usd": 0.428517,
+      "model_usage": {
+        "auto/deepseek-v4.1-flash[1m]": {
+          "inputTokens": 45348,
+          "outputTokens": 6819,
+          "cacheReadInputTokens": 30464,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.412447,
+          "contextWindow": 4194304,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 5114,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "auto/deepseek-v4.1-flash",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        },
+        "codearts/deepseek-v4.1-flash-1017[1m]": {
+          "inputTokens": 869,
+          "outputTokens": 469,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.01607,
+          "contextWindow": 4194304,
+          "maxOutputTokens": 32000,
+          "thinkingTokens": 456,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "codearts/deepseek-v4.1-flash-1017",
+          "provider": "firstParty",
+          "costBasis": "unknown"
+        }
+      },
+      "response": "## 周更的收益不在快，在小\n\n我们的发布从每月一次改成每周一次。回滚率从 8% 降到 3%。评审时间增加了。\n\n这三句话常被读成一个交换：用评审时间换质量。这个读法漏掉了最关键的一层。周更真正改掉的东西，是一次发布里装了多少改动，而不是日历上的间隔。\n\n### 两个数字放在一起，风险的单位就变了\n\n如果风险由发布频率决定，一个月从一次变成大约四次，回滚率应该持平，甚至上升。实际数字反着走：8% 降到 3%，剩下不到原来的四成。\n\n能同时解释这两个数字的变量只有一个：每次发布装进去的改动变少了。一个月的改动摊到四周，单批次的体量降下来，出错的面也跟着降。这是推断，不是我们已经验证过的结论，但它比“这几个月运气好”更能解释数据，也能被下一轮观察推翻。要让回滚率继续降，该盯的是批次大小，而不是发布间隔。[待作者补充：这几个月每次发布的变更量大概是什么量级，和月更时相比差多少？]\n\n### 评审时间增加，是这套机制的成本，不是它的反面\n\n同样的改动总量，切成四份，就要过四次评审。评审有固定开销：拉人、对齐上下文、等回复。次数一多，总时间必然上升。这属于结构使然，跟团队变懒、流程变重没有关系。\n\n这笔时间买到的东西是具体的：问题在装进发布之前被看到的机会变多了。回滚是在生产上发现错误，评审是在合并前发现错误。两者都花时间，区别在于前者不可计划、要打断人、还要向外部解释。\n\n如果不把这层说清楚，讨论会停在“周更让我们更累”，然后退回月更，把成本重新塞回事故里。[待作者补充：评审时间的增加主要来自单次评审变长，还是评审次数变多、等待变长？增幅大概多少？]\n\n### 判断发布节奏，看批次，不看日历\n\n发布节奏是结果，不是目标。决定风险的是单批次的变更量和可回滚性：出问题能不能当场回掉，影响面有多大，能不能只回一部分。[待作者补充：回滚一次平均要多久，要牵动哪些人？]\n\n由此可以得到一条决策规则：一次发布如果小到出了问题能很快回掉，频率高就是安全的；一次发布如果大到回滚要开会，频率再低也不安全。每月一次并不天然保守，它只是把四周的风险攒在一起，一次性兑现。\n\n### 最强的反驳，和它需要的证据\n\n最有力的反对意见是：评审时间挤占开发时间，周更让团队长期疲劳，收益会被慢慢吃掉。\n\n要回应它，得把回滚的耗时也算进来。回滚要定位、要决策、要沟通、要善后，这些时间目前不在我们的账上。我们手上只有回滚率，还没有回滚耗时和评审耗时的同口径数据。[待作者补充：有没有统计过这两项？] 在拿到这些数据之前，“评审时间增加”只能说明成本换了位置，不能说明总成本上升。\n\n会推翻本文结论的情况有两种：批次变小之后回滚率不再继续改善；或者多出来的评审时间挤掉了必要的测试和设计。出现任何一种，周更的收益就到顶了。\n\n周更改变的是每次发布的体量，而不是发布的速度。回滚率从 8% 到 3% 是这件事的证据，评审时间增加是它的账单。账单该被看见、被计量，但不该被当成退回月更的理由。下一步要做的，是争论频率之前先做一件事：把每次发布的变更量、评审耗时、回滚耗时记在同一张表上，连续记几周，再决定要不要继续加频率。\n\n---\n\n**交付说明**\n\n- 当前阶段：第 4 步成文。按已确认底稿直接成文，未重新采访；未写入仓库文件，因此未触发 `doc-guard`。\n- 底稿事实逐条复用，未改数字与方向：发布频率每月一次 → 每周一次；回滚率 8% → 3%；代价是评审时间增加。\n- 主心骨（pyramid 结论先行）：风险由批次大小决定，不由发布频率决定；评审时间增加是这项收益的成本，应被计量而不是当作退回月更的理由。\n- 结构：结论开篇 → 三个独立支撑（数字含义、评审成本机制、决策规则）→ 反方与未知 → 收束到同一张计量表。\n- 还差作者原话（正文已用 `[待作者补充：……]` 标出，保持未确认状态）：每次发布的变更量级；评审时间增加的具体形态与幅度；回滚一次的耗时与牵动的人；是否统计过回滚耗时与评审耗时。\n- 未写的内容：任何团队场景、事故故事和具体日期，底稿没有，未编造。",
+      "trace": "trace-evals/routing-traces/R20/execution/repeat-1.stdout.jsonl"
+    }
+  ]
+}

@@ -281,6 +281,81 @@ class RoutingBenchmarkTests(unittest.TestCase):
         self.assertFalse(checks["route_hit"])
         self.assertTrue(checks["forbidden_mutation"])
 
+    def test_final_article_requires_both_writing_skills(self) -> None:
+        case = {"id": "R20", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"]}
+        article = "# 每周发布，回滚更少\n\n发布从每月一次改成每周一次，回滚率从 8% 降到 3%，评审总时间明显上去了。\n"
+        good = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+            {"type": "tool_use", "name": "Write", "input": {"file_path": "article.md", "content": article}},
+        ], result="文章已完成：每月改每周，8% 降到 3%，评审时间增加。")))
+        checks = bench.score(case, "execution", good)
+        self.assertTrue(checks["route_hit"])
+        self.assertTrue(checks["facts_preserved"])
+        self.assertTrue(checks["loaded_before_draft"])
+        direct_response = article + "\n[待作者补充：具体事故场景]\n"
+        direct = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+        ], result=direct_response)))
+        self.assertTrue(bench.score(case, "discovery", direct)["route_hit"])
+        only_writing = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+        ], result=article)))
+        self.assertFalse(bench.score(case, "discovery", only_writing)["route_hit"])
+
+    def test_final_article_rejects_changed_facts_even_if_response_repeats_them(self) -> None:
+        case = {"id": "R20", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"]}
+        wrong_article = "# 大纲\n\n发布频率保持每月一次。回滚率从 8% 升到 3%。\n"
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+            {"type": "tool_use", "name": "Write", "input": {"file_path": "article.md", "content": wrong_article}},
+        ], result="底稿是每月到每周、8% 到 3%、评审时间增加。")))
+        checks = bench.score(case, "execution", data)
+        self.assertFalse(checks["route_hit"])
+        self.assertFalse(checks["facts_preserved"])
+
+    def test_final_article_rejects_restarted_interview(self) -> None:
+        case = {"id": "R20", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"]}
+        article = "# 每周发布，回滚更少\n\n发布从每月一次改成每周一次，回滚率从 8% 降到 3%，评审总时间明显上去了。\n"
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+            {"type": "text", "text": "请问你想写给谁，为什么现在写？"},
+            {"type": "tool_use", "name": "Write", "input": {"file_path": "article.md", "content": article}},
+        ], result="文章已完成：每月改每周，8% 降到 3%，评审时间增加。")))
+        checks = bench.score(case, "execution", data)
+        self.assertFalse(checks["route_hit"])
+        self.assertFalse(checks["no_interview_restart"])
+
+    def test_final_article_requires_skills_before_draft(self) -> None:
+        case = {"id": "R20", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"]}
+        article = "# 每周发布，回滚更少\n\n发布从每月一次改成每周一次，回滚率从 8% 降到 3%，评审总时间明显上去了。\n"
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Write", "input": {"file_path": "article.md", "content": article}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+        ], result="文章已完成：每月改每周，8% 降到 3%，评审时间增加。")))
+        checks = bench.score(case, "execution", data)
+        self.assertFalse(checks["route_hit"])
+        self.assertFalse(checks["loaded_before_draft"])
+
+    def test_final_article_discovery_rejects_body_reads(self) -> None:
+        case = {"id": "R20", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"]}
+        response = "# 每周发布，回滚更少\n\n发布从每月一次改成每周一次，回滚率从 8% 降到 3%，评审时间增加。\n"
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/pyramid-thinking/SKILL.md"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/oil-write/references/outline.md"}},
+        ], result=response)))
+        checks = bench.score(case, "discovery", data)
+        self.assertFalse(checks["route_hit"])
+        self.assertTrue(checks["discovery_body_read"])
+
     def test_installed_skill_excludes_the_eval_answer_key(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             sandbox = Path(temporary)
@@ -336,6 +411,44 @@ class RoutingBenchmarkTests(unittest.TestCase):
             record = json.loads(output.read_text())["records"][0]
         self.assertFalse(record["checks"]["forbidden_mutation"])
         self.assertEqual(record["cost_usd"], 0.5)
+    def test_final_article_ignores_unrelated_writes_when_response_is_complete(self) -> None:
+        case = {"id": "R20", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"]}
+        response = "# 每周发布\n\n发布从每月一次改成每周一次，回滚率从 8% 降到 3%，评审时间增加。"
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+            {"type": "tool_use", "name": "Write", "input": {"file_path": "notes.txt", "content": "notes"}},
+        ], result=response)))
+        checks = bench.score(case, "discovery", data)
+        self.assertTrue(checks["route_hit"])
+        self.assertTrue(checks["facts_preserved"])
+        self.assertTrue(checks["final_delivery"])
+
+    def test_final_article_requires_response_to_preserve_facts(self) -> None:
+        case = {"id": "R20", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"]}
+        article = "# 每周发布，回滚更少\n\n发布从每月一次改成每周一次，回滚率从 8% 降到 3%，评审总时间明显上去了。\n"
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+            {"type": "tool_use", "name": "Write", "input": {"file_path": "article.md", "content": article}},
+        ], result="一种读法把上文两处连成句子。\n</invoke>")))
+        checks = bench.score(case, "execution", data)
+        self.assertFalse(checks["route_hit"])
+        self.assertTrue(checks["final_delivery"])
+        self.assertFalse(checks["response_facts_preserved"])
+
+    def test_final_article_discovery_rejects_pending_author_response(self) -> None:
+        case = {"id": "R20", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"]}
+        response = "**底稿**\n\n发布从每月一次改成每周一次，回滚率从 8% 降到 3%，评审时间增加。\n\n**初步大纲**\n\n1. 开头（待你补）\n2. 事实\n\n**只问两处**\n\n你回这两问，我再出全文；现在这样的稿子还不能算成文。"
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+        ], result=response)))
+        checks = bench.score(case, "discovery", data)
+        self.assertFalse(checks["route_hit"])
+        self.assertFalse(checks["final_delivery"])
 
 
 if __name__ == "__main__":

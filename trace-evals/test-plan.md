@@ -26,7 +26,7 @@ status: active
 > **文档治理路由（2026-12-11）**
 >
 > - 新增 R12/R13，验证“文档变更强制 `doc-guard`”与“纯代码变更不加载文档治理”。两题已接入真实夹具、技能安装和评分器。
-> - 本地确定性验收：`doc-guard` 30 项单元测试通过；`doc-studio` 17 项适配器与 CLI 测试通过；治理工具 145 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
+> - 本地确定性验收：`doc-guard` 30 项单元测试通过；`doc-studio` 17 项适配器与 CLI 测试通过；治理工具 146 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
 > - 指定模型为 `auto/deepseek-v4.1-flash[1m]`。首轮 8 次会话路由命中 8/8，但 6 次触及 0.6 USD 预算，且 `acceptEdits` 拒绝 Bash，不能算完成验收。首轮证据保留在 `doc-guard-routing-budget06.json` 与 `routing-traces/budget06/`。
 > - 评测器已显式允许 Bash，仍保留 `acceptEdits` 且不使用 `--dangerously-skip-permissions`。重跑使用每题 1.2 USD、总计 10 USD 预算。
 > - 最终结果：R12/R13 共 8 次干净会话，路由命中 8/8，退出码全部为 0，权限拒绝 0，实际总费用 4.5961 USD。R12 四次都实际运行 `doc-guard`；R13 四次都未加载或运行 `doc-guard`。详见 `doc-guard-routing.md` 与 `doc-guard-routing.json`。
@@ -51,6 +51,7 @@ status: active
 > - 新增顶层 `oil-ux` 与 `oil-motion-effect`，由 `tools/sync_oil_companions.py` 从 oil-ui 同步并叠加 Lora 集成说明；同步脚本有幂等测试。
 > - 新增 `pyramid-thinking`，覆盖复杂问题定义、自下而上归纳、自上而下拆解、MECE、结论先行、证据分层和五问门禁；不修改已有 oil 技能。
 > - 新增 R16–R19，覆盖流程设计、采访写作、复杂决策汇报和简单事实负例。`auto/deepseek-v4.1-flash[1m]` 干净会话 8/8 通过，0 error、0 permission denial；直接选择专业技能与简单事实不加载技能的路径均计入 discovery 命中。R17 采用阶段式集成：采访阶段只加载 oil-write，进入大纲或成文阶段前必须加载 pyramid-thinking。
+> - 新增 R20，专门验证“已确认底稿直接成文”必须同时加载 oil-write 与 pyramid-thinking，交付最终正文，且不得重新采访或改写 8% 与 3% 的事实。`auto/deepseek-v4.1-flash[1m]` 两臂 2/2 通过，0 error、0 permission denial。
 
 > 目标（两阶段）：**阶段一**提高正确率——基于 trace 评估集 24 题盲测迭代修改技能，保留 held-out 题防过拟合，全过后用 qwen-work + gemini 评审打分；**阶段二**降低 token 消耗——删重复冗长文字、保留必要信息（参考 t3code PR #24635、evals/README.md），每步重测。最终报告对比输入 token、调用次数、耗时、实际花费。
 

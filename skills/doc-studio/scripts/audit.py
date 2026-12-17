@@ -189,7 +189,14 @@ def main() -> int:
     args = parser.parse_args()
     paths = expand(args.paths)
     existing = [path for path in paths if path.exists()]
-    markdown = [path for path in existing if path.suffix.lower() == ".md"]
+    markdown = []
+    for path in existing:
+        if path.suffix.lower() != ".md":
+            continue
+        rel = path.relative_to(REPO_ROOT) if path.is_relative_to(REPO_ROOT) else path
+        upstream_reference = rel.parts[:2] in {("skills", "oil-ux"), ("skills", "oil-motion-effect")} and ("references" in rel.parts or path.name == "README.md")
+        if not upstream_reference:
+            markdown.append(path)
     json_paths = [path for path in existing if path.suffix.lower() == ".json"]
     csv_paths = [path for path in existing if path.suffix.lower() == ".csv"]
     findings = []

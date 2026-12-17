@@ -19,6 +19,10 @@
   },
   "path_patterns": [
     { "pattern": "skills/unslop/SKILL.md", "type": "unslop" },
+    { "pattern": "skills/oil-ux/references/*.md", "type": "upstream-reference" },
+    { "pattern": "skills/oil-ux/README.md", "type": "upstream-reference" },
+    { "pattern": "skills/oil-motion-effect/references/*.md", "type": "upstream-reference" },
+    { "pattern": "skills/oil-motion-effect/README.md", "type": "upstream-reference" },
     { "pattern": "documentation-manifest.json", "type": "documentation-manifest" },
     { "pattern": "trace-evals/*cases*.json", "type": "eval-cases" },
     { "pattern": "trace-evals/*.csv", "type": "eval-results" },
@@ -41,6 +45,10 @@
       "schema": "documentation-manifest.schema.json"
     },
     "unslop": {
+      "format": "markdown",
+      "prose": false
+    },
+    "upstream-reference": {
       "format": "markdown",
       "prose": false
     },

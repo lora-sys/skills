@@ -1,0 +1,1 @@
+> **Lora 集成（先读）**：在 lora 仓库运行时先读 [Lora 集成契约](references/lora-integration.md)。流程确定后，界面交给 `skill:oil-ui`，工程实现交给 `skill:oil-frontend`，动效交给 `skill:oil-motion-effect`，真实入口验收交给 `skill:functional-verification`。仓库内流程文档同时受 `skill:doc-studio` 与 `skill:doc-guard` 管理。

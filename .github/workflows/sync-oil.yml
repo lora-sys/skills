@@ -1,7 +1,5 @@
 name: sync-oil-upstream
 
-# oil-frontend / oil-ui 是上游镜像目录：每日自动跟踪 oil-oil 上游，
-# 有变化就提交。不要手动修改这两个目录——手改会被下次同步覆盖。
 # 手动触发：gh workflow run sync-oil-upstream
 
 on:
@@ -33,13 +31,14 @@ jobs:
           }
           sync_one oil-frontend oil-oil/oil-frontend
           sync_one oil-ui oil-oil/oil-ui
+          python3 tools/sync_oil_companions.py --apply
 
       - name: Commit and push if upstream changed
         run: |
           set -euo pipefail
           git config user.name "lora-sys-sync"
           git config user.email "actions@users.noreply.github.com"
-          git add -A skills/oil-frontend skills/oil-ui
+          git add -A skills/oil-frontend skills/oil-ui skills/oil-ux skills/oil-motion-effect
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0

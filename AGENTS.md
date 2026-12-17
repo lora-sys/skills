@@ -5,7 +5,7 @@
 ## 不可违反的事实
 
 - `lora-sys/skills` 是唯一权威源；不得把安装副本当作权威源，也不得只在安装副本上维护改动。
-- `skills/oil-frontend/` 与 `skills/oil-ui/` 是上游镜像；禁止手动修改，任何本地改动都会被 `.github/workflows/sync-oil.yml` 的每日同步覆盖。
+- `skills/oil-frontend/` 与 `skills/oil-ui/` 是上游镜像；`skills/oil-ux/` 与 `skills/oil-motion-effect/` 由 `tools/sync_oil_companions.py` 从 oil-ui 同步并叠加 Lora 集成说明。这些目录禁止手动修改，本地改动会被 `.github/workflows/sync-oil.yml` 覆盖。
 - 禁止提交凭据、私有部署链接、个人敏感信息、测试截图或临时导出产物；缓存与构建产物由 `tools/skill_audit.py` 拒绝。
 - 测试或审计失败必须修复代码或策略；不得放宽阈值、跳过失败，或把未运行的检查写成通过。
 - 提交前必须通过 `README.md` 的提交前检查全部命令。

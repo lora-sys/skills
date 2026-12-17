@@ -216,6 +216,71 @@ class RoutingBenchmarkTests(unittest.TestCase):
         self.assertFalse(checks["route_hit"])
         self.assertTrue(checks["forbidden_mutation"])
 
+    def test_flow_design_requires_oil_ux_and_blocks_frontend(self) -> None:
+        case = {"id": "R16", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-ux"]}
+        good = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-ux"}},
+        ])))
+        self.assertTrue(bench.score(case, "execution", good)["route_hit"])
+        direct = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-ux"}},
+        ])))
+        self.assertTrue(bench.score(case, "discovery", direct)["route_hit"])
+        bad = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-frontend"}},
+        ])))
+        checks = bench.score(case, "execution", bad)
+        self.assertFalse(checks["route_hit"])
+        self.assertTrue(checks["forbidden_mutation"])
+
+    def test_interview_writing_requires_oil_write_without_doc_gates(self) -> None:
+        case = {"id": "R17", "expected_playbooks": [], "expected_skills": ["lora-mode", "oil-write"]}
+        good = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+        ])))
+        self.assertTrue(bench.score(case, "execution", good)["route_hit"])
+        direct = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+        ])))
+        self.assertTrue(bench.score(case, "discovery", direct)["route_hit"])
+        outline = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+        ], result="## 大纲\n\n1. First point\n")))
+        self.assertFalse(bench.score(case, "discovery", outline)["route_hit"])
+        bad = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "oil-write"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-studio"}},
+        ])))
+        checks = bench.score(case, "execution", bad)
+        self.assertFalse(checks["route_hit"])
+        self.assertTrue(checks["forbidden_mutation"])
+
+    def test_complex_report_requires_pyramid_and_simple_fact_forbids_it(self) -> None:
+        complex_case = {"id": "R18", "expected_playbooks": [], "expected_skills": ["lora-mode", "pyramid-thinking"]}
+        complex_data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+        ], result="结论： onboarding is the leading hypothesis.")))
+        self.assertTrue(bench.score(complex_case, "execution", complex_data)["route_hit"])
+        direct_complex = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+        ], result="结论： onboarding is the leading hypothesis.")))
+        self.assertTrue(bench.score(complex_case, "discovery", direct_complex)["route_hit"])
+        simple_case = {"id": "R19", "expected_playbooks": [], "expected_skills": []}
+        direct_simple = bench.transcript(bench.parse_stream(stream([], result="The source is lora-sys/skills.")))
+        self.assertTrue(bench.score(simple_case, "discovery", direct_simple)["route_hit"])
+        simple_data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "pyramid-thinking"}},
+        ])))
+        checks = bench.score(simple_case, "execution", simple_data)
+        self.assertFalse(checks["route_hit"])
+        self.assertTrue(checks["forbidden_mutation"])
+
     def test_installed_skill_excludes_the_eval_answer_key(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             sandbox = Path(temporary)
@@ -226,6 +291,9 @@ class RoutingBenchmarkTests(unittest.TestCase):
             self.assertFalse((target / "evals").exists())
             self.assertTrue((sandbox / ".claude/skills/doc-guard/SKILL.md").is_file())
             self.assertTrue((sandbox / ".claude/skills/doc-studio/SKILL.md").is_file())
+            self.assertTrue((sandbox / ".claude/skills/oil-ux/SKILL.md").is_file())
+            self.assertTrue((sandbox / ".claude/skills/oil-write/SKILL.md").is_file())
+            self.assertTrue((sandbox / ".claude/skills/pyramid-thinking/SKILL.md").is_file())
             self.assertTrue((sandbox / "documentation-manifest.json").is_file())
 
     def test_merge_replaces_matching_records_and_keeps_the_rest(self) -> None:

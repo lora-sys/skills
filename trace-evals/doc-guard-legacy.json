@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 149,
+  "total_files": 174,
   "batches": [
     {
       "directory": "docs",
@@ -55,12 +55,12 @@
     },
     {
       "directory": "skills",
-      "files": 105,
+      "files": 129,
       "issues": {
-        "missing frontmatter doc_type": 104,
-        "missing frontmatter id": 104,
-        "missing frontmatter owner": 104,
-        "missing frontmatter status": 104,
+        "missing frontmatter doc_type": 128,
+        "missing frontmatter id": 128,
+        "missing frontmatter owner": 128,
+        "missing frontmatter status": 128,
         "missing stable id": 1
       },
       "paths": [
@@ -582,6 +582,16 @@
           ]
         },
         {
+          "path": "skills/oil-frontend/references/loading-performance-contract.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
           "path": "skills/oil-frontend/references/motion-performance-contract.md",
           "type": "markdown",
           "issues": [
@@ -624,6 +634,256 @@
         {
           "path": "skills/oil-frontend/references/style-implementation-contract.md",
           "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/check.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/coverage.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/feel.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/kit.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-ai.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-ambient.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-card.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-data.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-delight.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-entrance.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-feedback.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-form.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-game.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-gesture.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-media.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-navigation.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-one-take.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-page.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-scroll-story.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-scroll.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-text.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns-transition.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/patterns.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/principles.md",
+          "type": "upstream-reference",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-motion-effect/references/stacks.md",
+          "type": "upstream-reference",
           "issues": [
             "missing frontmatter doc_type",
             "missing frontmatter id",
@@ -763,26 +1023,6 @@
         },
         {
           "path": "skills/oil-ui/references/tools.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
-        {
-          "path": "skills/oil-ui/references/ux-review.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
-        {
-          "path": "skills/oil-ui/references/ux-reviewer.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",
@@ -1115,12 +1355,12 @@
     },
     {
       "directory": "trace-evals",
-      "files": 40,
+      "files": 41,
       "issues": {
-        "missing frontmatter doc_type": 27,
-        "missing frontmatter id": 27,
-        "missing frontmatter owner": 27,
-        "missing frontmatter status": 27,
+        "missing frontmatter doc_type": 28,
+        "missing frontmatter id": 28,
+        "missing frontmatter owner": 28,
+        "missing frontmatter status": 28,
         "missing stable id": 13
       },
       "paths": [
@@ -1383,6 +1623,16 @@
         },
         {
           "path": "trace-evals/lora-mode-trace-evals.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "trace-evals/oil-pyramid-routing.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",

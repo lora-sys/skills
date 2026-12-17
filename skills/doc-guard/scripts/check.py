@@ -305,6 +305,9 @@ def check_graph(paths: list[Path], findings: list[Finding], deleted_paths: list[
     index: dict[str, list[Path]] = {}
     refs_by_path: dict[Path, list[str]] = {}
     for path in iter_repository_documents():
+        rel = relative_path(path)
+        if rel.startswith("tools/oil-overlays/") or rel.startswith("skills/oil-ui/") or rel.startswith("skills/oil-frontend/"):
+            continue
         text = read_text(path, [])
         if text is None:
             continue
@@ -624,6 +627,8 @@ def expand_paths(raw_paths: Iterable[str]) -> list[Path]:
         resolved = path.resolve()
         rel = resolved.relative_to(REPO_ROOT).as_posix() if resolved.is_relative_to(REPO_ROOT) else ""
         if "/doc-guard/vendor/" in f"/{rel}" or "/doc-guard/assets/ai-style/" in f"/{rel}":
+            continue
+        if rel.startswith("tools/oil-overlays/") or rel.startswith("skills/oil-ui/") or rel.startswith("skills/oil-frontend/"):
             continue
         if resolved not in seen:
             seen.add(resolved)

@@ -74,6 +74,7 @@ check_version lychee "$LYCHEE_VERSION"
 check_version actionlint "$ACTIONLINT_VERSION"
 
 "${RTK[@]}" actionlint .github/workflows/*.yml
+"${RTK[@]}" python3 tools/sync_oil_companions.py
 
 "${RTK[@]}" python3 -m unittest discover -s skills/doc-guard/tests -v
 "${RTK[@]}" python3 -m unittest discover -s skills/doc-studio/tests -v

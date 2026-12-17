@@ -77,8 +77,10 @@ npx skills list --global --agent codex
 | 比较方案、定接口或数据模型 | `architecture-design` |
 | 审查 PR、分支 diff 或本地改动 | `code-review`；多轮修复用 `review-loop` |
 | 写 PRD、ADR、技术说明并过文档门禁 | `doc-studio` 和 `doc-guard` |
+| 理清复杂问题、形成结论并做汇报 | `pyramid-thinking` |
 | 用采访式写作写个人观点文章或教程 | `oil-write` |
-| 做页面、组件、视觉与动效 | `oil-ui` 和 `oil-frontend` |
+| 设计新功能流程、简化操作或排查中断 | `oil-ux` |
+| 做页面、组件、视觉与动效 | `oil-ux` → `oil-ui` → `oil-frontend`；动效用 `oil-motion-effect` |
 | 从真实入口验收功能 | `functional-verification` |
 | 画架构图、流程图、时序图 | `archify` |
 | 做演示文稿 | `presentation-builder` |
@@ -121,6 +123,7 @@ python3 tools/check_skill_routes.py
 python3 tools/agent_text_inventory.py --check
 python3 tools/ablation_prereg.py --check
 python3 tools/check_doc_references.py
+python3 tools/sync_oil_companions.py
 tools/run_doc_guard_ci.sh --skip-install
 npx skills add . --list
 ```
@@ -137,4 +140,4 @@ CI 还会运行 fixture 回归；完整定义以 `.github/workflows/` 为准。
 
 ## 来源与许可证
 
-集合元数据与自有技能以 MIT 发布，见 [LICENSE](LICENSE)。第三方技能可能携带自己的许可证或上游归属，以对应技能目录中的 `LICENSE` 为准；完整来源汇总见 [NOTICE 文件](NOTICE)。`oil-ui` 和 `oil-frontend` 是上游镜像，同步与改动限制见 [AGENTS.md](AGENTS.md)。
+集合元数据与自有技能以 MIT 发布，见 [LICENSE](LICENSE)。第三方技能可能携带自己的许可证或上游归属，以对应技能目录中的 `LICENSE` 为准；完整来源汇总见 [NOTICE 文件](NOTICE)。`oil-ui` 和 `oil-frontend` 是上游镜像，`oil-ux` 和 `oil-motion-effect` 由 oil-ui 同步，规则见 [AGENTS.md](AGENTS.md)。

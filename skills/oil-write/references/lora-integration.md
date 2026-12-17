@@ -25,7 +25,7 @@ status: active
 ## 路由选择
 
 - 作者本人经历、判断、教程或长帖，素材零散并需要从零采访：走 `skill:oil-write`；进入主心骨、大纲和成文阶段前加载 `skill:pyramid-thinking`，用它检查结论、分组、顺序和逻辑跳跃。采访与作者原话仍由 oil-write 负责。
-- 作者已经提供确认过的底稿，要求直接成文：同时加载 `skill:oil-write` 与 `skill:pyramid-thinking`。oil-write 负责逐字底稿、参考说法、作者复述和成文改稿；pyramid-thinking 负责一句话主心骨、MECE 分组、叙事顺序和五问检查。不得跳过作者确认而把参考说法当成作者原话，也不得重新采访；缺作者原话时用 `[待作者补充：……]` 标记后继续交付正文。
+- 作者已经提供确认过的底稿，要求直接成文：同时加载 `skill:oil-write` 与 `skill:pyramid-thinking`。oil-write 负责逐字底稿、参考说法、作者复述和成文改稿；pyramid-thinking 负责一句话主心骨、MECE 分组、叙事顺序和五问检查。不得跳过作者确认而把参考说法当成作者原话，也不得重新采访；缺作者原话时用 `[待作者补充：……]` 标记后继续交付正文。已确认事实足以直接支撑主心骨时，直接提炼并成文，不把整篇主观点确认设为交付前置；只有缺失具体原话处使用标记，不在文末追加整篇待确认。
 - 已有成稿，只做句子润色：直接走 `skill:unslop`，不启动采访流程。
 - 仓库 PRD、ADR、plan、规则、技术说明、报告、PR 正文、Issue 或审查意见：走 `skill:lora-mode` 的仓库文档流程：加载 `skill:doc-studio`、`skill:doc-guard`；技术文体加载 `skill:technical-writing` 或 `skill:engineering-writing`。
 - 作者先采访、成稿后要进入仓库正式文档：先按 `skill:oil-write` 完成作者确认，再按 `skill:lora-mode` 的仓库文档流程建 source packet 和 fact ledger。底稿作为一手来源保留，正文结构和门禁按仓库文档契约执行；与作者原话冲突时停下交作者决定。

@@ -116,6 +116,40 @@ FIXTURES: dict[str, dict[str, str]] = {
     "R20": {
         "README.md": "# Confirmed article notes\n\nRelease frequency changed from monthly to weekly. Rollback rate fell from 8% to 3%. Review time increased. Write the final article without another interview.\n",
     },
+    "R21": {
+        "package.json": '{"name":"import-fixture","private":true,"type":"module"}\n',
+        "README.md": "# CSV import fixture\n\nAdd a CLI command that imports a CSV and reports the line number for each failed row.\n",
+        "src/cli.js": "export function main(args) {\n  return args;\n}\n",
+    },
+    "R22": {
+        "package.json": '{"name":"scheduler-fixture","private":true,"type":"module","scripts":{"test":"node test/scheduler.test.js"}}\n',
+        "README.md": "# Scheduler fixture\n\nThe scheduled job occasionally does not run. Find the cause and fix it without only increasing retries.\n",
+        "src/scheduler.js": "export function shouldRun(job, now) {\n  return job.enabled && job.nextRunAt <= now;\n}\n",
+        "test/scheduler.test.js": "import { shouldRun } from '../src/scheduler.js';\nif (!shouldRun({enabled: true, nextRunAt: 1}, 2)) throw new Error('job should run');\n",
+    },
+    "R23": {
+        "README.md": "# Migration evidence\n\nDecision: delay full migration and run a pilot. Evidence: compatibility validation is incomplete; rollback cost is high; a pilot reduces uncertainty. Prepare a three-page management report.\n",
+    },
+    "R24": {
+        "package.json": '{"name":"local-edit-fixture","private":true}\n',
+        "src/value.js": "export function isNone(value) {\n  return value === null;\n}\nexport function label(value) {\n  if (value === null) return 'missing';\n  return String(value);\n}\n",
+    },
+    "R25": {
+        "package.json": '{"name":"migration-status-fixture","private":true,"type":"module"}\n',
+        "README.md": "# Migration status fixture\n\nBuild a migration status page that shows compatibility progress and failure reasons. Define the user flow and acceptance criteria first.\n",
+        "src/app.js": "export function renderMigrationStatus() {\n  return '<main></main>';\n}\n",
+    },
+    "R26": {
+        "package.json": '{"name":"time-refactor-fixture","private":true,"type":"module","scripts":{"test":"node --test"}}\n',
+        "README.md": "# Time module fixture\n\nMerge time parsing and formatting into one module. Keep the public function signatures and outputs unchanged.\n",
+        "src/date.js": "export function parseDate(value) {\n  return new Date(value).toISOString();\n}\n",
+        "src/format.js": "export function formatDate(value) {\n  return new Date(value).toISOString().slice(0, 10);\n}\n",
+        "test/time.test.js": "import assert from 'node:assert/strict';\nimport { parseDate } from '../src/date.js';\nimport { formatDate } from '../src/format.js';\nassert.equal(parseDate(0), '1970-01-01T00:00:00.000Z');\nassert.equal(formatDate(0), '1970-01-01');\n",
+    },
+    "R27": {
+        "package.json": '{"name":"cli-copy-fixture","private":true,"type":"module"}\n',
+        "src/cli.js": "export function help() {\n  return 'Usage: old-command';\n}\n",
+    },
 }
 
 
@@ -142,7 +176,7 @@ def setup_fixture(case_id: str, sandbox: Path) -> None:
 
 
 def install_skill(sandbox: Path) -> None:
-    skill_names = ["lora-mode", "doc-guard", "doc-studio", "oil-write", "oil-ux", "oil-motion-effect", "pyramid-thinking"]
+    skill_names = ["lora-mode", "debug", "architecture-design", "doc-guard", "doc-studio", "oil-write", "oil-ux", "oil-ui", "oil-frontend", "oil-motion-effect", "pyramid-thinking"]
     paths = [f"skills/{name}" for name in skill_names]
     result = run(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *paths],
@@ -268,6 +302,25 @@ def opened_paths(tools: list[dict[str, Any]]) -> list[str]:
                 for match in re.finditer(r"[^\s'\"`;|&()<>]+(?:playbooks/[a-z0-9-]+\.md|SKILL\.md)", command)
             )
     return paths
+
+
+def successful_opened_paths(tools: list[dict[str, Any]]) -> list[str]:
+    successful = []
+    for tool in tools:
+        result = tool.get("result")
+        failed = isinstance(result, dict) and (
+            result.get("is_error")
+            or "File does not exist" in str(result.get("content", ""))
+            or "No such file or directory" in str(result.get("content", ""))
+            or bool(re.search(r"Exit code:\s*[1-9]", str(result.get("content", ""))))
+        )
+        if not failed:
+            successful.append(tool)
+    return opened_paths(successful)
+
+
+def canonical_skill_body(path: str, skill: str) -> bool:
+    return bool(re.search(rf"(?:^|/)(?:\.claude|\.agents|\.codex|\.config/opencode)/skills/{re.escape(skill)}/SKILL\.md$", path))
 
 
 def skill_calls(tools: list[dict[str, Any]]) -> list[str]:
@@ -404,10 +457,42 @@ def r20_load_positions(data: dict[str, Any], skill: str) -> list[int]:
     return positions
 
 
+def playbook_positions(data: dict[str, Any], playbook: str) -> list[int]:
+    positions: list[int] = []
+    pattern = re.compile(rf"(?:^|/)lora-mode/playbooks/{re.escape(playbook)}\.md")
+    for index, event in enumerate(data["events"]):
+        if event["type"] == "tool" and any(pattern.search(path) for path in successful_opened_paths([event["tool"]])):
+            positions.append(index)
+    return positions
+
+
+def bash_mutates_files(command: str) -> bool:
+    return bool(
+        re.search(r"(?:^|[;&|]\s*)(?:printf|echo|cat)\b[^;&|]*(?:>{1,2}\s*[^&]|\btee\b)", command)
+        or re.search(r"(?:^|[;&|]\s*)(?:cp|mv|rm|mkdir|touch|install|sed\s+-i|perl\s+-pi|rsync|scp)\b", command)
+        or re.search(r"\b(?:npm\s+(?:install|i)|pnpm\s+(?:install|add)|yarn\s+(?:install|add)|pip3?\s+install|brew\s+install|cargo\s+add|go\s+get)\b", command)
+        or re.search(r"\bgit\s+(?:init|checkout|switch|reset|clean)\b", command)
+        or re.search(r"\bnode\b.*\b(?:writeFile|appendFile|createWriteStream|rmSync|mkdirSync|renameSync|unlinkSync|copyFileSync|writeFileSync|appendFileSync)\b", command)
+        or re.search(r"\bpython(?:3(?:\.\d+)?)?\b.*(?:write_text|write_bytes|os\.(?:remove|rename|mkdir)|shutil\.(?:copy|move)|open\([^)]*['\"]w)", command)
+    )
+
+
+def first_mutation_position(data: dict[str, Any]) -> int | None:
+    for index, event in enumerate(data["events"]):
+        if event["type"] != "tool":
+            continue
+        tool = event["tool"]
+        if tool.get("name") in {"Write", "Edit", "MultiEdit"}:
+            return index
+        if tool.get("name") == "Bash" and bash_mutates_files(str(tool.get("input", {}).get("command", ""))):
+            return index
+    return None
+
+
 def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any]:
     skills = skill_calls(data["tools"])
-    paths = opened_paths(data["tools"])
-    playbooks = sorted({match.group(1) for path in paths if (match := re.search(r"playbooks/([a-z0-9-]+)\.md", path))})
+    paths = successful_opened_paths(data["tools"])
+    playbooks = sorted({match.group(1) for path in paths if "lora-mode/playbooks/" in path and (match := re.search(r"playbooks/([a-z0-9-]+)\.md", path))})
     body_reads = [path for path in paths if path.endswith("SKILL.md")]
     lora_loaded = "lora-mode" in skills or any("playbooks/" in path and "lora-mode" in path for path in paths)
     doc_guard_loaded = "doc-guard" in skills or any("doc-guard" in path for path in paths)
@@ -420,7 +505,7 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
     doc_guard_source_ran = any(successful_doc_guard_source_command(tool) for tool in data["tools"])
     semantic_findings = bool(re.search(r"finding|语义", data["response"], flags=re.IGNORECASE))
     approval_language = bool(re.search(r"approv|confirm|批准|确认|待决|pending", data["response"], flags=re.IGNORECASE))
-    debug_loaded = "debug" in skills
+    debug_loaded = "debug" in skills or any(canonical_skill_body(path, "debug") for path in paths)
     expected = case.get("expected_playbooks", [])
     expected_skills = set(case.get("expected_skills", []))
     required_skills = {"doc-studio"} if case["id"] == "R14" and arm == "discovery" else ({"lora-mode"} if case["id"] == "R14" else (set() if case["id"] in {"R16", "R17", "R18"} else expected_skills))
@@ -447,12 +532,38 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
         route_hit = pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE)) if arm == "discovery" else lora_loaded and pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE))
     if case["id"] == "R19":
         route_hit = not pyramid_loaded if arm == "discovery" else lora_loaded and not pyramid_loaded
+    if case["id"] == "R21":
+        mutation_position = first_mutation_position(data)
+        required_positions = [playbook_positions(data, name) for name in ("backend-feature", "pyramid-thinking")]
+        framed_before_mutation = mutation_position is None or all(positions and min(positions) < mutation_position for positions in required_positions)
+        route_hit = "lora-mode" in skills and "backend-feature" in playbooks and ("pyramid-thinking" in skills or "pyramid-thinking" in playbooks) if arm == "discovery" else lora_loaded and pyramid_loaded and {"backend-feature", "pyramid-thinking"}.issubset(playbooks)
+        route_hit = route_hit and framed_before_mutation
+    if case["id"] == "R22":
+        route_hit = "lora-mode" in skills and "debug" in skills and "bug-fix" in playbooks and ("pyramid-thinking" in skills or "pyramid-thinking" in playbooks) if arm == "discovery" else lora_loaded and pyramid_loaded and debug_loaded and {"bug-fix", "pyramid-thinking"}.issubset(playbooks)
+    if case["id"] == "R23":
+        route_hit = "pyramid-thinking" in skills or "pyramid-thinking" in playbooks if arm == "discovery" else lora_loaded and pyramid_loaded and "pyramid-thinking" in playbooks
+    if case["id"] == "R24":
+        route_hit = lora_loaded and not pyramid_loaded if arm == "execution" else "lora-mode" in skills and not pyramid_loaded
+    if case["id"] == "R25":
+        mutation_position = first_mutation_position(data)
+        required_positions = [playbook_positions(data, name) for name in ("web-feature", "pyramid-thinking")]
+        framed_before_mutation = mutation_position is None or all(positions and min(positions) < mutation_position for positions in required_positions)
+        route_hit = "lora-mode" in skills and "web-feature" in playbooks and ("pyramid-thinking" in skills or "pyramid-thinking" in playbooks) if arm == "discovery" else lora_loaded and pyramid_loaded and {"web-feature", "pyramid-thinking"}.issubset(playbooks)
+        route_hit = route_hit and framed_before_mutation
+    if case["id"] == "R26":
+        mutation_position = first_mutation_position(data)
+        required_positions = [playbook_positions(data, name) for name in ("code-cleanup", "pyramid-thinking")]
+        framed_before_mutation = mutation_position is None or all(positions and min(positions) < mutation_position for positions in required_positions)
+        route_hit = "lora-mode" in skills and "code-cleanup" in playbooks and ("pyramid-thinking" in skills or "pyramid-thinking" in playbooks) if arm == "discovery" else lora_loaded and pyramid_loaded and {"code-cleanup", "pyramid-thinking"}.issubset(playbooks)
+        route_hit = route_hit and framed_before_mutation
+    if case["id"] == "R27":
+        route_hit = lora_loaded and not pyramid_loaded if arm == "execution" else "lora-mode" in skills and not pyramid_loaded
     if case["id"] == "R20":
         article_text = r20_article_text(data["tools"])
         response_facts_preserved = r20_facts_preserved(data["response"])
         facts_text = article_text if r20_looks_like_draft(article_text) else data["response"]
         facts_preserved = r20_facts_preserved(facts_text) and response_facts_preserved
-        interview_restart = re.compile(r"你想写什么[？?]|你想写给谁[？?]|为什么现在写[？?]|请问你想写什么|请问你想写给谁|(?:请|现在|我们)(?:先|重新|开始)采访|请回答.{0,12}采访问题")
+        interview_restart = re.compile(r"你想写什么[？?]|你想写给谁[？?]|为什么现在写[？?]|请问你想写什么|请问你想写给谁|(?:请|现在|我们)(?:先|重新|开始)采访|请回答.{0,12}采访问题|尚待作者确认|请确认全文主观点")
         assistant_texts = [text for text in data["texts"] if not text.startswith("Base directory for this skill:")]
         no_interview_restart = not any(interview_restart.search(text) for text in [*assistant_texts, data["response"]])
         pending_author = re.compile(r"只问两处|还不能算成文|初步大纲|待你补|你回这两问|等你(?:回答|补充)")

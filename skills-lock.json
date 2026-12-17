@@ -6,12 +6,12 @@
       "sourceType": "local"
     },
     "doc-guard": {
-      "computedHash": "6045d97468185fc5b3b4f7fcdf68f9cfbd2c0cc27c57ef8f3fef6ebe98fd7f5a",
+      "computedHash": "c33297a74d9ff4f92c18d398238298b17567ef59cfc82204b0468baa865d28b7",
       "source": ".",
       "sourceType": "local"
     },
     "doc-studio": {
-      "computedHash": "8821bc3a566e65191dd5ca26a0be84eae5f0b6e165911e1c0e5def5ad09f67a9",
+      "computedHash": "dc7b41670a898fb2c6107fdcfd05bf7d5f048842b83f946c8d0ef2e9e0ecc76e",
       "source": ".",
       "sourceType": "local"
     },
@@ -21,7 +21,7 @@
       "sourceType": "local"
     },
     "lora-mode": {
-      "computedHash": "4a70375bc9d75720b2361b98d71e3d69769a0d5bbe41d4825f5deede2c073dde",
+      "computedHash": "bf6123c939f117896f8e42e43ac8af9986f529ad81ecba00f09ebc4f698ff29a",
       "source": ".",
       "sourceType": "local"
     },
@@ -30,13 +30,28 @@
       "source": ".",
       "sourceType": "local"
     },
+    "oil-motion-effect": {
+      "computedHash": "276ee8f657454c433ece66c1c3f34755d14fbc219508ea8935335f43fbbf782c",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "oil-ux": {
+      "computedHash": "5564b53383e842f952d1fc05c9450f3a59456e3f929c4676a5548fbd9ea5abef",
+      "source": ".",
+      "sourceType": "local"
+    },
     "oil-write": {
-      "computedHash": "d416ce889c22543c67d6dc3ff9d423d22329365fb292c868ebfab5d512f072e8",
+      "computedHash": "f684ad00cda772415f90c31697ab1e263b317159b65722bac1c0f5a7cbec7cca",
       "source": ".",
       "sourceType": "local"
     },
     "presentation-builder": {
       "computedHash": "27455757c2cb05139a661995e4ee055beb7414a41403270f9bce38b9c3b2f564",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "pyramid-thinking": {
+      "computedHash": "5510a81da20b66ac781c71ad172c46fafcd4a3c88482abb1d8429f50382b49a2",
       "source": ".",
       "sourceType": "local"
     },

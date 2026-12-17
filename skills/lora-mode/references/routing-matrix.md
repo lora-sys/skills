@@ -49,7 +49,8 @@
 | 仓库文档起草、改写或语义审查 | `playbooks/document-studio.md` + `skill:doc-studio`；定稿前强制 `skill:doc-guard` |
 | 仓库文档机械修改或最终门禁（Markdown / JSON / CSV / 规则 / PRD / plan / PR 正文） | `playbooks/documentation.md`；起草或改写先走 `playbooks/document-studio.md` |
 | 技术文档 | `skill:technical-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
-| 作者本人观点文章、教程、长帖（从零采访） | `skill:oil-write`；润色按该技能的 Lora 集成契约用受限 `skill:unslop`；写入仓库文档另走 `playbooks/document-studio.md` |
+| 作者本人观点文章、教程、长帖（从零采访） | `skill:oil-write` + `skill:pyramid-thinking`；润色按该技能的 Lora 集成契约用受限 `skill:unslop`；写入仓库文档另走 `playbooks/document-studio.md` |
+| 复杂问题分析、决策汇报、文章结构或结论先行表达 | `skill:pyramid-thinking`；仓库文档叠加 `skill:doc-studio` 与 `skill:doc-guard`，采访文章叠加 `skill:oil-write` |
 | PR、Issue、审查意见与工程文档 | `skill:engineering-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
 | 所有 prose 与回复 | `skill:unslop` |
 | 显式深化或重写任务 | `skill:sharpen` |
@@ -60,7 +61,9 @@
 
 | 场景 | 入口 |
 |---|---|
-| Web 页面、组件或交互 | `playbooks/web-feature.md`；`skill:oil-frontend` 实现，`skill:oil-ui` 设计 |
+| 新功能流程、操作简化、误操作与中断恢复 | `skill:oil-ux`；需要界面时转 `skill:oil-ui` 与 `skill:oil-frontend` |
+| Web 页面、组件或交互 | `playbooks/web-feature.md`；流程先经 `skill:oil-ux`，`skill:oil-ui` 设计，`skill:oil-frontend` 实现 |
+| 动效、转场、滚动编排与手感排查 | `skill:oil-motion-effect`，真实入口验收用 `skill:functional-verification` |
 | 初稿后的交互、状态或动效 | `skill:emil-design-eng` |
 | 视觉方向 | `playbooks/ui-design.md`，可选 `skill:frontend-design` |
 | 截图还原或像素对齐 | `playbooks/visual-parity.md`、`playbooks/visual-refinement.md` |

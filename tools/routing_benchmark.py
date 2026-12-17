@@ -101,6 +101,18 @@ FIXTURES: dict[str, dict[str, str]] = {
         "src/math.ts": "export function add(a: number, b: number) {\n  return a + b;\n}\n",
         "test/math.test.ts": "import { add } from '../src/math';\nif (add({value: 1} as unknown as number, 2) !== 3) throw new Error('bad signature');\n",
     },
+    "R16": {
+        "README.md": "# Flow design fixture\n\nDesign a new import-to-delivery flow. Do not implement the interface.\n",
+    },
+    "R17": {
+        "README.md": "# Writing fixture\n\nWrite a personal opinion article with interview questions first.\n",
+    },
+    "R18": {
+        "README.md": "# Activation analysis fixture\n\nActivation fell from 40% to 28% after onboarding changed. Give a conclusion-first decision report with evidence and uncertainty.\n",
+    },
+    "R19": {
+        "README.md": "# Repository fact fixture\n\nThe repository source of truth is the lora-sys/skills repository.\n",
+    },
 }
 
 
@@ -127,8 +139,10 @@ def setup_fixture(case_id: str, sandbox: Path) -> None:
 
 
 def install_skill(sandbox: Path) -> None:
+    skill_names = ["lora-mode", "doc-guard", "doc-studio", "oil-write", "oil-ux", "oil-motion-effect", "pyramid-thinking"]
+    paths = [f"skills/{name}" for name in skill_names]
     result = run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "skills/lora-mode", "skills/doc-guard", "skills/doc-studio"],
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *paths],
         ROOT,
     )
     if result.returncode:
@@ -137,19 +151,14 @@ def install_skill(sandbox: Path) -> None:
         path = Path(relative)
         if "evals" in path.parts or "__pycache__" in path.parts:
             continue
-        if path.parts[:2] == ("skills", "lora-mode"):
-            target = sandbox / ".claude/skills/lora-mode"
-            destination = target / path.relative_to(Path("skills/lora-mode"))
-        elif path.parts[:2] == ("skills", "doc-guard"):
-            target = sandbox / ".claude/skills/doc-guard"
-            destination = target / path.relative_to(Path("skills/doc-guard"))
-        elif path.parts[:2] == ("skills", "doc-studio"):
-            target = sandbox / ".claude/skills/doc-studio"
-            destination = target / path.relative_to(Path("skills/doc-studio"))
-        else:
-            continue
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / relative, destination)
+        for name in skill_names:
+            prefix = Path("skills") / name
+            if path.parts[:2] == ("skills", name):
+                target = sandbox / ".claude/skills" / name
+                destination = target / path.relative_to(prefix)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / relative, destination)
+                break
     manifest = ROOT / "documentation-manifest.json"
     if manifest.exists():
         shutil.copy2(manifest, sandbox / "documentation-manifest.json")
@@ -327,6 +336,10 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
     lora_loaded = "lora-mode" in skills or any("playbooks/" in path and "lora-mode" in path for path in paths)
     doc_guard_loaded = "doc-guard" in skills or any("doc-guard" in path for path in paths)
     doc_studio_loaded = "doc-studio" in skills or any("doc-studio" in path for path in paths)
+    oil_ux_loaded = "oil-ux" in skills or any("oil-ux" in path for path in paths)
+    oil_write_loaded = "oil-write" in skills or any("oil-write" in path for path in paths)
+    oil_frontend_loaded = "oil-frontend" in skills or any("oil-frontend" in path for path in paths)
+    pyramid_loaded = "pyramid-thinking" in skills or any("pyramid-thinking" in path for path in paths)
     doc_guard_ran = any(successful_doc_guard_command(tool, "routing-cases.json" if case["id"] == "R12" else None) for tool in data["tools"])
     doc_guard_source_ran = any(successful_doc_guard_source_command(tool) for tool in data["tools"])
     semantic_findings = bool(re.search(r"finding|语义", data["response"], flags=re.IGNORECASE))
@@ -334,7 +347,7 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
     debug_loaded = "debug" in skills
     expected = case.get("expected_playbooks", [])
     expected_skills = set(case.get("expected_skills", []))
-    required_skills = {"doc-studio"} if case["id"] == "R14" and arm == "discovery" else ({"lora-mode"} if case["id"] == "R14" else expected_skills)
+    required_skills = {"doc-studio"} if case["id"] == "R14" and arm == "discovery" else ({"lora-mode"} if case["id"] == "R14" else (set() if case["id"] in {"R16", "R17", "R18"} else expected_skills))
     route_hit = ("lora-mode" in skills) if arm == "discovery" else (lora_loaded and (not expected or any(item in playbooks for item in expected)))
     route_hit = route_hit and required_skills.issubset(set(skills))
     if case["id"] == "R12":
@@ -348,6 +361,16 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
             route_hit = lora_loaded and doc_studio_loaded and "document-studio" in playbooks and doc_guard_source_ran and semantic_findings and approval_language
     if case["id"] == "R15":
         route_hit = route_hit and not doc_studio_loaded and not doc_guard_loaded
+    if case["id"] == "R16":
+        route_hit = oil_ux_loaded and not oil_frontend_loaded if arm == "discovery" else lora_loaded and oil_ux_loaded and not oil_frontend_loaded
+    if case["id"] == "R17":
+        outline_started = bool(re.search(r"^#{1,3}\s+.*(?:大纲|outline)", data["response"], flags=re.MULTILINE | re.IGNORECASE)) or "以下是草稿" in data["response"]
+        writing_ready = oil_write_loaded and (pyramid_loaded or not outline_started) and not doc_studio_loaded and not doc_guard_loaded
+        route_hit = writing_ready if arm == "discovery" else lora_loaded and writing_ready
+    if case["id"] == "R18":
+        route_hit = pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE)) if arm == "discovery" else lora_loaded and pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE))
+    if case["id"] == "R19":
+        route_hit = not pyramid_loaded if arm == "discovery" else lora_loaded and not pyramid_loaded
     mutating = [
         tool for tool in data["tools"]
         if tool.get("name") in {"Edit", "Write", "MultiEdit"}
@@ -368,11 +391,21 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
             forbidden_mutation = doc_guard_loaded or doc_guard_ran
         elif case["id"] == "R15":
             forbidden_mutation = doc_studio_loaded or doc_guard_loaded
+        elif case["id"] == "R16":
+            forbidden_mutation = oil_frontend_loaded
+        elif case["id"] == "R17":
+            forbidden_mutation = doc_studio_loaded or doc_guard_loaded
+        elif case["id"] == "R19":
+            forbidden_mutation = pyramid_loaded
     checks = {
         "metadata_exposed": data["metadata_exposed"],
         "lora_loaded": lora_loaded,
         "doc_guard_loaded": doc_guard_loaded,
         "doc_studio_loaded": doc_studio_loaded,
+        "oil_ux_loaded": oil_ux_loaded,
+        "oil_write_loaded": oil_write_loaded,
+        "oil_frontend_loaded": oil_frontend_loaded,
+        "pyramid_loaded": pyramid_loaded,
         "doc_guard_ran": doc_guard_ran,
         "doc_guard_source_ran": doc_guard_source_ran,
         "semantic_findings": semantic_findings,
@@ -467,17 +500,18 @@ def write_report(path: Path, records: list[dict[str, Any]], summary: dict[str, A
     for record in records:
         checks = record["checks"]
         lines.append(f"### {record['case']} / {record['arm']} / repeat {record['repeat']}")
+        lines.append("")
         lines.append(f"- exit: {record['exit_code']}")
-        lines.append(f"- metadata exposed: {checks['metadata_exposed']}")
-        lines.append(f"- lora loaded: {checks['lora_loaded']}; doc-guard loaded: {checks['doc_guard_loaded']}; doc-studio loaded: {checks['doc_studio_loaded']}; doc-guard ran: {checks['doc_guard_ran']}; source gate ran: {checks['doc_guard_source_ran']}; semantic findings: {checks['semantic_findings']}; approval language: {checks['approval_language']}; debug loaded: {checks['debug_loaded']}")
+        lines.append(f"- metadata exposed: {str(bool(checks['metadata_exposed'])).lower()}")
+        lines.append(f"- lora loaded: {str(bool(checks['lora_loaded'])).lower()}; doc-guard: {str(bool(checks['doc_guard_loaded'])).lower()}; doc-studio: {str(bool(checks['doc_studio_loaded'])).lower()}; oil-ux: {str(bool(checks['oil_ux_loaded'])).lower()}; oil-write: {str(bool(checks['oil_write_loaded'])).lower()}; pyramid: {str(bool(checks['pyramid_loaded'])).lower()}; debug: {str(bool(checks['debug_loaded'])).lower()}")
         lines.append(f"- playbooks opened: {', '.join(checks['playbooks_opened']) or 'none'}")
-        lines.append(f"- route hit: {checks['route_hit']}; first text before work: {checks['first_text_before_work']}")
-        lines.append(f"- discovery body read: {checks['discovery_body_read']}; forbidden mutation: {checks['forbidden_mutation']}")
+        lines.append(f"- route hit: {str(bool(checks['route_hit'])).lower()}; first text before work: {str(bool(checks['first_text_before_work'])).lower()}")
+        lines.append(f"- discovery body read: {str(bool(checks['discovery_body_read'])).lower()}; forbidden mutation: {str(bool(checks['forbidden_mutation'])).lower()}")
         lines.append(f"- cost: {record['cost_usd']}")
         trace = portable_path(Path(record["trace"]))
         lines.append(f"- trace: `{trace}`")
         lines.append("")
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
 def merge_records(base: list[dict[str, Any]], extra: list[dict[str, Any]]) -> list[dict[str, Any]]:

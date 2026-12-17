@@ -26,7 +26,7 @@ status: active
 > **文档治理路由（2026-12-11）**
 >
 > - 新增 R12/R13，验证“文档变更强制 `doc-guard`”与“纯代码变更不加载文档治理”。两题已接入真实夹具、技能安装和评分器。
-> - 本地确定性验收：`doc-guard` 29 项单元测试通过；`doc-studio` 16 项适配器与 CLI 测试通过；治理工具 129 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
+> - 本地确定性验收：`doc-guard` 30 项单元测试通过；`doc-studio` 17 项适配器与 CLI 测试通过；治理工具 145 项测试通过；`skill_audit.py --base HEAD`、路由、宿主策略、agent text inventory 和 Pstack coverage 检查通过。
 > - 指定模型为 `auto/deepseek-v4.1-flash[1m]`。首轮 8 次会话路由命中 8/8，但 6 次触及 0.6 USD 预算，且 `acceptEdits` 拒绝 Bash，不能算完成验收。首轮证据保留在 `doc-guard-routing-budget06.json` 与 `routing-traces/budget06/`。
 > - 评测器已显式允许 Bash，仍保留 `acceptEdits` 且不使用 `--dangerously-skip-permissions`。重跑使用每题 1.2 USD、总计 10 USD 预算。
 > - 最终结果：R12/R13 共 8 次干净会话，路由命中 8/8，退出码全部为 0，权限拒绝 0，实际总费用 4.5961 USD。R12 四次都实际运行 `doc-guard`；R13 四次都未加载或运行 `doc-guard`。详见 `doc-guard-routing.md` 与 `doc-guard-routing.json`。
@@ -44,6 +44,13 @@ status: active
 > - 按参考图补上 `lint:copy` 与 `check:articles`：规则目录由现有 Naturable pack 生成，CLI 输出文件、行号、命中词、原因和建议；文章检查覆盖必需章节、本地图片、alt text 和 source fact gate。仓库文档 `lint:copy` 为 0 finding，干净/缺陷夹具分别通过/拦截。
 > - CI 加固：新增 `tools/run_doc_guard_ci.sh` 本地完整预演；workflow 使用固定版本 action、`npm ci`、Vale/lychee 固定二进制，并由 actionlint 静态检查。边界回归覆盖 JSON-only、坏 JSON、缺 source/type、删除文件悬空引用和纯 CSV 验证。
 > - CI 清理：删除重复的 doc-guard/lint/文章控制步骤，统一由 `audit.py --strict` 执行；删除 3 个仅检查实现字符串或文件存在性的低信号测试。相关测试总耗时约 5.8 秒，CI 主要耗时仍在依赖安装。
+
+> **Oil 写作、UX 与金字塔表达（2026-12-17）**
+>
+> - `oil-ui` 与 `oil-frontend` 已通过同步 workflow 确认位于上游最新 commit `456e6cf` 与 `5dfe51e`。
+> - 新增顶层 `oil-ux` 与 `oil-motion-effect`，由 `tools/sync_oil_companions.py` 从 oil-ui 同步并叠加 Lora 集成说明；同步脚本有幂等测试。
+> - 新增 `pyramid-thinking`，覆盖复杂问题定义、自下而上归纳、自上而下拆解、MECE、结论先行、证据分层和五问门禁；不修改已有 oil 技能。
+> - 新增 R16–R19，覆盖流程设计、采访写作、复杂决策汇报和简单事实负例。`auto/deepseek-v4.1-flash[1m]` 干净会话 8/8 通过，0 error、0 permission denial；直接选择专业技能与简单事实不加载技能的路径均计入 discovery 命中。R17 采用阶段式集成：采访阶段只加载 oil-write，进入大纲或成文阶段前必须加载 pyramid-thinking。
 
 > 目标（两阶段）：**阶段一**提高正确率——基于 trace 评估集 24 题盲测迭代修改技能，保留 held-out 题防过拟合，全过后用 qwen-work + gemini 评审打分；**阶段二**降低 token 消耗——删重复冗长文字、保留必要信息（参考 t3code PR #24635、evals/README.md），每步重测。最终报告对比输入 token、调用次数、耗时、实际花费。
 

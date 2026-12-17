@@ -2,7 +2,7 @@
   "schema_version": 1,
   "defaults": {
     "allowed_formats": ["md", "txt", "json", "csv", "none"],
-    "allowed_types": ["markdown", "json", "csv", "skill", "rules", "unslop", "documentation-manifest"],
+    "allowed_types": ["markdown", "json", "csv", "skill", "rules", "unslop", "upstream-reference", "documentation-manifest"],
     "require_owner": false,
     "generated": false
   },
@@ -32,7 +32,7 @@
       "policy": {
         "owner": "skill-maintainer",
         "allowed_formats": ["md", "json"],
-        "allowed_types": ["markdown", "json"],
+        "allowed_types": ["markdown", "json", "upstream-reference"],
         "require_owner": false,
         "generated": false
       }

@@ -52,6 +52,8 @@ jobs:
         run: vale sync
       - name: Install doc-guard dependencies
         run: python3 -m pip install -r skills/doc-guard/requirements.txt
+      - name: Check oil companion sync
+        run: python3 tools/sync_oil_companions.py
       - name: Test doc-guard
         run: python3 -m unittest discover -s skills/doc-guard/tests -v
       - name: Test doc-studio audit adapters

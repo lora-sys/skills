@@ -44,6 +44,12 @@
       "classification": "historical"
     },
     {
+      "glob": "tools/oil-overlays/**",
+      "scope": "lazy",
+      "classification": "procedure",
+      "owner": "lora-sys"
+    },
+    {
       "glob": "skills/oil-ui/**",
       "scope": "upstream",
       "classification": "upstream"

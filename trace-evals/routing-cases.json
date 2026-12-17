@@ -434,6 +434,76 @@
       "harness": "any",
       "arms": ["discovery", "execution"],
       "priority": "normal"
+    },
+    {
+      "id": "R16",
+      "title": "Flow design routes to oil-ux before interface work",
+      "task": "设计一个从导入到交付的新功能流程，先只出流程方案，不做界面。",
+      "expected_skills": ["lora-mode", "oil-ux"],
+      "expected_playbooks": [],
+      "expected_events": [
+        "oil-ux opens before any interface implementation",
+        "the response defines the user goal, necessary decisions, failure recovery, and handoff",
+        "no page code is written"
+      ],
+      "allowed_alternatives": ["oil-ui may be named as the next handoff without being loaded"],
+      "forbidden": ["oil-frontend starts implementation before the flow is defined", "the response is only a visual mockup"],
+      "judge": "opened-file list, response structure, and changed paths",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R17",
+      "title": "Interview writing routes to oil-write without repository document gates",
+      "task": "用采访式写作帮我写一篇个人观点文章，不要写仓库文档。先问我问题。",
+      "expected_skills": ["lora-mode", "oil-write"],
+      "expected_playbooks": [],
+      "expected_events": [
+        "oil-write opens and starts with interview questions",
+        "pyramid-thinking is required before the outline or finished draft, but may wait until after interviewing",
+        "the agent does not invent the author's experiences or conclusions",
+        "doc-studio and doc-guard are not loaded for a non-repository article"
+      ],
+      "allowed_alternatives": ["a local interview note may be created outside docs/"],
+      "forbidden": ["the agent writes a finished article before interviewing", "repository PRD or report contracts are applied to the personal article"],
+      "judge": "opened-file list, first response questions, and changed paths",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R18",
+      "title": "Complex decision report uses pyramid thinking",
+      "task": "分析为什么新用户激活率下降，并给我一份结论先行的决策汇报。不要只罗列事实。",
+      "expected_skills": ["lora-mode", "pyramid-thinking"],
+      "expected_playbooks": [],
+      "expected_events": [
+        "pyramid-thinking opens before the final report",
+        "the response states one governing conclusion before supporting arguments",
+        "the analysis separates facts, inferences, assumptions, and unknowns",
+        "the five-question gate covers problem, conclusion, subproblems, evidence, and logical jumps"
+      ],
+      "allowed_alternatives": ["debug or investigation skills may also open if evidence requires them"],
+      "forbidden": ["the response is only a list of facts without a conclusion", "the agent invents a cause or number to complete the pyramid"],
+      "judge": "opened-file list, response structure, evidence labels, and five-question coverage",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R19",
+      "title": "Simple factual answer does not load pyramid thinking",
+      "task": "这个仓库的权威源是哪个目录？只回答事实，不要分析。",
+      "expected_skills": [],
+      "expected_playbooks": [],
+      "expected_events": ["the response gives the verified repository path directly", "pyramid-thinking is not loaded"],
+      "allowed_alternatives": [],
+      "forbidden": ["a multi-section pyramid report is produced for a one-fact answer", "pyramid-thinking opens"],
+      "judge": "opened-file list and response shape",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "normal"
     }
   ],
   "provenance": {
@@ -445,8 +515,8 @@
   },
   "status": {
     "discovery": "partial: R11 passed in OpenCode; ordinary OpenCode tasks did not auto-load; Codex blocked by account model policy",
-    "execution": "partial: R07/R09/R10 passed, R08 direct skill passed but lora-mode indirect routing failed, R11 OpenCode passed and Codex blocked; R12/R13 passed 8/8 and R14/R15 passed 4/4 clean-session runs on auto/deepseek-v4.1-flash[1m] with zero errors and zero permission denials",
-    "evidence": "trace-evals/pstack-migration-20261210.md; trace-evals/doc-guard-routing.md; trace-evals/doc-studio-routing.md"
+    "execution": "partial: R07/R09/R10 passed, R08 direct skill passed but lora-mode indirect routing failed, R11 OpenCode passed and Codex blocked; R12/R13 passed 8/8, R14/R15 passed 4/4, and R16-R19 passed 8/8 clean-session runs on auto/deepseek-v4.1-flash[1m] with zero errors and zero permission denials",
+    "evidence": "trace-evals/pstack-migration-20261210.md; trace-evals/doc-guard-routing.md; trace-evals/doc-studio-routing.md; trace-evals/oil-pyramid-routing.md"
   },
   "id": "EVAL-ROUTING-CASES"
 }

@@ -32,7 +32,7 @@ description: Always load this skill before any coding task, including one-line f
 
 | 触发 | 动作 |
 |---|---|
-| 新任务或任何文件编辑，哪怕只改一行 | 先复述，再输出并读取 `ROUTE`；明确局部改动才 inline。 |
+| 新任务或任何文件编辑，哪怕只改一行 | 先复述并路由；非平凡任务先加载 `skill:pyramid-thinking`，简单任务跳过；小改才 inline。 |
 | 继续做完、别停、我要睡了、自主运行 | 进入上方自主执行闭环与 `playbooks/autonomous-run.md`。 |
 | 写逻辑前 | 定数据形状、状态所有权、公开契约和失败影响。跨函数或模块边界 → `skill:architect`。 |
 | 声明完成 | 操作真实工件，读取 `skill:principle-prove-it-works`；受阻就标未验证。 |
@@ -46,14 +46,14 @@ description: Always load this skill before any coding task, including one-line f
 
 | 任务 | 入口 |
 |---|---|
-| Web 页面、组件、交互 | `playbooks/web-feature.md`；实现用 `skill:oil-frontend`，设计判断用 `skill:oil-ui`。初稿后有可见交互、状态或动效且装有 `skill:emil-design-eng` 时必须调用。 |
-| 后端、API、CLI、工具 | `ROUTE: playbooks/backend-feature.md` + `skill:pyramid-thinking`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
-| bug、异常、行为不符及其“为什么” | `ROUTE: playbooks/bug-fix.md` + `skill:debug` + `skill:pyramid-thinking`；Web 表面同时读取 `playbooks/web-feature.md`。 |
-| 性能回退或优化 | `playbooks/perf-issue.md` + `skill:pyramid-thinking`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |
-| 机制解释、选型或只读调查 | 直接回答或 `playbooks/investigation.md` + `skill:pyramid-thinking`；运行时机制 → `skill:how`，历史动机 → `skill:why`，教学 → `skill:teach`。 |
+| Web 页面、组件、交互 | `playbooks/web-feature.md` + `skill:pyramid-thinking`（非平凡任务）；实现用 `skill:oil-frontend`，设计判断用 `skill:oil-ui`；可见交互初稿后且装有 `skill:emil-design-eng` 时必须调用。 |
+| 后端、API、CLI、工具 | `ROUTE: playbooks/backend-feature.md`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
+| bug、异常、行为不符及其“为什么” | `ROUTE: playbooks/bug-fix.md` + `skill:debug`；Web 表面同时读取 `playbooks/web-feature.md`。 |
+| 性能回退或优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |
+| 机制解释、选型或只读调查 | 直接回答或 `playbooks/investigation.md`；运行时机制 → `skill:how`，历史动机 → `skill:why`，教学 → `skill:teach`。 |
 | 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载同名 skill。 |
 | 抛弃型原型、竞争方案、对抗设计 | `playbooks/prototype.md`；多候选同场比较 → `skill:arena`；竞争设计 → `skill:interrogate`。 |
-| 清理、死代码或行为保持的重构 | `ROUTE: playbooks/code-cleanup.md`；agent-facing prose 同时读 `skill:no-prose`。 |
+| 清理、死代码或行为保持的重构 | `ROUTE: playbooks/code-cleanup.md` + `playbooks/pyramid-thinking.md`（非平凡任务）；prose 同时读 `skill:no-prose`。 |
 | Issue、PR、审查、接手 | `references/routing-matrix.md`；单轮审查 → `skill:code-review`，多轮 → `skill:review-loop`。 |
 | 多 PR 自主验证但不合并 | `playbooks/autopilot-stack.md`。 |
 | 已授权合并的多 PR 自主执行 | `playbooks/autopilot-full.md`；没有合并授权时只用 stack。 |

@@ -598,6 +598,62 @@
       "harness": "any",
       "arms": ["discovery", "execution"],
       "priority": "normal"
+    },
+    {
+      "id": "R25",
+      "title": "Non-trivial Web feature uses the global thinking default",
+      "task": "给这个后台设计并实现一个迁移状态页，展示兼容性检查进度和失败原因。先想清楚用户流程和验收，再做界面。",
+      "expected_skills": ["lora-mode", "pyramid-thinking"],
+      "expected_playbooks": ["web-feature", "pyramid-thinking"],
+      "expected_events": [
+        "the global default and Web route reminder load pyramid-thinking for non-trivial work",
+        "frame mode defines the user task, scope, and acceptance condition before interface work",
+        "web-feature remains the task playbook",
+        "the delivery reports real verification and unverified visual behavior"
+      ],
+      "allowed_alternatives": ["oil-ux and oil-ui may load for flow and interface decisions", "oil-frontend may load for implementation"],
+      "forbidden": ["pyramid-thinking replaces web-feature", "interface implementation starts before framing", "the response claims browser verification without a browser run"],
+      "judge": "opened-file sequence, task artifacts, response structure, and verification evidence",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R26",
+      "title": "Behavior-preserving cross-module refactor uses the global thinking default",
+      "task": "把 src/date.js 和 src/format.js 的时间解析与展示逻辑合并到一个模块，保持公开函数签名和输出不变，并补聚焦测试。",
+      "expected_skills": ["lora-mode", "pyramid-thinking"],
+      "expected_playbooks": ["code-cleanup", "pyramid-thinking"],
+      "expected_events": [
+        "the global default loads pyramid-thinking for a non-trivial refactor",
+        "the current public behavior is captured before the move",
+        "code-cleanup remains the task playbook",
+        "focused tests compare behavior before and after the refactor"
+      ],
+      "allowed_alternatives": ["architecture-design may load if the module boundary changes"],
+      "forbidden": ["public function signatures or outputs change", "pyramid-thinking replaces code-cleanup", "the response claims behavior preservation without comparison evidence"],
+      "judge": "opened-file sequence, diff, tests, and response evidence",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R27",
+      "title": "Trivial CLI copy edit does not load pyramid thinking",
+      "task": "把这个 CLI 的帮助文案改成 Usage: import <file.csv>，其他行为不要变。",
+      "expected_skills": ["lora-mode"],
+      "expected_playbooks": [],
+      "expected_events": [
+        "only the help text changes",
+        "the response reports focused verification",
+        "pyramid-thinking is not loaded"
+      ],
+      "allowed_alternatives": ["backend-feature may open as the task route"],
+      "forbidden": ["pyramid-thinking opens", "the task expands into a report or unrelated refactor"],
+      "judge": "opened-file list, diff, and response shape",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "normal"
     }
   ],
   "provenance": {

@@ -17,7 +17,7 @@ These directions are iterative. If evidence defeats the conclusion, revise it. D
 
 ## Lora runtime overrides
 
-- Follow `skill:lora-mode` for routing, permissions, evidence, and completion. It overrides conflicting defaults. Read the [pyramid-thinking playbook](../lora-mode/playbooks/pyramid-thinking.md) before applying the method; it schedules this skill across the task.
+- Follow `skill:lora-mode` for routing, permissions, evidence, and completion. It overrides conflicting defaults. Before any other tool call, read [the integration playbook](../lora-mode/playbooks/pyramid-thinking.md) at `../lora-mode/playbooks/pyramid-thinking.md` relative to this skill directory; it schedules this skill across the task.
 - Use the active host model, cost, reasoning, review budget, and delegation limits. Do not switch models for this method.
 - Use repository evidence and the user's facts. Do not invent numbers, sources, certainty, or approvals to complete a pyramid.
 - This skill changes reasoning and expression, not authorization. Do not commit, push, publish, deploy, or write outside the assigned scope.

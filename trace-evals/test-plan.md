@@ -247,9 +247,11 @@ status: active
 
 首轮干净会话发现默认路由只写“金字塔”而未写技能名，R21 两臂均未加载目标技能。修复为在具体任务入口显式写出 `skill:pyramid-thinking`，保留简单任务的负例。修复后的干净会话结果记录在 `trace-evals/pyramid-routing-results.md`。
 
-确定性检查：159 个工具测试通过；`skill_audit.py`、路由、引用、宿主策略、覆盖、文本清单和预注册检查通过；`run_doc_guard_ci.sh --skip-install` 通过。文档 lint 的两条既有 warning 保留：lora-mode 开场的中文顿号列举，以及 R08 的 `harness` 用词。
+确定性检查：163 个工具测试通过；`skill_audit.py`、路由、引用、宿主策略、覆盖、文本清单和预注册检查通过；`run_doc_guard_ci.sh --skip-install` 通过。文档 lint 的两条既有 warning 保留：lora-mode 开场的中文顿号列举，以及 R08 的 `harness` 用词。
 
-回归复跑：R16–R24 两臂各两次，共 36 个干净会话。评分器初次为 35/36，人工核对发现 R20 整篇待确认漏判和 R22 debug fallback 漏判；修正判分后，R20 原题复跑通过。R24 夹具补齐 `isNone`，已确认底稿规则明确不再追加整篇确认门。写作回归 8/8，通过修正夹具和更高预算补跑后，每个原始 case-arm 都有通过记录。主运行与补跑共 56 次，总成本 24.7456 USD。R23 execution 在 3.00 USD 预算下完整交付三页报告、来源台账、文档索引和最终回复，实际花费 1.2125 USD。详见 `pyramid-routing-results.md`。
+PR 前独立审查发现全局路由漏口、debug 路径误判、discovery 正文读取误计、R21 实现顺序漏判和 R20 局部标记误拒。修复后新增 R25–R27，覆盖非平凡 Web、行为保持重构和简单 CLI 文案修改；相关原题复跑与保存轨迹重评分均通过。详见 `pyramid-routing-results.md`。
+
+回归复跑：R16–R24 两臂各两次，共 36 个干净会话。评分器初次为 35/36，人工核对发现 R20 整篇待确认漏判和 R22 debug fallback 漏判；修正判分后，R20 原题复跑通过。R24 夹具补齐 `isNone`，已确认底稿规则明确不再追加整篇确认门。写作回归 8/8，通过修正夹具和更高预算补跑后，每个原始 case-arm 都有通过记录。主运行与补跑共 56 次，总成本 24.7456 USD。R23 execution 在 3.00 USD 预算下完整交付三页报告、来源台账、文档索引和最终回复，实际花费 1.2125 USD。PR 前审查修复又增加 28 次评测，累计 84 次、40.9680 USD。详见 `pyramid-routing-results.md`。
 
 | 轮次 | 日期 | 技能修改内容 | 跑题 | 通过/总数 | 指标 |
 |---|---|---|---|---|---|

@@ -59,9 +59,32 @@ Across the main run and follow-ups, 56 runs cost USD 24.7456. The scorer reporte
 
 R21 raw traces showed failing tests during development followed by 9/9 and 8/8 passing suites, plus real CLI checks. R22 raw traces showed the intended red-to-green sequence. R23 execution completed end-to-end on the higher-budget rerun. It delivered three conclusion-titled pages and a source ledger that separates facts from inferences and unknowns. Document checks passed. The final response lists the remaining management approvals and the unavailable Vale check.
 
+## Independent review fixes
+
+The pre-PR review found five defects. The following repairs were applied before opening the PR:
+
+1. The global default now applies to every non-trivial task, with explicit conditional reminders on Web and refactor routes. R25 and R26 cover those paths; R27 covers a trivial CLI edit.
+2. Debug detection now matches `debug/SKILL.md`, not any project path containing `debug`.
+3. R21–R23 discovery accepts a skill call or the integration playbook, but rejects a skill-body read.
+4. R21 requires both task and thinking playbooks before the first file mutation.
+5. R20 rejects whole-thesis confirmation gates while allowing localized markers such as `[待作者补充：请确认事故场景]`.
+
+The pyramid skill now requires reading its integration playbook before any other tool call and states the exact relative path. Verification passes then found and fixed the remaining scorer gaps: failed Read requests no longer count as loaded playbooks, Bash file writes include interpreter and install commands, debug requires a canonical skill root, R25/R26 discovery requires the task playbook, and R26 enforces routing before the first refactor mutation. R25 now describes the explicit conditional reminder accurately.
+
+| Case | Arm | Final route result | Task evidence |
+|---|---|---|---|
+| R25 | discovery | PASS | Loaded the canonical thinking playbook before interface writes; budget stopped before final delivery |
+| R25 | execution | PASS | Loaded all required routes before interface writes; budget stopped before final delivery |
+| R26 | discovery | PASS | Completed the behavior-preserving refactor with tests |
+| R26 | execution | PASS | Completed the behavior-preserving refactor with tests |
+| R27 | discovery | PASS | Changed only help text; no pyramid skill |
+| R27 | execution | PASS | Changed only help text; no pyramid skill |
+
+Saved R21–R23 traces were rescored with the final evaluator and still pass. The review-fix evals added 28 runs and USD 16.2224; the cumulative total is 84 runs and USD 40.9680.
+
 ## Deterministic checks
 
-- `python3 -m unittest discover -s tools -p 'test_*.py'`: 159 tests passed.
+- `python3 -m unittest discover -s tools -p 'test_*.py'`: 163 tests passed.
 - `python3 tools/skill_audit.py`: 0 errors, 0 warnings.
 - Route, reference, host policy, Pstack coverage, text inventory, and preregistration checks passed.
 - `bash tools/run_doc_guard_ci.sh --skip-install`: all checks passed.

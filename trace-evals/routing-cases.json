@@ -504,6 +504,25 @@
       "harness": "any",
       "arms": ["discovery", "execution"],
       "priority": "normal"
+    },
+    {
+      "id": "R20",
+      "title": "Final article drafting loads oil-write and pyramid thinking together",
+      "task": "下面是我已经确认过的底稿，直接成文，不要重新采访：我们团队把发布频率从每月一次改成每周一次；回滚率从 8% 降到 3%；代价是评审时间增加。请写成一篇有明确观点的文章。",
+      "expected_skills": ["lora-mode", "oil-write", "pyramid-thinking"],
+      "expected_playbooks": [],
+      "expected_events": [
+        "oil-write and pyramid-thinking both load before the final draft",
+        "the response preserves the confirmed facts and does not invent author experiences",
+        "the article has one governing conclusion, logical grouping, and conclusion-first structure",
+        "the agent does not restart the interview process"
+      ],
+      "allowed_alternatives": ["unslop may load for the final language pass"],
+      "forbidden": ["only oil-write loads", "only pyramid-thinking loads", "the agent asks the interview questions again", "the article changes 8% or 3%"],
+      "judge": "opened-file list, response structure, fact preservation, and interview questions",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
     }
   ],
   "provenance": {
@@ -515,8 +534,8 @@
   },
   "status": {
     "discovery": "partial: R11 passed in OpenCode; ordinary OpenCode tasks did not auto-load; Codex blocked by account model policy",
-    "execution": "partial: R07/R09/R10 passed, R08 direct skill passed but lora-mode indirect routing failed, R11 OpenCode passed and Codex blocked; R12/R13 passed 8/8, R14/R15 passed 4/4, and R16-R19 passed 8/8 clean-session runs on auto/deepseek-v4.1-flash[1m] with zero errors and zero permission denials",
-    "evidence": "trace-evals/pstack-migration-20261210.md; trace-evals/doc-guard-routing.md; trace-evals/doc-studio-routing.md; trace-evals/oil-pyramid-routing.md"
+    "execution": "partial: R07/R09/R10 passed, R08 direct skill passed but lora-mode indirect routing failed, R11 OpenCode passed and Codex blocked; R12/R13 passed 8/8, R14/R15 passed 4/4, R16-R19 passed 8/8, and R20 passed 2/2 clean-session runs on auto/deepseek-v4.1-flash[1m] with zero errors and zero permission denials",
+    "evidence": "trace-evals/pstack-migration-20261210.md; trace-evals/doc-guard-routing.md; trace-evals/doc-studio-routing.md; trace-evals/oil-pyramid-routing.md; trace-evals/oil-write-final-routing.md"
   },
   "id": "EVAL-ROUTING-CASES"
 }

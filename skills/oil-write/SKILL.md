@@ -1,13 +1,13 @@
 ---
 name: oil-write
-description: "用采访帮作者写出有自己观点的文章或教程：追问挖出读者关心的点，逐字记原话，先定主心骨和大纲，代写处给参考说法由作者复述后成文。要求采访式写作或指定 oil-write 时使用。不用于只润色已有成稿、选题打分、写口播稿，也不用于仓库 PRD、ADR、plan、规则或 PR 正文。"
+description: "用采访帮作者写出有自己观点的文章或教程，或根据作者已确认的底稿直接成文：追问挖出读者关心的点，逐字记原话，先定主心骨和大纲，代写处给参考说法由作者复述后成文。要求采访式写作、最终成文或指定 oil-write 时使用。不用于只润色已有成稿、选题打分、写口播稿，也不用于仓库 PRD、ADR、plan、规则或 PR 正文。"
 metadata:
   version: "0.1.0"
 ---
 
 # oil-write
 
-> **Lora 集成（先读）**：在 lora 仓库运行时先读 [Lora 集成契约](references/lora-integration.md)。本仓库没有 `oil-tone`，第 4 步润色改用该契约规定的受限 `skill:unslop`。仓库正式文档的起草、审查和门禁归 `skill:doc-studio` 与 `skill:doc-guard`。
+> **Lora 集成（先读）**：在 lora 仓库运行时先读 [Lora 集成契约](references/lora-integration.md)。本仓库没有 `oil-tone`，第 4 步润色改用该契约规定的受限 `skill:unslop`。根据已确认底稿直接成文时，同时加载 `skill:pyramid-thinking`，不得重新采访；缺作者原话用 `[待作者补充：……]` 标记后继续交付正文。仓库正式文档的起草、审查和门禁归 `skill:doc-studio` 与 `skill:doc-guard`。
 
 ## 目标
 

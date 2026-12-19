@@ -13,13 +13,23 @@ const engine = createEngine({ packs: { en, zh } });
 const input = JSON.parse(readFileSync(0, "utf8"));
 const purpose = input.purpose || "technical";
 const ignoredRules = new Set(input.ignored_rules || []);
+const allowedTerms = new Set((input.allowed_terms || []).map((term) => term.trim()).filter(Boolean));
+
+const sourceLineAt = (text, position) => {
+  if (typeof position !== "number") return "";
+  const start = position > 0 ? text.lastIndexOf("\n", position - 1) + 1 : 0;
+  const end = text.indexOf("\n", position);
+  return text.slice(start, end === -1 ? undefined : end);
+};
 
 const output = input.items.map((item) => {
   const result = engine.analyze(item.text, { purpose, ignoredRules });
   const seenDenseDash = { value: false };
   const filteredIssues = result.issues.filter((issue) => {
     const text = issue.text || "";
-    if (purpose === "technical" && /^\s*(?:\|\s*|>\s*-\s*|>\s?|-\s)/.test(text) && ["zh.adjacent.parallel", "zh.enumeration.dense"].includes(issue.rule.id)) return false;
+    if (issue.rule.category === "vocabulary" && allowedTerms.has(text.trim())) return false;
+    const lineText = sourceLineAt(item.text, issue.start);
+    if (purpose === "technical" && /^\s*(?:\|\s*|>\s*-\s*|>\s?|-\s)/.test(lineText) && ["zh.adjacent.parallel", "zh.enumeration.dense"].includes(issue.rule.id)) return false;
     if (issue.rule.id === "zh.adjacent.parallel" && text.includes("## ")) return false;
     if (issue.rule.id === "en.structure.dash_dense") {
       if (/^[-—–\s]+$/.test(text)) return false;

@@ -24,7 +24,37 @@ REPO_ROOT = next(
 )
 CONTRACTS_PATH = SKILL_DIR / "references" / "contracts.json"
 MANIFEST_PATH = REPO_ROOT / "documentation-manifest.json"
+CONFIG_PATH = REPO_ROOT / ".doc-guard.json"
 PROSE_SCRIPT = SKILL_DIR / "scripts" / "prose_lint.mjs"
+FRONTMATTER_MAX_LINES = 60
+FRONTMATTER_MAX_KEYS = 64
+FRONTMATTER_KEYS = {
+    "aliases",
+    "allowed-tools",
+    "author",
+    "authors",
+    "compatibility",
+    "date",
+    "depends_on",
+    "description",
+    "disable-model-invocation",
+    "doc_type",
+    "draft",
+    "id",
+    "license",
+    "metadata",
+    "name",
+    "owner",
+    "parent_id",
+    "paths",
+    "references",
+    "slug",
+    "source_id",
+    "status",
+    "supersedes",
+    "tags",
+    "title",
+}
 DOC_EXTENSIONS = {".md", ".txt", ".json", ".csv", ""}
 MARKDOWN_EXTENSIONS = {".md", ".txt", ""}
 SEVERITY_RANK = {"suggestion": 0, "warning": 1, "error": 2}
@@ -92,23 +122,36 @@ def read_text(path: Path, findings: list[Finding]) -> str | None:
         return None
 
 
-def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
+def split_frontmatter(text: str) -> tuple[dict[str, str], str, str]:
     if not text.startswith("---\n"):
-        return {}, text
+        return {}, text, ""
     end = text.find("\n---\n", 4)
     if end == -1:
-        return {}, text
-    values: dict[str, str] = {}
+        return {}, text, ""
     lines = text[4:end].splitlines()
+    if len(lines) > FRONTMATTER_MAX_LINES:
+        return {}, text, ""
+    values: dict[str, str] = {}
+    current_key = ""
+    current_value = ""
     index = 0
     while index < len(lines):
         line = lines[index]
         index += 1
-        if ":" not in line or line.lstrip().startswith("#"):
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
+        if line[:1].isspace():
+            if current_key == "metadata" or current_value in {"|", "|-", "|+", ">", ">-", ">+"}:
+                continue
+            return {}, text, ""
+        if ":" not in line:
+            return {}, text, ""
         key, value = line.split(":", 1)
         key = key.strip()
+        if key not in FRONTMATTER_KEYS or key in values:
+            return {}, text, ""
         value = value.strip()
+        current_key, current_value = key, value
         if value.startswith("[") and value.endswith("]"):
             values[key] = ", ".join(item.strip().strip("\"'") for item in value[1:-1].split(",") if item.strip())
             continue
@@ -121,7 +164,14 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
                 values[key] = ", ".join(items)
                 continue
         values[key] = value.strip("\"'")
-    return values, text[end + 5 :]
+    if not values or len(values) > FRONTMATTER_MAX_KEYS:
+        return {}, text, ""
+    return values, text[end + 5 :], text[: end + 5]
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
+    values, body, _ = split_frontmatter(text)
+    return values, body
 
 
 def select_contract(path: Path, text: str, contracts: dict[str, Any]) -> tuple[str, dict[str, Any]]:
@@ -171,6 +221,25 @@ def load_manifest(findings: list[Finding]) -> dict[str, Any] | None:
     for error in jsonschema.Draft202012Validator(schema).iter_errors(manifest):
         add(findings, MANIFEST_PATH, "manifest.schema", "error", error.message)
     return manifest
+
+
+def load_allowed_terms(cli_terms: Iterable[str], findings: list[Finding]) -> list[str]:
+    terms: list[str] = []
+    if CONFIG_PATH.exists():
+        text = read_text(CONFIG_PATH, findings)
+        if text is not None:
+            try:
+                config = json.loads(text)
+            except json.JSONDecodeError as exc:
+                add(findings, CONFIG_PATH, "config.allowlist", "error", f"Invalid .doc-guard.json: {exc.msg}", line=exc.lineno, column=exc.colno)
+            else:
+                configured = config.get("allowed_terms", []) if isinstance(config, dict) else None
+                if not isinstance(configured, list) or any(not isinstance(term, str) or not term.strip() for term in configured):
+                    add(findings, CONFIG_PATH, "config.allowlist", "error", ".doc-guard.json allowed_terms must be a list of non-empty strings")
+                else:
+                    terms.extend(term.strip() for term in configured)
+    terms.extend(term.strip() for term in cli_terms)
+    return list(dict.fromkeys(term for term in terms if term))
 
 
 def directory_policy(path: Path, manifest: dict[str, Any] | None) -> dict[str, Any]:
@@ -366,7 +435,7 @@ def mask_preserving_newlines(text: str) -> str:
 
 
 def mask_markdown_code(text: str) -> str:
-    _, body = parse_frontmatter(text)
+    _, body, frontmatter = split_frontmatter(text)
     lines = body.splitlines(keepends=True)
     masked: list[str] = []
     fence: str | None = None
@@ -389,7 +458,7 @@ def mask_markdown_code(text: str) -> str:
     prose = "".join(masked)
     prose = re.sub(r"<!--.*?-->", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
     prose = re.sub(r"(`+)(.*?)\1", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
-    return prose
+    return mask_preserving_newlines(frontmatter) + prose
 
 
 def markdown_prose(text: str) -> str:
@@ -498,7 +567,7 @@ def check_json(path: Path, text: str, contract: dict[str, Any], findings: list[F
                 path,
                 "dependency.jsonschema",
                 "error",
-                "jsonschema is required for schema validation; install skills/doc-guard/requirements.txt",
+                "jsonschema is required for schema validation; install requirements.txt from the doc-guard skill directory",
             )
         else:
             schema = json.loads((SKILL_DIR / "schemas" / schema_name).read_text(encoding="utf-8"))
@@ -565,13 +634,13 @@ def check_csv(path: Path, text: str, contract: dict[str, Any], findings: list[Fi
     return items
 
 
-def lint_prose(items: list[dict[str, str]], findings: list[Finding]) -> None:
+def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_terms: Iterable[str] = ()) -> None:
     if not items:
         return
     try:
         proc = subprocess.run(
             ["node", str(PROSE_SCRIPT)],
-            input=json.dumps({"purpose": "technical", "items": items}, ensure_ascii=False),
+            input=json.dumps({"purpose": "technical", "items": items, "allowed_terms": list(allowed_terms)}, ensure_ascii=False),
             text=True,
             capture_output=True,
             check=False,
@@ -673,6 +742,7 @@ def main() -> int:
     parser.add_argument("--fail-on", choices=["error", "warning", "suggestion"], default="error")
     parser.add_argument("--no-prose", action="store_true", help="Skip prose linting")
     parser.add_argument("--source", type=Path, help="Source packet for deterministic fact preservation checks")
+    parser.add_argument("--allow-term", action="append", default=[], metavar="TERM", help="Allow an exact project vocabulary term in prose linting")
     parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
     args = parser.parse_args()
     if not args.paths:
@@ -681,6 +751,7 @@ def main() -> int:
         parser.error("--source requires exactly one candidate path")
     contracts = json.loads(CONTRACTS_PATH.read_text(encoding="utf-8"))
     findings: list[Finding] = []
+    allowed_terms = load_allowed_terms(args.allow_term, findings)
     source_text = read_text(args.source, findings) if args.source else None
     manifest = load_manifest(findings)
     checked_paths = expand_paths(args.paths)
@@ -728,7 +799,7 @@ def main() -> int:
         if not args.no_prose and items:
             for item in items:
                 item["path"] = str(path)
-            lint_prose(items, findings)
+            lint_prose(items, findings, allowed_terms)
     check_graph(checked_paths, findings, deleted_paths, args.base_sha)
     render(findings, args.format, args.fail_on)
     threshold = SEVERITY_RANK[args.fail_on]

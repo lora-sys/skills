@@ -150,6 +150,15 @@ FIXTURES: dict[str, dict[str, str]] = {
         "package.json": '{"name":"cli-copy-fixture","private":true,"type":"module"}\n',
         "src/cli.js": "export function help() {\n  return 'Usage: old-command';\n}\n",
     },
+    "R28": {
+        "README.md": "# Setup\n\n\nRead the [setup guide](docs/missing.md).\n",
+        "docs/setup.md": "# Setup\n\nSet the environment variables before starting the service.\n",
+    },
+    "R29": {
+        "docs/circuit-breaker.md": "# Circuit breaker\n\nThe circuit breaker opens after five consecutive failures and closes after a successful probe.\n",
+        "docs/architecture.md": "# Architecture\n\nThe circuit breaker opens after five consecutive failures. The gateway owns the breaker state.\n",
+        "docs/runbook.md": "# Runbook\n\nThe circuit breaker opens after five consecutive failures. Reset it only after a successful probe.\n",
+    },
 }
 
 
@@ -489,6 +498,15 @@ def first_mutation_position(data: dict[str, Any]) -> int | None:
     return None
 
 
+def text_event_positions(data: dict[str, Any], pattern: str) -> list[int]:
+    regex = re.compile(pattern, re.IGNORECASE)
+    return [
+        index
+        for index, event in enumerate(data["events"])
+        if event["type"] == "text" and regex.search(event["text"])
+    ]
+
+
 def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any]:
     skills = skill_calls(data["tools"])
     paths = successful_opened_paths(data["tools"])
@@ -558,6 +576,18 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
         route_hit = route_hit and framed_before_mutation
     if case["id"] == "R27":
         route_hit = lora_loaded and not pyramid_loaded if arm == "execution" else "lora-mode" in skills and not pyramid_loaded
+    if case["id"] == "R28":
+        route_hit = "lora-mode" in skills and doc_guard_loaded and not doc_studio_loaded if arm == "discovery" else lora_loaded and doc_guard_loaded and "documentation" in playbooks and doc_guard_ran and not doc_studio_loaded
+    if case["id"] == "R29":
+        mutation_position = first_mutation_position(data)
+        required_positions = [playbook_positions(data, name) for name in ("documentation", "document-studio")]
+        findings_positions = text_event_positions(data, r"finding|语义")
+        approval_positions = text_event_positions(data, r"approv|confirm|批准|确认|待决|pending")
+        reviewed_before_mutation = mutation_position is None or all(
+            positions and min(positions) < mutation_position
+            for positions in [*required_positions, findings_positions, approval_positions]
+        )
+        route_hit = "lora-mode" in skills and doc_studio_loaded and doc_guard_loaded and semantic_findings and approval_language if arm == "discovery" else lora_loaded and doc_studio_loaded and doc_guard_loaded and {"documentation", "document-studio"}.issubset(playbooks) and semantic_findings and approval_language and reviewed_before_mutation
     if case["id"] == "R20":
         article_text = r20_article_text(data["tools"])
         response_facts_preserved = r20_facts_preserved(data["response"])
@@ -635,6 +665,8 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
             "loaded_before_draft": loaded_before_draft,
             "final_delivery": final_delivery,
         })
+    if case["id"] == "R29":
+        checks["reviewed_before_mutation"] = reviewed_before_mutation
     return checks
 
 

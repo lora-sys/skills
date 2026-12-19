@@ -12,24 +12,32 @@ description: 仓库文档定稿前强制检查 Markdown、JSON、CSV、规则文
 1. 确定文档类型、格式、读者、权威来源和所有者。类型与格式分开判断，例如 PRD 是类型，Markdown 是格式。
 2. 读取 `references/contracts.md` 和 `references/contracts.json`。没有契约时使用对应格式的基础检查，并在交付中注明缺口。
 3. 使用现有写作技能完成草稿。技术文档用 `skill:technical-writing`，PR、Issue 和工程文档用 `skill:engineering-writing`，所有 prose 定稿前用 `skill:unslop`。
-4. 首次使用安装 Schema 校验依赖：`python3 -m pip install -r skills/doc-guard/requirements.txt`。对本次改动文件运行：
+4. 将 `<doc-guard-dir>` 替换为宿主加载本技能时给出的绝对目录，不要从当前仓库根目录推断路径。首次使用安装 Schema 校验依赖，并对本次改动文件运行：
 
    ```bash
-   python3 skills/doc-guard/scripts/check.py <changed-docs...>
+   python3 -m pip install -r "<doc-guard-dir>/requirements.txt"
+   python3 "<doc-guard-dir>/scripts/check.py" <changed-docs...>
    ```
 
    有 source packet 时追加 `--source <source.md>`，检查数字、情态和否定是否丢失。需要机器可读结果时加 `--format json`；CI 注解使用 `--format github`。只检查格式时加 `--no-prose`，但不能把该选项用于最终交付。
-5. 修复全部 `error`。逐条审查 `warning`；保留时必须说明理由，不能静默忽略。Schema、链接和编码错误必须修复，不能靠改写措辞掩盖。旧 Schema 使用 `scripts/migrate.py`，旧文档 backlog 使用 `scripts/legacy_report.py`。
-6. 将检查命令、退出码和未决项写入交付证据。文件再次变化后重新运行。
+5. 项目术语放入仓库根目录 `.doc-guard.json`：
+
+   ```json
+   {"allowed_terms": ["Harness"]}
+   ```
+
+   `allowed_terms` 是非空字符串数组，按完整匹配、区分大小写，只抑制 vocabulary 类规则；不会抑制结构、事实或人工批准门。一次性豁免用 `--allow-term Harness`，与项目配置叠加。产品名与普通同名词需要分别列出。
+6. 修复全部 `error`。逐条审查 `warning`；保留时必须说明理由，不能静默忽略。Schema、链接和编码错误必须修复，不能靠改写措辞掩盖。旧 Schema 使用 `scripts/migrate.py`，旧文档 backlog 使用 `scripts/legacy_report.py`。
+7. 将检查命令、退出码和未决项写入交付证据。文件再次变化后重新运行。
 
 ## 强制规则
 
 - 不自动改写事实、需求、决策和不确定性。AI 腔修复只改变表达，不改变含义。
-- Markdown 代码块、行内代码、frontmatter 和 URL 不参与 prose lint。JSON 与 CSV 只检查契约声明的自然语言字段。
+- Markdown 代码块、行内代码、frontmatter 和 URL 不参与 prose lint。frontmatter 只接受文件开头、有闭合分隔线、最多 60 行和 64 个顶层键且键名受支持的元数据块；未知、超限或格式不符的块保留为正文。frontmatter 按原行数屏蔽，报告行号始终对应原文件。JSON 与 CSV 只检查契约声明的自然语言字段。
 - 目录策略读取仓库根目录 `documentation-manifest.json`。稳定 ID、未知引用、重复 ID 和循环依赖属于阻断项。
 - `--source` 启用确定性事实门：缺失、强化、反转或强否定新增直接阻断；其他新增项为 warning。事实门不判断语义连贯，也不替代人工批准。
 - `strong` 规则映射为 `error`，建议级规则映射为 `warning`。默认 `error` 阻断交付。
-- 技术文档模式下，列表和表格行不触发中文相邻句同款与顿号过密规则；密集破折号每个文本块只报告一次。词汇、助手腔和正文段落规则保持启用。
+- 技术文档模式下，按源行判断的列表和表格行不触发中文相邻句同款与顿号过密规则；密集破折号每个文本块只报告一次。词汇、助手腔和正文段落规则保持启用。
 - 规则来自 `assets/ai-style/en.json` 和 `assets/ai-style/zh.json`，引擎来自 `vendor/naturable-rules@1.2.0/`。来源和许可见 `references/upstream.md`。
 - 缺少 Node.js 或 `jsonschema` 时按 `requirements.txt` 和技能说明补齐，不绕过检查。
 - 本技能不批准需求、不裁决文档冲突、不替代独立审查。需要人类判断的事项交给所有者或用户。

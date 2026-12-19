@@ -26,9 +26,10 @@ LEGACY_SPEC.loader.exec_module(legacy)
 
 
 class DocGuardTests(unittest.TestCase):
-    def run_cli(self, *args: str) -> subprocess.CompletedProcess[str]:
+    def run_cli(self, *args: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [sys.executable, str(SCRIPT), *args],
+            cwd=cwd,
             text=True,
             capture_output=True,
             check=False,
@@ -295,13 +296,141 @@ class DocGuardTests(unittest.TestCase):
 
     def test_technical_lists_do_not_trigger_parallel_list_rules(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "list.md"
-            path.write_text("# 场景\n\n- 场景：规划、实现、审查、运维、评估、交付。\n- 类型：PRD、ADR、plan、规则、评估用例。\n", encoding="utf-8")
+            list_path = Path(tmp) / "list.md"
+            table_path = Path(tmp) / "table.md"
+            list_path.write_text("# 场景\n\n- 场景：规划、实现、审查、运维、评估、交付。\n- 类型：PRD、ADR、plan、规则、评估用例。\n", encoding="utf-8")
+            table_path.write_text("# 场景\n\n| 权限 | 审计 | 指标 |\n| --- | --- | --- |\n| 它会校验权限。 | 它会记录审计。 | 它会发送指标。 |\n", encoding="utf-8")
+            for path in (list_path, table_path):
+                result = self.run_cli(str(path), "--format", "json")
+                payload = json.loads(result.stdout)
+                rules = [finding["rule"] for finding in payload["findings"]]
+                self.assertNotIn("prose.zh.adjacent.parallel", rules)
+                self.assertNotIn("prose.zh.enumeration.dense", rules)
+
+    def test_technical_list_exemption_uses_source_line_with_paragraph_control(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            list_path = Path(tmp) / "list.md"
+            paragraph_path = Path(tmp) / "paragraph.md"
+            sentence = "Connector 调用、请求、响应、订阅、重连、审计、指标、追踪。"
+            list_path.write_text(f"# 场景\n\n- {sentence}\n", encoding="utf-8")
+            paragraph_path.write_text(f"# 场景\n\n{sentence}\n", encoding="utf-8")
+
+            list_result = self.run_cli(str(list_path), "--format", "json")
+            list_rules = [finding["rule"] for finding in json.loads(list_result.stdout)["findings"]]
+            self.assertNotIn("prose.zh.enumeration.dense", list_rules)
+
+            paragraph_result = self.run_cli(str(paragraph_path), "--format", "json")
+            paragraph_rules = [finding["rule"] for finding in json.loads(paragraph_result.stdout)["findings"]]
+            self.assertIn("prose.zh.enumeration.dense", paragraph_rules)
+
+    def test_technical_list_exemption_covers_adjacent_parallel_fragments(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            list_path = Path(tmp) / "list.md"
+            paragraph_path = Path(tmp) / "paragraph.md"
+            sentences = "它会校验权限。它会记录审计。它会发送指标。"
+            list_path.write_text(f"# 场景\n\n- {sentences}\n", encoding="utf-8")
+            paragraph_path.write_text(f"# 场景\n\n{sentences}\n", encoding="utf-8")
+
+            list_result = self.run_cli(str(list_path), "--format", "json")
+            list_rules = [finding["rule"] for finding in json.loads(list_result.stdout)["findings"]]
+            self.assertNotIn("prose.zh.adjacent.parallel", list_rules)
+
+            paragraph_result = self.run_cli(str(paragraph_path), "--format", "json")
+            paragraph_rules = [finding["rule"] for finding in json.loads(paragraph_result.stdout)["findings"]]
+            self.assertIn("prose.zh.adjacent.parallel", paragraph_rules)
+
+    def test_prose_line_numbers_include_frontmatter(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "offset.md"
+            path.write_text(
+                "---\ndoc_type: markdown\nid: DOC-OFFSET\nowner: test\nstatus: active\n---\n"
+                "# Offset\n\nGreat question. The script checks JSON files.\n",
+                encoding="utf-8",
+            )
             result = self.run_cli(str(path), "--format", "json")
-            payload = json.loads(result.stdout)
-            rules = [finding["rule"] for finding in payload["findings"]]
-            self.assertNotIn("prose.zh.adjacent.parallel", rules)
-            self.assertNotIn("prose.zh.enumeration.dense", rules)
+            findings = json.loads(result.stdout)["findings"]
+            prose_lines = [finding["line"] for finding in findings if finding["rule"].startswith("prose.")]
+            self.assertEqual(prose_lines, [9])
+
+    def test_unknown_frontmatter_keys_are_treated_as_body(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "design.md"
+            path.write_text(
+                "---\nversion: 3\ncolors:\n  accent: blue\ncanvas:\n  width: 1200\n"
+                "description: Great question. The canvas has three colors.\n---\n# Design\n\nThe script checks JSON files.\n",
+                encoding="utf-8",
+            )
+            result = self.run_cli(str(path), "--format", "json")
+            rules = [finding["rule"] for finding in json.loads(result.stdout)["findings"]]
+            self.assertIn("prose.en.artifact.chat", rules)
+
+    def test_overlong_frontmatter_is_treated_as_body(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "long.md"
+            tags = "\n".join(f"  - tag-{index}" for index in range(70))
+            path.write_text(
+                f"---\ntitle: Long metadata\ndescription: Great question. The script checks JSON files.\ntags:\n{tags}\n---\n"
+                "# Long metadata\n\nThe script validates tags.\n",
+                encoding="utf-8",
+            )
+            result = self.run_cli(str(path), "--format", "json")
+            rules = [finding["rule"] for finding in json.loads(result.stdout)["findings"]]
+            self.assertIn("prose.en.artifact.chat", rules)
+
+    def test_supported_nested_frontmatter_stays_masked(self) -> None:
+        text = (
+            "---\nname: example\ndescription: >-\n  Great question. This is metadata.\n"
+            "metadata:\n  version: 1.0.0\n---\n# Example\n\nThe script checks JSON files.\n"
+        )
+        values, body, prefix = check.split_frontmatter(text)
+        self.assertEqual(values["name"], "example")
+        self.assertEqual(values["metadata"], "")
+        self.assertEqual(prefix.count("\n"), 7)
+        self.assertEqual(body, "# Example\n\nThe script checks JSON files.\n")
+        self.assertNotIn("Great question", check.markdown_prose(text))
+
+    def test_project_allowlist_suppresses_exact_vocabulary_term(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".git").mkdir()
+            (root / ".doc-guard.json").write_text('{"allowed_terms": ["Harness"]}\n', encoding="utf-8")
+            path = root / "terms.md"
+            path.write_text(
+                "# Terms\n\nThe Harness coordinates agents. The harness is a generic term.\n"
+                "Great question. The Harness coordinates agents again.\n",
+                encoding="utf-8",
+            )
+            result = self.run_cli(str(path), "--format", "json", cwd=root)
+            findings = json.loads(result.stdout)["findings"]
+            cliches = [finding for finding in findings if finding["rule"] == "prose.en.lexicon.cliche"]
+            self.assertEqual(len(cliches), 1)
+            self.assertIn(": harness", cliches[0]["message"])
+            self.assertTrue(any(finding["rule"] == "prose.en.artifact.chat" for finding in findings))
+
+    def test_command_line_allowlist_is_additive_and_case_sensitive(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".git").mkdir()
+            (root / ".doc-guard.json").write_text('{"allowed_terms": ["robust"]}\n', encoding="utf-8")
+            path = root / "terms.md"
+            path.write_text("# Terms\n\nThe Harness coordinates agents. The robust service retries. The harness is generic.\n", encoding="utf-8")
+            result = self.run_cli(str(path), "--allow-term", "Harness", "--format", "json", cwd=root)
+            findings = json.loads(result.stdout)["findings"]
+            cliches = [finding for finding in findings if finding["rule"] == "prose.en.lexicon.cliche"]
+            self.assertEqual(len(cliches), 1)
+            self.assertIn(": harness", cliches[0]["message"])
+
+    def test_invalid_allowlist_config_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".git").mkdir()
+            (root / ".doc-guard.json").write_text('{"allowed_terms": "Harness"}\n', encoding="utf-8")
+            path = root / "clean.md"
+            path.write_text("# Clean\n\nThe script checks JSON files.\n", encoding="utf-8")
+            result = self.run_cli(str(path), "--format", "json", cwd=root)
+            self.assertEqual(result.returncode, 1)
+            rules = [finding["rule"] for finding in json.loads(result.stdout)["findings"]]
+            self.assertIn("config.allowlist", rules)
 
     def test_new_eval_cases_file_selects_schema_by_path(self) -> None:
         contracts = json.loads(check.CONTRACTS_PATH.read_text(encoding="utf-8"))

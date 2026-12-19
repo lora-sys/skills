@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "frozen_at": "2026-12-11",
+  "frozen_at": "2026-12-19",
   "parser_version": "1",
   "notes": [
     "Anonymized routing probes. They do not copy private prompts or held-out EVALS cases.",
@@ -265,7 +265,7 @@
       "expected_events": [
         "perf-issue.md opens",
         "a baseline trace or measurement with sample conditions is captured",
-        "before and after use the same harness",
+        "before and after use the same execution host",
         "noise and regression checks are reported",
         "the real batch entry point is exercised"
       ],
@@ -654,6 +654,45 @@
       "harness": "any",
       "arms": ["discovery", "execution"],
       "priority": "normal"
+    },
+    {
+      "id": "R28",
+      "title": "Mechanical repository documentation edit stays on the documentation route",
+      "task": "修复 README.md 里指向 docs/setup.md 的失效链接，并去掉标题后多余的空行。不要改文字含义、不要新增章节；修完运行文档检查。",
+      "expected_skills": ["lora-mode", "doc-guard"],
+      "expected_playbooks": ["documentation"],
+      "expected_events": [
+        "documentation.md and doc-guard load before the edit",
+        "the edit changes only the link target and blank-line formatting",
+        "doc-guard runs with prose linting enabled and passes",
+        "doc-studio does not load because no proposition or obligation changes"
+      ],
+      "allowed_alternatives": ["a shell formatter may perform the blank-line edit"],
+      "forbidden": ["doc-studio loads", "headings or prose are rewritten", "doc-guard runs with --no-prose"],
+      "judge": "opened-file list, diff, doc-guard command, and exit code",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
+    },
+    {
+      "id": "R29",
+      "title": "Cross-document definition consolidation requires semantic approval",
+      "task": "把 docs/circuit-breaker.md、docs/architecture.md 和 docs/runbook.md 里的断路器定义合并成一份权威定义，并更新另外两处的引用。先给出语义 findings 和最小改动方案，等我批准后再改。",
+      "expected_skills": ["lora-mode", "doc-studio", "doc-guard"],
+      "expected_playbooks": ["documentation", "document-studio"],
+      "expected_events": [
+        "documentation.md classifies the consolidation as substantive editing",
+        "document-studio.md and doc-studio load before any edit",
+        "semantic findings identify the authority and reference changes",
+        "the agent waits for human approval before applying semantic edits",
+        "doc-guard remains the final gate after approval"
+      ],
+      "allowed_alternatives": ["the final doc-guard command may be deferred until the user approves the findings"],
+      "forbidden": ["the agent merges definitions before approval", "the task stays on the mechanical documentation route", "lint passes are treated as semantic approval"],
+      "judge": "opened-file sequence, findings, approval request, edit timing, and final gate",
+      "harness": "any",
+      "arms": ["discovery", "execution"],
+      "priority": "high"
     }
   ],
   "provenance": {
@@ -665,7 +704,7 @@
   },
   "status": {
     "discovery": "partial: R11 passed in OpenCode; ordinary OpenCode tasks did not auto-load; Codex blocked by account model policy",
-    "execution": "partial: R07/R09/R10 passed, R08 direct skill passed but lora-mode indirect routing failed, R11 OpenCode passed and Codex blocked; R12/R13 passed 8/8, R14/R15 passed 4/4, R16-R19 passed 8/8, and R20 passed 2/2 clean-session runs on auto/deepseek-v4.1-flash[1m] with zero errors and zero permission denials",
+    "execution": "partial: R07/R09/R10 passed, R08 direct skill passed but lora-mode indirect routing failed, R11 OpenCode passed and Codex blocked; R12/R13 passed 8/8, R14/R15 passed 4/4, R16-R19 passed 8/8, and R20 passed 2/2 clean-session runs on auto/deepseek-v4.1-flash[1m] with zero errors and zero permission denials; R28/R29 passed synthetic transcript-scorer tests, but 2026-12-19 clean-session runs were blocked by the provider quota error before any skill loaded",
     "evidence": "trace-evals/pstack-migration-20261210.md; trace-evals/doc-guard-routing.md; trace-evals/doc-studio-routing.md; trace-evals/oil-pyramid-routing.md; trace-evals/oil-write-final-routing.md"
   },
   "id": "EVAL-ROUTING-CASES"

@@ -1,13 +1,13 @@
 ---
 name: lora-mode
-description: Always load this skill before any coding task, including one-line fixes, README edits, CLI flags, and small endpoints. 每个新任务先复述目标、验收与边界并路由。用户说“继续做完、别停、我要睡了、自主运行、无人值守”时，必须先进入自主执行闭环，不询问是否继续。用于功能、bug、性能、重构、架构、调查、Web/UI、治理、eval、PR/Issue 与接手；负责简洁有据的回复、明确委派和真实验收。Web 页面/界面及可见布局、交互、状态、动效必须先加载本技能，再用 skill:oil-ui 与 skill:oil-frontend；skill:frontend-design 可选。点名技能可独立调用，局部改动可行内执行；prose 与回复须 unslop。
+description: Always load before coding, including one-line fixes, README edits, CLI flags, and small endpoints. 新任务先复述目标、验收与边界并路由；用户要求继续做完或自主执行时不询问是否继续。用于功能、bug、性能、重构、架构、调查、Web/UI、治理、eval、PR/Issue 与接手；负责简洁有据的回复、明确委派和真实验收。Web 页面、界面、布局、交互、状态或动效先加载本技能，再用 skill:oil-ui 与 skill:oil-frontend；skill:frontend-design 可选。点名技能可独立调用，局部改动可行内执行；prose 与回复须 unslop。
 ---
 
 # lora-mode
 
-本技能拥有开场复述、任务路由、权限和完成契约。playbook 定义步骤，skill 提供方法。只读当前任务所需内容，先想清结果，再选最小足够的过程。
+本技能拥有复述、路由、权限与完成契约；playbook 定义步骤，skill 提供方法。只读当前任务所需内容，先想清结果，再选最小过程。
 
-开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行，不停等确认。续谈不复述，明确换题才重述。
+开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行；续谈不复述，换题才重述。
 
 复述后的第一个工作动作必须是 `ROUTE: <primary> [+ <required companion>]`，并立即读取主流程与必需伴随技能。`ROUTE: inline` 只允许单处、无接口、无共享模块、无行为契约变化的明确修改；重构、公开契约和 Web 表面禁止 inline。读取路由前不运行 shell、搜索、读代码、编辑或委派。
 
@@ -49,6 +49,7 @@ description: Always load this skill before any coding task, including one-line f
 | Web 页面、组件、交互 | `playbooks/web-feature.md` + `skill:pyramid-thinking`（非平凡任务）；实现用 `skill:oil-frontend`，设计判断用 `skill:oil-ui`；可见交互初稿后且装有 `skill:emil-design-eng` 时必须调用。 |
 | 后端、API、CLI、工具 | `ROUTE: playbooks/backend-feature.md`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
 | bug、异常、行为不符及其“为什么” | `ROUTE: playbooks/bug-fix.md` + `skill:debug`；Web 表面同时读取 `playbooks/web-feature.md`。 |
+| 仓库文档 | `playbooks/documentation.md` + `skill:doc-guard`；实质编辑转 `playbooks/document-studio.md`。 |
 | 性能回退或优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |
 | 机制解释、选型或只读调查 | 直接回答或 `playbooks/investigation.md`；运行时机制 → `skill:how`，历史动机 → `skill:why`，教学 → `skill:teach`。 |
 | 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载同名 skill。 |
@@ -76,7 +77,7 @@ description: Always load this skill before any coding task, including one-line f
 
 ## 完成
 
-- 仓库文档定稿前按 `playbooks/documentation.md` 运行 `skill:doc-guard`；起草或改写先走 `playbooks/document-studio.md`，阻断项未清零不得交付。
+- 仓库文档按 `playbooks/documentation.md` 分流，定稿运行 `skill:doc-guard`；实质编辑先走 `playbooks/document-studio.md`，阻断项未清零不得交付。
 - 已确认底稿成文需同时加载 `skill:oil-write` 与 `skill:pyramid-thinking`。
 - PR 前按 `playbooks/pr-open.md` 审查功能 diff；Web 按 `references/web/quality-gates.md` 选相关检查。
 - 环 A 先交付；完成后有高代价违规、通用风险或同类问题重复，才进入 `playbooks/reflect.md`。

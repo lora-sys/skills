@@ -504,6 +504,61 @@ class DocGuardTests(unittest.TestCase):
             self.assertTrue(findings)
             self.assertTrue(all(Path(item.path).resolve() == article.resolve() for item in findings))
 
+    def test_article_launch_failure_becomes_a_finding(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "report.md"
+            path.write_text("# Report\n\nText.\n", encoding="utf-8")
+            findings: list[check.Finding] = []
+            with patch.object(check.subprocess, "run", side_effect=FileNotFoundError("node")):
+                status = check.run_article_audit(path, path, "report", findings)
+            self.assertEqual(status["status"], "skipped")
+            self.assertTrue(any(item.rule == "dependency.node" and item.severity == "error" for item in findings))
+
+    def test_article_default_source_uses_caller_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs = root / "docs"
+            sources = root / "sources" / "docs"
+            docs.mkdir()
+            sources.mkdir(parents=True)
+            article = docs / "report.md"
+            text = "# Report\n\n## Result\n\nWe tested the script.\n\n## Method\n\nWe ran it.\n\n## Evidence\n\nThe command passed.\n"
+            article.write_text(text, encoding="utf-8")
+            (sources / "report.md").write_text(text, encoding="utf-8")
+            old_root = check.REPO_ROOT
+            check.REPO_ROOT = root
+            try:
+                findings: list[check.Finding] = []
+                check.run_article_audit(article, None, "report", findings)
+            finally:
+                check.REPO_ROOT = old_root
+            self.assertFalse(any(item.rule == "source.missing" for item in findings), findings)
+            heading = next(item for item in findings if item.rule == "heading.required")
+            self.assertTrue(heading.suggestion)
+
+    def test_full_audit_normalizes_reason_and_suggestion(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "clean.md"
+            path.write_text("# Clean\n\nThe script checks JSON files.\n", encoding="utf-8")
+            payload = {
+                "tools": {"vale": {"status": "ran", "exit_code": 0}},
+                "findings": [{
+                    "tool": "vale",
+                    "path": str(path),
+                    "rule": "Google.WordList",
+                    "severity": "warning",
+                    "message": "Use plain words.",
+                    "line": 1,
+                    "column": 1,
+                }],
+            }
+            completed = subprocess.CompletedProcess([], 0, json.dumps(payload), "")
+            findings: list[check.Finding] = []
+            with patch.object(check.subprocess, "run", return_value=completed):
+                check.run_full_audit([path], "HEAD", False, findings)
+            self.assertEqual(findings[0].reason, "Use plain words.")
+            self.assertEqual(findings[0].suggestion, "Use plain words.")
+
     def test_article_checks_run_through_the_same_cli(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

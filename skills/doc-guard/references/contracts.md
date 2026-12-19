@@ -86,7 +86,7 @@ frontmatter 必须位于文件开头，由 `---` 包围，采用检查器支持�
 
 ## 统一命令行输出
 
-定稿检查只使用 `scripts/check.py --full`。文本输出按文件分组，包含总行数和汇总计数。每条问题包含位置、命中原文、源行、原因和建议；JSON 输出在 `summary.files` 与 `findings` 中给同样的结构化字段。`--strict` 把必需工具跳过视为阻断，`--article-type` 把文章结构检查并入同一入口。底层 `doc-studio` 适配脚本不是独立交付命令。
+定稿检查只使用 `scripts/check.py --full`。文本输出按文件分组，包含总行数和汇总计数。每条问题包含位置与源行；命中原文、原因和建议按工具可用性填充。JSON 输出在 `summary.files` 与 `findings` 中给同样的结构化字段。`location` 主要给 JSON 或 CSV 字段路径，Markdown 使用 `line`, `column`, `source_line`。`--strict` 把必需工具跳过或失败视为阻断，`--article-type` 把文章结构检查并入同一入口。底层 `doc-studio` 适配脚本不是独立交付命令。
 
 ## 跨文档标识图
 

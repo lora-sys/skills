@@ -143,11 +143,13 @@ class AuditTests(unittest.TestCase):
 
             output = io.StringIO()
             old_root = audit.REPO_ROOT
+            old_guard_root = audit.guard.REPO_ROOT
             with patch.object(audit, "csv_schema", side_effect=csv_schema), \
                  patch.object(sys, "argv", ["audit.py", str(path), "--repo-root", str(root), "--skip-doc-guard", "--format", "json"]), \
                  redirect_stdout(output):
                 status = audit.main()
             audit.REPO_ROOT = old_root
+            audit.guard.REPO_ROOT = old_guard_root
             self.assertEqual(status, 0)
             self.assertEqual(observed, [root.resolve()])
 
@@ -173,6 +175,57 @@ class AuditTests(unittest.TestCase):
             self.assertFalse(Path(schema_arg).is_absolute())
             self.assertTrue(schema_arg.startswith(".doc-guard-"))
             self.assertFalse((root / "trace-evals").exists())
+
+    def test_markdownlint_failure_without_findings_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            binary = root / "markdownlint"
+            binary.write_text("", encoding="utf-8")
+            path = root / "doc.md"
+            path.write_text("# Doc\n\nText.\n", encoding="utf-8")
+            completed = subprocess.CompletedProcess([], 127, "", "node: command not found")
+            with patch.object(audit, "MARKDOWN_BIN", binary), patch.object(audit, "run", return_value=completed):
+                findings, status = audit.markdownlint([path])
+            self.assertEqual(status["status"], "failed")
+            self.assertEqual(status["exit_code"], 127)
+            self.assertTrue(any(item["rule"] == "process" and item["severity"] == "error" for item in findings))
+
+    def test_strict_mode_blocks_failed_tools(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "doc.md"
+            path.write_text("# Doc\n\nText.\n", encoding="utf-8")
+            failed = audit.finding("markdownlint", path, "process", "error", "Tool exited 127")
+            output = io.StringIO()
+            with patch.object(audit, "markdownlint", return_value=([failed], {"status": "failed", "exit_code": 127})), \
+                 patch.object(audit, "vale", return_value=([], {"status": "ran"})), \
+                 patch.object(audit, "lychee", return_value=([], {"status": "ran"})), \
+                 patch.object(sys, "argv", ["audit.py", str(path), "--skip-doc-guard", "--strict", "--format", "json"]), \
+                 redirect_stdout(output):
+                status = audit.main()
+            self.assertEqual(status, 1)
+            rules = [item["rule"] for item in json.loads(output.getvalue())["findings"]]
+            self.assertIn("tool.failed", rules)
+
+    def test_repo_root_reaches_guard_and_relative_inputs_from_neutral_cwd(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            caller = root / "caller"
+            neutral = root / "neutral"
+            (caller / "trace-evals").mkdir(parents=True)
+            neutral.mkdir()
+            path = caller / "trace-evals" / "results.csv"
+            path.write_text("case,result,summary\nR01,MAYBE,The check ran\n", encoding="utf-8")
+            completed = subprocess.run(
+                [sys.executable, str(SKILL_DIR / "scripts" / "audit.py"), "trace-evals/results.csv", "--repo-root", str(caller), "--skip-doc-guard", "--format", "json"],
+                cwd=neutral,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+            findings = json.loads(completed.stdout)["findings"]
+            self.assertTrue(any(item["rule"] == "table-schema" for item in findings), findings)
+            self.assertTrue(all(Path(item["path"]).resolve() == path.resolve() for item in findings), findings)
 
     def test_finding_has_stable_shape(self) -> None:
         item = audit.finding("vale", Path("a.md"), "Google.WordList", "warning", "Use plain words", 3, 4)

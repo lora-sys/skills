@@ -35,6 +35,8 @@ def expand(paths: list[str]) -> list[Path]:
     result = []
     for raw in paths:
         path = Path(raw)
+        if not path.is_absolute():
+            path = REPO_ROOT / path
         if path.is_dir():
             result.extend(sorted(item for item in path.rglob("*") if item.is_file() and item.suffix.lower() in {".md", ".json", ".csv"}))
         else:
@@ -69,7 +71,11 @@ def markdownlint(paths: list[Path]) -> tuple[list[dict], dict]:
             if not path.is_absolute():
                 path = (SKILL_DIR / path).resolve()
             findings.append(finding("markdownlint", path, match.group(5), match.group(4), match.group(6), int(match.group(2)), int(match.group(3)) if match.group(3) else None))
-    return findings, {"exit_code": completed.returncode, "status": "ran"}
+    status = "failed" if completed.returncode != 0 else "ran"
+    if completed.returncode != 0 and not findings:
+        message = completed.stderr.strip() or completed.stdout.strip() or f"markdownlint exited {completed.returncode} without findings"
+        findings.append(finding("markdownlint", Path("."), "process", "error", message))
+    return findings, {"exit_code": completed.returncode, "status": status}
 
 
 def vale(paths: list[Path]) -> tuple[list[dict], dict]:
@@ -192,6 +198,7 @@ def main() -> int:
     args = parser.parse_args()
     global REPO_ROOT
     REPO_ROOT = args.repo_root.resolve()
+    guard.REPO_ROOT = REPO_ROOT
     paths = expand(args.paths)
     existing = [path for path in paths if path.exists()]
     markdown = []
@@ -223,6 +230,8 @@ def main() -> int:
         tools[name] = status
         if args.strict and status.get("status") == "skipped":
             findings.append(finding(name, Path("."), "tool.missing", "error", status.get("reason", "required tool is unavailable")))
+        elif args.strict and status.get("status") == "failed":
+            findings.append(finding(name, Path("."), "tool.failed", "error", f"{name} exited {status.get('exit_code', 'nonzero')}"))
     render(findings, tools, args.format)
     return 1 if any(item["severity"] == "error" for item in findings) else 0
 

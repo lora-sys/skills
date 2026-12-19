@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, extname, relative, resolve } from "node:path";
 
-const root = resolve(import.meta.dirname, "../../..");
+let root = resolve(import.meta.dirname, "../../..");
 const skill = resolve(import.meta.dirname, "..");
 const factGate = resolve(skill, "../doc-guard/scripts/fact_gate.py");
 const contracts = {
@@ -42,6 +42,10 @@ for (let index = 0; index < args.length; index += 1) {
   if (arg === "--format") {
     outputFormat = args[++index] || "";
     if (!["text", "json"].includes(outputFormat)) throw new Error("--format must be text or json");
+    continue;
+  }
+  if (arg === "--repo-root") {
+    root = resolve(args[++index] || "");
     continue;
   }
   paths.push(arg);

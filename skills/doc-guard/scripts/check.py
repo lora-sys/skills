@@ -746,14 +746,40 @@ def expand_paths(raw_paths: Iterable[str]) -> list[Path]:
     return unique
 
 
+def normalized_reason_suggestion(tool: str, rule: str, message: str) -> tuple[str, str]:
+    reason = message
+    suggestion = ""
+    if rule == "heading.required":
+        suggestion = f"Add the required heading: {message.removeprefix('Missing required heading: ')}"
+    elif rule == "image.missing":
+        suggestion = "Create the image or update the link."
+    elif rule == "image.alt":
+        suggestion = "Add descriptive alt text."
+    elif rule == "source.missing":
+        suggestion = "Provide --source or add the default source file."
+    elif rule == "type.invalid":
+        suggestion = "Use a supported article type: prd, adr, plan, report, or rules."
+    elif rule == "fact-gate":
+        suggestion = "Restore the missing or changed source fact."
+    elif tool == "markdownlint" and rule == "process":
+        suggestion = "Install or repair markdownlint-cli2, then rerun."
+    elif re.match(r"^(?:Use|Avoid|Remove|Replace|Add|Keep|Turn)\b", message):
+        suggestion = message
+    return reason, suggestion
+
+
 def run_article_audit(path: Path, source: Path | None, article_type: str, findings: list[Finding]) -> dict[str, Any]:
     if not ARTICLE_SCRIPT.exists():
         add(findings, ARTICLE_SCRIPT, "dependency.doc-studio", "error", "--article-type requires the doc-studio skill")
         return {"status": "skipped", "reason": "doc-studio is not installed"}
-    command = ["node", str(ARTICLE_SCRIPT), str(path), "--type", article_type, "--format", "json"]
+    command = ["node", str(ARTICLE_SCRIPT), str(path), "--type", article_type, "--format", "json", "--repo-root", str(REPO_ROOT)]
     if source is not None:
         command.extend(["--source", str(source), "--skip-fact-gate"])
-    completed = subprocess.run(command, cwd=REPO_ROOT, text=True, capture_output=True, check=False)
+    try:
+        completed = subprocess.run(command, cwd=REPO_ROOT, text=True, capture_output=True, check=False)
+    except OSError as exc:
+        add(findings, Path("."), "dependency.node", "error", f"Node.js is required for article checks: {exc}")
+        return {"status": "skipped", "reason": "Node.js is unavailable"}
     try:
         payload = json.loads(completed.stdout)
     except json.JSONDecodeError:
@@ -763,6 +789,7 @@ def run_article_audit(path: Path, source: Path | None, article_type: str, findin
         item_path = Path(item["file"])
         if not item_path.is_absolute():
             item_path = (REPO_ROOT / item_path).resolve()
+        reason, suggestion = normalized_reason_suggestion("doc-studio-articles", item["rule"], item["message"])
         add(
             findings,
             item_path,
@@ -771,6 +798,8 @@ def run_article_audit(path: Path, source: Path | None, article_type: str, findin
             item["message"],
             line=item.get("line"),
             tool="doc-studio-articles",
+            reason=reason,
+            suggestion=suggestion,
         )
     return {"status": "ran", "exit_code": completed.returncode}
 
@@ -792,6 +821,7 @@ def run_full_audit(paths: list[Path], base_sha: str, strict: bool, findings: lis
         path = Path(item["path"])
         if not path.is_absolute():
             path = (REPO_ROOT / path).resolve()
+        reason, suggestion = normalized_reason_suggestion(item.get("tool", "doc-studio"), item["rule"], item["message"])
         add(
             findings,
             path,
@@ -801,10 +831,10 @@ def run_full_audit(paths: list[Path], base_sha: str, strict: bool, findings: lis
             line=item.get("line"),
             column=item.get("column"),
             location=item.get("location", ""),
-            suggestion=item.get("suggestion", ""),
+            suggestion=item.get("suggestion") or suggestion,
             tool=item.get("tool", "doc-studio"),
             evidence=item.get("evidence", ""),
-            reason=item.get("reason", ""),
+            reason=item.get("reason") or reason,
         )
     return payload.get("tools", {})
 
@@ -899,7 +929,7 @@ def render(findings: list[Finding], output_format: str, fail_on: str, files: lis
                 print(f"    text: {finding.evidence}")
             if finding.source_line:
                 print(f"    source: {finding.source_line}")
-            if finding.reason:
+            if finding.reason and finding.reason != finding.message:
                 print(f"    reason: {finding.reason}")
             if finding.suggestion:
                 print(f"    suggestion: {finding.suggestion}")

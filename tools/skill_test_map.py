@@ -21,7 +21,7 @@ MODULE_SKILLS: dict[str, list[str]] = {
 }
 
 SHARED_SUITES = [
-    {"name": "ai-tone", "owner": "doc-guard", "consumers": ["unslop", "doc-studio"], "path": "trace-evals/ai-tone", "commands": ["python3 tools/ai_tone_benchmark.py", "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json", "python3 tools/generate_ai_tone_corpora.py --check --output-dir trace-evals/ai-tone/synthetic"]},
+    {"name": "ai-tone", "owner": "doc-guard", "consumers": ["unslop", "doc-studio"], "path": "trace-evals/ai-tone", "files": ["tools/ai_tone_benchmark.py", "tools/ai_tone_agreement.py", "tools/generate_ai_tone_corpora.py", "tools/test_ai_tone_benchmark.py", "tools/test_ai_tone_agreement.py", "tools/test_ai_tone_corpora.py", "tools/test_ai_style_catalog.py"], "commands": ["python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/dev.json", "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/holdout.json", "python3 tools/ai_tone_benchmark.py", "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json", "python3 tools/generate_ai_tone_corpora.py --check --output-dir trace-evals/ai-tone/synthetic"]},
     {"name": "doc-quality", "owner": "doc-studio", "consumers": ["doc-guard"], "path": "trace-evals/doc-quality", "commands": ["python3 -m unittest tools.test_doc_quality_regression -v"]},
     {"name": "routing", "owner": "lora-mode", "consumers": ["skill-creator", "code-review"], "path": "trace-evals/routing-cases.json", "commands": ["python3 -m unittest tools.test_routing_benchmark tools.test_routing_cases -v"]},
     {"name": "repository-governance", "owner": "repository", "consumers": [], "path": "tools", "commands": ["python3 -m unittest discover -s tools -p 'test_*.py' -q"]},
@@ -96,6 +96,11 @@ def validate(payload: dict[str, Any]) -> list[str]:
     for suite in payload["shared_suites"]:
         if not (ROOT / suite["path"]).exists():
             errors.append(f"{suite['name']}: missing {suite['path']}")
+        for path in suite.get("files", []):
+            if not (ROOT / path).is_file():
+                errors.append(f"{suite['name']}: missing {path}")
+    if payload != build_map():
+        errors.append("map metadata drift; run --write")
     return errors
 
 
@@ -116,6 +121,14 @@ def render_test(payload: dict[str, Any], value: str) -> str:
         for candidate in [*item["tests"], *item["evals"]]:
             if (ROOT / candidate).resolve() == path:
                 return f"{value} -> skill={item['name']} module={item['module']} status={item['status']} shared={','.join(item['shared_suites']) or 'none'}"
+    for suite in payload["shared_suites"]:
+        if value in suite.get("files", []):
+            owner_module = "repository-governance" if suite["owner"] == "repository" else next(item["module"] for item in payload["skills"] if item["name"] == suite["owner"])
+            return f"{value} -> suite={suite['name']} owner={suite['owner']} module={owner_module} consumers={','.join(suite['consumers']) or 'none'} commands={' | '.join(suite['commands'])}"
+        suite_root = (ROOT / suite["path"]).resolve()
+        if path == suite_root or suite_root in path.parents:
+            owner_module = "repository-governance" if suite["owner"] == "repository" else next(item["module"] for item in payload["skills"] if item["name"] == suite["owner"])
+            return f"{value} -> suite={suite['name']} owner={suite['owner']} module={owner_module} consumers={','.join(suite['consumers']) or 'none'} commands={' | '.join(suite['commands'])}"
     return f"unowned test path: {value}"
 
 

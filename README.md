@@ -126,6 +126,8 @@ python3 tools/check_doc_references.py
 python3 tools/sync_oil_companions.py
 python3 tools/sync_ai_style_catalog.py --check
 python3 tools/generate_ai_tone_corpora.py --check --output-dir trace-evals/ai-tone/synthetic
+python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/dev.json
+python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/holdout.json
 python3 tools/ai_tone_benchmark.py
 python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json
 python3 tools/skill_test_map.py --check

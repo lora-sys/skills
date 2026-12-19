@@ -20,9 +20,12 @@ class AiToneAgreementTests(unittest.TestCase):
             {"id": "b", "profile": "chat", "language": "en", "kind": "seeded", "text": "Bad.", "expected": ["secret"]},
             {"id": "c", "profile": "rules", "language": "zh", "kind": "clean", "text": "干净。", "expected": []},
         ]}
-        first = agreement.stratified_sample(corpus, 3, 7)
-        second = agreement.stratified_sample(corpus, 3, 7)
+        first, first_mapping = agreement.stratified_sample(corpus, 3, 7)
+        second, second_mapping = agreement.stratified_sample(corpus, 3, 7)
         self.assertEqual([case["id"] for case in first], [case["id"] for case in second])
+        self.assertEqual(first_mapping, second_mapping)
+        self.assertEqual(set(first_mapping.values()), {"a", "b", "c"})
+        self.assertTrue(all(case["id"].startswith("sample-") for case in first))
         self.assertTrue(all("expected" not in case for case in first))
 
     def test_kappa_and_confusion_are_reported(self) -> None:
@@ -33,6 +36,12 @@ class AiToneAgreementTests(unittest.TestCase):
         self.assertEqual(report["confusion"]["clean->defect"], 1)
         self.assertIn("three_class_kappa", report)
         self.assertIn("binary_kappa", report)
+
+    def test_incomplete_reviewer_sets_are_rejected(self) -> None:
+        left = {"x": {"id": "x", "label": "clean"}, "y": {"id": "y", "label": "defect"}}
+        right = {"x": {"id": "x", "label": "clean"}}
+        with self.assertRaisesRegex(ValueError, "missing=.*y"):
+            agreement.agreement(left, right)
 
     def test_duplicate_label_ids_are_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

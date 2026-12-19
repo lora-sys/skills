@@ -71,8 +71,6 @@ THRESHOLDS = {
     "rule_smoke_pass_rate": 1.0,
 }
 
-# Eight disjoint EN/ZH fact pairs per profile. Development uses pairs 0-3;
-# holdout uses pairs 4-7 so clean context does not leak across the split.
 FACTS: dict[str, list[tuple[str, str]]] = {
     "technical": [
         ("The parser rejects unknown tokens before evaluation.", "解析器会在求值前拒绝未知令牌。"),
@@ -525,7 +523,6 @@ def allocate_slots(set_name: str) -> list[tuple[str, str, str]]:
                     progressed = True
             if not progressed:
                 raise ValueError(f"cannot allocate {set_name} {kind}")
-    # Keep at least one preservation case per profile when capacity permits.
     for profile in PROFILES:
         profile_cells = [cell for cell in cells if cell[0] == profile]
         if any(allocation[cell]["preservation"] for cell in profile_cells):
@@ -905,6 +902,7 @@ def check_existing(
         raise ValueError(f"reproducibility mismatch: {mismatched}")
     manifest = json.loads((OUTPUT_DIR / "manifest.json").read_text(encoding="utf-8"))
     expected_manifest = build_manifest(dev, holdout, dev_templates, holdout_templates, rule_hashes)
+    frozen_rule_sources = manifest.get("rule_sources", {})
     for key in ("generator_sha256", "rule_sources"):
         manifest.pop(key, None)
         expected_manifest.pop(key, None)
@@ -913,7 +911,8 @@ def check_existing(
     holdout_hash = sha256_bytes((OUTPUT_DIR / "holdout.json").read_bytes())
     if manifest["holdout"]["sha256"] != holdout_hash:
         raise ValueError("holdout hash does not match frozen manifest")
-    print(f"PASS reproducible outputs; holdout sha256={holdout_hash}; current rule drift recorded separately")
+    drift = sorted(name for name in set(frozen_rule_sources) | set(rule_hashes) if frozen_rule_sources.get(name) != rule_hashes.get(name))
+    print(f"PASS reproducible outputs; holdout sha256={holdout_hash}; rule_hash_drift={','.join(drift) or 'none'}")
 
 
 def main() -> int:

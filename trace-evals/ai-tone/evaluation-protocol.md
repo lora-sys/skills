@@ -36,7 +36,7 @@ Run the local engine and Vale on the same Markdown samples. Report overlap and d
 
 ## Blind labeling
 
-Independent reviewers label a stratified sample without expected rule IDs. Use `defect`, `clean`, or `uncertain`. For the synthetic gold comparison, treat seeded and preservation cases as defects and clean cases as clean. Report exact agreement, Cohen's kappa, defect rates, and a confusion matrix. Do not report model agreement as human agreement.
+Independent reviewers label a stratified sample without expected rule IDs. The sample command writes opaque IDs and keeps the source-ID mapping in a separate `.mapping.json` file. Do not give that mapping to reviewers. Use `defect`, `clean`, or `uncertain`. For the synthetic gold comparison, treat seeded and preservation cases as defects and clean cases as clean. Report exact agreement, Cohen's kappa, defect rates, and a confusion matrix. Do not report model agreement as human agreement.
 
 ```bash
 python3 tools/ai_tone_agreement.py sample --corpus trace-evals/ai-tone/synthetic/dev.json --size 60 --seed 42 --output /tmp/blind.jsonl

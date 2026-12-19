@@ -1025,7 +1025,18 @@
         "doc-studio"
       ],
       "path": "trace-evals/ai-tone",
+      "files": [
+        "tools/ai_tone_benchmark.py",
+        "tools/ai_tone_agreement.py",
+        "tools/generate_ai_tone_corpora.py",
+        "tools/test_ai_tone_benchmark.py",
+        "tools/test_ai_tone_agreement.py",
+        "tools/test_ai_tone_corpora.py",
+        "tools/test_ai_style_catalog.py"
+      ],
       "commands": [
+        "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/dev.json",
+        "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/holdout.json",
         "python3 tools/ai_tone_benchmark.py",
         "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json",
         "python3 tools/generate_ai_tone_corpora.py --check --output-dir trace-evals/ai-tone/synthetic"

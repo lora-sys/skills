@@ -34,8 +34,19 @@ class SkillTestMapTests(unittest.TestCase):
         self.assertIn("skill=doc-guard", bottom)
         self.assertIn("module=writing-quality", bottom)
 
+    def test_shared_files_resolve_to_owner_and_consumers(self) -> None:
+        resolved = mapping.render_test(self.payload, "tools/test_ai_tone_benchmark.py")
+        self.assertIn("suite=ai-tone", resolved)
+        self.assertIn("owner=doc-guard", resolved)
+        self.assertIn("consumers=unslop,doc-studio", resolved)
+
+    def test_owner_metadata_drift_is_rejected(self) -> None:
+        payload = json.loads(json.dumps(self.payload))
+        next(item for item in payload["shared_suites"] if item["name"] == "ai-tone")["owner"] = "unslop"
+        self.assertTrue(any("metadata drift" in error for error in mapping.validate(payload)))
+
     def test_unowned_test_path_is_reported(self) -> None:
-        self.assertIn("unowned", mapping.render_test(self.payload, "tools/not-a-skill-test.py"))
+        self.assertIn("unowned", mapping.render_test(self.payload, "docs/not-a-test.py"))
 
 
 if __name__ == "__main__":

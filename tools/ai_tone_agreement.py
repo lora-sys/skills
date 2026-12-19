@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "trace-evals" / "ai-tone" / "corpus.json"
 
 
-def stratified_sample(corpus: dict[str, Any], size: int, seed: int) -> list[dict[str, Any]]:
+def stratified_sample(corpus: dict[str, Any], size: int, seed: int) -> tuple[list[dict[str, Any]], dict[str, str]]:
     rng = random.Random(seed)
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
     for case in corpus["cases"]:
@@ -26,7 +27,13 @@ def stratified_sample(corpus: dict[str, Any], size: int, seed: int) -> list[dict
             if groups[key] and len(selected) < size:
                 selected.append(groups[key].pop())
     rng.shuffle(selected)
-    return [{"id": case["id"], "profile": case["profile"], "language": case["language"], "text": case["text"]} for case in selected]
+    blind: list[dict[str, Any]] = []
+    mapping: dict[str, str] = {}
+    for index, case in enumerate(selected, 1):
+        sample_id = f"sample-{index:04d}"
+        mapping[sample_id] = case["id"]
+        blind.append({"id": sample_id, "profile": case["profile"], "language": case["language"], "text": case["text"]})
+    return blind, mapping
 
 
 def cohen_kappa(left: list[str], right: list[str]) -> float:
@@ -55,7 +62,11 @@ def load_labels(path: Path) -> dict[str, dict[str, Any]]:
 
 
 def agreement(left: dict[str, dict[str, Any]], right: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    ids = sorted(set(left) & set(right))
+    if set(left) != set(right):
+        missing = sorted(set(left) - set(right))
+        unexpected = sorted(set(right) - set(left))
+        raise ValueError(f"reviewer ID sets differ: missing={missing}, unexpected={unexpected}")
+    ids = sorted(left)
     left_labels = [left[item]["label"] for item in ids]
     right_labels = [right[item]["label"] for item in ids]
     binary_left = ["defect" if label == "defect" else "non-defect" for label in left_labels]
@@ -90,14 +101,20 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "sample":
         corpus = json.loads(args.corpus.read_text(encoding="utf-8"))
-        cases = stratified_sample(corpus, args.size, args.seed)
+        cases, mapping = stratified_sample(corpus, args.size, args.seed)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("w", encoding="utf-8") as handle:
             for case in cases:
                 handle.write(json.dumps(case, ensure_ascii=False) + "\n")
-        print(f"wrote {len(cases)} blind cases to {args.output}")
+        mapping_path = args.output.with_suffix(".mapping.json")
+        mapping_path.write_text(json.dumps(mapping, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {len(cases)} blind cases to {args.output}; source mapping kept separately at {mapping_path}")
         return 0
-    report = agreement(load_labels(args.left), load_labels(args.right))
+    try:
+        report = agreement(load_labels(args.left), load_labels(args.right))
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))

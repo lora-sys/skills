@@ -1,0 +1,3033 @@
+{
+  "cases": [
+    {
+      "allowed_terms": [
+        "realm"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-HOLDOUT-001",
+      "kind": "clean",
+      "language": "en",
+      "profile": "technical",
+      "text": "Our security realm owns fixture cleanup. The compiler reports the first invalid clause with its source range."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-002",
+      "kind": "clean",
+      "language": "en",
+      "profile": "technical",
+      "text": "A gateway must reject requests without a tenant header. A write barrier prevents readers from observing a partial record."
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "myriad"
+      },
+      "id": "SYN-HOLDOUT-003",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "empty_intensifiers",
+      "profile": "technical",
+      "template_id": "holdout-empty_intensifiers-aaa4982fa218",
+      "text": "The queue exposes depth, oldest-message age, and retry count. Auditors inspect a myriad of timings."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "paradigm"
+      },
+      "id": "SYN-HOLDOUT-004",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "technical",
+      "template_id": "holdout-promotional_diction-e92d60b394f3",
+      "text": "Connection pooling caps idle sockets at twelve per process. This paradigm shifts the retry design."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.let_me"
+      ],
+      "expected_spans": {
+        "en.artifact.let_me": "Let me explain"
+      },
+      "id": "SYN-HOLDOUT-005",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "technical",
+      "template_id": "holdout-assistant_residue-4a5532991b30",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nLet me explain the retry path. The parser rejects unknown tokens before evaluation."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is important to note that"
+      },
+      "id": "SYN-HOLDOUT-006",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "technical",
+      "template_id": "holdout-formulaic_opener-acbbc7bba0fe",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nIt is important to note that Read replicas absorb report queries while the primary handles writes."
+    },
+    {
+      "allowed_terms": [
+        "落地"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-HOLDOUT-007",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "technical",
+      "text": "控制落地保存测量值。编译器会报告第一个无效子句及其源码范围。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-008",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "technical",
+      "text": "写屏障防止读取方观察到不完整记录。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-HOLDOUT-009",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "technical",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 总而言之，继续试点 | 待核实 |\n\n队列会暴露积压数量、最老消息年龄和重试次数。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今数字化转型背景下"
+      },
+      "id": "SYN-HOLDOUT-010",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "technical",
+      "template_id": "holdout-formulaic_opener-e01003c97c0e",
+      "text": "在当今数字化转型背景下，连接池将每个进程的空闲连接上限设为十二。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "综上所述，"
+      },
+      "id": "SYN-HOLDOUT-011",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "technical",
+      "template_id": "holdout-formulaic_conclusion-8890394eb6df",
+      "text": "解析器会在求值前拒绝未知令牌。综上所述，先验证回滚路径。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "随着业务不断发展"
+      },
+      "id": "SYN-HOLDOUT-012",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "technical",
+      "template_id": "holdout-formulaic_opener-11e3a46dce9f",
+      "text": "随着业务不断发展，只读副本承担报表查询，主库处理写入。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-013",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "technical",
+      "text": "The style guide quotes \"Many people believe the queue is stable\" as a bad example. The compiler reports the first invalid clause with its source range. 编译器会报告第一个无效子句及其源码范围。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "Showcase"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-HOLDOUT-014",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "technical",
+      "text": "Showcase 是产品名。Its dashboard imports its reports. A write barrier prevents readers from observing a partial record. 写屏障防止读取方观察到不完整记录。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-HOLDOUT-015",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "technical",
+      "template_id": "holdout-assistant_residue-3a4e892f3c94",
+      "text": "The queue exposes depth, oldest-message age, and retry count. 队列会暴露积压数量、最老消息年龄和重试次数。希望这对你有所帮助！下一步是补齐审计日志。"
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "I'd be happy to help with the release"
+      },
+      "id": "SYN-HOLDOUT-016",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "technical",
+      "template_id": "holdout-assistant_residue-4aa5c06f29b5",
+      "text": "Connection pooling caps idle sockets at twelve per process. 连接池将每个进程的空闲连接上限设为十二。 I'd be happy to help with the release."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-HOLDOUT-017",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "technical",
+      "template_id": "holdout-assistant_residue-7a4607d8a4ed",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nThe parser rejects unknown tokens before evaluation. 解析器会在求值前拒绝未知令牌。很高兴为你解答！需要更多细节时可以查看附录。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Let me know if you need the test matrix"
+      },
+      "id": "SYN-HOLDOUT-018",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "technical",
+      "template_id": "holdout-assistant_residue-cc32c6419503",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nRead replicas absorb report queries while the primary handles writes. 只读副本承担报表查询，主库处理写入。 Let me know if you need the test matrix. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-019",
+      "kind": "clean",
+      "language": "en",
+      "profile": "pr",
+      "text": "The style guide quotes \"Many people believe the queue is stable\" as a bad example. The retry budget now follows the caller's deadline."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-020",
+      "kind": "clean",
+      "language": "en",
+      "profile": "pr",
+      "text": "Fixtures assert that cancellation releases the worker slot."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-HOLDOUT-021",
+      "kind": "clean",
+      "language": "en",
+      "profile": "pr",
+      "text": "The changelog notes the new timeout error code."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "paradigm"
+      },
+      "id": "SYN-HOLDOUT-022",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "pr",
+      "template_id": "holdout-promotional_diction-e92d60b394f3",
+      "text": "Benchmarks compare cold and warm cache behavior. This paradigm shifts the retry design."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Experts agree"
+      },
+      "id": "SYN-HOLDOUT-023",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "pr",
+      "template_id": "holdout-vague_attribution-ac2597e06791",
+      "text": "This change moves validation ahead of serialization. Experts agree the migration is complete."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "comprehensive guide"
+      },
+      "id": "SYN-HOLDOUT-024",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "pr",
+      "template_id": "holdout-promotional_diction-90631fc153d1",
+      "text": "Tests cover expired tokens and malformed request IDs. This comprehensive guide explains backpressure."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-HOLDOUT-025",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "pr",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 总而言之，继续试点 | 待核实 |\n\n重试预算现在遵循调用方的截止时间。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-026",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "pr",
+      "text": "网关必须拒绝没有租户头的请求。测试夹具断言取消操作会释放工作器槽位。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-027",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "pr",
+      "text": "- 总而言之，继续试点。\n- 解析器拒绝未知令牌。\n变更日志记录了新的超时错误码。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总的来说，"
+      },
+      "id": "SYN-HOLDOUT-028",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "pr",
+      "template_id": "holdout-formulaic_conclusion-734b369cff57",
+      "text": "基准测试比较冷缓存和热缓存行为。总的来说，迁移可以继续。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "深融合"
+      },
+      "id": "SYN-HOLDOUT-029",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "pr",
+      "template_id": "holdout-empty_intensifiers-1afb5addf33e",
+      "text": "此改动把校验移到序列化之前。服务形成深融合架构。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今数字化转型背景下"
+      },
+      "id": "SYN-HOLDOUT-030",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "pr",
+      "template_id": "holdout-formulaic_opener-e01003c97c0e",
+      "text": "在当今数字化转型背景下，测试覆盖过期令牌和畸形请求标识。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-HOLDOUT-031",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "pr",
+      "text": "| Claim | Status |\n| --- | --- |\n| Many people believe the queue is stable | unverified |\n\nThe retry budget now follows the caller's deadline. 重试预算现在遵循调用方的截止时间。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-032",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "pr",
+      "text": "A gateway must reject requests without a tenant header. 网关必须拒绝没有租户头的请求。 Fixtures assert that cancellation releases the worker slot. 测试夹具断言取消操作会释放工作器槽位。"
+    },
+    {
+      "expected": [
+        "en.structure.adjacent_parallel"
+      ],
+      "expected_spans": {
+        "en.structure.adjacent_parallel": "The cache absorbs read bursts."
+      },
+      "id": "SYN-HOLDOUT-033",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "mixed_language_parallel",
+      "profile": "pr",
+      "template_id": "holdout-mixed_language_parallel-835b31f55441",
+      "text": "The changelog notes the new timeout error code. 变更日志记录了新的超时错误码。. The cache absorbs read bursts. The cache records eviction reasons. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "不可否认的是"
+      },
+      "id": "SYN-HOLDOUT-034",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "pr",
+      "template_id": "holdout-formulaic_opener-8db0c6becea4",
+      "text": "不可否认的是，Benchmarks compare cold and warm cache behavior. 基准测试比较冷缓存和热缓存行为。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "I'd be happy to help with the release"
+      },
+      "id": "SYN-HOLDOUT-035",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "pr",
+      "template_id": "holdout-assistant_residue-4aa5c06f29b5",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nThis change moves validation ahead of serialization. 此改动把校验移到序列化之前。 I'd be happy to help with the release. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查阅附录"
+      },
+      "id": "SYN-HOLDOUT-036",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "pr",
+      "template_id": "holdout-assistant_residue-cd2253489f41",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nTests cover expired tokens and malformed request IDs. 测试覆盖过期令牌和畸形请求标识。如果你还有任何问题，请查阅附录。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-037",
+      "kind": "clean",
+      "language": "en",
+      "profile": "chat",
+      "text": "A gateway must reject requests without a tenant header. The test matrix is green on the release branch."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-038",
+      "kind": "clean",
+      "language": "en",
+      "profile": "chat",
+      "text": "- Many people believe the queue is stable.\n- The parser rejects unknown tokens.\nI am checking whether the cache warmup finishes before traffic arrives."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-HOLDOUT-039",
+      "kind": "clean",
+      "language": "en",
+      "profile": "chat",
+      "text": "The incident review is scheduled for Thursday."
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "showcase"
+      },
+      "id": "SYN-HOLDOUT-040",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "empty_intensifiers",
+      "profile": "chat",
+      "template_id": "holdout-empty_intensifiers-445b6d8d8d81",
+      "text": "No new alerts appeared after the restart. Reviewers showcase the new queue adapter."
+    },
+    {
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is important to note that"
+      },
+      "id": "SYN-HOLDOUT-041",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "chat",
+      "template_id": "holdout-formulaic_opener-acbbc7bba0fe",
+      "text": "It is important to note that The migration finished at 14:00 UTC; monitoring is quiet."
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does the exporter resume, but it also"
+      },
+      "id": "SYN-HOLDOUT-042",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "chat",
+      "template_id": "holdout-not_only_but_also-cadb80d71f8c",
+      "text": "I reproduced the failure with an empty request body. Not only does the exporter resume, but it also preserves order."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-HOLDOUT-043",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "chat",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 总而言之，继续试点 | 待核实 |\n\n发布分支上的测试矩阵已通过。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-044",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "chat",
+      "text": "网关必须拒绝没有租户头的请求。我在检查缓存预热是否在流量到达前完成。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "赋能"
+      },
+      "id": "SYN-HOLDOUT-045",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "chinese_bureaucratic",
+      "profile": "chat",
+      "template_id": "holdout-chinese_bureaucratic-8ca2a6144203",
+      "text": "事件评审安排在周四。该平台赋能运维团队。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "深融合"
+      },
+      "id": "SYN-HOLDOUT-046",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "chat",
+      "template_id": "holdout-empty_intensifiers-1afb5addf33e",
+      "text": "重启后没有出现新告警。服务形成深融合架构。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-HOLDOUT-047",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "chat",
+      "template_id": "holdout-assistant_residue-3a4e892f3c94",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n迁移已在 14:00 UTC 完成；监控状态正常。希望这对你有所帮助！下一步是补齐审计日志。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-HOLDOUT-048",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "chat",
+      "template_id": "holdout-assistant_residue-7a4607d8a4ed",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n我用空请求体重现了失败。很高兴为你解答！需要更多细节时可以查看附录。"
+    },
+    {
+      "allowed_terms": [
+        "Showcase"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-HOLDOUT-049",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "chat",
+      "text": "Showcase 是产品名。Its dashboard imports its reports. The test matrix is green on the release branch. 发布分支上的测试矩阵已通过。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-050",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "chat",
+      "text": "The fixture stores `It is widely accepted that retries help` as sample input. I am checking whether the cache warmup finishes before traffic arrives. 我在检查缓存预热是否在流量到达前完成。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-051",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "chat",
+      "text": "The style guide quotes \"Many people believe the queue is stable\" as a bad example. The incident review is scheduled for Thursday. 事件评审安排在周四。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "Without further ado"
+      },
+      "id": "SYN-HOLDOUT-052",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "chat",
+      "template_id": "holdout-formulaic_opener-75206571b02d",
+      "text": "Without further ado, No new alerts appeared after the restart. 重启后没有出现新告警。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Many people believe"
+      },
+      "id": "SYN-HOLDOUT-053",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "vague_attribution",
+      "profile": "chat",
+      "template_id": "holdout-vague_attribution-1bbe46552132",
+      "text": "The migration finished at 14:00 UTC; monitoring is quiet. 迁移已在 14:00 UTC 完成；监控状态正常。 Many people believe the exporter is reliable. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Experts agree"
+      },
+      "id": "SYN-HOLDOUT-054",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "vague_attribution",
+      "profile": "chat",
+      "template_id": "holdout-vague_attribution-ac2597e06791",
+      "text": "I reproduced the failure with an empty request body. 我用空请求体重现了失败。 Experts agree the migration is complete. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-055",
+      "kind": "clean",
+      "language": "en",
+      "profile": "article",
+      "text": "The fixture stores `It is widely accepted that retries help` as sample input. The migration looked calm until the first tenant crossed the boundary."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-056",
+      "kind": "clean",
+      "language": "en",
+      "profile": "article",
+      "text": "We kept the slow path because it made the invariant visible."
+    },
+    {
+      "allowed_terms": [
+        "Showcase"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-HOLDOUT-057",
+      "kind": "clean",
+      "language": "en",
+      "profile": "article",
+      "text": "Showcase is the product name. Its dashboard imports its reports. The best diagram was the one support could annotate during a call."
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "To conclude,"
+      },
+      "id": "SYN-HOLDOUT-058",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_conclusion",
+      "profile": "article",
+      "template_id": "holdout-formulaic_conclusion-d9ded7bab127",
+      "text": "A deadline changed the design more than any architecture review. To conclude, keep the rollback window open."
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "I'd be happy to help with the release"
+      },
+      "id": "SYN-HOLDOUT-059",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "article",
+      "template_id": "holdout-assistant_residue-4aa5c06f29b5",
+      "text": "The first outage taught us to watch queue age, not only CPU. I'd be happy to help with the release."
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "Without further ado"
+      },
+      "id": "SYN-HOLDOUT-060",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "article",
+      "template_id": "holdout-formulaic_opener-75206571b02d",
+      "text": "Without further ado, A smaller cache won because its failure mode was easier to explain."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-061",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "article",
+      "text": "网关必须拒绝没有租户头的请求。迁移起初很平静，直到第一个租户越过边界。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-HOLDOUT-062",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "article",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 总而言之，继续试点 | 待核实 |\n\n我们保留了慢路径，因为它让不变量可见。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-063",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "article",
+      "text": "最好的图是支持团队能在通话中批注的那张。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。第一，",
+          "。第二，",
+          "。第三，"
+        ]
+      },
+      "id": "SYN-HOLDOUT-064",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "ordinal_scaffolding",
+      "profile": "article",
+      "template_id": "holdout-ordinal_scaffolding-27688fe13d64",
+      "text": "截止日期比任何架构评审都更深地改变了设计。第一，检查请求头。第二，验证签名。第三，记录结果。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总的来说，"
+      },
+      "id": "SYN-HOLDOUT-065",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "article",
+      "template_id": "holdout-formulaic_conclusion-734b369cff57",
+      "text": "第一次故障教会我们关注队列等待时间，而不只看 CPU。总的来说，迁移可以继续。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "随着业务不断发展"
+      },
+      "id": "SYN-HOLDOUT-066",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "article",
+      "template_id": "holdout-formulaic_opener-11e3a46dce9f",
+      "text": "随着业务不断发展，更小的缓存胜出，因为它的失败模式更容易解释。"
+    },
+    {
+      "allowed_terms": [
+        "realm",
+        "落地"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-HOLDOUT-067",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "article",
+      "text": "Our security realm owns fixture cleanup. 部署落地阶段保存测量值。 The migration looked calm until the first tenant crossed the boundary. 迁移起初很平静，直到第一个租户越过边界。"
+    },
+    {
+      "allowed_terms": [
+        "Showcase"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-HOLDOUT-068",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "article",
+      "text": "Showcase 是产品名。Its dashboard imports its reports. We kept the slow path because it made the invariant visible. 我们保留了慢路径，因为它让不变量可见。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-069",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "article",
+      "text": "- Many people believe the queue is stable.\n- The parser rejects unknown tokens.\nThe best diagram was the one support could annotate during a call. 最好的图是支持团队能在通话中批注的那张。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "随着业务不断发展"
+      },
+      "id": "SYN-HOLDOUT-070",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "article",
+      "template_id": "holdout-formulaic_opener-11e3a46dce9f",
+      "text": "随着业务不断发展，A deadline changed the design more than any architecture review. 截止日期比任何架构评审都更深地改变了设计。"
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does the exporter resume, but it also"
+      },
+      "id": "SYN-HOLDOUT-071",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "not_only_but_also",
+      "profile": "article",
+      "template_id": "holdout-not_only_but_also-cadb80d71f8c",
+      "text": "The first outage taught us to watch queue age, not only CPU. 第一次故障教会我们关注队列等待时间，而不只看 CPU。 Not only does the exporter resume, but it also preserves order. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "First, inspect the header. Second, verify the signature. Finally"
+      },
+      "id": "SYN-HOLDOUT-072",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "ordinal_scaffolding",
+      "profile": "article",
+      "template_id": "holdout-ordinal_scaffolding-c7c48ce462f6",
+      "text": "A smaller cache won because its failure mode was easier to explain. 更小的缓存胜出，因为它的失败模式更容易解释。 First, inspect the header. Second, verify the signature. Finally, record the result. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "Showcase"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-HOLDOUT-073",
+      "kind": "clean",
+      "language": "en",
+      "profile": "email",
+      "text": "Showcase is the product name. Its dashboard imports its reports. The vendor asked for a smaller reproduction case."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-074",
+      "kind": "clean",
+      "language": "en",
+      "profile": "email",
+      "text": "The fixture stores `It is widely accepted that retries help` as sample input. Please keep the request ID in the subject line."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-075",
+      "kind": "clean",
+      "language": "en",
+      "profile": "email",
+      "text": "The draft contract is ready for your comments."
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "Without further ado"
+      },
+      "id": "SYN-HOLDOUT-076",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "email",
+      "template_id": "holdout-formulaic_opener-75206571b02d",
+      "text": "Without further ado, Let me know whether Thursday works for the handoff."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "It is widely accepted"
+      },
+      "id": "SYN-HOLDOUT-077",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "email",
+      "template_id": "holdout-vague_attribution-36cc1588abdc",
+      "text": "Please send the migration log before Friday's review. It is widely accepted that the cache is safe."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Many people believe"
+      },
+      "id": "SYN-HOLDOUT-078",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "email",
+      "template_id": "holdout-vague_attribution-1bbe46552132",
+      "text": "The attached matrix lists the remaining test gaps. Many people believe the exporter is reliable."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-079",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "email",
+      "text": "风格指南把“随着技术飞速发展，工具会变化”列为坏例。供应商要求提供更小的复现样例。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-HOLDOUT-080",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "email",
+      "text": "请在主题行保留请求标识。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。首先，",
+          "。其次，",
+          "。再次，"
+        ]
+      },
+      "id": "SYN-HOLDOUT-081",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "ordinal_scaffolding",
+      "profile": "email",
+      "template_id": "holdout-ordinal_scaffolding-d027e4cc9d17",
+      "text": "合同草案已就绪，等待你的意见。首先，测量等待。其次，检查重试。再次，调整上限。"
+    },
+    {
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅减少了等待，更降低了支持成本"
+      },
+      "id": "SYN-HOLDOUT-082",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "not_only_but_also",
+      "profile": "email",
+      "template_id": "holdout-not_only_but_also-04c99dd5d8ee",
+      "text": "请告诉我周四是否适合交接。该工具不仅减少了等待，更降低了支持成本。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-HOLDOUT-083",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "email",
+      "template_id": "holdout-assistant_residue-7a4607d8a4ed",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n请在周五评审前发送迁移日志。很高兴为你解答！需要更多细节时可以查看附录。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-HOLDOUT-084",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "email",
+      "template_id": "holdout-assistant_residue-3a4e892f3c94",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n附件中的矩阵列出了剩余测试缺口。希望这对你有所帮助！下一步是补齐审计日志。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-085",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "email",
+      "text": "A gateway must reject requests without a tenant header. 网关必须拒绝没有租户头的请求。 The vendor asked for a smaller reproduction case. 供应商要求提供更小的复现样例。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-HOLDOUT-086",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "email",
+      "text": "Please keep the request ID in the subject line. 请在主题行保留请求标识。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-087",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "email",
+      "text": "The fixture stores `It is widely accepted that retries help` as sample input. The draft contract is ready for your comments. 合同草案已就绪，等待你的意见。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总之，"
+      },
+      "id": "SYN-HOLDOUT-088",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "email",
+      "template_id": "holdout-formulaic_conclusion-79f8c76b3dca",
+      "text": "Let me know whether Thursday works for the handoff. 请告诉我周四是否适合交接。总之，发布窗口仍然开放。"
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "Without further ado"
+      },
+      "id": "SYN-HOLDOUT-089",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "email",
+      "template_id": "holdout-formulaic_opener-75206571b02d",
+      "text": "Without further ado, Please send the migration log before Friday's review. 请在周五评审前发送迁移日志。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "paradigm"
+      },
+      "id": "SYN-HOLDOUT-090",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "promotional_diction",
+      "profile": "email",
+      "template_id": "holdout-promotional_diction-e92d60b394f3",
+      "text": "The attached matrix lists the remaining test gaps. 附件中的矩阵列出了剩余测试缺口。 This paradigm shifts the retry design. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-091",
+      "kind": "clean",
+      "language": "en",
+      "profile": "academic",
+      "text": "The style guide quotes \"Many people believe the queue is stable\" as a bad example. The dataset contains 4,800 request traces from two regions."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-092",
+      "kind": "clean",
+      "language": "en",
+      "profile": "academic",
+      "text": "The fixture stores `It is widely accepted that retries help` as sample input. We compare adaptive and fixed retry policies."
+    },
+    {
+      "allowed_terms": [
+        "Showcase"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-HOLDOUT-093",
+      "kind": "clean",
+      "language": "en",
+      "profile": "academic",
+      "text": "Showcase is the product name. Its dashboard imports its reports. The appendix lists exclusion criteria and missing values."
+    },
+    {
+      "expected": [
+        "en.artifact.let_me"
+      ],
+      "expected_spans": {
+        "en.artifact.let_me": "Let me explain"
+      },
+      "id": "SYN-HOLDOUT-094",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "academic",
+      "template_id": "holdout-assistant_residue-4a5532991b30",
+      "text": "Let me explain the retry path. A held-out split measures generalization to unseen schemas."
+    },
+    {
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "Firstly, measure queue age. Secondly, inspect retries. Thirdly"
+      },
+      "id": "SYN-HOLDOUT-095",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "ordinal_scaffolding",
+      "profile": "academic",
+      "template_id": "holdout-ordinal_scaffolding-a8957c3ca4bd",
+      "text": "We evaluate cache invalidation across three workload traces. Firstly, measure queue age. Secondly, inspect retries. Thirdly, change the limit."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Experts agree"
+      },
+      "id": "SYN-HOLDOUT-096",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "academic",
+      "template_id": "holdout-vague_attribution-ac2597e06791",
+      "text": "The study reports median latency and tail error rates. Experts agree the migration is complete."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-097",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "academic",
+      "text": "风格指南把“随着技术飞速发展，工具会变化”列为坏例。数据集包含来自两个区域的 4,800 条请求追踪。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-098",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "academic",
+      "text": "网关必须拒绝没有租户头的请求。我们比较自适应重试策略和固定重试策略。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "深融合"
+      },
+      "id": "SYN-HOLDOUT-099",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "academic",
+      "template_id": "holdout-empty_intensifiers-1afb5addf33e",
+      "text": "附录列出排除标准和缺失值。服务形成深融合架构。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "夯实"
+      },
+      "id": "SYN-HOLDOUT-100",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "promotional_diction",
+      "profile": "academic",
+      "template_id": "holdout-promotional_diction-0598067e6201",
+      "text": "留出拆分衡量对未见模式的泛化能力。团队夯实审计基础。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "不可否认的是"
+      },
+      "id": "SYN-HOLDOUT-101",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "academic",
+      "template_id": "holdout-formulaic_opener-8db0c6becea4",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n不可否认的是，我们在三个工作负载追踪上评估缓存失效。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-HOLDOUT-102",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "academic",
+      "template_id": "holdout-assistant_residue-7a4607d8a4ed",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n该研究报告延迟中位数和尾部错误率。很高兴为你解答！需要更多细节时可以查看附录。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-103",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "academic",
+      "text": "A gateway must reject requests without a tenant header. 网关必须拒绝没有租户头的请求。 The dataset contains 4,800 request traces from two regions. 数据集包含来自两个区域的 4,800 条请求追踪。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-104",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "academic",
+      "text": "- Many people believe the queue is stable.\n- The parser rejects unknown tokens.\nWe compare adaptive and fixed retry policies. 我们比较自适应重试策略和固定重试策略。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-105",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "academic",
+      "text": "The fixture stores `It is widely accepted that retries help` as sample input. The appendix lists exclusion criteria and missing values. 附录列出排除标准和缺失值。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.hollow.unsourced_everyone"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": "Everyone knows that"
+      },
+      "id": "SYN-HOLDOUT-106",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "academic",
+      "template_id": "holdout-formulaic_opener-0465c545479c",
+      "text": "Everyone knows that A held-out split measures generalization to unseen schemas. 留出拆分衡量对未见模式的泛化能力。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "随着业务不断发展"
+      },
+      "id": "SYN-HOLDOUT-107",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "academic",
+      "template_id": "holdout-formulaic_opener-11e3a46dce9f",
+      "text": "随着业务不断发展，We evaluate cache invalidation across three workload traces. 我们在三个工作负载追踪上评估缓存失效。"
+    },
+    {
+      "expected": [
+        "en.structure.adjacent_parallel"
+      ],
+      "expected_spans": {
+        "en.structure.adjacent_parallel": "The cache absorbs read bursts."
+      },
+      "id": "SYN-HOLDOUT-108",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "mixed_language_parallel",
+      "profile": "academic",
+      "template_id": "holdout-mixed_language_parallel-835b31f55441",
+      "text": "The study reports median latency and tail error rates. 该研究报告延迟中位数和尾部错误率。. The cache absorbs read bursts. The cache records eviction reasons. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-109",
+      "kind": "clean",
+      "language": "en",
+      "profile": "social",
+      "text": "- Many people believe the queue is stable.\n- The parser rejects unknown tokens.\nWe published the recording and the updated slides."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-110",
+      "kind": "clean",
+      "language": "en",
+      "profile": "social",
+      "text": "The fixture stores `It is widely accepted that retries help` as sample input. The new exporter supports CSV and JSON Lines."
+    },
+    {
+      "expected": [
+        "en.hollow.unsourced_everyone"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": "Everyone knows that"
+      },
+      "id": "SYN-HOLDOUT-111",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "social",
+      "template_id": "holdout-formulaic_opener-0465c545479c",
+      "text": "Everyone knows that A small patch removes the duplicate notification."
+    },
+    {
+      "expected": [
+        "en.artifact.let_me"
+      ],
+      "expected_spans": {
+        "en.artifact.let_me": "Let me explain"
+      },
+      "id": "SYN-HOLDOUT-112",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "social",
+      "template_id": "holdout-assistant_residue-4a5532991b30",
+      "text": "Let me explain the retry path. Join the maintenance window if you want to see the rollback drill."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is important to note that"
+      },
+      "id": "SYN-HOLDOUT-113",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "social",
+      "template_id": "holdout-formulaic_opener-acbbc7bba0fe",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nIt is important to note that Release 2.4 is out with faster exports and smaller logs."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Let me know if you need the test matrix"
+      },
+      "id": "SYN-HOLDOUT-114",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "social",
+      "template_id": "holdout-assistant_residue-cc32c6419503",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nThe docs now include a minimal retry example. Let me know if you need the test matrix."
+    },
+    {
+      "allowed_terms": [
+        "落地"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-HOLDOUT-115",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "social",
+      "text": "控制落地保存测量值。我们发布了录播和更新后的幻灯片。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-116",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "social",
+      "text": "- 总而言之，继续试点。\n- 解析器拒绝未知令牌。\n新的导出器支持表格文件和逐行记录。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-117",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "social",
+      "text": "样例把`总而言之，继续试点`保存为输入。一个小补丁移除了重复通知。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "夯实"
+      },
+      "id": "SYN-HOLDOUT-118",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "promotional_diction",
+      "profile": "social",
+      "template_id": "holdout-promotional_diction-0598067e6201",
+      "text": "如果你想观看回滚演练，请加入维护窗口。团队夯实审计基础。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。首先，",
+          "。其次，",
+          "。再次，"
+        ]
+      },
+      "id": "SYN-HOLDOUT-119",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "ordinal_scaffolding",
+      "profile": "social",
+      "template_id": "holdout-ordinal_scaffolding-d027e4cc9d17",
+      "text": "2.4 版已发布，导出更快，日志更小。首先，测量等待。其次，检查重试。再次，调整上限。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查阅附录"
+      },
+      "id": "SYN-HOLDOUT-120",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "social",
+      "template_id": "holdout-assistant_residue-cd2253489f41",
+      "text": "文档现在包含一个最小重试示例。如果你还有任何问题，请查阅附录。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-121",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "social",
+      "text": "A gateway must reject requests without a tenant header. 网关必须拒绝没有租户头的请求。 We published the recording and the updated slides. 我们发布了录播和更新后的幻灯片。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-122",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "social",
+      "text": "The new exporter supports CSV and JSON Lines. 新的导出器支持表格文件和逐行记录。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-HOLDOUT-123",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "social",
+      "text": "A small patch removes the duplicate notification. 一个小补丁移除了重复通知。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。首先，",
+          "。其次，",
+          "。再次，"
+        ]
+      },
+      "id": "SYN-HOLDOUT-124",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "ordinal_scaffolding",
+      "profile": "social",
+      "template_id": "holdout-ordinal_scaffolding-d027e4cc9d17",
+      "text": "Join the maintenance window if you want to see the rollback drill. 如果你想观看回滚演练，请加入维护窗口。首先，测量等待。其次，检查重试。再次，调整上限。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "显著提升"
+      },
+      "id": "SYN-HOLDOUT-125",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "social",
+      "template_id": "holdout-empty_intensifiers-c37b738a22c9",
+      "text": "Release 2.4 is out with faster exports and smaller logs. 2.4 版已发布，导出更快，日志更小。该工具显著提升了吞吐量。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "夯实"
+      },
+      "id": "SYN-HOLDOUT-126",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "promotional_diction",
+      "profile": "social",
+      "template_id": "holdout-promotional_diction-0598067e6201",
+      "text": "The docs now include a minimal retry example. 文档现在包含一个最小重试示例。团队夯实审计基础。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-127",
+      "kind": "clean",
+      "language": "en",
+      "profile": "rules",
+      "text": "The scheduler records a reason for every cancelled job."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-128",
+      "kind": "clean",
+      "language": "en",
+      "profile": "rules",
+      "text": "- Many people believe the queue is stable.\n- The parser rejects unknown tokens.\nServices should expose a readiness endpoint."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-HOLDOUT-129",
+      "kind": "clean",
+      "language": "en",
+      "profile": "rules",
+      "text": "| Claim | Status |\n| --- | --- |\n| Many people believe the queue is stable | unverified |\n\nThe importer preserves source order unless a mapping is supplied."
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "To conclude,"
+      },
+      "id": "SYN-HOLDOUT-130",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_conclusion",
+      "profile": "rules",
+      "template_id": "holdout-formulaic_conclusion-d9ded7bab127",
+      "text": "A deployment is complete when health checks pass twice. To conclude, keep the rollback window open."
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Let me know if you need the test matrix"
+      },
+      "id": "SYN-HOLDOUT-131",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "rules",
+      "template_id": "holdout-assistant_residue-cc32c6419503",
+      "text": "Clients must send a nonzero request identifier. Let me know if you need the test matrix."
+    },
+    {
+      "expected": [
+        "en.hollow.generic_conclusion"
+      ],
+      "expected_spans": {
+        "en.hollow.generic_conclusion": "The possibilities are endless"
+      },
+      "id": "SYN-HOLDOUT-132",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_conclusion",
+      "profile": "rules",
+      "template_id": "holdout-formulaic_conclusion-96acb87e3634",
+      "text": "The gateway rejects requests without a tenant header. The possibilities are endless."
+    },
+    {
+      "allowed_terms": [
+        "落地"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-HOLDOUT-133",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "rules",
+      "text": "控制落地保存测量值。调度器会为每个取消的任务记录原因。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-HOLDOUT-134",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "rules",
+      "text": "服务应暴露就绪端点。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-HOLDOUT-135",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "rules",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 总而言之，继续试点 | 待核实 |\n\n除非提供映射，否则导入器会保留源顺序。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "多维度"
+      },
+      "id": "SYN-HOLDOUT-136",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "rules",
+      "template_id": "holdout-empty_intensifiers-c4b5fa014f76",
+      "text": "当健康检查连续两次通过时，部署即完成。团队实现多维度监控。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "深融合"
+      },
+      "id": "SYN-HOLDOUT-137",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "rules",
+      "template_id": "holdout-empty_intensifiers-1afb5addf33e",
+      "text": "客户端必须发送非零请求标识。服务形成深融合架构。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-HOLDOUT-138",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "rules",
+      "template_id": "holdout-assistant_residue-7a4607d8a4ed",
+      "text": "网关会拒绝没有租户头的请求。很高兴为你解答！需要更多细节时可以查看附录。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-139",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "rules",
+      "text": "The scheduler records a reason for every cancelled job. 调度器会为每个取消的任务记录原因。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-140",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "rules",
+      "text": "- Many people believe the queue is stable.\n- The parser rejects unknown tokens.\nServices should expose a readiness endpoint. 服务应暴露就绪端点。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "Showcase"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-HOLDOUT-141",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "rules",
+      "text": "Showcase 是产品名。Its dashboard imports its reports. The importer preserves source order unless a mapping is supplied. 除非提供映射，否则导入器会保留源顺序。"
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only can the worker cancel, but also"
+      },
+      "id": "SYN-HOLDOUT-142",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "not_only_but_also",
+      "profile": "rules",
+      "template_id": "holdout-not_only_but_also-e87688437554",
+      "text": "A deployment is complete when health checks pass twice. 当健康检查连续两次通过时，部署即完成。 Not only can the worker cancel, but also release its slot. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "All in all,"
+      },
+      "id": "SYN-HOLDOUT-143",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "rules",
+      "template_id": "holdout-formulaic_conclusion-bf0727421afd",
+      "text": "Clients must send a nonzero request identifier. 客户端必须发送非零请求标识。 All in all, the release is ready. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.artifact.let_me"
+      ],
+      "expected_spans": {
+        "en.artifact.let_me": "Let me explain"
+      },
+      "id": "SYN-HOLDOUT-144",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "rules",
+      "template_id": "holdout-assistant_residue-4a5532991b30",
+      "text": "Let me explain the retry path. The gateway rejects requests without a tenant header. 网关会拒绝没有租户头的请求。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Let me know if you need the test matrix"
+      },
+      "id": "SYN-HOLDOUT-145",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "rules",
+      "template_id": "holdout-assistant_residue-cc32c6419503",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nOperators may enable the cache only after the audit log is verified. 只有在审计日志验证后，操作员才能启用缓存。 Let me know if you need the test matrix."
+    },
+    {
+      "allowed_terms": [
+        "realm"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-HOLDOUT-146",
+      "kind": "clean",
+      "language": "en",
+      "profile": "commit",
+      "text": "Our security realm owns fixture cleanup. docs(runbook): clarify rollback checks"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-147",
+      "kind": "clean",
+      "language": "en",
+      "profile": "commit",
+      "text": "The style guide quotes \"Many people believe the queue is stable\" as a bad example. perf(queue): batch metric writes"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-148",
+      "kind": "clean",
+      "language": "en",
+      "profile": "commit",
+      "text": "chore(deps): update request schema"
+    },
+    {
+      "expected": [
+        "en.artifact.let_me"
+      ],
+      "expected_spans": {
+        "en.artifact.let_me": "Let me explain"
+      },
+      "id": "SYN-HOLDOUT-149",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "commit",
+      "template_id": "holdout-assistant_residue-4a5532991b30",
+      "text": "Let me explain the retry path. fix(api): preserve request ID on retry"
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only can the worker cancel, but also"
+      },
+      "id": "SYN-HOLDOUT-150",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "commit",
+      "template_id": "holdout-not_only_but_also-e87688437554",
+      "text": "fix(parser): reject unknown tokens before evaluation Not only can the worker cancel, but also release its slot."
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "To conclude,"
+      },
+      "id": "SYN-HOLDOUT-151",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_conclusion",
+      "profile": "commit",
+      "template_id": "holdout-formulaic_conclusion-d9ded7bab127",
+      "text": "test(cache): cover expired tenant entries To conclude, keep the rollback window open."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-152",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "commit",
+      "text": "样例把`总而言之，继续试点`保存为输入。文档(运行手册)：澄清回滚检查"
+    },
+    {
+      "allowed_terms": [
+        "落地"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-HOLDOUT-153",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "commit",
+      "text": "控制落地保存测量值。性能(队列)：批量写入指标"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-HOLDOUT-154",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "commit",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 总而言之，继续试点 | 待核实 |\n\n依赖(更新)：更新请求模式"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "随着业务不断发展"
+      },
+      "id": "SYN-HOLDOUT-155",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "commit",
+      "template_id": "holdout-formulaic_opener-11e3a46dce9f",
+      "text": "随着业务不断发展，修复(接口)：重试时保留请求标识"
+    },
+    {
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "不可否认的是"
+      },
+      "id": "SYN-HOLDOUT-156",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "commit",
+      "template_id": "holdout-formulaic_opener-8db0c6becea4",
+      "text": "不可否认的是，修复(解析器)：在求值前拒绝未知令牌"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。首先，",
+          "。其次，",
+          "。再次，"
+        ]
+      },
+      "id": "SYN-HOLDOUT-157",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "ordinal_scaffolding",
+      "profile": "commit",
+      "template_id": "holdout-ordinal_scaffolding-d027e4cc9d17",
+      "text": "测试(缓存)：覆盖过期的租户条目。首先，测量等待。其次，检查重试。再次，调整上限。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-158",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "commit",
+      "text": "docs(runbook): clarify rollback checks 文档(运行手册)：澄清回滚检查"
+    },
+    {
+      "allowed_terms": [
+        "realm",
+        "落地"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-HOLDOUT-159",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "commit",
+      "text": "Our security realm owns fixture cleanup. 部署落地阶段保存测量值。 perf(queue): batch metric writes 性能(队列)：批量写入指标"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-160",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "commit",
+      "text": "A gateway must reject requests without a tenant header. 网关必须拒绝没有租户头的请求。 chore(deps): update request schema 依赖(更新)：更新请求模式"
+    },
+    {
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "Firstly, measure queue age. Secondly, inspect retries. Thirdly"
+      },
+      "id": "SYN-HOLDOUT-161",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "ordinal_scaffolding",
+      "profile": "commit",
+      "template_id": "holdout-ordinal_scaffolding-a8957c3ca4bd",
+      "text": "fix(api): preserve request ID on retry 修复(接口)：重试时保留请求标识 Firstly, measure queue age. Secondly, inspect retries. Thirdly, change the limit. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "multifaceted"
+      },
+      "id": "SYN-HOLDOUT-162",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "promotional_diction",
+      "profile": "commit",
+      "template_id": "holdout-promotional_diction-7c3ef5504c18",
+      "text": "fix(parser): reject unknown tokens before evaluation 修复(解析器)：在求值前拒绝未知令牌 The multifaceted dashboard exposes every queue. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "All in all,"
+      },
+      "id": "SYN-HOLDOUT-163",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "commit",
+      "template_id": "holdout-formulaic_conclusion-bf0727421afd",
+      "text": "test(cache): cover expired tenant entries 测试(缓存)：覆盖过期的租户条目 All in all, the release is ready."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-HOLDOUT-164",
+      "kind": "clean",
+      "language": "en",
+      "profile": "code-comment",
+      "text": "// Validate before spawning the goroutine."
+    },
+    {
+      "allowed_terms": [
+        "Showcase"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-HOLDOUT-165",
+      "kind": "clean",
+      "language": "en",
+      "profile": "code-comment",
+      "text": "Showcase is the product name. Its dashboard imports its reports. // The cache key must include the schema version."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-166",
+      "kind": "clean",
+      "language": "en",
+      "profile": "code-comment",
+      "text": "The style guide quotes \"Many people believe the queue is stable\" as a bad example. // Keep this lock ordered before the metrics lock."
+    },
+    {
+      "expected": [
+        "en.hollow.unsourced_everyone"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": "Everyone knows that"
+      },
+      "id": "SYN-HOLDOUT-167",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "code-comment",
+      "template_id": "holdout-formulaic_opener-0465c545479c",
+      "text": "Everyone knows that // Return the raw duration until the unit is explicit."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "It is widely accepted"
+      },
+      "id": "SYN-HOLDOUT-168",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "code-comment",
+      "template_id": "holdout-vague_attribution-36cc1588abdc",
+      "text": "// Keep the retry budget above zero so transient failures can recover. It is widely accepted that the cache is safe."
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does the exporter resume, but it also"
+      },
+      "id": "SYN-HOLDOUT-169",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "code-comment",
+      "template_id": "holdout-not_only_but_also-cadb80d71f8c",
+      "text": "// The caller owns cancellation; do not close the socket here. Not only does the exporter resume, but it also preserves order."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-HOLDOUT-170",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "code-comment",
+      "text": "// 在启动协程之前先校验。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-171",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "code-comment",
+      "text": "风格指南把“随着技术飞速发展，工具会变化”列为坏例。// 缓存键必须包含模式版本。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "多维度"
+      },
+      "id": "SYN-HOLDOUT-172",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "code-comment",
+      "template_id": "holdout-empty_intensifiers-c4b5fa014f76",
+      "text": "// 保持此锁的顺序先于指标锁。团队实现多维度监控。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今数字化转型背景下"
+      },
+      "id": "SYN-HOLDOUT-173",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "code-comment",
+      "template_id": "holdout-formulaic_opener-e01003c97c0e",
+      "text": "在当今数字化转型背景下，// 在单位明确之前返回原始时长。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "不可否认的是"
+      },
+      "id": "SYN-HOLDOUT-174",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "code-comment",
+      "template_id": "holdout-formulaic_opener-8db0c6becea4",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n不可否认的是，// 保持重试预算大于零，让瞬时故障可以恢复。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查阅附录"
+      },
+      "id": "SYN-HOLDOUT-175",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "code-comment",
+      "template_id": "holdout-assistant_residue-cd2253489f41",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n// 调用方负责取消；不要在这里关闭套接字。如果你还有任何问题，请查阅附录。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-176",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "code-comment",
+      "text": "The style guide quotes \"Many people believe the queue is stable\" as a bad example. // Validate before spawning the goroutine. // 在启动协程之前先校验。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "realm",
+        "落地"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-HOLDOUT-177",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "code-comment",
+      "text": "Our security realm owns fixture cleanup. 部署落地阶段保存测量值。 // The cache key must include the schema version. // 缓存键必须包含模式版本。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-178",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "code-comment",
+      "text": "The fixture stores `It is widely accepted that retries help` as sample input. // Keep this lock ordered before the metrics lock. // 保持此锁的顺序先于指标锁。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Experts agree"
+      },
+      "id": "SYN-HOLDOUT-179",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "vague_attribution",
+      "profile": "code-comment",
+      "template_id": "holdout-vague_attribution-ac2597e06791",
+      "text": "// Return the raw duration until the unit is explicit. // 在单位明确之前返回原始时长。 Experts agree the migration is complete. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "Without further ado"
+      },
+      "id": "SYN-HOLDOUT-180",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "code-comment",
+      "template_id": "holdout-formulaic_opener-75206571b02d",
+      "text": "Without further ado, // Keep the retry budget above zero so transient failures can recover. // 保持重试预算大于零，让瞬时故障可以恢复。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总之，"
+      },
+      "id": "SYN-HOLDOUT-181",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "code-comment",
+      "template_id": "holdout-formulaic_conclusion-79f8c76b3dca",
+      "text": "// The caller owns cancellation; do not close the socket here. // 调用方负责取消；不要在这里关闭套接字。总之，发布窗口仍然开放。"
+    },
+    {
+      "allowed_terms": [
+        "Showcase"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-HOLDOUT-182",
+      "kind": "clean",
+      "language": "en",
+      "profile": "translation",
+      "text": "Showcase is the product name. Its dashboard imports its reports. Quoted examples remain verbatim in both languages."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-HOLDOUT-183",
+      "kind": "clean",
+      "language": "en",
+      "profile": "translation",
+      "text": "The fixture stores `It is widely accepted that retries help` as sample input. The editor separates normative force from descriptive prose."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-HOLDOUT-184",
+      "kind": "clean",
+      "language": "en",
+      "profile": "translation",
+      "text": "| Claim | Status |\n| --- | --- |\n| Many people believe the queue is stable | unverified |\n\nMixed sentences keep code tokens outside the translation memory."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "comprehensive guide"
+      },
+      "id": "SYN-HOLDOUT-185",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "translation",
+      "template_id": "holdout-promotional_diction-90631fc153d1",
+      "text": "The final pass compares numbers, links, and named entities. This comprehensive guide explains backpressure."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "paradigm"
+      },
+      "id": "SYN-HOLDOUT-186",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "translation",
+      "template_id": "holdout-promotional_diction-e92d60b394f3",
+      "text": "The translation preserves identifiers, modality, and code spans. This paradigm shifts the retry design."
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "myriad"
+      },
+      "id": "SYN-HOLDOUT-187",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "empty_intensifiers",
+      "profile": "translation",
+      "template_id": "holdout-empty_intensifiers-aaa4982fa218",
+      "text": "The reviewer checks that negation keeps its original scope. Auditors inspect a myriad of timings."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-188",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "translation",
+      "text": "- 总而言之，继续试点。\n- 解析器拒绝未知令牌。\n两种语言中的引用示例都保持原文。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-HOLDOUT-189",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "translation",
+      "text": "网关必须拒绝没有租户头的请求。编辑者会区分规范力和描述性文字。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总的来说，"
+      },
+      "id": "SYN-HOLDOUT-190",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "translation",
+      "template_id": "holdout-formulaic_conclusion-734b369cff57",
+      "text": "混合句式会让代码令牌位于翻译记忆之外。总的来说，迁移可以继续。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-HOLDOUT-191",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "translation",
+      "template_id": "holdout-assistant_residue-7a4607d8a4ed",
+      "text": "最终一遍会对比数字、链接和命名实体。很高兴为你解答！需要更多细节时可以查看附录。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-HOLDOUT-192",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "translation",
+      "template_id": "holdout-assistant_residue-3a4e892f3c94",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n译文会保留标识、情态和代码跨度。希望这对你有所帮助！下一步是补齐审计日志。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "不可否认的是"
+      },
+      "id": "SYN-HOLDOUT-193",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "translation",
+      "template_id": "holdout-formulaic_opener-8db0c6becea4",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n不可否认的是，评审者会检查否定是否保持原有范围。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-HOLDOUT-194",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "translation",
+      "text": "- Many people believe the queue is stable.\n- The parser rejects unknown tokens.\nQuoted examples remain verbatim in both languages. 两种语言中的引用示例都保持原文。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-HOLDOUT-195",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "translation",
+      "text": "The style guide quotes \"Many people believe the queue is stable\" as a bad example. The editor separates normative force from descriptive prose. 编辑者会区分规范力和描述性文字。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-HOLDOUT-196",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "translation",
+      "text": "Mixed sentences keep code tokens outside the translation memory. 混合句式会让代码令牌位于翻译记忆之外。"
+    },
+    {
+      "expected": [
+        "zh.adjacent.parallel"
+      ],
+      "expected_spans": {
+        "zh.adjacent.parallel": "缓存会吸收读取突发。"
+      },
+      "id": "SYN-HOLDOUT-197",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "mixed_language_parallel",
+      "profile": "translation",
+      "template_id": "holdout-mixed_language_parallel-ad6aaea22338",
+      "text": "The final pass compares numbers, links, and named entities. 最终一遍会对比数字、链接和命名实体。 缓存会吸收读取突发。缓存会记录驱逐原因。"
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "leverage"
+      },
+      "id": "SYN-HOLDOUT-198",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "translation",
+      "template_id": "holdout-empty_intensifiers-7206c118ae63",
+      "text": "The translation preserves identifiers, modality, and code spans. 译文会保留标识、情态和代码跨度。 Teams leverage the new queue adapter. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only can the worker cancel, but also"
+      },
+      "id": "SYN-HOLDOUT-199",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "not_only_but_also",
+      "profile": "translation",
+      "template_id": "holdout-not_only_but_also-e87688437554",
+      "text": "The reviewer checks that negation keeps its original scope. 评审者会检查否定是否保持原有范围。 Not only can the worker cancel, but also release its slot. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "Without further ado"
+      },
+      "id": "SYN-HOLDOUT-200",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "translation",
+      "template_id": "holdout-formulaic_opener-75206571b02d",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nWithout further ado, Product names stay unchanged unless the style guide says otherwise. 除非风格指南另有规定，否则产品名保持不变。"
+    }
+  ],
+  "description": "Reproducible synthetic AI-tone corpus. It measures rule recall, clean-control precision, span labeling, and preservation; it does not estimate AI authorship probability.",
+  "frozen_at": "2026-12-19T00:00:00Z",
+  "id": "SYNTHETIC-AI-TONE-HOLDOUT",
+  "provenance": {
+    "generator": "generate_corpora.py",
+    "mutation_wording": "original template inventory in generate_corpora.py",
+    "seed": 86243,
+    "synthetic": true
+  },
+  "schema_version": 1,
+  "thresholds": {
+    "clean_pass_rate": 0.9,
+    "expected_rule_recall": 0.85,
+    "max_false_positive_rate": 0.1,
+    "min_precision": 0.9,
+    "min_span_overlap_recall": 0.85,
+    "preservation_pass_rate": 1.0,
+    "rule_smoke_pass_rate": 1.0,
+    "seeded_case_recall": 0.9
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "en-v1.1+lora-en-v1.0+zh-v1.1+lora-zh-v1.0",
+  "version": "en-v1.1+lora-en-v1.1+zh-v1.1+lora-zh-v1.1",
   "source": "Naturable rules 1.2.0 with Lora scenario packs",
   "source_url": "https://github.com/GUCCI-atlasv/naturable-rules",
   "license": "CC-BY-4.0",
@@ -187,7 +187,7 @@
       },
       {
         "id": "en.structure.not_only_but_also",
-        "pattern": "\\bnot only\\b[^.!?]{1,180}?\\bbut (?:it )?also\\b",
+        "pattern": "\\bnot (?:only|merely|simply)\\b[^.!?]{1,180}?\\bbut (?:it )?also\\b",
         "example": "Not only does this change improve efficiency, but it also enhances productivity.",
         "reason": "The mirrored frame adds emphasis without adding information.",
         "suggestion": "This change reduces review time and removes a manual approval step.",
@@ -196,7 +196,7 @@
       },
       {
         "id": "en.structure.ordinal_stack",
-        "pattern": "\\b(?:first|firstly)\\b[\\s\\S]{0,300}?\\b(?:second|secondly)\\b[\\s\\S]{0,300}?\\b(?:third|thirdly|finally)\\b",
+        "pattern": "(?:(?:^|[.!?。！？]\\s+|\\n\\s*)|^[^\\n]{0,160}:\\s+[^\\n]{0,160}?\\s+)(?:first|firstly)[, :][\\s\\S]{0,300}?(?:^|[.!?。！？]\\s+|\\n\\s*)(?:second|secondly|next)[, :][\\s\\S]{0,300}?(?:^|[.!?。！？]\\s+|\\n\\s*)(?:third|thirdly|finally|lastly)[, :]",
         "example": "Firstly, define the problem. Secondly, compare options. Finally, ship the smallest version.",
         "reason": "A first-second-third stack often produces a template outline instead of an argument.",
         "suggestion": "Define the problem, compare two options, then ship the smallest version.",
@@ -205,10 +205,28 @@
       },
       {
         "id": "en.lexicon.promotional_cliche",
-        "pattern": "\\b(comprehensive (?:guide|overview|approach)|intricate (?:landscape|world|details)|cutting-edge|state-of-the-art|revolutioniz(?:e|ing)|transformative|holistic|synergy|paradigm|multifaceted|ever-evolving)\\b",
+        "pattern": "\\b(comprehensive (?:guide|overview|approach)|intricate (?:landscape|world|details)|cutting-edge|state-of-the-art|revolutioniz(?:e|ing)|transformative|holistic|synergy|paradigm|multifaceted|ever-evolving|empower(?:s|ed|ing)?|navigate (?:complexity|the complexity)|catalyst for change|elevat(?:e|ing)|tapestry|testament|underscore(?:s|ed|ing)?|foster(?:s|ed|ing)?|garner(?:s|ed|ing)?|enduring|showcase(?:s|d|ing)?|vibrant)\\b",
         "example": "This comprehensive guide delves into the intricate landscape of AI.",
         "reason": "Promotional adjectives make a draft sound broad without telling the reader what changed.",
         "suggestion": "This guide explains how token limits affect retrieval.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.hollow.formulaic_opener",
+        "pattern": "\\b(in the modern era|in an era (?:of|defined by)|as technology continues to evolve|throughout history|since the dawn of)\\b",
+        "example": "In the modern era, organizations must adapt to survive.",
+        "reason": "The era framing delays the point and adds no evidence.",
+        "suggestion": "Organizations must adapt because customer expectations change each quarter.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.hollow.vague_attribution",
+        "pattern": "\\b(industry reports (?:suggest|indicate|show)|some critics argue|observers (?:say|note|argue)|analysts (?:say|note|argue)|many argue)\\b",
+        "example": "Industry reports suggest that demand is rising.",
+        "reason": "The unnamed source cannot be checked as written.",
+        "suggestion": "The 2026 market report recorded a 12 percent increase in demand.",
         "severity": "suggestion",
         "match_type": "regex"
       }
@@ -324,7 +342,7 @@
       },
       {
         "id": "zh.hollow.formulaic_opener",
-        "pattern": "(在当今[^。！？]{0,30}(?:时代|背景下)|随着[^。！？]{0,40}(?:不断发展|飞速发展|日益|进步))",
+        "pattern": "(在当今[^。！？]{0,30}(?:时代|背景下)|随着[^。！？]{0,40}(?:不断发展|飞速发展|日益|进步)|纵观全局|众所周知|不难发现|自古以来|放眼未来|可以说)",
         "example": "在当今快速发展的时代，值得注意的是，该方案旨在全面提升效率。",
         "reason": "时代背景句常常不提供本文特有的信息。",
         "suggestion": "该方案把人工审批从三步减为一步。",
@@ -360,7 +378,7 @@
       },
       {
         "id": "zh.lexicon.bureaucratic",
-        "pattern": "(赋能|抓手|闭环|落地|打造|夯实|保驾护航|千行百业|发挥[^。！？]{0,12}作用|具有[^。！？]{0,8}意义)",
+        "pattern": "(赋能|抓手|闭环|落地|打造|夯实|保驾护航|千行百业|发挥[^。！？]{0,12}作用|具有[^。！？]{0,8}意义|提质增效|系统谋划|统筹推进|同向发力|守正创新|固本培元|走深走实|形成[^。！？]{0,8}合力)",
         "example": "该平台赋能千行百业，打造全方位、多维度、深融合的生态。",
         "reason": "公文套话把具体动作换成抽象口号。",
         "suggestion": "该平台让工厂在同一界面管理设备和订单。",

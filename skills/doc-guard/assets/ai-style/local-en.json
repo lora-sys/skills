@@ -1,8 +1,9 @@
 {
-  "version": "lora-en-v1.0",
+  "version": "lora-en-v1.1",
   "language": "en",
   "source": "Lora local scenario overlay",
   "license": "CC-BY-4.0",
+  "changelog": ["v1.1: tighten ordinal scaffolding, add formulaic openers and vague institutional attribution, expand promotional diction."],
   "rules": [
     {
       "id": "en.structure.not_only_but_also",
@@ -23,7 +24,7 @@
       },
       "detect": {
         "type": "regex",
-        "pattern": "\\bnot only\\b[^.!?]{1,180}?\\bbut (?:it )?also\\b",
+        "pattern": "\\bnot (?:only|merely|simply)\\b[^.!?]{1,180}?\\bbut (?:it )?also\\b",
         "flags": "gi"
       },
       "rewrite": "State the two facts directly and order them by importance.",
@@ -53,7 +54,7 @@
       },
       "detect": {
         "type": "regex",
-        "pattern": "\\b(?:first|firstly)\\b[\\s\\S]{0,300}?\\b(?:second|secondly)\\b[\\s\\S]{0,300}?\\b(?:third|thirdly|finally)\\b",
+        "pattern": "(?:(?:^|[.!?。！？]\\s+|\\n\\s*)|^[^\\n]{0,160}:\\s+[^\\n]{0,160}?\\s+)(?:first|firstly)[, :][\\s\\S]{0,300}?(?:^|[.!?。！？]\\s+|\\n\\s*)(?:second|secondly|next)[, :][\\s\\S]{0,300}?(?:^|[.!?。！？]\\s+|\\n\\s*)(?:third|thirdly|finally|lastly)[, :]",
         "flags": "gi"
       },
       "rewrite": "Use descriptive headings or state the sequence without stock markers.",
@@ -83,7 +84,7 @@
       },
       "detect": {
         "type": "regex",
-        "pattern": "\\b(comprehensive (?:guide|overview|approach)|intricate (?:landscape|world|details)|cutting-edge|state-of-the-art|revolutioniz(?:e|ing)|transformative|holistic|synergy|paradigm|multifaceted|ever-evolving)\\b",
+        "pattern": "\\b(comprehensive (?:guide|overview|approach)|intricate (?:landscape|world|details)|cutting-edge|state-of-the-art|revolutioniz(?:e|ing)|transformative|holistic|synergy|paradigm|multifaceted|ever-evolving|empower(?:s|ed|ing)?|navigate (?:complexity|the complexity)|catalyst for change|elevat(?:e|ing)|tapestry|testament|underscore(?:s|ed|ing)?|foster(?:s|ed|ing)?|garner(?:s|ed|ing)?|enduring|showcase(?:s|d|ing)?|vibrant)\\b",
         "flags": "gi"
       },
       "rewrite": "Replace the promotional adjective with the concrete scope, mechanism, or result.",
@@ -93,6 +94,66 @@
       "auto": false,
       "evidence_policy": "never_invent",
       "docs": "https://naturable.app/en/ai-words-to-avoid/#top-words"
+    },
+    {
+      "id": "en.hollow.formulaic_opener",
+      "name_en": "Formulaic era opener",
+      "name_zh": "时代背景套话开头（英文）",
+      "layer": "hollow",
+      "category": "structure",
+      "severity": "suggestion",
+      "confidence": "high",
+      "purpose_weights": {
+        "blog": 1.2,
+        "email": 0.7,
+        "marketing": 1.2,
+        "general": 1,
+        "academic": 0.5,
+        "social": 1.1,
+        "technical": 0.4
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "\\b(in the modern era|in an era (?:of|defined by)|as technology continues to evolve|throughout history|since the dawn of)\\b",
+        "flags": "gi"
+      },
+      "rewrite": "Open with the specific problem, fact, or change.",
+      "reason": "The era framing delays the point and adds no evidence.",
+      "before": "In the modern era, organizations must adapt to survive.",
+      "after": "Organizations must adapt because customer expectations change each quarter.",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/en/signs-of-ai-writing/#template-openers"
+    },
+    {
+      "id": "en.hollow.vague_attribution",
+      "name_en": "Vague institutional attribution",
+      "name_zh": "模糊机构归因",
+      "layer": "hollow",
+      "category": "evidence",
+      "severity": "suggestion",
+      "confidence": "high",
+      "purpose_weights": {
+        "blog": 1.1,
+        "email": 0.8,
+        "marketing": 1,
+        "general": 1,
+        "academic": 1.2,
+        "social": 1,
+        "technical": 0.8
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "\\b(industry reports (?:suggest|indicate|show)|some critics argue|observers (?:say|note|argue)|analysts (?:say|note|argue)|many argue)\\b",
+        "flags": "gi"
+      },
+      "rewrite": "Name the report, author, date, or remove the attribution.",
+      "reason": "The unnamed source cannot be checked as written.",
+      "before": "Industry reports suggest that demand is rising.",
+      "after": "The 2026 market report recorded a 12 percent increase in demand.",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/en/signs-of-ai-writing/#vague-attributions"
     }
   ]
 }

@@ -13,10 +13,10 @@ This benchmark measures scenario-aware prose rules. It does not estimate AI auth
 
 ```bash
 python3 tools/sync_ai_style_catalog.py --check
-python3 tools/ai_tone_benchmark.py --verbose
+python3 tools/ai_tone_benchmark.py --verbose --breakdown --output /tmp/ai-tone-report.json
 ```
 
-The corpus is `trace-evals/ai-tone/corpus.json`. It contains paired clean and seeded cases, English, Chinese, and mixed-language text, span labels, and critical-content preservation checks. The runner also tests every regular expression rule's before and after examples.
+The curated corpus is `trace-evals/ai-tone/corpus.json`. The minimal regression corpus is `trace-evals/ai-tone/adversarial.json`. The adversarial protocol is `trace-evals/ai-tone/evaluation-protocol.md`, and the measured results are `trace-evals/ai-tone/adversarial-results.md`. The corpora contain paired clean and seeded cases, English, Chinese, and mixed-language text, span labels, and critical-content preservation checks. The runner also tests every regular expression rule's before and after examples.
 
 ## Metrics
 
@@ -25,11 +25,12 @@ The corpus is `trace-evals/ai-tone/corpus.json`. It contains paired clean and se
 - Exact and overlapping span recall.
 - Clean-control pass rate and false-positive rate.
 - Preservation of numbers, names, identifiers, code, URLs, citations, negation, modality, uncertainty, dates, and quoted text.
-- Wilson 95 percent intervals for seeded recall and clean-control pass rate.
+- Wilson 95 percent intervals for seeded recall, clean-control pass rate, precision, and span overlap recall.
+- Per-profile and per-language breakdowns with `--breakdown`.
 - Per-rule smoke pass rate.
 
 Thresholds live in the corpus. A failed threshold blocks the check. Do not lower a threshold to make a run pass.
 
 ## Limits
 
-This small corpus cannot establish precision on all repository prose or replace human review. Public authorship datasets lack span labels for these rules. Human agreement, a public holdout, and cross-tool conformance remain future work. Semantic rewrites stay advisory. Automatic fixes must preserve critical content.
+This small corpus cannot establish precision on all repository prose or replace human review. The public pilot and Vale comparison are complete, but human agreement remains unverified. Semantic rewrites stay advisory. Automatic fixes must preserve critical content.

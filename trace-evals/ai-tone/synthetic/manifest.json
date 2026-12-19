@@ -1,0 +1,1676 @@
+{
+  "counts": {
+    "dev": {
+      "by_hard_negative": {
+        "code_span": 16,
+        "direct_prose": 12,
+        "domain_term": 16,
+        "legitimate_technical_prose": 17,
+        "list": 8,
+        "none": 165,
+        "normative_rule": 17,
+        "product_name": 18,
+        "quoted_bad_example": 13,
+        "table": 18
+      },
+      "by_kind": {
+        "clean": 135,
+        "preservation": 30,
+        "seeded": 135
+      },
+      "by_language": {
+        "en": 100,
+        "mixed": 100,
+        "zh": 100
+      },
+      "by_operator": {
+        "assistant_residue": 41,
+        "chinese_bureaucratic": 3,
+        "empty_intensifiers": 27,
+        "formulaic_conclusion": 18,
+        "formulaic_opener": 30,
+        "mixed_language_parallel": 1,
+        "none": 135,
+        "not_only_but_also": 17,
+        "ordinal_scaffolding": 12,
+        "promotional_diction": 8,
+        "vague_attribution": 8
+      },
+      "by_profile": {
+        "academic": 27,
+        "article": 27,
+        "chat": 29,
+        "code-comment": 27,
+        "commit": 27,
+        "email": 27,
+        "pr": 27,
+        "rules": 28,
+        "social": 27,
+        "technical": 27,
+        "translation": 27
+      },
+      "by_profile_language": {
+        "academic": {
+          "en": 9,
+          "mixed": 9,
+          "zh": 9
+        },
+        "article": {
+          "en": 9,
+          "mixed": 9,
+          "zh": 9
+        },
+        "chat": {
+          "en": 9,
+          "mixed": 10,
+          "zh": 10
+        },
+        "code-comment": {
+          "en": 9,
+          "mixed": 9,
+          "zh": 9
+        },
+        "commit": {
+          "en": 9,
+          "mixed": 9,
+          "zh": 9
+        },
+        "email": {
+          "en": 9,
+          "mixed": 9,
+          "zh": 9
+        },
+        "pr": {
+          "en": 9,
+          "mixed": 9,
+          "zh": 9
+        },
+        "rules": {
+          "en": 10,
+          "mixed": 9,
+          "zh": 9
+        },
+        "social": {
+          "en": 9,
+          "mixed": 9,
+          "zh": 9
+        },
+        "technical": {
+          "en": 9,
+          "mixed": 9,
+          "zh": 9
+        },
+        "translation": {
+          "en": 9,
+          "mixed": 9,
+          "zh": 9
+        }
+      },
+      "total": 300
+    },
+    "holdout": {
+      "by_hard_negative": {
+        "code_span": 11,
+        "direct_prose": 11,
+        "domain_term": 9,
+        "legitimate_technical_prose": 8,
+        "list": 10,
+        "none": 110,
+        "normative_rule": 12,
+        "product_name": 9,
+        "quoted_bad_example": 11,
+        "table": 9
+      },
+      "by_kind": {
+        "clean": 90,
+        "preservation": 20,
+        "seeded": 90
+      },
+      "by_language": {
+        "en": 66,
+        "mixed": 68,
+        "zh": 66
+      },
+      "by_operator": {
+        "assistant_residue": 25,
+        "chinese_bureaucratic": 1,
+        "empty_intensifiers": 11,
+        "formulaic_conclusion": 12,
+        "formulaic_opener": 25,
+        "mixed_language_parallel": 3,
+        "none": 90,
+        "not_only_but_also": 7,
+        "ordinal_scaffolding": 8,
+        "promotional_diction": 10,
+        "vague_attribution": 8
+      },
+      "by_profile": {
+        "academic": 18,
+        "article": 18,
+        "chat": 18,
+        "code-comment": 18,
+        "commit": 18,
+        "email": 18,
+        "pr": 18,
+        "rules": 19,
+        "social": 18,
+        "technical": 18,
+        "translation": 19
+      },
+      "by_profile_language": {
+        "academic": {
+          "en": 6,
+          "mixed": 6,
+          "zh": 6
+        },
+        "article": {
+          "en": 6,
+          "mixed": 6,
+          "zh": 6
+        },
+        "chat": {
+          "en": 6,
+          "mixed": 6,
+          "zh": 6
+        },
+        "code-comment": {
+          "en": 6,
+          "mixed": 6,
+          "zh": 6
+        },
+        "commit": {
+          "en": 6,
+          "mixed": 6,
+          "zh": 6
+        },
+        "email": {
+          "en": 6,
+          "mixed": 6,
+          "zh": 6
+        },
+        "pr": {
+          "en": 6,
+          "mixed": 6,
+          "zh": 6
+        },
+        "rules": {
+          "en": 6,
+          "mixed": 7,
+          "zh": 6
+        },
+        "social": {
+          "en": 6,
+          "mixed": 6,
+          "zh": 6
+        },
+        "technical": {
+          "en": 6,
+          "mixed": 6,
+          "zh": 6
+        },
+        "translation": {
+          "en": 6,
+          "mixed": 7,
+          "zh": 6
+        }
+      },
+      "total": 200
+    }
+  },
+  "generated_at": "2026-12-19T00:00:00Z",
+  "generator": "generate_corpora.py",
+  "generator_sha256": "184489192cd6347e129a9d629b226d0874a29e5050500bfbb40c71db380f11a6",
+  "holdout": {
+    "frozen": true,
+    "frozen_at": "2026-12-19T00:00:00Z",
+    "sha256": "a054e2ddbe279f4e77cd962590eb5d7f7813ce622a59513b0f5a3135636e336e",
+    "tuning_policy": "generated once; check-only validation after freeze; no engine-driven edits"
+  },
+  "labeling_notes": [
+    "Clean hard negatives are labeled by intended document semantics even when the current engine flags quoted, code, list, or table text.",
+    "Mixed-language parallel cases target adjacent-parallel heuristics; the current engine suppresses those heuristics for mixed documents, so misses are expected and are not repaired by tuning the holdout.",
+    "Chinese ordinal spans include the preceding sentence punctuation consumed by zh.ordinal.fake_heading."
+  ],
+  "rule_sources": {
+    "en.json": "b63f9c027fd8bd59f7d1152fcd308d052edb734ce4688003fe7c566707f2f6e1",
+    "local-en.json": "edbc876e21be21737625d3f1e2c62e4a7ba2af6b0083983d61bd796db09bda76",
+    "local-zh.json": "2c6045435bad0246d923f970d295d8a3faf8c0b3d103278ddc75fbcf0c12fc05",
+    "profiles.json": "4ee7b90d4770d0d4fb7c1860a4ea3507cdf2dba98642333597f780dfb046e1fc",
+    "zh.json": "6616e05af6263fd023806377db4241d0fa23c6e0fb5517569eb99bc7df70af51"
+  },
+  "schema_version": 1,
+  "id": "EVAL-AI-TONE-SYNTHETIC-MANIFEST",
+  "seeds": {
+    "dev": 73129,
+    "distinct": true,
+    "holdout": 86243
+  },
+  "separation_proof": {
+    "dev_inventory_sha256": "5327bbda3a7bcda4cfe6d2c45a92fbea52e475a019dd868b4d6ffec9ff723388",
+    "distinct": true,
+    "holdout_inventory_sha256": "5eb9b02100247c10d267fbb5d4da7283c416496a68a02d8c2e0e7b266eec27ea",
+    "template_fragment_overlap": [],
+    "template_id_overlap": []
+  },
+  "task_id": "synthetic-corpora",
+  "template_inventories": {
+    "dev": [
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "Great question! {base}",
+        "id": "dev-assistant_residue-b49749453024",
+        "language": "en",
+        "operator": "assistant_residue",
+        "rule": "en.artifact.chat",
+        "spans": [
+          "Great question!"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base} I hope this helps!",
+        "id": "dev-assistant_residue-8ef4967f053e",
+        "language": "en",
+        "operator": "assistant_residue",
+        "rule": "en.artifact.chat",
+        "spans": [
+          "I hope this helps!"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base} Feel free to ask for the runbook.",
+        "id": "dev-assistant_residue-6616c0fbee7a",
+        "language": "en",
+        "operator": "assistant_residue",
+        "rule": "en.artifact.chat",
+        "spans": [
+          "Feel free to ask for the runbook"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "In today's digital landscape, {base}",
+        "id": "dev-formulaic_opener-d0a6fdbef630",
+        "language": "en",
+        "operator": "formulaic_opener",
+        "rule": "en.structure.signpost",
+        "spans": [
+          "In today's digital landscape"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "As we all know, {base}",
+        "id": "dev-formulaic_opener-0fce7b338f8d",
+        "language": "en",
+        "operator": "formulaic_opener",
+        "rule": "en.hollow.unsourced_everyone",
+        "spans": [
+          "As we all know"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "It is worth noting that {base}",
+        "id": "dev-formulaic_opener-87f135cdd226",
+        "language": "en",
+        "operator": "formulaic_opener",
+        "rule": "en.lexicon.filler_phrase",
+        "spans": [
+          "It is worth noting that"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base} In conclusion, keep the retry budget explicit.",
+        "id": "dev-formulaic_conclusion-c3e6187ddc91",
+        "language": "en",
+        "operator": "formulaic_conclusion",
+        "rule": "en.structure.in_conclusion",
+        "spans": [
+          "In conclusion,"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base} To sum up, the migration can proceed.",
+        "id": "dev-formulaic_conclusion-e0288b4a2f87",
+        "language": "en",
+        "operator": "formulaic_conclusion",
+        "rule": "en.structure.in_conclusion",
+        "spans": [
+          "To sum up,"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} The future looks bright.",
+        "id": "dev-formulaic_conclusion-1626ac7f4bfb",
+        "language": "en",
+        "operator": "formulaic_conclusion",
+        "rule": "en.hollow.generic_conclusion",
+        "spans": [
+          "The future looks bright"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} The cutting-edge exporter handles JSON Lines.",
+        "id": "dev-promotional_diction-2c516f0aab6f",
+        "language": "en",
+        "operator": "promotional_diction",
+        "rule": "en.lexicon.promotional_cliche",
+        "spans": [
+          "cutting-edge"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} This state-of-the-art cache reduces disk reads.",
+        "id": "dev-promotional_diction-839b53a07c8b",
+        "language": "en",
+        "operator": "promotional_diction",
+        "rule": "en.lexicon.promotional_cliche",
+        "spans": [
+          "state-of-the-art"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} We revolutionize the retry workflow with a single queue.",
+        "id": "dev-promotional_diction-3a70974fa086",
+        "language": "en",
+        "operator": "promotional_diction",
+        "rule": "en.lexicon.promotional_cliche",
+        "spans": [
+          "revolutionize"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} The transformative platform aligns every team.",
+        "id": "dev-promotional_diction-00727695217b",
+        "language": "en",
+        "operator": "promotional_diction",
+        "rule": "en.lexicon.promotional_cliche",
+        "spans": [
+          "transformative"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Not only does this change reduce retries, but it also simplifies recovery.",
+        "id": "dev-not_only_but_also-1d4288b6039f",
+        "language": "en",
+        "operator": "not_only_but_also",
+        "rule": "en.structure.not_only_but_also",
+        "spans": [
+          "Not only does this change reduce retries, but it also"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Not only does the cache absorb bursts, but it also stabilizes p95 latency.",
+        "id": "dev-not_only_but_also-c5376d1a8523",
+        "language": "en",
+        "operator": "not_only_but_also",
+        "rule": "en.structure.not_only_but_also",
+        "spans": [
+          "Not only does the cache absorb bursts, but it also"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Not only can exporters resume, but also preserve order.",
+        "id": "dev-not_only_but_also-53ac622a6f2f",
+        "language": "en",
+        "operator": "not_only_but_also",
+        "rule": "en.structure.not_only_but_also",
+        "spans": [
+          "Not only can exporters resume, but also"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Firstly, inspect the input. Secondly, compare the output. Finally, record the decision.",
+        "id": "dev-ordinal_scaffolding-bede37b66812",
+        "language": "en",
+        "operator": "ordinal_scaffolding",
+        "rule": "en.structure.ordinal_stack",
+        "spans": [
+          "Firstly, inspect the input. Secondly, compare the output. Finally"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} First, measure queue age. Second, inspect retries. Third, change the limit.",
+        "id": "dev-ordinal_scaffolding-99dad810a7ba",
+        "language": "en",
+        "operator": "ordinal_scaffolding",
+        "rule": "en.structure.ordinal_stack",
+        "spans": [
+          "First, measure queue age. Second, inspect retries. Third"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Experts believe the queue is stable.",
+        "id": "dev-vague_attribution-c1136ea42899",
+        "language": "en",
+        "operator": "vague_attribution",
+        "rule": "en.hollow.vague_source",
+        "spans": [
+          "Experts believe"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Studies suggest the cache is effective.",
+        "id": "dev-vague_attribution-b4f1f8357f0b",
+        "language": "en",
+        "operator": "vague_attribution",
+        "rule": "en.hollow.vague_source",
+        "spans": [
+          "Studies suggest"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Research shows the exporter is faster.",
+        "id": "dev-vague_attribution-4bd2b26c315b",
+        "language": "en",
+        "operator": "vague_attribution",
+        "rule": "en.hollow.vague_source",
+        "spans": [
+          "Research shows"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Workers rely on the robust retry path.",
+        "id": "dev-empty_intensifiers-4bd458e7b484",
+        "language": "en",
+        "operator": "empty_intensifiers",
+        "rule": "en.lexicon.cliche",
+        "spans": [
+          "robust"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Teams describe the seamless migration.",
+        "id": "dev-empty_intensifiers-481f1dfdbafa",
+        "language": "en",
+        "operator": "empty_intensifiers",
+        "rule": "en.lexicon.cliche",
+        "spans": [
+          "seamless"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Operators call the cache pivotal.",
+        "id": "dev-empty_intensifiers-d271dfbcd37b",
+        "language": "en",
+        "operator": "empty_intensifiers",
+        "rule": "en.lexicon.cliche",
+        "spans": [
+          "pivotal"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "很高兴为你解答！{base}",
+        "id": "dev-assistant_residue-0076119efe56",
+        "language": "zh",
+        "operator": "assistant_residue",
+        "rule": "zh.artifact.chat",
+        "spans": [
+          "很高兴为你解答！"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base}希望这对你有所帮助！",
+        "id": "dev-assistant_residue-b46d930b876c",
+        "language": "zh",
+        "operator": "assistant_residue",
+        "rule": "zh.artifact.chat",
+        "spans": [
+          "希望这对你有所帮助！"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base}如果你还有任何问题，请查看运行手册。",
+        "id": "dev-assistant_residue-945efb65df28",
+        "language": "zh",
+        "operator": "assistant_residue",
+        "rule": "zh.artifact.chat",
+        "spans": [
+          "如果你还有任何问题，请查看运行手册"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "在当今不断发展的时代，{base}",
+        "id": "dev-formulaic_opener-06308459e2ec",
+        "language": "zh",
+        "operator": "formulaic_opener",
+        "rule": "zh.hollow.formulaic_opener",
+        "spans": [
+          "在当今不断发展的时代"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "随着技术飞速发展，{base}",
+        "id": "dev-formulaic_opener-74f9ffe92d5c",
+        "language": "zh",
+        "operator": "formulaic_opener",
+        "rule": "zh.hollow.formulaic_opener",
+        "spans": [
+          "随着技术飞速发展"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "值得一提的是，{base}",
+        "id": "dev-formulaic_opener-4e234b071b6f",
+        "language": "zh",
+        "operator": "formulaic_opener",
+        "rule": "zh.opener.filler",
+        "spans": [
+          "值得一提的是"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}综上所述，继续试点。",
+        "id": "dev-formulaic_conclusion-323eb6a5821e",
+        "language": "zh",
+        "operator": "formulaic_conclusion",
+        "rule": "zh.hollow.formulaic_conclusion",
+        "spans": [
+          "综上所述，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}总而言之，先补齐审计日志。",
+        "id": "dev-formulaic_conclusion-7d6b3f72323c",
+        "language": "zh",
+        "operator": "formulaic_conclusion",
+        "rule": "zh.hollow.formulaic_conclusion",
+        "spans": [
+          "总而言之，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}总之，发布窗口仍开放。",
+        "id": "dev-formulaic_conclusion-a1fe969ad904",
+        "language": "zh",
+        "operator": "formulaic_conclusion",
+        "rule": "zh.hollow.formulaic_conclusion",
+        "spans": [
+          "总之，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}该平台打造统一服务。",
+        "id": "dev-promotional_diction-0c0eea26456d",
+        "language": "zh",
+        "operator": "promotional_diction",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "打造"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}团队夯实可观测性基础。",
+        "id": "dev-promotional_diction-41bd10528fea",
+        "language": "zh",
+        "operator": "promotional_diction",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "夯实"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}这不仅减少了重试，更简化了恢复。",
+        "id": "dev-not_only_but_also-4aefe8c76094",
+        "language": "zh",
+        "operator": "not_only_but_also",
+        "rule": "zh.flip.not_only_but_also",
+        "spans": [
+          "不仅减少了重试，更简化了恢复"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}这项改动不仅缩短了等待，更降低了支持成本。",
+        "id": "dev-not_only_but_also-dfbdbed6963f",
+        "language": "zh",
+        "operator": "not_only_but_also",
+        "rule": "zh.flip.not_only_but_also",
+        "spans": [
+          "不仅缩短了等待，更降低了支持成本"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}首先，检查输入。其次，比较输出。最后，记录决定。",
+        "id": "dev-ordinal_scaffolding-5caf084f954b",
+        "language": "zh",
+        "operator": "ordinal_scaffolding",
+        "rule": "zh.ordinal.fake_heading",
+        "spans": [
+          "。首先，",
+          "。其次，",
+          "。最后，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}第一，测量等待。第二，检查重试。第三，调整上限。",
+        "id": "dev-ordinal_scaffolding-6f1422ccf2d1",
+        "language": "zh",
+        "operator": "ordinal_scaffolding",
+        "rule": "zh.ordinal.fake_heading",
+        "spans": [
+          "。第一，",
+          "。第二，",
+          "。第三，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}该平台赋能制造团队。",
+        "id": "dev-chinese_bureaucratic-a36747bb9b96",
+        "language": "zh",
+        "operator": "chinese_bureaucratic",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "赋能"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}这个抓手推动了迁移。",
+        "id": "dev-chinese_bureaucratic-7fb755307915",
+        "language": "zh",
+        "operator": "chinese_bureaucratic",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "抓手"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}方案将在周五落地。",
+        "id": "dev-chinese_bureaucratic-11988e723234",
+        "language": "zh",
+        "operator": "chinese_bureaucratic",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "落地"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}该工具全面提升吞吐量。",
+        "id": "dev-empty_intensifiers-f0003e7e798f",
+        "language": "zh",
+        "operator": "empty_intensifiers",
+        "rule": "zh.lexicon.empty_modifier",
+        "spans": [
+          "全面提升"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}迁移显著提升了稳定性。",
+        "id": "dev-empty_intensifiers-b6657deccc97",
+        "language": "zh",
+        "operator": "empty_intensifiers",
+        "rule": "zh.lexicon.empty_modifier",
+        "spans": [
+          "显著提升"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}团队实现深度融合。",
+        "id": "dev-empty_intensifiers-854a5cf8465a",
+        "language": "zh",
+        "operator": "empty_intensifiers",
+        "rule": "zh.lexicon.empty_modifier",
+        "spans": [
+          "深度融合"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}服务提供全方位监控。",
+        "id": "dev-empty_intensifiers-e9da356c854a",
+        "language": "zh",
+        "operator": "empty_intensifiers",
+        "rule": "zh.lexicon.empty_modifier",
+        "spans": [
+          "全方位"
+        ]
+      },
+      {
+        "applies_to": [
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} The worker retries failed jobs. The worker records retry results.",
+        "id": "dev-mixed_language_parallel-ce51d9ba7374",
+        "language": "mixed",
+        "operator": "mixed_language_parallel",
+        "rule": "en.structure.adjacent_parallel",
+        "spans": [
+          "The worker retries failed jobs."
+        ]
+      },
+      {
+        "applies_to": [
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} 工作器会重试失败任务。工作器会记录重试结果。",
+        "id": "dev-mixed_language_parallel-835fd0bae34e",
+        "language": "mixed",
+        "operator": "mixed_language_parallel",
+        "rule": "zh.adjacent.parallel",
+        "spans": [
+          "工作器会重试失败任务。"
+        ]
+      }
+    ],
+    "holdout": [
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "Let me explain the retry path. {base}",
+        "id": "holdout-assistant_residue-4a5532991b30",
+        "language": "en",
+        "operator": "assistant_residue",
+        "rule": "en.artifact.let_me",
+        "spans": [
+          "Let me explain"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base} I'd be happy to help with the release.",
+        "id": "holdout-assistant_residue-4aa5c06f29b5",
+        "language": "en",
+        "operator": "assistant_residue",
+        "rule": "en.artifact.chat",
+        "spans": [
+          "I'd be happy to help with the release"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base} Let me know if you need the test matrix.",
+        "id": "holdout-assistant_residue-cc32c6419503",
+        "language": "en",
+        "operator": "assistant_residue",
+        "rule": "en.artifact.chat",
+        "spans": [
+          "Let me know if you need the test matrix"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "Without further ado, {base}",
+        "id": "holdout-formulaic_opener-75206571b02d",
+        "language": "en",
+        "operator": "formulaic_opener",
+        "rule": "en.structure.signpost",
+        "spans": [
+          "Without further ado"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "Everyone knows that {base}",
+        "id": "holdout-formulaic_opener-0465c545479c",
+        "language": "en",
+        "operator": "formulaic_opener",
+        "rule": "en.hollow.unsourced_everyone",
+        "spans": [
+          "Everyone knows that"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "It is important to note that {base}",
+        "id": "holdout-formulaic_opener-acbbc7bba0fe",
+        "language": "en",
+        "operator": "formulaic_opener",
+        "rule": "en.lexicon.filler_phrase",
+        "spans": [
+          "It is important to note that"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base} All in all, the release is ready.",
+        "id": "holdout-formulaic_conclusion-bf0727421afd",
+        "language": "en",
+        "operator": "formulaic_conclusion",
+        "rule": "en.structure.in_conclusion",
+        "spans": [
+          "All in all,"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base} To conclude, keep the rollback window open.",
+        "id": "holdout-formulaic_conclusion-d9ded7bab127",
+        "language": "en",
+        "operator": "formulaic_conclusion",
+        "rule": "en.structure.in_conclusion",
+        "spans": [
+          "To conclude,"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} The possibilities are endless.",
+        "id": "holdout-formulaic_conclusion-96acb87e3634",
+        "language": "en",
+        "operator": "formulaic_conclusion",
+        "rule": "en.hollow.generic_conclusion",
+        "spans": [
+          "The possibilities are endless"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} This paradigm shifts the retry design.",
+        "id": "holdout-promotional_diction-e92d60b394f3",
+        "language": "en",
+        "operator": "promotional_diction",
+        "rule": "en.lexicon.promotional_cliche",
+        "spans": [
+          "paradigm"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} The multifaceted dashboard exposes every queue.",
+        "id": "holdout-promotional_diction-7c3ef5504c18",
+        "language": "en",
+        "operator": "promotional_diction",
+        "rule": "en.lexicon.promotional_cliche",
+        "spans": [
+          "multifaceted"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} The ever-evolving schema requires migration tests.",
+        "id": "holdout-promotional_diction-b2996f35d859",
+        "language": "en",
+        "operator": "promotional_diction",
+        "rule": "en.lexicon.promotional_cliche",
+        "spans": [
+          "ever-evolving"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} This comprehensive guide explains backpressure.",
+        "id": "holdout-promotional_diction-90631fc153d1",
+        "language": "en",
+        "operator": "promotional_diction",
+        "rule": "en.lexicon.promotional_cliche",
+        "spans": [
+          "comprehensive guide"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Not only does the exporter resume, but it also preserves order.",
+        "id": "holdout-not_only_but_also-cadb80d71f8c",
+        "language": "en",
+        "operator": "not_only_but_also",
+        "rule": "en.structure.not_only_but_also",
+        "spans": [
+          "Not only does the exporter resume, but it also"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Not only can the worker cancel, but also release its slot.",
+        "id": "holdout-not_only_but_also-e87688437554",
+        "language": "en",
+        "operator": "not_only_but_also",
+        "rule": "en.structure.not_only_but_also",
+        "spans": [
+          "Not only can the worker cancel, but also"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} First, inspect the header. Second, verify the signature. Finally, record the result.",
+        "id": "holdout-ordinal_scaffolding-c7c48ce462f6",
+        "language": "en",
+        "operator": "ordinal_scaffolding",
+        "rule": "en.structure.ordinal_stack",
+        "spans": [
+          "First, inspect the header. Second, verify the signature. Finally"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Firstly, measure queue age. Secondly, inspect retries. Thirdly, change the limit.",
+        "id": "holdout-ordinal_scaffolding-a8957c3ca4bd",
+        "language": "en",
+        "operator": "ordinal_scaffolding",
+        "rule": "en.structure.ordinal_stack",
+        "spans": [
+          "Firstly, measure queue age. Secondly, inspect retries. Thirdly"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} It is widely accepted that the cache is safe.",
+        "id": "holdout-vague_attribution-36cc1588abdc",
+        "language": "en",
+        "operator": "vague_attribution",
+        "rule": "en.hollow.vague_source",
+        "spans": [
+          "It is widely accepted"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Many people believe the exporter is reliable.",
+        "id": "holdout-vague_attribution-1bbe46552132",
+        "language": "en",
+        "operator": "vague_attribution",
+        "rule": "en.hollow.vague_source",
+        "spans": [
+          "Many people believe"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Experts agree the migration is complete.",
+        "id": "holdout-vague_attribution-ac2597e06791",
+        "language": "en",
+        "operator": "vague_attribution",
+        "rule": "en.hollow.vague_source",
+        "spans": [
+          "Experts agree"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Teams leverage the new queue adapter.",
+        "id": "holdout-empty_intensifiers-7206c118ae63",
+        "language": "en",
+        "operator": "empty_intensifiers",
+        "rule": "en.lexicon.cliche",
+        "spans": [
+          "leverage"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Reviewers showcase the new queue adapter.",
+        "id": "holdout-empty_intensifiers-445b6d8d8d81",
+        "language": "en",
+        "operator": "empty_intensifiers",
+        "rule": "en.lexicon.cliche",
+        "spans": [
+          "showcase"
+        ]
+      },
+      {
+        "applies_to": [
+          "en",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} Auditors inspect a myriad of timings.",
+        "id": "holdout-empty_intensifiers-aaa4982fa218",
+        "language": "en",
+        "operator": "empty_intensifiers",
+        "rule": "en.lexicon.cliche",
+        "spans": [
+          "myriad"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base}如果你还有任何问题，请查阅附录。",
+        "id": "holdout-assistant_residue-cd2253489f41",
+        "language": "zh",
+        "operator": "assistant_residue",
+        "rule": "zh.artifact.chat",
+        "spans": [
+          "如果你还有任何问题，请查阅附录"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base}很高兴为你解答！需要更多细节时可以查看附录。",
+        "id": "holdout-assistant_residue-7a4607d8a4ed",
+        "language": "zh",
+        "operator": "assistant_residue",
+        "rule": "zh.artifact.chat",
+        "spans": [
+          "很高兴为你解答！"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "{base}希望这对你有所帮助！下一步是补齐审计日志。",
+        "id": "holdout-assistant_residue-3a4e892f3c94",
+        "language": "zh",
+        "operator": "assistant_residue",
+        "rule": "zh.artifact.chat",
+        "spans": [
+          "希望这对你有所帮助！"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "在当今数字化转型背景下，{base}",
+        "id": "holdout-formulaic_opener-e01003c97c0e",
+        "language": "zh",
+        "operator": "formulaic_opener",
+        "rule": "zh.hollow.formulaic_opener",
+        "spans": [
+          "在当今数字化转型背景下"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "随着业务不断发展，{base}",
+        "id": "holdout-formulaic_opener-11e3a46dce9f",
+        "language": "zh",
+        "operator": "formulaic_opener",
+        "rule": "zh.hollow.formulaic_opener",
+        "spans": [
+          "随着业务不断发展"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": true,
+        "fragment": "不可否认的是，{base}",
+        "id": "holdout-formulaic_opener-8db0c6becea4",
+        "language": "zh",
+        "operator": "formulaic_opener",
+        "rule": "zh.opener.filler",
+        "spans": [
+          "不可否认的是"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}总的来说，迁移可以继续。",
+        "id": "holdout-formulaic_conclusion-734b369cff57",
+        "language": "zh",
+        "operator": "formulaic_conclusion",
+        "rule": "zh.hollow.formulaic_conclusion",
+        "spans": [
+          "总的来说，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}综上所述，先验证回滚路径。",
+        "id": "holdout-formulaic_conclusion-8890394eb6df",
+        "language": "zh",
+        "operator": "formulaic_conclusion",
+        "rule": "zh.hollow.formulaic_conclusion",
+        "spans": [
+          "综上所述，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}总之，发布窗口仍然开放。",
+        "id": "holdout-formulaic_conclusion-79f8c76b3dca",
+        "language": "zh",
+        "operator": "formulaic_conclusion",
+        "rule": "zh.hollow.formulaic_conclusion",
+        "spans": [
+          "总之，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}该方案打造统一监控。",
+        "id": "holdout-promotional_diction-de98d32ff305",
+        "language": "zh",
+        "operator": "promotional_diction",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "打造"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}团队夯实审计基础。",
+        "id": "holdout-promotional_diction-0598067e6201",
+        "language": "zh",
+        "operator": "promotional_diction",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "夯实"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}这不仅加快了导出，更保留了顺序。",
+        "id": "holdout-not_only_but_also-4b65dfac666c",
+        "language": "zh",
+        "operator": "not_only_but_also",
+        "rule": "zh.flip.not_only_but_also",
+        "spans": [
+          "不仅加快了导出，更保留了顺序"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}该工具不仅减少了等待，更降低了支持成本。",
+        "id": "holdout-not_only_but_also-04c99dd5d8ee",
+        "language": "zh",
+        "operator": "not_only_but_also",
+        "rule": "zh.flip.not_only_but_also",
+        "spans": [
+          "不仅减少了等待，更降低了支持成本"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}第一，检查请求头。第二，验证签名。第三，记录结果。",
+        "id": "holdout-ordinal_scaffolding-27688fe13d64",
+        "language": "zh",
+        "operator": "ordinal_scaffolding",
+        "rule": "zh.ordinal.fake_heading",
+        "spans": [
+          "。第一，",
+          "。第二，",
+          "。第三，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}首先，测量等待。其次，检查重试。再次，调整上限。",
+        "id": "holdout-ordinal_scaffolding-d027e4cc9d17",
+        "language": "zh",
+        "operator": "ordinal_scaffolding",
+        "rule": "zh.ordinal.fake_heading",
+        "spans": [
+          "。首先，",
+          "。其次，",
+          "。再次，"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}该平台赋能运维团队。",
+        "id": "holdout-chinese_bureaucratic-8ca2a6144203",
+        "language": "zh",
+        "operator": "chinese_bureaucratic",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "赋能"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}这个抓手推动了发布。",
+        "id": "holdout-chinese_bureaucratic-673eafde8e96",
+        "language": "zh",
+        "operator": "chinese_bureaucratic",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "抓手"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}方案将在周一落地。",
+        "id": "holdout-chinese_bureaucratic-8478ae29ed84",
+        "language": "zh",
+        "operator": "chinese_bureaucratic",
+        "rule": "zh.lexicon.bureaucratic",
+        "spans": [
+          "落地"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}该工具显著提升了吞吐量。",
+        "id": "holdout-empty_intensifiers-c37b738a22c9",
+        "language": "zh",
+        "operator": "empty_intensifiers",
+        "rule": "zh.lexicon.empty_modifier",
+        "spans": [
+          "显著提升"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}团队实现多维度监控。",
+        "id": "holdout-empty_intensifiers-c4b5fa014f76",
+        "language": "zh",
+        "operator": "empty_intensifiers",
+        "rule": "zh.lexicon.empty_modifier",
+        "spans": [
+          "多维度"
+        ]
+      },
+      {
+        "applies_to": [
+          "zh",
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base}服务形成深融合架构。",
+        "id": "holdout-empty_intensifiers-1afb5addf33e",
+        "language": "zh",
+        "operator": "empty_intensifiers",
+        "rule": "zh.lexicon.empty_modifier",
+        "spans": [
+          "深融合"
+        ]
+      },
+      {
+        "applies_to": [
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} The cache absorbs read bursts. The cache records eviction reasons.",
+        "id": "holdout-mixed_language_parallel-835b31f55441",
+        "language": "mixed",
+        "operator": "mixed_language_parallel",
+        "rule": "en.structure.adjacent_parallel",
+        "spans": [
+          "The cache absorbs read bursts."
+        ]
+      },
+      {
+        "applies_to": [
+          "mixed"
+        ],
+        "auto": false,
+        "fragment": "{base} 缓存会吸收读取突发。缓存会记录驱逐原因。",
+        "id": "holdout-mixed_language_parallel-ad6aaea22338",
+        "language": "mixed",
+        "operator": "mixed_language_parallel",
+        "rule": "zh.adjacent.parallel",
+        "spans": [
+          "缓存会吸收读取突发。"
+        ]
+      }
+    ]
+  }
+}

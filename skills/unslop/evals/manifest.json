@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "skill": "unslop",
+  "module": "writing-quality",
+  "owned_suites": [
+    {
+      "name": "semantic-review",
+      "path": "skills/unslop/SKILL.md",
+      "commands": [],
+      "proves": "Scenario selection, semantic review, preservation contract, and human-approval boundary."
+    }
+  ],
+  "consumer_suites": [
+    {
+      "name": "ai-tone",
+      "path": "trace-evals/ai-tone",
+      "commands": [
+        "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/dev.json",
+        "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/holdout.json",
+        "python3 tools/ai_tone_benchmark.py",
+        "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json"
+      ],
+      "proves": "The deterministic checks used by unslop remain calibrated across scenarios."
+    }
+  ],
+  "local_tests": [],
+  "change_policy": "Run the ai-tone consumer suite after changing scenario guidance, preservation rules, or the doc-guard invocation contract."
+}

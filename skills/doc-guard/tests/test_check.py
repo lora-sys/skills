@@ -43,6 +43,18 @@ class DocGuardTests(unittest.TestCase):
             result = self.run_cli(str(path))
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_quoted_examples_are_not_prose_linted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "guide.md"
+            path.write_text(
+                "# Guide\n\nThe style guide quotes \"Experts believe this approach works\" as a bad example.\n"
+                "The parser rejects unknown fields.\n",
+                encoding="utf-8",
+            )
+            result = self.run_cli(str(path), "--format", "json")
+            rules = [finding["rule"] for finding in json.loads(result.stdout)["findings"]]
+            self.assertNotIn("prose.en.hollow.vague_source", rules)
+
     def test_quoted_example_blocks_are_not_prose_linted(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "rules.md"
@@ -429,7 +441,7 @@ class DocGuardTests(unittest.TestCase):
             (root / ".doc-guard.json").write_text('{"allowed_terms": ["Harness"]}\n', encoding="utf-8")
             path = root / "terms.md"
             path.write_text(
-                "# Terms\n\nThe Harness coordinates agents. The harness is a generic term.\n"
+                "# Terms\n\nThe Harness coordinates agents. The robust service retries.\n"
                 "Great question. The Harness coordinates agents again.\n",
                 encoding="utf-8",
             )
@@ -437,7 +449,7 @@ class DocGuardTests(unittest.TestCase):
             findings = json.loads(result.stdout)["findings"]
             cliches = [finding for finding in findings if finding["rule"] == "prose.en.lexicon.cliche"]
             self.assertEqual(len(cliches), 1)
-            self.assertEqual(cliches[0]["evidence"], "harness")
+            self.assertEqual(cliches[0]["evidence"], "robust")
             self.assertTrue(any(finding["rule"] == "prose.en.artifact.chat" for finding in findings))
 
     def test_command_line_allowlist_is_additive_and_case_sensitive(self) -> None:
@@ -446,12 +458,12 @@ class DocGuardTests(unittest.TestCase):
             (root / ".git").mkdir()
             (root / ".doc-guard.json").write_text('{"allowed_terms": ["robust"]}\n', encoding="utf-8")
             path = root / "terms.md"
-            path.write_text("# Terms\n\nThe Harness coordinates agents. The robust service retries. The harness is generic.\n", encoding="utf-8")
+            path.write_text("# Terms\n\nThe Harness coordinates agents. The robust service retries. We leverage the cache.\n", encoding="utf-8")
             result = self.run_cli(str(path), "--allow-term", "Harness", "--format", "json", cwd=root)
             findings = json.loads(result.stdout)["findings"]
             cliches = [finding for finding in findings if finding["rule"] == "prose.en.lexicon.cliche"]
             self.assertEqual(len(cliches), 1)
-            self.assertEqual(cliches[0]["evidence"], "harness")
+            self.assertEqual(cliches[0]["evidence"], "leverage")
 
     def test_cli_reports_file_lines_location_evidence_and_suggestion(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

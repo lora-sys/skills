@@ -11,12 +11,17 @@
       "sourceType": "local"
     },
     "doc-guard": {
-      "computedHash": "1283f1bb43b591947b24050f995dbe975211ec44b603ebe834b10c184ddae720",
+      "computedHash": "7756dcad731f676ffc1ee188e72cf4b8cdd7f2af9118ec24b7980e8ae413de56",
       "source": ".",
       "sourceType": "local"
     },
     "doc-studio": {
-      "computedHash": "b8bf7bc0c64d302369c12dce52641c95decb1795a6a3f4ce11efec9c89fd9dbe",
+      "computedHash": "e6b74bbe15e12650773d99b85305dcd0a367ea2ab03374dc855ae79b7b613a81",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "functional-verification": {
+      "computedHash": "d3c00cc9d0edb0e8e66cfee844e66f8e5b3bb83eb9a5af6a6f51247f46165ade",
       "source": ".",
       "sourceType": "local"
     },
@@ -71,7 +76,7 @@
       "sourceType": "local"
     },
     "unslop": {
-      "computedHash": "0a43758abfa1278a9c90fe4c7bc323f164e93e7544119c195232c629c9394e87",
+      "computedHash": "685f51927ac7aef83add19cc310db1a298f505fc2325c40093c4026abe9d3872",
       "source": ".",
       "sourceType": "local"
     }

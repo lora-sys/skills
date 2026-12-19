@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "id": "EVAL-AI-TONE-ADVERSARIAL",
+  "description": "Minimal reproductions from public holdout false positives, manual probes, and Markdown scope checks.",
+  "thresholds": {
+    "seeded_case_recall": 0.9,
+    "expected_rule_recall": 0.85,
+    "min_precision": 0.9,
+    "min_span_overlap_recall": 0.85,
+    "clean_pass_rate": 0.9,
+    "max_false_positive_rate": 0.1,
+    "preservation_pass_rate": 1.0,
+    "rule_smoke_pass_rate": 1.0
+  },
+  "cases": [
+    {
+      "id": "adj-single",
+      "profile": "article",
+      "language": "en",
+      "kind": "clean",
+      "text": "John laughs at me, of course, but one expects that in marriage.",
+      "expected": []
+    },
+    {
+      "id": "adj-onomatopoeia",
+      "profile": "article",
+      "language": "en",
+      "kind": "clean",
+      "text": "Whizz! Whizz! went the Catherine Wheel. Boom! Boom! went the Roman Candle.",
+      "expected": []
+    },
+    {
+      "id": "adj-run",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "I don't know why I should write this. I don't want to. I don't feel able to.",
+      "expected": [
+        "en.structure.adjacent_parallel"
+      ],
+      "expected_spans": {
+        "en.structure.adjacent_parallel": [
+          "I don't know why I should write this.",
+          "I don't want to."
+        ]
+      }
+    },
+    {
+      "id": "transition-single",
+      "profile": "article",
+      "language": "en",
+      "kind": "clean",
+      "text": "Thus the squire will learn to be a good landlord.",
+      "expected": []
+    },
+    {
+      "id": "transition-stack",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Furthermore, the cache reduces reads. Moreover, it lowers p99 latency.",
+      "expected": [
+        "en.lexicon.transition_stack"
+      ],
+      "expected_spans": {
+        "en.lexicon.transition_stack": [
+          "Furthermore",
+          ". Moreover"
+        ]
+      }
+    },
+    {
+      "id": "cliche-harness",
+      "profile": "article",
+      "language": "en",
+      "kind": "clean",
+      "text": "The farmer hung a harness beside the door.",
+      "expected": []
+    },
+    {
+      "id": "cliche-realm",
+      "profile": "article",
+      "language": "en",
+      "kind": "clean",
+      "text": "The schoolmaster rules his little realm.",
+      "expected": []
+    },
+    {
+      "id": "cliche-showcase",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "Showcase and share work.",
+      "expected": []
+    },
+    {
+      "id": "ordinal-narrative",
+      "profile": "article",
+      "language": "en",
+      "kind": "clean",
+      "text": "At first he thought it was merely the storm. But a second rap came, and then a third.",
+      "expected": []
+    },
+    {
+      "id": "ordinal-procedure",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "First, inspect the header. Second, verify the signature. Finally, record the result.",
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "First, inspect the header. Second, verify the signature. Finally"
+      }
+    },
+    {
+      "id": "en-opener-modern",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "In the modern era, organizations must adapt to survive.",
+      "expected": [
+        "en.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "en.hollow.formulaic_opener": "In the modern era"
+      }
+    },
+    {
+      "id": "en-opener-evolve",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "As technology continues to evolve, leaders must rethink their strategies.",
+      "expected": [
+        "en.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "en.hollow.formulaic_opener": "As technology continues to evolve"
+      }
+    },
+    {
+      "id": "en-vague-industry",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Industry reports suggest that demand is rising.",
+      "expected": [
+        "en.hollow.vague_attribution"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_attribution": "Industry reports suggest"
+      }
+    },
+    {
+      "id": "en-not-merely",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "This is not merely a tool, but a catalyst for change.",
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "catalyst for change"
+      }
+    },
+    {
+      "id": "en-ordinal-next",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "First, define the problem. Next, compare options. Lastly, ship the smallest version.",
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "First, define the problem. Next, compare options. Lastly"
+      }
+    },
+    {
+      "id": "zh-opener-global",
+      "profile": "article",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "纵观全局，该方案具有重要意义。",
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "纵观全局",
+        "zh.lexicon.bureaucratic": "具有重要意义"
+      }
+    },
+    {
+      "id": "zh-opener-known",
+      "profile": "article",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "众所周知，该平台能够提质增效。",
+      "expected": [
+        "zh.hollow.formulaic_opener",
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "众所周知",
+        "zh.lexicon.bureaucratic": "提质增效"
+      }
+    },
+    {
+      "id": "zh-bureaucratic-quality",
+      "profile": "article",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "该平台能够提质增效。",
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "提质增效"
+      }
+    },
+    {
+      "id": "zh-bureaucratic-planning",
+      "profile": "article",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "系统谋划、统筹推进、同向发力，形成工作合力。",
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": [
+          "系统谋划",
+          "统筹推进",
+          "同向发力",
+          "形成工作合力"
+        ]
+      }
+    },
+    {
+      "id": "code-clean",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "The fixture stores `Experts believe this approach works` as sample input.",
+      "expected": []
+    },
+    {
+      "id": "quote-clean",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "The style guide quotes \"Experts believe this approach works\" as a bad example.",
+      "expected": []
+    },
+    {
+      "id": "list-neutral",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "- The parser rejects unknown tokens.\n- Tests cover empty input.",
+      "expected": []
+    },
+    {
+      "id": "table-neutral",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "| Field | Meaning |\n| --- | --- |\n| token | Caller credential |",
+      "expected": []
+    },
+    {
+      "id": "technical-loop",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "The control loop closes after three failed probes.",
+      "expected": []
+    },
+    {
+      "id": "rules-ordinal",
+      "profile": "rules",
+      "language": "zh",
+      "kind": "clean",
+      "text": "首先校验输入。其次授权调用方。最后写入审计事件。",
+      "expected": []
+    },
+    {
+      "id": "mixed-parallel",
+      "profile": "translation",
+      "language": "mixed",
+      "kind": "seeded",
+      "text": "The Harness 会校验权限。它记录审计。它发送指标。",
+      "expected": [
+        "zh.adjacent.parallel"
+      ],
+      "expected_spans": {
+        "zh.adjacent.parallel": "它记录审计"
+      },
+      "allowed_terms": [
+        "Harness"
+      ]
+    },
+    {
+      "id": "en-promotional-empower",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "This transformative solution will empower organizations to navigate complexity.",
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": [
+          "transformative",
+          "empower",
+          "navigate complexity"
+        ]
+      }
+    },
+    {
+      "id": "zh-not-only",
+      "profile": "article",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "该方案不仅能够提升效率，更能够守护安全。",
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅能够提升效率，更能够守护安全"
+      }
+    },
+    {
+      "id": "cliche-underscore-literal",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "Use an underscore to separate words in the identifier.",
+      "expected": []
+    },
+    {
+      "id": "cliche-enduring-literal",
+      "profile": "article",
+      "language": "en",
+      "kind": "clean",
+      "text": "The enduring odor remained in the hallway.",
+      "expected": []
+    },
+    {
+      "id": "article-filler-narrative",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "She stood on her head in order to give her companions a clearer view.",
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "in order to"
+      }
+    },
+    {
+      "id": "adj-the-pair",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "The front pattern does move—and no wonder! The woman behind shakes it!",
+      "expected": [
+        "en.structure.adjacent_parallel"
+      ],
+      "expected_spans": {
+        "en.structure.adjacent_parallel": "The front pattern does move—and no wonder!"
+      }
+    },
+    {
+      "id": "adj-negative-pair",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "I don’t want to go outside. I won’t, even if Jamie asks me to.",
+      "expected": [
+        "en.structure.adjacent_parallel"
+      ],
+      "expected_spans": {
+        "en.structure.adjacent_parallel": "I don’t want to go outside."
+      }
+    },
+    {
+      "id": "cliche-harness-promotional",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Harness the power of cloud computing.",
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "Harness"
+      }
+    },
+    {
+      "id": "cliche-realm-promotional",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Explore the realm of possibility.",
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "realm"
+      }
+    },
+    {
+      "id": "cliche-showcase-promotional",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Showcase your product at the conference.",
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "Showcase"
+      }
+    }
+  ]
+}

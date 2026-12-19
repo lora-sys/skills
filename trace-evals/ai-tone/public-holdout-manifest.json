@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "EVAL-AI-TONE-PUBLIC-HOLDOUT",
+  "description": "Public source metadata for the eight-document AI-tone holdout. Source text is not redistributed.",
+  "documents": [
+    {
+      "id": "yellow-wallpaper",
+      "title": "The Yellow Wallpaper",
+      "author": "Charlotte Perkins Gilman",
+      "publisher": "Project Gutenberg",
+      "kind": "public-domain prose",
+      "profile": "article",
+      "license": "Public domain in the USA",
+      "source_url": "https://www.gutenberg.org/cache/epub/1952/pg1952.txt",
+      "retrieved_at_utc": "2026-12-19T14:28:06+00:00",
+      "source_bytes": 52571,
+      "source_sha256": "20c7788eeae2fe3a0efd51a1f08b6723366a4be0778d65db219149a3522651d4"
+    },
+    {
+      "id": "modest-proposal",
+      "title": "A Modest Proposal",
+      "author": "Jonathan Swift",
+      "publisher": "Project Gutenberg",
+      "kind": "public-domain prose",
+      "profile": "article",
+      "license": "Public domain in the USA",
+      "source_url": "https://www.gutenberg.org/cache/epub/1080/pg1080.txt",
+      "retrieved_at_utc": "2026-12-19T14:28:12+00:00",
+      "source_bytes": 39645,
+      "source_sha256": "331340f2ada84a7f79d756a344f6ce7d78026cd1d2359d33f79ca4a13d9f1519"
+    },
+    {
+      "id": "sleepy-hollow",
+      "title": "The Legend of Sleepy Hollow",
+      "author": "Washington Irving",
+      "publisher": "Project Gutenberg",
+      "kind": "public-domain prose",
+      "profile": "article",
+      "license": "Public domain in the USA",
+      "source_url": "https://www.gutenberg.org/cache/epub/41/pg41.txt",
+      "retrieved_at_utc": "2026-12-19T14:28:21+00:00",
+      "source_bytes": 90896,
+      "source_sha256": "6847c02f49c9ff8a5e2a0e8f49842bf3bffc7f5a87216c895a6b64f26ecf9353"
+    },
+    {
+      "id": "happy-prince",
+      "title": "The Happy Prince, and Other Tales",
+      "author": "Oscar Wilde",
+      "publisher": "Project Gutenberg",
+      "kind": "public-domain prose",
+      "profile": "article",
+      "license": "Public domain in the USA",
+      "source_url": "https://www.gutenberg.org/cache/epub/902/pg902.txt",
+      "retrieved_at_utc": "2026-12-19T14:28:28+00:00",
+      "source_bytes": 112604,
+      "source_sha256": "77ae1b3c7be77aea82b1f935e531e53f4df43db572cbc14af39d6cd0d5ba50da"
+    },
+    {
+      "id": "kubernetes-components",
+      "title": "Kubernetes Components",
+      "author": "Kubernetes project contributors",
+      "publisher": "Kubernetes / CNCF",
+      "kind": "official technical Markdown",
+      "profile": "technical",
+      "license": "CC BY 4.0",
+      "source_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/components.md",
+      "retrieved_at_utc": "2026-12-19T14:29:29+00:00",
+      "source_bytes": 3334,
+      "source_sha256": "18c5c61f4db074b6fc899b18047b4423e7a2404e43261868d2da6fadcf9688f0"
+    },
+    {
+      "id": "kubernetes-objects",
+      "title": "Objects In Kubernetes",
+      "author": "Kubernetes project contributors",
+      "publisher": "Kubernetes / CNCF",
+      "kind": "official technical Markdown",
+      "profile": "technical",
+      "license": "CC BY 4.0",
+      "source_url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/working-with-objects/_index.md",
+      "retrieved_at_utc": "2026-12-19T14:28:51+00:00",
+      "source_bytes": 8495,
+      "source_sha256": "4a9ca9b6ebb446b11a251269e36eb858468ab8a708ce43c8f5eb4273206be0f2"
+    },
+    {
+      "id": "rust-hello-world",
+      "title": "Hello, World! (The Rust Programming Language)",
+      "author": "Steve Klabnik and Carol Nichols, with contributions from the Rust Community",
+      "publisher": "The Rust Project",
+      "kind": "official technical Markdown",
+      "profile": "technical",
+      "license": "MIT OR Apache-2.0",
+      "source_url": "https://raw.githubusercontent.com/rust-lang/book/main/src/ch01-02-hello-world.md",
+      "retrieved_at_utc": "2026-12-19T14:28:59+00:00",
+      "source_bytes": 7690,
+      "source_sha256": "645189892417cf5431fafb29c4e9b413db2c8cb07fb99e993efaf3c3e9d7a143"
+    },
+    {
+      "id": "github-what-is-github",
+      "title": "What is GitHub?",
+      "author": "GitHub Docs contributors",
+      "publisher": "GitHub",
+      "kind": "official technical Markdown",
+      "profile": "technical",
+      "license": "CC BY 4.0",
+      "source_url": "https://raw.githubusercontent.com/github/docs/main/content/get-started/start-your-journey/what-is-github.md",
+      "retrieved_at_utc": "2026-12-19T14:29:08+00:00",
+      "source_bytes": 5218,
+      "source_sha256": "ac746c9100661cb6802a92d2e4c04ed8904b30e0683ae69c0008545c6ca09492"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "skill": "doc-guard",
+  "module": "writing-quality",
+  "owned_suites": [
+    {
+      "name": "ai-tone",
+      "path": "trace-evals/ai-tone",
+      "commands": [
+        "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/dev.json",
+        "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/holdout.json",
+        "python3 tools/ai_tone_benchmark.py",
+        "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json",
+        "python3 tools/generate_ai_tone_corpora.py --check --output-dir trace-evals/ai-tone/synthetic"
+      ],
+      "proves": "Deterministic rule recall, precision, clean controls, span overlap, and preservation."
+    },
+    {
+      "name": "doc-quality",
+      "path": "trace-evals/doc-quality",
+      "commands": [
+        "python3 -m unittest tools.test_doc_quality_regression -v"
+      ],
+      "proves": "Document contract and fact-gate regression behavior."
+    }
+  ],
+  "local_tests": [
+    "python3 -m unittest discover -s skills/doc-guard/tests -v"
+  ],
+  "change_policy": "Run owned suites and every consumer suite listed in trace-evals/skill-test-map.json after rule, profile, output, or engine changes."
+}

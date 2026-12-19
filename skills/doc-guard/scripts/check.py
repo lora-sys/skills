@@ -490,6 +490,25 @@ def mask_preserving_newlines(text: str) -> str:
     return re.sub(r"[^\n]", " ", text)
 
 
+def mask_quoted_examples(text: str) -> str:
+    matches = list(re.finditer(r'("[^"\n]{1,200}"|“[^”\n]{1,200}”)', text))
+    if not matches:
+        return text
+    cue = re.compile(r"\b(?:quotes?|quoted|examples?|sample|fixture|style guide)\b|引用|示例|样例|坏例|反例", re.IGNORECASE)
+    chunks: list[str] = []
+    cursor = 0
+    for match in matches:
+        prefix = text[max(0, match.start() - 80) : match.start()]
+        suffix = text[match.end() : match.end() + 40]
+        if not cue.search(prefix) and not cue.search(suffix):
+            continue
+        chunks.append(text[cursor : match.start()])
+        chunks.append(mask_preserving_newlines(match.group(0)))
+        cursor = match.end()
+    chunks.append(text[cursor:])
+    return "".join(chunks)
+
+
 def mask_markdown_code(text: str) -> str:
     _, body, frontmatter = split_frontmatter(text)
     lines = body.splitlines(keepends=True)
@@ -515,6 +534,7 @@ def mask_markdown_code(text: str) -> str:
     prose = re.sub(r"<!--\s*unslop-examples:start\s*-->[\s\S]*?<!--\s*unslop-examples:end\s*-->", lambda m: mask_preserving_newlines(m.group(0)), prose)
     prose = re.sub(r"<!--.*?-->", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
     prose = re.sub(r"(`+)(.*?)\1", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
+    prose = mask_quoted_examples(prose)
     return mask_preserving_newlines(frontmatter) + prose
 
 

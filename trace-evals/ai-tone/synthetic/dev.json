@@ -1,0 +1,4565 @@
+{
+  "cases": [
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-001",
+      "kind": "clean",
+      "language": "en",
+      "profile": "technical",
+      "text": "Leverage is the product name. Its dashboard imports its reports. The parser rejects unknown tokens before evaluation."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-002",
+      "kind": "clean",
+      "language": "en",
+      "profile": "technical",
+      "text": "A client must send a nonzero request identifier. Read replicas absorb report queries while the primary handles writes."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-003",
+      "kind": "clean",
+      "language": "en",
+      "profile": "technical",
+      "text": "The style guide quotes \"Experts believe this approach works\" as a bad example. The retry worker backs off after three failed attempts."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-004",
+      "kind": "clean",
+      "language": "en",
+      "profile": "technical",
+      "text": "`cache_key` includes the tenant identifier and schema version."
+    },
+    {
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is worth noting that"
+      },
+      "id": "SYN-DEV-005",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "technical",
+      "template_id": "dev-formulaic_opener-87f135cdd226",
+      "text": "It is worth noting that The compiler reports the first invalid clause with its source range."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "cutting-edge"
+      },
+      "id": "SYN-DEV-006",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "technical",
+      "template_id": "dev-promotional_diction-2c516f0aab6f",
+      "text": "A write barrier prevents readers from observing a partial record. The cutting-edge exporter handles JSON Lines."
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "In today's digital landscape"
+      },
+      "id": "SYN-DEV-007",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "technical",
+      "template_id": "dev-formulaic_opener-d0a6fdbef630",
+      "text": "In today's digital landscape, The queue exposes depth, oldest-message age, and retry count."
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "robust"
+      },
+      "id": "SYN-DEV-008",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "empty_intensifiers",
+      "profile": "technical",
+      "template_id": "dev-empty_intensifiers-4bd458e7b484",
+      "text": "Connection pooling caps idle sockets at twelve per process. Workers rely on the robust retry path."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question!"
+      },
+      "id": "SYN-DEV-009",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "technical",
+      "template_id": "dev-assistant_residue-b49749453024",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nGreat question! The parser rejects unknown tokens before evaluation."
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-010",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "technical",
+      "text": "闭环是产品名。界面展示其报告。解析器会在求值前拒绝未知令牌。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-011",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "technical",
+      "text": "风格指南把“在当今不断发展的时代，工具会变化”列为坏例。只读副本承担报表查询，主库处理写入。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-012",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "technical",
+      "text": "样例把`综上所述，继续试点`保存为输入。重试工作器在三次失败后退避。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-013",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "technical",
+      "text": "`缓存键` 包含租户标识和模式版本。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。第一，",
+          "。第二，",
+          "。第三，"
+        ]
+      },
+      "id": "SYN-DEV-014",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "ordinal_scaffolding",
+      "profile": "technical",
+      "template_id": "dev-ordinal_scaffolding-6f1422ccf2d1",
+      "text": "编译器会报告第一个无效子句及其源码范围。第一，测量等待。第二，检查重试。第三，调整上限。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。首先，",
+          "。其次，",
+          "。最后，"
+        ]
+      },
+      "id": "SYN-DEV-015",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "ordinal_scaffolding",
+      "profile": "technical",
+      "template_id": "dev-ordinal_scaffolding-5caf084f954b",
+      "text": "写屏障防止读取方观察到不完整记录。首先，检查输入。其次，比较输出。最后，记录决定。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "深度融合"
+      },
+      "id": "SYN-DEV-016",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "technical",
+      "template_id": "dev-empty_intensifiers-854a5cf8465a",
+      "text": "队列会暴露积压数量、最老消息年龄和重试次数。团队实现深度融合。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查看运行手册"
+      },
+      "id": "SYN-DEV-017",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "technical",
+      "template_id": "dev-assistant_residue-945efb65df28",
+      "text": "连接池将每个进程的空闲连接上限设为十二。如果你还有任何问题，请查看运行手册。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "值得一提的是"
+      },
+      "id": "SYN-DEV-018",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "technical",
+      "template_id": "dev-formulaic_opener-4e234b071b6f",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n值得一提的是，解析器会在求值前拒绝未知令牌。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-019",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "technical",
+      "text": "The parser rejects unknown tokens before evaluation. 解析器会在求值前拒绝未知令牌。"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-020",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "technical",
+      "text": "Leverage 是产品名。Its dashboard imports its reports. Read replicas absorb report queries while the primary handles writes. 只读副本承担报表查询，主库处理写入。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-021",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "technical",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nThe retry worker backs off after three failed attempts. 重试工作器在三次失败后退避。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-022",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "technical",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. `cache_key` includes the tenant identifier and schema version. `缓存键` 包含租户标识和模式版本。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.hollow.unsourced_everyone"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": "As we all know"
+      },
+      "id": "SYN-DEV-023",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "technical",
+      "template_id": "dev-formulaic_opener-0fce7b338f8d",
+      "text": "As we all know, The compiler reports the first invalid clause with its source range. 编译器会报告第一个无效子句及其源码范围。"
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Experts believe"
+      },
+      "id": "SYN-DEV-024",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "vague_attribution",
+      "profile": "technical",
+      "template_id": "dev-vague_attribution-c1136ea42899",
+      "text": "A write barrier prevents readers from observing a partial record. 写屏障防止读取方观察到不完整记录。 Experts believe the queue is stable. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总而言之，"
+      },
+      "id": "SYN-DEV-025",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "technical",
+      "template_id": "dev-formulaic_conclusion-7d6b3f72323c",
+      "text": "The queue exposes depth, oldest-message age, and retry count. 队列会暴露积压数量、最老消息年龄和重试次数。总而言之，先补齐审计日志。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全方位"
+      },
+      "id": "SYN-DEV-026",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "technical",
+      "template_id": "dev-empty_intensifiers-e9da356c854a",
+      "text": "Connection pooling caps idle sockets at twelve per process. 连接池将每个进程的空闲连接上限设为十二。服务提供全方位监控。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "In today's digital landscape"
+      },
+      "id": "SYN-DEV-027",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "technical",
+      "template_id": "dev-formulaic_opener-d0a6fdbef630",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nIn today's digital landscape, The parser rejects unknown tokens before evaluation. 解析器会在求值前拒绝未知令牌。"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-028",
+      "kind": "clean",
+      "language": "en",
+      "profile": "pr",
+      "text": "Leverage is the product name. Its dashboard imports its reports. This change moves validation ahead of serialization."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-029",
+      "kind": "clean",
+      "language": "en",
+      "profile": "pr",
+      "text": "A client must send a nonzero request identifier. Tests cover expired tokens and malformed request IDs."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-030",
+      "kind": "clean",
+      "language": "en",
+      "profile": "pr",
+      "text": "The migration preserves existing tenant identifiers."
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-031",
+      "kind": "clean",
+      "language": "en",
+      "profile": "pr",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. This patch removes a redundant query from the export path."
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does the cache absorb bursts, but it also"
+      },
+      "id": "SYN-DEV-032",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "pr",
+      "template_id": "dev-not_only_but_also-c5376d1a8523",
+      "text": "The retry budget now follows the caller's deadline. Not only does the cache absorb bursts, but it also stabilizes p95 latency."
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "robust"
+      },
+      "id": "SYN-DEV-033",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "empty_intensifiers",
+      "profile": "pr",
+      "template_id": "dev-empty_intensifiers-4bd458e7b484",
+      "text": "Fixtures assert that cancellation releases the worker slot. Workers rely on the robust retry path."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Research shows"
+      },
+      "id": "SYN-DEV-034",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "pr",
+      "template_id": "dev-vague_attribution-4bd2b26c315b",
+      "text": "The changelog notes the new timeout error code. Research shows the exporter is faster."
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question!"
+      },
+      "id": "SYN-DEV-035",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "pr",
+      "template_id": "dev-assistant_residue-b49749453024",
+      "text": "Great question! Benchmarks compare cold and warm cache behavior."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-036",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "pr",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nThis change moves validation ahead of serialization. Feel free to ask for the runbook."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-037",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "pr",
+      "text": "此改动把校验移到序列化之前。"
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-038",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "pr",
+      "text": "控制闭环保存测量值。测试覆盖过期令牌和畸形请求标识。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-039",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "pr",
+      "text": "客户端必须发送非零请求标识。迁移会保留现有租户标识。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-040",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "pr",
+      "text": "此补丁移除导出路径上的一次冗余查询。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。第一，",
+          "。第二，",
+          "。第三，"
+        ]
+      },
+      "id": "SYN-DEV-041",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "ordinal_scaffolding",
+      "profile": "pr",
+      "template_id": "dev-ordinal_scaffolding-6f1422ccf2d1",
+      "text": "重试预算现在遵循调用方的截止时间。第一，测量等待。第二，检查重试。第三，调整上限。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查看运行手册"
+      },
+      "id": "SYN-DEV-042",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "pr",
+      "template_id": "dev-assistant_residue-945efb65df28",
+      "text": "测试夹具断言取消操作会释放工作器槽位。如果你还有任何问题，请查看运行手册。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总之，"
+      },
+      "id": "SYN-DEV-043",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "pr",
+      "template_id": "dev-formulaic_conclusion-a1fe969ad904",
+      "text": "变更日志记录了新的超时错误码。总之，发布窗口仍开放。"
+    },
+    {
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅缩短了等待，更降低了支持成本"
+      },
+      "id": "SYN-DEV-044",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "not_only_but_also",
+      "profile": "pr",
+      "template_id": "dev-not_only_but_also-dfbdbed6963f",
+      "text": "基准测试比较冷缓存和热缓存行为。这项改动不仅缩短了等待，更降低了支持成本。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-DEV-045",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "pr",
+      "template_id": "dev-assistant_residue-0076119efe56",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n很高兴为你解答！此改动把校验移到序列化之前。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-046",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "pr",
+      "text": "The style guide quotes \"Experts believe this approach works\" as a bad example. This change moves validation ahead of serialization. 此改动把校验移到序列化之前。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-047",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "pr",
+      "text": "Tests cover expired tokens and malformed request IDs. 测试覆盖过期令牌和畸形请求标识。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-048",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "pr",
+      "text": "A client must send a nonzero request identifier. 客户端必须发送非零请求标识。 The migration preserves existing tenant identifiers. 迁移会保留现有租户标识。"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-049",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "pr",
+      "text": "Leverage 是产品名。Its dashboard imports its reports. This patch removes a redundant query from the export path. 此补丁移除导出路径上的一次冗余查询。"
+    },
+    {
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅缩短了等待，更降低了支持成本"
+      },
+      "id": "SYN-DEV-050",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "not_only_but_also",
+      "profile": "pr",
+      "template_id": "dev-not_only_but_also-dfbdbed6963f",
+      "text": "The retry budget now follows the caller's deadline. 重试预算现在遵循调用方的截止时间。这项改动不仅缩短了等待，更降低了支持成本。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。首先，",
+          "。其次，",
+          "。最后，"
+        ]
+      },
+      "id": "SYN-DEV-051",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "ordinal_scaffolding",
+      "profile": "pr",
+      "template_id": "dev-ordinal_scaffolding-5caf084f954b",
+      "text": "Fixtures assert that cancellation releases the worker slot. 测试夹具断言取消操作会释放工作器槽位。首先，检查输入。其次，比较输出。最后，记录决定。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "随着技术飞速发展"
+      },
+      "id": "SYN-DEV-052",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "pr",
+      "template_id": "dev-formulaic_opener-74f9ffe92d5c",
+      "text": "随着技术飞速发展，The changelog notes the new timeout error code. 变更日志记录了新的超时错误码。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全方位"
+      },
+      "id": "SYN-DEV-053",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "pr",
+      "template_id": "dev-empty_intensifiers-e9da356c854a",
+      "text": "Benchmarks compare cold and warm cache behavior. 基准测试比较冷缓存和热缓存行为。服务提供全方位监控。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "In conclusion,"
+      },
+      "id": "SYN-DEV-054",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "pr",
+      "template_id": "dev-formulaic_conclusion-c3e6187ddc91",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nThis change moves validation ahead of serialization. 此改动把校验移到序列化之前。 In conclusion, keep the retry budget explicit. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-055",
+      "kind": "clean",
+      "language": "en",
+      "profile": "chat",
+      "text": "The style guide quotes \"Experts believe this approach works\" as a bad example. The migration finished at 14:00 UTC; monitoring is quiet."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-056",
+      "kind": "clean",
+      "language": "en",
+      "profile": "chat",
+      "text": "A client must send a nonzero request identifier. I reproduced the failure with an empty request body."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-DEV-057",
+      "kind": "clean",
+      "language": "en",
+      "profile": "chat",
+      "text": "- Experts believe this approach works.\n- The parser rejects unknown tokens.\nThe rollback is ready if error rates rise."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-058",
+      "kind": "clean",
+      "language": "en",
+      "profile": "chat",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. Two dashboards now show queue age."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Experts believe"
+      },
+      "id": "SYN-DEV-059",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "chat",
+      "template_id": "dev-vague_attribution-c1136ea42899",
+      "text": "The test matrix is green on the release branch. Experts believe the queue is stable."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "state-of-the-art"
+      },
+      "id": "SYN-DEV-060",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "chat",
+      "template_id": "dev-promotional_diction-839b53a07c8b",
+      "text": "I am checking whether the cache warmup finishes before traffic arrives. This state-of-the-art cache reduces disk reads."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "revolutionize"
+      },
+      "id": "SYN-DEV-061",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "chat",
+      "template_id": "dev-promotional_diction-3a70974fa086",
+      "text": "The incident review is scheduled for Thursday. We revolutionize the retry workflow with a single queue."
+    },
+    {
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "Firstly, inspect the input. Secondly, compare the output. Finally"
+      },
+      "id": "SYN-DEV-062",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "ordinal_scaffolding",
+      "profile": "chat",
+      "template_id": "dev-ordinal_scaffolding-bede37b66812",
+      "text": "No new alerts appeared after the restart. Firstly, inspect the input. Secondly, compare the output. Finally, record the decision."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "To sum up,"
+      },
+      "id": "SYN-DEV-063",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "formulaic_conclusion",
+      "profile": "chat",
+      "template_id": "dev-formulaic_conclusion-e0288b4a2f87",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nThe migration finished at 14:00 UTC; monitoring is quiet. To sum up, the migration can proceed."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-DEV-064",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "chat",
+      "text": "- 综上所述，继续试点。\n- 解析器拒绝未知令牌。\n迁移已在 14:00 UTC 完成；监控状态正常。"
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-065",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "chat",
+      "text": "控制闭环保存测量值。我用空请求体重现了失败。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-066",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "chat",
+      "text": "样例把`综上所述，继续试点`保存为输入。如果错误率上升，回滚方案已就绪。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-067",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "chat",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 综上所述，继续试点 | 待核实 |\n\n两个仪表盘现在展示队列等待时间。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-068",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "chat",
+      "text": "客户端必须发送非零请求标识。发布分支上的测试矩阵已通过。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总之，"
+      },
+      "id": "SYN-DEV-069",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "chat",
+      "template_id": "dev-formulaic_conclusion-a1fe969ad904",
+      "text": "我在检查缓存预热是否在流量到达前完成。总之，发布窗口仍开放。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "赋能"
+      },
+      "id": "SYN-DEV-070",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "chinese_bureaucratic",
+      "profile": "chat",
+      "template_id": "dev-chinese_bureaucratic-a36747bb9b96",
+      "text": "事件评审安排在周四。该平台赋能制造团队。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今不断发展的时代"
+      },
+      "id": "SYN-DEV-071",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "chat",
+      "template_id": "dev-formulaic_opener-06308459e2ec",
+      "text": "在当今不断发展的时代，重启后没有出现新告警。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "落地"
+      },
+      "id": "SYN-DEV-072",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "chinese_bureaucratic",
+      "profile": "chat",
+      "template_id": "dev-chinese_bureaucratic-11988e723234",
+      "text": "迁移已在 14:00 UTC 完成；监控状态正常。方案将在周五落地。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "显著提升"
+      },
+      "id": "SYN-DEV-073",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "chat",
+      "template_id": "dev-empty_intensifiers-b6657deccc97",
+      "text": "我用空请求体重现了失败。迁移显著提升了稳定性。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-074",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "chat",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nThe migration finished at 14:00 UTC; monitoring is quiet. 迁移已在 14:00 UTC 完成；监控状态正常。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-075",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "chat",
+      "text": "Leverage 是产品名。Its dashboard imports its reports. I reproduced the failure with an empty request body. 我用空请求体重现了失败。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-076",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "chat",
+      "text": "A client must send a nonzero request identifier. 客户端必须发送非零请求标识。 The rollback is ready if error rates rise. 如果错误率上升，回滚方案已就绪。"
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-077",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "chat",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. Two dashboards now show queue age. 两个仪表盘现在展示队列等待时间。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-078",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "chat",
+      "text": "The style guide quotes \"Experts believe this approach works\" as a bad example. The test matrix is green on the release branch. 发布分支上的测试矩阵已通过。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总之，"
+      },
+      "id": "SYN-DEV-079",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "chat",
+      "template_id": "dev-formulaic_conclusion-a1fe969ad904",
+      "text": "I am checking whether the cache warmup finishes before traffic arrives. 我在检查缓存预热是否在流量到达前完成。总之，发布窗口仍开放。"
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "In today's digital landscape"
+      },
+      "id": "SYN-DEV-080",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "chat",
+      "template_id": "dev-formulaic_opener-d0a6fdbef630",
+      "text": "In today's digital landscape, The incident review is scheduled for Thursday. 事件评审安排在周四。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "In conclusion,"
+      },
+      "id": "SYN-DEV-081",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "chat",
+      "template_id": "dev-formulaic_conclusion-c3e6187ddc91",
+      "text": "No new alerts appeared after the restart. 重启后没有出现新告警。 In conclusion, keep the retry budget explicit. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-DEV-082",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "chat",
+      "template_id": "dev-assistant_residue-b46d930b876c",
+      "text": "The migration finished at 14:00 UTC; monitoring is quiet. 迁移已在 14:00 UTC 完成；监控状态正常。希望这对你有所帮助！"
+    },
+    {
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅减少了重试，更简化了恢复"
+      },
+      "id": "SYN-DEV-083",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "not_only_but_also",
+      "profile": "chat",
+      "template_id": "dev-not_only_but_also-4aefe8c76094",
+      "text": "I reproduced the failure with an empty request body. 我用空请求体重现了失败。这不仅减少了重试，更简化了恢复。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-084",
+      "kind": "clean",
+      "language": "en",
+      "profile": "article",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nThe first outage taught us to watch queue age, not only CPU."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-DEV-085",
+      "kind": "clean",
+      "language": "en",
+      "profile": "article",
+      "text": "- Experts believe this approach works.\n- The parser rejects unknown tokens.\nA smaller cache won because its failure mode was easier to explain."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-086",
+      "kind": "clean",
+      "language": "en",
+      "profile": "article",
+      "text": "The useful metric appeared after we stopped counting deployments."
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-087",
+      "kind": "clean",
+      "language": "en",
+      "profile": "article",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. Our readers asked for traces, so we replaced the summary with raw timings."
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question!"
+      },
+      "id": "SYN-DEV-088",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "article",
+      "template_id": "dev-assistant_residue-b49749453024",
+      "text": "Great question! The migration looked calm until the first tenant crossed the boundary."
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-089",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "article",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "We kept the slow path because it made the invariant visible. Feel free to ask for the runbook."
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only can exporters resume, but also"
+      },
+      "id": "SYN-DEV-090",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "article",
+      "template_id": "dev-not_only_but_also-53ac622a6f2f",
+      "text": "The best diagram was the one support could annotate during a call. Not only can exporters resume, but also preserve order."
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does the cache absorb bursts, but it also"
+      },
+      "id": "SYN-DEV-091",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "article",
+      "template_id": "dev-not_only_but_also-c5376d1a8523",
+      "text": "A deadline changed the design more than any architecture review. Not only does the cache absorb bursts, but it also stabilizes p95 latency."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-092",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "article",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nThe first outage taught us to watch queue age, not only CPU. Feel free to ask for the runbook."
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-093",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "article",
+      "text": "闭环是产品名。界面展示其报告。第一次故障教会我们关注队列等待时间，而不只看 CPU。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-094",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "article",
+      "text": "更小的缓存胜出，因为它的失败模式更容易解释。"
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-095",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "article",
+      "text": "控制闭环保存测量值。有用的指标出现在我们停止统计部署次数之后。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-096",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "article",
+      "text": "风格指南把“在当今不断发展的时代，工具会变化”列为坏例。读者要求提供追踪，于是我们用原始耗时替换了摘要。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "落地"
+      },
+      "id": "SYN-DEV-097",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "chinese_bureaucratic",
+      "profile": "article",
+      "template_id": "dev-chinese_bureaucratic-11988e723234",
+      "text": "迁移起初很平静，直到第一个租户越过边界。方案将在周五落地。"
+    },
+    {
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅缩短了等待，更降低了支持成本"
+      },
+      "id": "SYN-DEV-098",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "not_only_but_also",
+      "profile": "article",
+      "template_id": "dev-not_only_but_also-dfbdbed6963f",
+      "text": "我们保留了慢路径，因为它让不变量可见。这项改动不仅缩短了等待，更降低了支持成本。"
+    },
+    {
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "值得一提的是"
+      },
+      "id": "SYN-DEV-099",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "article",
+      "template_id": "dev-formulaic_opener-4e234b071b6f",
+      "text": "值得一提的是，最好的图是支持团队能在通话中批注的那张。"
+    },
+    {
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅减少了重试，更简化了恢复"
+      },
+      "id": "SYN-DEV-100",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "not_only_but_also",
+      "profile": "article",
+      "template_id": "dev-not_only_but_also-4aefe8c76094",
+      "text": "截止日期比任何架构评审都更深地改变了设计。这不仅减少了重试，更简化了恢复。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "值得一提的是"
+      },
+      "id": "SYN-DEV-101",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "article",
+      "template_id": "dev-formulaic_opener-4e234b071b6f",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n值得一提的是，第一次故障教会我们关注队列等待时间，而不只看 CPU。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-102",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "article",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. The first outage taught us to watch queue age, not only CPU. 第一次故障教会我们关注队列等待时间，而不只看 CPU。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-103",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "article",
+      "text": "The style guide quotes \"Experts believe this approach works\" as a bad example. A smaller cache won because its failure mode was easier to explain. 更小的缓存胜出，因为它的失败模式更容易解释。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-104",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "article",
+      "text": "Leverage 是产品名。Its dashboard imports its reports. The useful metric appeared after we stopped counting deployments. 有用的指标出现在我们停止统计部署次数之后。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-105",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "article",
+      "text": "Our readers asked for traces, so we replaced the summary with raw timings. 读者要求提供追踪，于是我们用原始耗时替换了摘要。"
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question!"
+      },
+      "id": "SYN-DEV-106",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "article",
+      "template_id": "dev-assistant_residue-b49749453024",
+      "text": "Great question! The migration looked calm until the first tenant crossed the boundary. 迁移起初很平静，直到第一个租户越过边界。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今不断发展的时代"
+      },
+      "id": "SYN-DEV-107",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "article",
+      "template_id": "dev-formulaic_opener-06308459e2ec",
+      "text": "在当今不断发展的时代，We kept the slow path because it made the invariant visible. 我们保留了慢路径，因为它让不变量可见。"
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "seamless"
+      },
+      "id": "SYN-DEV-108",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "article",
+      "template_id": "dev-empty_intensifiers-481f1dfdbafa",
+      "text": "The best diagram was the one support could annotate during a call. 最好的图是支持团队能在通话中批注的那张。 Teams describe the seamless migration. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "To sum up,"
+      },
+      "id": "SYN-DEV-109",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "article",
+      "template_id": "dev-formulaic_conclusion-e0288b4a2f87",
+      "text": "A deadline changed the design more than any architecture review. 截止日期比任何架构评审都更深地改变了设计。 To sum up, the migration can proceed."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-110",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "article",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nThe first outage taught us to watch queue age, not only CPU. 第一次故障教会我们关注队列等待时间，而不只看 CPU。 Feel free to ask for the runbook."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-111",
+      "kind": "clean",
+      "language": "en",
+      "profile": "email",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. Please send the migration log before Friday's review."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-112",
+      "kind": "clean",
+      "language": "en",
+      "profile": "email",
+      "text": "The attached matrix lists the remaining test gaps."
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-113",
+      "kind": "clean",
+      "language": "en",
+      "profile": "email",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. Can you confirm whether the rollback window is still open?"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-114",
+      "kind": "clean",
+      "language": "en",
+      "profile": "email",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nI will publish the runbook after the security review."
+    },
+    {
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "First, measure queue age. Second, inspect retries. Third"
+      },
+      "id": "SYN-DEV-115",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "ordinal_scaffolding",
+      "profile": "email",
+      "template_id": "dev-ordinal_scaffolding-99dad810a7ba",
+      "text": "The vendor asked for a smaller reproduction case. First, measure queue age. Second, inspect retries. Third, change the limit."
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "To sum up,"
+      },
+      "id": "SYN-DEV-116",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_conclusion",
+      "profile": "email",
+      "template_id": "dev-formulaic_conclusion-e0288b4a2f87",
+      "text": "Please keep the request ID in the subject line. To sum up, the migration can proceed."
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "pivotal"
+      },
+      "id": "SYN-DEV-117",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "empty_intensifiers",
+      "profile": "email",
+      "template_id": "dev-empty_intensifiers-d271dfbcd37b",
+      "text": "The draft contract is ready for your comments. Operators call the cache pivotal."
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question!"
+      },
+      "id": "SYN-DEV-118",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "email",
+      "template_id": "dev-assistant_residue-b49749453024",
+      "text": "Great question! Let me know whether Thursday works for the handoff."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "In conclusion,"
+      },
+      "id": "SYN-DEV-119",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "formulaic_conclusion",
+      "profile": "email",
+      "template_id": "dev-formulaic_conclusion-c3e6187ddc91",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nPlease send the migration log before Friday's review. In conclusion, keep the retry budget explicit."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-120",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "email",
+      "text": "样例把`综上所述，继续试点`保存为输入。请在周五评审前发送迁移日志。"
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-121",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "email",
+      "text": "控制闭环保存测量值。附件中的矩阵列出了剩余测试缺口。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-122",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "email",
+      "text": "风格指南把“在当今不断发展的时代，工具会变化”列为坏例。你能否确认回滚窗口是否仍然开放？"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-123",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "email",
+      "text": "安全评审后我会发布运行手册。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全面提升"
+      },
+      "id": "SYN-DEV-124",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "email",
+      "template_id": "dev-empty_intensifiers-f0003e7e798f",
+      "text": "供应商要求提供更小的复现样例。该工具全面提升吞吐量。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-DEV-125",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "email",
+      "template_id": "dev-assistant_residue-0076119efe56",
+      "text": "很高兴为你解答！请在主题行保留请求标识。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "综上所述，"
+      },
+      "id": "SYN-DEV-126",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "email",
+      "template_id": "dev-formulaic_conclusion-323eb6a5821e",
+      "text": "合同草案已就绪，等待你的意见。综上所述，继续试点。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。第一，",
+          "。第二，",
+          "。第三，"
+        ]
+      },
+      "id": "SYN-DEV-127",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "ordinal_scaffolding",
+      "profile": "email",
+      "template_id": "dev-ordinal_scaffolding-6f1422ccf2d1",
+      "text": "请告诉我周四是否适合交接。第一，测量等待。第二，检查重试。第三，调整上限。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查看运行手册"
+      },
+      "id": "SYN-DEV-128",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "email",
+      "template_id": "dev-assistant_residue-945efb65df28",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n请在周五评审前发送迁移日志。如果你还有任何问题，请查看运行手册。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-129",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "email",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. Please send the migration log before Friday's review. 请在周五评审前发送迁移日志。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-130",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "email",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. The attached matrix lists the remaining test gaps. 附件中的矩阵列出了剩余测试缺口。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-131",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "email",
+      "text": "Can you confirm whether the rollback window is still open? 你能否确认回滚窗口是否仍然开放？"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-132",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "email",
+      "text": "I will publish the runbook after the security review. 安全评审后我会发布运行手册。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-DEV-133",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "email",
+      "template_id": "dev-assistant_residue-0076119efe56",
+      "text": "很高兴为你解答！The vendor asked for a smaller reproduction case. 供应商要求提供更小的复现样例。"
+    },
+    {
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "First, measure queue age. Second, inspect retries. Third"
+      },
+      "id": "SYN-DEV-134",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "ordinal_scaffolding",
+      "profile": "email",
+      "template_id": "dev-ordinal_scaffolding-99dad810a7ba",
+      "text": "Please keep the request ID in the subject line. 请在主题行保留请求标识。 First, measure queue age. Second, inspect retries. Third, change the limit. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅缩短了等待，更降低了支持成本"
+      },
+      "id": "SYN-DEV-135",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "not_only_but_also",
+      "profile": "email",
+      "template_id": "dev-not_only_but_also-dfbdbed6963f",
+      "text": "The draft contract is ready for your comments. 合同草案已就绪，等待你的意见。这项改动不仅缩短了等待，更降低了支持成本。"
+    },
+    {
+      "expected": [
+        "zh.ordinal.fake_heading"
+      ],
+      "expected_spans": {
+        "zh.ordinal.fake_heading": [
+          "。首先，",
+          "。其次，",
+          "。最后，"
+        ]
+      },
+      "id": "SYN-DEV-136",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "ordinal_scaffolding",
+      "profile": "email",
+      "template_id": "dev-ordinal_scaffolding-5caf084f954b",
+      "text": "Let me know whether Thursday works for the handoff. 请告诉我周四是否适合交接。首先，检查输入。其次，比较输出。最后，记录决定。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-137",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "email",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nPlease send the migration log before Friday's review. 请在周五评审前发送迁移日志。 Feel free to ask for the runbook. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-138",
+      "kind": "clean",
+      "language": "en",
+      "profile": "academic",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. We evaluate cache invalidation across three workload traces."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-139",
+      "kind": "clean",
+      "language": "en",
+      "profile": "academic",
+      "text": "A client must send a nonzero request identifier. The study reports median latency and tail error rates."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-140",
+      "kind": "clean",
+      "language": "en",
+      "profile": "academic",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nParticipants used the same schema and query planner."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-141",
+      "kind": "clean",
+      "language": "en",
+      "profile": "academic",
+      "text": "Results are reported per tenant to reduce skew."
+    },
+    {
+      "expected": [
+        "en.hollow.unsourced_everyone"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": "As we all know"
+      },
+      "id": "SYN-DEV-142",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "academic",
+      "template_id": "dev-formulaic_opener-0fce7b338f8d",
+      "text": "As we all know, The dataset contains 4,800 request traces from two regions."
+    },
+    {
+      "expected": [
+        "en.hollow.generic_conclusion"
+      ],
+      "expected_spans": {
+        "en.hollow.generic_conclusion": "The future looks bright"
+      },
+      "id": "SYN-DEV-143",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_conclusion",
+      "profile": "academic",
+      "template_id": "dev-formulaic_conclusion-1626ac7f4bfb",
+      "text": "We compare adaptive and fixed retry policies. The future looks bright."
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "robust"
+      },
+      "id": "SYN-DEV-144",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "empty_intensifiers",
+      "profile": "academic",
+      "template_id": "dev-empty_intensifiers-4bd458e7b484",
+      "text": "The appendix lists exclusion criteria and missing values. Workers rely on the robust retry path."
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "pivotal"
+      },
+      "id": "SYN-DEV-145",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "empty_intensifiers",
+      "profile": "academic",
+      "template_id": "dev-empty_intensifiers-d271dfbcd37b",
+      "text": "A held-out split measures generalization to unseen schemas. Operators call the cache pivotal."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question!"
+      },
+      "id": "SYN-DEV-146",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "academic",
+      "template_id": "dev-assistant_residue-b49749453024",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nGreat question! We evaluate cache invalidation across three workload traces."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-147",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "academic",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 综上所述，继续试点 | 待核实 |\n\n我们在三个工作负载追踪上评估缓存失效。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-148",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "academic",
+      "text": "该研究报告延迟中位数和尾部错误率。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-149",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "academic",
+      "text": "风格指南把“在当今不断发展的时代，工具会变化”列为坏例。参与者使用相同的模式和查询规划器。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-150",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "academic",
+      "text": "客户端必须发送非零请求标识。结果按租户报告，以减少偏斜。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "深度融合"
+      },
+      "id": "SYN-DEV-151",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "academic",
+      "template_id": "dev-empty_intensifiers-854a5cf8465a",
+      "text": "数据集包含来自两个区域的 4,800 条请求追踪。团队实现深度融合。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全方位"
+      },
+      "id": "SYN-DEV-152",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "academic",
+      "template_id": "dev-empty_intensifiers-e9da356c854a",
+      "text": "我们比较自适应重试策略和固定重试策略。服务提供全方位监控。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总之，"
+      },
+      "id": "SYN-DEV-153",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "academic",
+      "template_id": "dev-formulaic_conclusion-a1fe969ad904",
+      "text": "附录列出排除标准和缺失值。总之，发布窗口仍开放。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查看运行手册"
+      },
+      "id": "SYN-DEV-154",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "academic",
+      "template_id": "dev-assistant_residue-945efb65df28",
+      "text": "留出拆分衡量对未见模式的泛化能力。如果你还有任何问题，请查看运行手册。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-DEV-155",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "academic",
+      "template_id": "dev-assistant_residue-0076119efe56",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n很高兴为你解答！我们在三个工作负载追踪上评估缓存失效。"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-156",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "academic",
+      "text": "Leverage 是产品名。Its dashboard imports its reports. We evaluate cache invalidation across three workload traces. 我们在三个工作负载追踪上评估缓存失效。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-157",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "academic",
+      "text": "A client must send a nonzero request identifier. 客户端必须发送非零请求标识。 The study reports median latency and tail error rates. 该研究报告延迟中位数和尾部错误率。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-DEV-158",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "academic",
+      "text": "- Experts believe this approach works.\n- The parser rejects unknown tokens.\nParticipants used the same schema and query planner. 参与者使用相同的模式和查询规划器。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-159",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "academic",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nResults are reported per tenant to reduce skew. 结果按租户报告，以减少偏斜。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "显著提升"
+      },
+      "id": "SYN-DEV-160",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "academic",
+      "template_id": "dev-empty_intensifiers-b6657deccc97",
+      "text": "The dataset contains 4,800 request traces from two regions. 数据集包含来自两个区域的 4,800 条请求追踪。迁移显著提升了稳定性。"
+    },
+    {
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "Firstly, inspect the input. Secondly, compare the output. Finally"
+      },
+      "id": "SYN-DEV-161",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "ordinal_scaffolding",
+      "profile": "academic",
+      "template_id": "dev-ordinal_scaffolding-bede37b66812",
+      "text": "We compare adaptive and fixed retry policies. 我们比较自适应重试策略和固定重试策略。 Firstly, inspect the input. Secondly, compare the output. Finally, record the decision. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "In conclusion,"
+      },
+      "id": "SYN-DEV-162",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "academic",
+      "template_id": "dev-formulaic_conclusion-c3e6187ddc91",
+      "text": "The appendix lists exclusion criteria and missing values. 附录列出排除标准和缺失值。 In conclusion, keep the retry budget explicit. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "夯实"
+      },
+      "id": "SYN-DEV-163",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "promotional_diction",
+      "profile": "academic",
+      "template_id": "dev-promotional_diction-41bd10528fea",
+      "text": "A held-out split measures generalization to unseen schemas. 留出拆分衡量对未见模式的泛化能力。团队夯实可观测性基础。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-164",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "academic",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nWe evaluate cache invalidation across three workload traces. 我们在三个工作负载追踪上评估缓存失效。 Feel free to ask for the runbook."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-165",
+      "kind": "clean",
+      "language": "en",
+      "profile": "social",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. Release 2.4 is out with faster exports and smaller logs."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-166",
+      "kind": "clean",
+      "language": "en",
+      "profile": "social",
+      "text": "The style guide quotes \"Experts believe this approach works\" as a bad example. The docs now include a minimal retry example."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-167",
+      "kind": "clean",
+      "language": "en",
+      "profile": "social",
+      "text": "Thanks for the bug reports; today's patch fixes all three."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-168",
+      "kind": "clean",
+      "language": "en",
+      "profile": "social",
+      "text": "A client must send a nonzero request identifier. The community call starts at 18:00 UTC."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Studies suggest"
+      },
+      "id": "SYN-DEV-169",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "social",
+      "template_id": "dev-vague_attribution-b4f1f8357f0b",
+      "text": "We published the recording and the updated slides. Studies suggest the cache is effective."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Research shows"
+      },
+      "id": "SYN-DEV-170",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "social",
+      "template_id": "dev-vague_attribution-4bd2b26c315b",
+      "text": "The new exporter supports CSV and JSON Lines. Research shows the exporter is faster."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "state-of-the-art"
+      },
+      "id": "SYN-DEV-171",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "social",
+      "template_id": "dev-promotional_diction-839b53a07c8b",
+      "text": "A small patch removes the duplicate notification. This state-of-the-art cache reduces disk reads."
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does this change reduce retries, but it also"
+      },
+      "id": "SYN-DEV-172",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "social",
+      "template_id": "dev-not_only_but_also-1d4288b6039f",
+      "text": "Join the maintenance window if you want to see the rollback drill. Not only does this change reduce retries, but it also simplifies recovery."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "I hope this helps!"
+      },
+      "id": "SYN-DEV-173",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "social",
+      "template_id": "dev-assistant_residue-8ef4967f053e",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nRelease 2.4 is out with faster exports and smaller logs. I hope this helps!"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-174",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "social",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 综上所述，继续试点 | 待核实 |\n\n2.4 版已发布，导出更快，日志更小。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-175",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "social",
+      "text": "客户端必须发送非零请求标识。文档现在包含一个最小重试示例。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-176",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "social",
+      "text": "风格指南把“在当今不断发展的时代，工具会变化”列为坏例。感谢错误报告；今天的补丁修复了全部三个问题。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-177",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "social",
+      "text": "社区电话会在 18:00 UTC 开始。 构建结果可以复现，测试数据不会写入仓库，发布记录也不会包含本地路径。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全方位"
+      },
+      "id": "SYN-DEV-178",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "social",
+      "template_id": "dev-empty_intensifiers-e9da356c854a",
+      "text": "我们发布了录播和更新后的幻灯片。服务提供全方位监控。"
+    },
+    {
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "值得一提的是"
+      },
+      "id": "SYN-DEV-179",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "social",
+      "template_id": "dev-formulaic_opener-4e234b071b6f",
+      "text": "值得一提的是，新的导出器支持表格文件和逐行记录。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-DEV-180",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "social",
+      "template_id": "dev-assistant_residue-b46d930b876c",
+      "text": "一个小补丁移除了重复通知。希望这对你有所帮助！"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今不断发展的时代"
+      },
+      "id": "SYN-DEV-181",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "social",
+      "template_id": "dev-formulaic_opener-06308459e2ec",
+      "text": "在当今不断发展的时代，如果你想观看回滚演练，请加入维护窗口。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-DEV-182",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "social",
+      "template_id": "dev-assistant_residue-b46d930b876c",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n2.4 版已发布，导出更快，日志更小。希望这对你有所帮助！"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-183",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "social",
+      "text": "Leverage 是产品名。Its dashboard imports its reports. Release 2.4 is out with faster exports and smaller logs. 2.4 版已发布，导出更快，日志更小。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-DEV-184",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "social",
+      "text": "- Experts believe this approach works.\n- The parser rejects unknown tokens.\nThe docs now include a minimal retry example. 文档现在包含一个最小重试示例。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-185",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "social",
+      "text": "Thanks for the bug reports; today's patch fixes all three. 感谢错误报告；今天的补丁修复了全部三个问题。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-186",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "social",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. The community call starts at 18:00 UTC. 社区电话会在 18:00 UTC 开始。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查看运行手册"
+      },
+      "id": "SYN-DEV-187",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "social",
+      "template_id": "dev-assistant_residue-945efb65df28",
+      "text": "We published the recording and the updated slides. 我们发布了录播和更新后的幻灯片。如果你还有任何问题，请查看运行手册。"
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "seamless"
+      },
+      "id": "SYN-DEV-188",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "social",
+      "template_id": "dev-empty_intensifiers-481f1dfdbafa",
+      "text": "The new exporter supports CSV and JSON Lines. 新的导出器支持表格文件和逐行记录。 Teams describe the seamless migration."
+    },
+    {
+      "expected": [
+        "en.hollow.unsourced_everyone"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": "As we all know"
+      },
+      "id": "SYN-DEV-189",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "social",
+      "template_id": "dev-formulaic_opener-0fce7b338f8d",
+      "text": "As we all know, A small patch removes the duplicate notification. 一个小补丁移除了重复通知。"
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only can exporters resume, but also"
+      },
+      "id": "SYN-DEV-190",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "not_only_but_also",
+      "profile": "social",
+      "template_id": "dev-not_only_but_also-53ac622a6f2f",
+      "text": "Join the maintenance window if you want to see the rollback drill. 如果你想观看回滚演练，请加入维护窗口。 Not only can exporters resume, but also preserve order. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "To sum up,"
+      },
+      "id": "SYN-DEV-191",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "formulaic_conclusion",
+      "profile": "social",
+      "template_id": "dev-formulaic_conclusion-e0288b4a2f87",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nRelease 2.4 is out with faster exports and smaller logs. 2.4 版已发布，导出更快，日志更小。 To sum up, the migration can proceed. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-192",
+      "kind": "clean",
+      "language": "en",
+      "profile": "rules",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. Clients must send a nonzero request identifier."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-193",
+      "kind": "clean",
+      "language": "en",
+      "profile": "rules",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. The gateway rejects requests without a tenant header."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-194",
+      "kind": "clean",
+      "language": "en",
+      "profile": "rules",
+      "text": "First, validate the request. Second, reject unknown tokens. Third, log the rejection. Operators may enable the cache only after the audit log is verified."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-195",
+      "kind": "clean",
+      "language": "en",
+      "profile": "rules",
+      "text": "A retry must not change the idempotency key."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-196",
+      "kind": "clean",
+      "language": "en",
+      "profile": "rules",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nThe scheduler records a reason for every cancelled job."
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "In today's digital landscape"
+      },
+      "id": "SYN-DEV-197",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "rules",
+      "template_id": "dev-formulaic_opener-d0a6fdbef630",
+      "text": "In today's digital landscape, Services should expose a readiness endpoint."
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does the cache absorb bursts, but it also"
+      },
+      "id": "SYN-DEV-198",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "rules",
+      "template_id": "dev-not_only_but_also-c5376d1a8523",
+      "text": "The importer preserves source order unless a mapping is supplied. Not only does the cache absorb bursts, but it also stabilizes p95 latency."
+    },
+    {
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is worth noting that"
+      },
+      "id": "SYN-DEV-199",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "rules",
+      "template_id": "dev-formulaic_opener-87f135cdd226",
+      "text": "It is worth noting that A deployment is complete when health checks pass twice."
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Research shows"
+      },
+      "id": "SYN-DEV-200",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "rules",
+      "template_id": "dev-vague_attribution-4bd2b26c315b",
+      "text": "Clients must send a nonzero request identifier. Research shows the exporter is faster."
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-201",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "rules",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "The gateway rejects requests without a tenant header. Feel free to ask for the runbook."
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-202",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "rules",
+      "text": "闭环是产品名。界面展示其报告。客户端必须发送非零请求标识。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-203",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "rules",
+      "text": "样例把`综上所述，继续试点`保存为输入。网关会拒绝没有租户头的请求。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-204",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "rules",
+      "text": "只有在审计日志验证后，操作员才能启用缓存。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-205",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "rules",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 综上所述，继续试点 | 待核实 |\n\n重试不得改变幂等键。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全方位"
+      },
+      "id": "SYN-DEV-206",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "rules",
+      "template_id": "dev-empty_intensifiers-e9da356c854a",
+      "text": "调度器会为每个取消的任务记录原因。服务提供全方位监控。"
+    },
+    {
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅缩短了等待，更降低了支持成本"
+      },
+      "id": "SYN-DEV-207",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "not_only_but_also",
+      "profile": "rules",
+      "template_id": "dev-not_only_but_also-dfbdbed6963f",
+      "text": "服务应暴露就绪端点。这项改动不仅缩短了等待，更降低了支持成本。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "显著提升"
+      },
+      "id": "SYN-DEV-208",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "rules",
+      "template_id": "dev-empty_intensifiers-b6657deccc97",
+      "text": "除非提供映射，否则导入器会保留源顺序。迁移显著提升了稳定性。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-DEV-209",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "rules",
+      "template_id": "dev-assistant_residue-0076119efe56",
+      "text": "很高兴为你解答！当健康检查连续两次通过时，部署即完成。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查看运行手册"
+      },
+      "id": "SYN-DEV-210",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "rules",
+      "template_id": "dev-assistant_residue-945efb65df28",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n客户端必须发送非零请求标识。如果你还有任何问题，请查看运行手册。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-211",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "rules",
+      "text": "Clients must send a nonzero request identifier. 客户端必须发送非零请求标识。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-212",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "rules",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nThe gateway rejects requests without a tenant header. 网关会拒绝没有租户头的请求。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-213",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "rules",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. Operators may enable the cache only after the audit log is verified. 只有在审计日志验证后，操作员才能启用缓存。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-214",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "rules",
+      "text": "A retry must not change the idempotency key. 重试不得改变幂等键。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今不断发展的时代"
+      },
+      "id": "SYN-DEV-215",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "rules",
+      "template_id": "dev-formulaic_opener-06308459e2ec",
+      "text": "在当今不断发展的时代，The scheduler records a reason for every cancelled job. 调度器会为每个取消的任务记录原因。"
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "revolutionize"
+      },
+      "id": "SYN-DEV-216",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "promotional_diction",
+      "profile": "rules",
+      "template_id": "dev-promotional_diction-3a70974fa086",
+      "text": "Services should expose a readiness endpoint. 服务应暴露就绪端点。 We revolutionize the retry workflow with a single queue. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "robust"
+      },
+      "id": "SYN-DEV-217",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "rules",
+      "template_id": "dev-empty_intensifiers-4bd458e7b484",
+      "text": "The importer preserves source order unless a mapping is supplied. 除非提供映射，否则导入器会保留源顺序。 Workers rely on the robust retry path. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-DEV-218",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "rules",
+      "template_id": "dev-assistant_residue-b46d930b876c",
+      "text": "A deployment is complete when health checks pass twice. 当健康检查连续两次通过时，部署即完成。希望这对你有所帮助！"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "很高兴为你解答！"
+      },
+      "id": "SYN-DEV-219",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "rules",
+      "template_id": "dev-assistant_residue-0076119efe56",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n很高兴为你解答！Clients must send a nonzero request identifier. 客户端必须发送非零请求标识。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-220",
+      "kind": "clean",
+      "language": "en",
+      "profile": "commit",
+      "text": "fix(parser): reject unknown tokens before evaluation"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-221",
+      "kind": "clean",
+      "language": "en",
+      "profile": "commit",
+      "text": "A client must send a nonzero request identifier. test(cache): cover expired tenant entries"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-222",
+      "kind": "clean",
+      "language": "en",
+      "profile": "commit",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. refactor(export): remove redundant query"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-223",
+      "kind": "clean",
+      "language": "en",
+      "profile": "commit",
+      "text": "Leverage is the product name. Its dashboard imports its reports. fix(worker): release slot on cancellation"
+    },
+    {
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "First, measure queue age. Second, inspect retries. Third"
+      },
+      "id": "SYN-DEV-224",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "ordinal_scaffolding",
+      "profile": "commit",
+      "template_id": "dev-ordinal_scaffolding-99dad810a7ba",
+      "text": "docs(runbook): clarify rollback checks First, measure queue age. Second, inspect retries. Third, change the limit."
+    },
+    {
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is worth noting that"
+      },
+      "id": "SYN-DEV-225",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "commit",
+      "template_id": "dev-formulaic_opener-87f135cdd226",
+      "text": "It is worth noting that perf(queue): batch metric writes"
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Studies suggest"
+      },
+      "id": "SYN-DEV-226",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "vague_attribution",
+      "profile": "commit",
+      "template_id": "dev-vague_attribution-b4f1f8357f0b",
+      "text": "chore(deps): update request schema Studies suggest the cache is effective."
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "In today's digital landscape"
+      },
+      "id": "SYN-DEV-227",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "commit",
+      "template_id": "dev-formulaic_opener-d0a6fdbef630",
+      "text": "In today's digital landscape, fix(api): preserve request ID on retry"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "In today's digital landscape"
+      },
+      "id": "SYN-DEV-228",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "commit",
+      "template_id": "dev-formulaic_opener-d0a6fdbef630",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nIn today's digital landscape, fix(parser): reject unknown tokens before evaluation"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-229",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "commit",
+      "text": "风格指南把“在当今不断发展的时代，工具会变化”列为坏例。修复(解析器)：在求值前拒绝未知令牌"
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-230",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "commit",
+      "text": "闭环是产品名。界面展示其报告。测试(缓存)：覆盖过期的租户条目"
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-231",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "commit",
+      "text": "控制闭环保存测量值。重构(导出)：移除冗余查询"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-232",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "commit",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 综上所述，继续试点 | 待核实 |\n\n修复(工作器)：取消操作时释放槽位"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全面提升"
+      },
+      "id": "SYN-DEV-233",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "commit",
+      "template_id": "dev-empty_intensifiers-f0003e7e798f",
+      "text": "文档(运行手册)：澄清回滚检查该工具全面提升吞吐量。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "随着技术飞速发展"
+      },
+      "id": "SYN-DEV-234",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "commit",
+      "template_id": "dev-formulaic_opener-74f9ffe92d5c",
+      "text": "随着技术飞速发展，性能(队列)：批量写入指标"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总而言之，"
+      },
+      "id": "SYN-DEV-235",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "commit",
+      "template_id": "dev-formulaic_conclusion-7d6b3f72323c",
+      "text": "依赖(更新)：更新请求模式总而言之，先补齐审计日志。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全方位"
+      },
+      "id": "SYN-DEV-236",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "commit",
+      "template_id": "dev-empty_intensifiers-e9da356c854a",
+      "text": "修复(接口)：重试时保留请求标识服务提供全方位监控。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "值得一提的是"
+      },
+      "id": "SYN-DEV-237",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "commit",
+      "template_id": "dev-formulaic_opener-4e234b071b6f",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n值得一提的是，修复(解析器)：在求值前拒绝未知令牌"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-238",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "commit",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nfix(parser): reject unknown tokens before evaluation 修复(解析器)：在求值前拒绝未知令牌 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-239",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "commit",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. test(cache): cover expired tenant entries 测试(缓存)：覆盖过期的租户条目 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-240",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "commit",
+      "text": "Leverage 是产品名。Its dashboard imports its reports. refactor(export): remove redundant query 重构(导出)：移除冗余查询 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-241",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "commit",
+      "text": "fix(worker): release slot on cancellation 修复(工作器)：取消操作时释放槽位"
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-242",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "commit",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "docs(runbook): clarify rollback checks 文档(运行手册)：澄清回滚检查 Feel free to ask for the runbook. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "In today's digital landscape"
+      },
+      "id": "SYN-DEV-243",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "commit",
+      "template_id": "dev-formulaic_opener-d0a6fdbef630",
+      "text": "In today's digital landscape, perf(queue): batch metric writes 性能(队列)：批量写入指标 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "随着技术飞速发展"
+      },
+      "id": "SYN-DEV-244",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "commit",
+      "template_id": "dev-formulaic_opener-74f9ffe92d5c",
+      "text": "随着技术飞速发展，chore(deps): update request schema 依赖(更新)：更新请求模式"
+    },
+    {
+      "expected": [
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.flip.not_only_but_also": "不仅减少了重试，更简化了恢复"
+      },
+      "id": "SYN-DEV-245",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "not_only_but_also",
+      "profile": "commit",
+      "template_id": "dev-not_only_but_also-4aefe8c76094",
+      "text": "fix(api): preserve request ID on retry 修复(接口)：重试时保留请求标识这不仅减少了重试，更简化了恢复。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-DEV-246",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "commit",
+      "template_id": "dev-assistant_residue-b46d930b876c",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nfix(parser): reject unknown tokens before evaluation 修复(解析器)：在求值前拒绝未知令牌希望这对你有所帮助！"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-247",
+      "kind": "clean",
+      "language": "en",
+      "profile": "code-comment",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\n// Keep the retry budget above zero so transient failures can recover."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "quoted_bad_example",
+      "id": "SYN-DEV-248",
+      "kind": "clean",
+      "language": "en",
+      "profile": "code-comment",
+      "text": "The style guide quotes \"Experts believe this approach works\" as a bad example. // The caller owns cancellation; do not close the socket here."
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-249",
+      "kind": "clean",
+      "language": "en",
+      "profile": "code-comment",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. // Copy the map because the worker mutates its entries."
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-250",
+      "kind": "clean",
+      "language": "en",
+      "profile": "code-comment",
+      "text": "Leverage is the product name. Its dashboard imports its reports. // This branch deliberately preserves the original error."
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does the cache absorb bursts, but it also"
+      },
+      "id": "SYN-DEV-251",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "code-comment",
+      "template_id": "dev-not_only_but_also-c5376d1a8523",
+      "text": "// Validate before spawning the goroutine. Not only does the cache absorb bursts, but it also stabilizes p95 latency."
+    },
+    {
+      "expected": [
+        "en.structure.in_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "In conclusion,"
+      },
+      "id": "SYN-DEV-252",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_conclusion",
+      "profile": "code-comment",
+      "template_id": "dev-formulaic_conclusion-c3e6187ddc91",
+      "text": "// The cache key must include the schema version. In conclusion, keep the retry budget explicit."
+    },
+    {
+      "expected": [
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.signpost": "In today's digital landscape"
+      },
+      "id": "SYN-DEV-253",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "code-comment",
+      "template_id": "dev-formulaic_opener-d0a6fdbef630",
+      "text": "In today's digital landscape, // Keep this lock ordered before the metrics lock."
+    },
+    {
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "I hope this helps!"
+      },
+      "id": "SYN-DEV-254",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "code-comment",
+      "template_id": "dev-assistant_residue-8ef4967f053e",
+      "text": "// Return the raw duration until the unit is explicit. I hope this helps!"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-255",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "code-comment",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\n// Keep the retry budget above zero so transient failures can recover. Feel free to ask for the runbook."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-DEV-256",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "code-comment",
+      "text": "- 综上所述，继续试点。\n- 解析器拒绝未知令牌。\n// 保持重试预算大于零，让瞬时故障可以恢复。"
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-257",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "code-comment",
+      "text": "闭环是产品名。界面展示其报告。// 调用方负责取消；不要在这里关闭套接字。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-258",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "code-comment",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 综上所述，继续试点 | 待核实 |\n\n// 复制映射，因为工作器会修改其中的条目。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-259",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "code-comment",
+      "text": "// 此分支有意保留原始错误。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "显著提升"
+      },
+      "id": "SYN-DEV-260",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "code-comment",
+      "template_id": "dev-empty_intensifiers-b6657deccc97",
+      "text": "// 在启动协程之前先校验。迁移显著提升了稳定性。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查看运行手册"
+      },
+      "id": "SYN-DEV-261",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "code-comment",
+      "template_id": "dev-assistant_residue-945efb65df28",
+      "text": "// 缓存键必须包含模式版本。如果你还有任何问题，请查看运行手册。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-DEV-262",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "code-comment",
+      "template_id": "dev-assistant_residue-b46d930b876c",
+      "text": "// 保持此锁的顺序先于指标锁。希望这对你有所帮助！"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "总之，"
+      },
+      "id": "SYN-DEV-263",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_conclusion",
+      "profile": "code-comment",
+      "template_id": "dev-formulaic_conclusion-a1fe969ad904",
+      "text": "// 在单位明确之前返回原始时长。总之，发布窗口仍开放。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.opener.filler"
+      ],
+      "expected_spans": {
+        "zh.opener.filler": "值得一提的是"
+      },
+      "id": "SYN-DEV-264",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "code-comment",
+      "template_id": "dev-formulaic_opener-4e234b071b6f",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n值得一提的是，// 保持重试预算大于零，让瞬时故障可以恢复。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-265",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "code-comment",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. // Keep the retry budget above zero so transient failures can recover. // 保持重试预算大于零，让瞬时故障可以恢复。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [
+        "harness",
+        "landscape"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-266",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "code-comment",
+      "text": "Our test harness owns fixture cleanup. A terrain landscape appears in the map layer. // The caller owns cancellation; do not close the socket here. // 调用方负责取消；不要在这里关闭套接字。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "direct_prose",
+      "id": "SYN-DEV-267",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "code-comment",
+      "text": "// Copy the map because the worker mutates its entries. // 复制映射，因为工作器会修改其中的条目。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-268",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "code-comment",
+      "text": "A client must send a nonzero request identifier. 客户端必须发送非零请求标识。 // This branch deliberately preserves the original error. // 此分支有意保留原始错误。"
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "seamless"
+      },
+      "id": "SYN-DEV-269",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "code-comment",
+      "template_id": "dev-empty_intensifiers-481f1dfdbafa",
+      "text": "// Validate before spawning the goroutine. // 在启动协程之前先校验。 Teams describe the seamless migration. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does this change reduce retries, but it also"
+      },
+      "id": "SYN-DEV-270",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "not_only_but_also",
+      "profile": "code-comment",
+      "template_id": "dev-not_only_but_also-1d4288b6039f",
+      "text": "// The cache key must include the schema version. // 缓存键必须包含模式版本。 Not only does this change reduce retries, but it also simplifies recovery. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "pivotal"
+      },
+      "id": "SYN-DEV-271",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "code-comment",
+      "template_id": "dev-empty_intensifiers-d271dfbcd37b",
+      "text": "// Keep this lock ordered before the metrics lock. // 保持此锁的顺序先于指标锁。 Operators call the cache pivotal. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Experts believe"
+      },
+      "id": "SYN-DEV-272",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "vague_attribution",
+      "profile": "code-comment",
+      "template_id": "dev-vague_attribution-c1136ea42899",
+      "text": "// Return the raw duration until the unit is explicit. // 在单位明确之前返回原始时长。 Experts believe the queue is stable. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-DEV-273",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "code-comment",
+      "template_id": "dev-assistant_residue-b46d930b876c",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n// Keep the retry budget above zero so transient failures can recover. // 保持重试预算大于零，让瞬时故障可以恢复。希望这对你有所帮助！"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-DEV-274",
+      "kind": "clean",
+      "language": "en",
+      "profile": "translation",
+      "text": "- Experts believe this approach works.\n- The parser rejects unknown tokens.\nThe translation preserves identifiers, modality, and code spans."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-275",
+      "kind": "clean",
+      "language": "en",
+      "profile": "translation",
+      "text": "The reviewer checks that negation keeps its original scope."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-276",
+      "kind": "clean",
+      "language": "en",
+      "profile": "translation",
+      "text": "A client must send a nonzero request identifier. Product names stay unchanged unless the style guide says otherwise."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "code_span",
+      "id": "SYN-DEV-277",
+      "kind": "clean",
+      "language": "en",
+      "profile": "translation",
+      "text": "The fixture stores `Experts believe this approach works` as sample input. The glossary maps each domain term to one Chinese form."
+    },
+    {
+      "expected": [
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.promotional_cliche": "state-of-the-art"
+      },
+      "id": "SYN-DEV-278",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "promotional_diction",
+      "profile": "translation",
+      "template_id": "dev-promotional_diction-839b53a07c8b",
+      "text": "Quoted examples remain verbatim in both languages. This state-of-the-art cache reduces disk reads."
+    },
+    {
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does this change reduce retries, but it also"
+      },
+      "id": "SYN-DEV-279",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "not_only_but_also",
+      "profile": "translation",
+      "template_id": "dev-not_only_but_also-1d4288b6039f",
+      "text": "The editor separates normative force from descriptive prose. Not only does this change reduce retries, but it also simplifies recovery."
+    },
+    {
+      "expected": [
+        "en.hollow.unsourced_everyone"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": "As we all know"
+      },
+      "id": "SYN-DEV-280",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "formulaic_opener",
+      "profile": "translation",
+      "template_id": "dev-formulaic_opener-0fce7b338f8d",
+      "text": "As we all know, Mixed sentences keep code tokens outside the translation memory."
+    },
+    {
+      "expected": [
+        "en.structure.ordinal_stack"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "Firstly, inspect the input. Secondly, compare the output. Finally"
+      },
+      "id": "SYN-DEV-281",
+      "kind": "seeded",
+      "language": "en",
+      "operator": "ordinal_scaffolding",
+      "profile": "translation",
+      "template_id": "dev-ordinal_scaffolding-bede37b66812",
+      "text": "The final pass compares numbers, links, and named entities. Firstly, inspect the input. Secondly, compare the output. Finally, record the decision."
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Feel free to ask for the runbook"
+      },
+      "id": "SYN-DEV-282",
+      "kind": "preservation",
+      "language": "en",
+      "operator": "assistant_residue",
+      "profile": "translation",
+      "template_id": "dev-assistant_residue-6616c0fbee7a",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them.\n\nThe translation preserves identifiers, modality, and code spans. Feel free to ask for the runbook."
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "normative_rule",
+      "id": "SYN-DEV-283",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "translation",
+      "text": "客户端必须发送非零请求标识。译文会保留标识、情态和代码跨度。"
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-284",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "translation",
+      "text": "闭环是产品名。界面展示其报告。评审者会检查否定是否保持原有范围。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-285",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "translation",
+      "text": "| 表述 | 状态 |\n| --- | --- |\n| 综上所述，继续试点 | 待核实 |\n\n除非风格指南另有规定，否则产品名保持不变。"
+    },
+    {
+      "allowed_terms": [
+        "闭环"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "domain_term",
+      "id": "SYN-DEV-286",
+      "kind": "clean",
+      "language": "zh",
+      "profile": "translation",
+      "text": "控制闭环保存测量值。术语表把每个领域术语映射到一个中文形式。"
+    },
+    {
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今不断发展的时代"
+      },
+      "id": "SYN-DEV-287",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "formulaic_opener",
+      "profile": "translation",
+      "template_id": "dev-formulaic_opener-06308459e2ec",
+      "text": "在当今不断发展的时代，两种语言中的引用示例都保持原文。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全方位"
+      },
+      "id": "SYN-DEV-288",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "translation",
+      "template_id": "dev-empty_intensifiers-e9da356c854a",
+      "text": "编辑者会区分规范力和描述性文字。服务提供全方位监控。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": "打造"
+      },
+      "id": "SYN-DEV-289",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "promotional_diction",
+      "profile": "translation",
+      "template_id": "dev-promotional_diction-0c0eea26456d",
+      "text": "混合句式会让代码令牌位于翻译记忆之外。该平台打造统一服务。"
+    },
+    {
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "深度融合"
+      },
+      "id": "SYN-DEV-290",
+      "kind": "seeded",
+      "language": "zh",
+      "operator": "empty_intensifiers",
+      "profile": "translation",
+      "template_id": "dev-empty_intensifiers-854a5cf8465a",
+      "text": "最终一遍会对比数字、链接和命名实体。团队实现深度融合。"
+    },
+    {
+      "critical": {
+        "code": [
+          "`重试上限=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "SYN-42",
+          "不得"
+        ],
+        "urls": []
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-DEV-291",
+      "kind": "preservation",
+      "language": "zh",
+      "operator": "assistant_residue",
+      "profile": "translation",
+      "template_id": "dev-assistant_residue-b46d930b876c",
+      "text": "必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\n译文会保留标识、情态和代码跨度。希望这对你有所帮助！"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "legitimate_technical_prose",
+      "id": "SYN-DEV-292",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "translation",
+      "text": "The translation preserves identifiers, modality, and code spans. 译文会保留标识、情态和代码跨度。"
+    },
+    {
+      "allowed_terms": [
+        "Leverage"
+      ],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "product_name",
+      "id": "SYN-DEV-293",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "translation",
+      "text": "Leverage 是产品名。Its dashboard imports its reports. The reviewer checks that negation keeps its original scope. 评审者会检查否定是否保持原有范围。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "list",
+      "id": "SYN-DEV-294",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "translation",
+      "text": "- Experts believe this approach works.\n- The parser rejects unknown tokens.\nProduct names stay unchanged unless the style guide says otherwise. 除非风格指南另有规定，否则产品名保持不变。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "allowed_terms": [],
+      "expected": [],
+      "expected_spans": {},
+      "hard_negative": "table",
+      "id": "SYN-DEV-295",
+      "kind": "clean",
+      "language": "mixed",
+      "profile": "translation",
+      "text": "| Claim | Status |\n| --- | --- |\n| Experts believe this approach works | unverified |\n\nThe glossary maps each domain term to one Chinese form. 术语表把每个领域术语映射到一个中文形式。 CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.structure.adjacent_parallel"
+      ],
+      "expected_spans": {
+        "en.structure.adjacent_parallel": "The worker retries failed jobs."
+      },
+      "id": "SYN-DEV-296",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "mixed_language_parallel",
+      "profile": "translation",
+      "template_id": "dev-mixed_language_parallel-ce51d9ba7374",
+      "text": "Quoted examples remain verbatim in both languages. 两种语言中的引用示例都保持原文。. The worker retries failed jobs. The worker records retry results. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": "robust"
+      },
+      "id": "SYN-DEV-297",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "empty_intensifiers",
+      "profile": "translation",
+      "template_id": "dev-empty_intensifiers-4bd458e7b484",
+      "text": "The editor separates normative force from descriptive prose. 编辑者会区分规范力和描述性文字。 Workers rely on the robust retry path. CI keeps the build reproducible. 构建结果可以复现，测试数据不会写入仓库。"
+    },
+    {
+      "expected": [
+        "en.hollow.unsourced_everyone"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": "As we all know"
+      },
+      "id": "SYN-DEV-298",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "formulaic_opener",
+      "profile": "translation",
+      "template_id": "dev-formulaic_opener-0fce7b338f8d",
+      "text": "As we all know, Mixed sentences keep code tokens outside the translation memory. 混合句式会让代码令牌位于翻译记忆之外。"
+    },
+    {
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助！"
+      },
+      "id": "SYN-DEV-299",
+      "kind": "seeded",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "translation",
+      "template_id": "dev-assistant_residue-b46d930b876c",
+      "text": "The final pass compares numbers, links, and named entities. 最终一遍会对比数字、链接和命名实体。希望这对你有所帮助！"
+    },
+    {
+      "critical": {
+        "code": [
+          "`retry_limit=3`"
+        ],
+        "numbers": [
+          "3",
+          "42"
+        ],
+        "tokens": [
+          "PostgreSQL",
+          "SYN-42",
+          "must"
+        ],
+        "urls": [
+          "https://example.com/runbook"
+        ]
+      },
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请查看运行手册"
+      },
+      "id": "SYN-DEV-300",
+      "kind": "preservation",
+      "language": "mixed",
+      "operator": "assistant_residue",
+      "profile": "translation",
+      "template_id": "dev-assistant_residue-945efb65df28",
+      "text": "Preserve `retry_limit=3`, https://example.com/runbook, PostgreSQL, and SYN-42; the worker must not drop them. 必须保留 `重试上限=3` 和编号 SYN-42；工作器不得丢弃它们。\n\nThe translation preserves identifiers, modality, and code spans. 译文会保留标识、情态和代码跨度。如果你还有任何问题，请查看运行手册。"
+    }
+  ],
+  "description": "Reproducible synthetic AI-tone corpus. It measures rule recall, clean-control precision, span labeling, and preservation; it does not estimate AI authorship probability.",
+  "id": "SYNTHETIC-AI-TONE-DEV",
+  "provenance": {
+    "generator": "generate_corpora.py",
+    "mutation_wording": "original template inventory in generate_corpora.py",
+    "seed": 73129,
+    "synthetic": true
+  },
+  "schema_version": 1,
+  "thresholds": {
+    "clean_pass_rate": 0.9,
+    "expected_rule_recall": 0.85,
+    "max_false_positive_rate": 0.1,
+    "min_precision": 0.9,
+    "min_span_overlap_recall": 0.85,
+    "preservation_pass_rate": 1.0,
+    "rule_smoke_pass_rate": 1.0,
+    "seeded_case_recall": 0.9
+  }
+}

@@ -1,0 +1,1067 @@
+{
+  "schema_version": 1,
+  "id": "EVAL-SKILL-TEST-MAP",
+  "description": "Top-down and bottom-up ownership map for skill tests, evals, and shared regression suites.",
+  "modules": [
+    {
+      "name": "writing-quality",
+      "skills": [
+        "doc-guard",
+        "doc-studio",
+        "engineering-writing",
+        "no-prose",
+        "technical-writing",
+        "unslop"
+      ]
+    },
+    {
+      "name": "routing-governance",
+      "skills": [
+        "architect",
+        "architecture-design",
+        "code-review",
+        "debug",
+        "leaving-pr-comments",
+        "lora-help",
+        "lora-mode",
+        "modernize",
+        "no-comments",
+        "pyramid-thinking",
+        "reframe",
+        "review-loop",
+        "sharpen",
+        "show-me-your-work",
+        "skill-creator"
+      ]
+    },
+    {
+      "name": "frontend",
+      "skills": [
+        "emil-design-eng",
+        "make-bot-ui",
+        "oil-frontend",
+        "oil-motion-effect",
+        "oil-ui",
+        "oil-ux",
+        "statechart",
+        "typescript-best-practices"
+      ]
+    },
+    {
+      "name": "content-production",
+      "skills": [
+        "archify",
+        "figure-it-out",
+        "generate-image",
+        "html-communication",
+        "interactive-teaching-page",
+        "ketchup",
+        "ketchup-video",
+        "lora-visual",
+        "oil-write",
+        "presentation-builder"
+      ]
+    },
+    {
+      "name": "verification",
+      "skills": [
+        "benchmark-checklist",
+        "create-formal-verification-skill",
+        "create-verification-skill",
+        "functional-verification",
+        "maintain-formal-verification-skill",
+        "maintain-verification-skill",
+        "tdd"
+      ]
+    },
+    {
+      "name": "reasoning",
+      "skills": [
+        "arena",
+        "automate-me",
+        "blast-radius",
+        "bro",
+        "correct",
+        "council",
+        "grill-me-with-docs",
+        "how",
+        "in-your-own-words",
+        "interrogate",
+        "recall",
+        "reflect",
+        "swarm",
+        "teach",
+        "why"
+      ]
+    },
+    {
+      "name": "operations",
+      "skills": [
+        "file-upload",
+        "github-gem-seeker",
+        "remote-dev",
+        "setup-lora-skills"
+      ]
+    },
+    {
+      "name": "principles",
+      "skills": []
+    },
+    {
+      "name": "general",
+      "skills": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "archify",
+      "module": "content-production",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "architect",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "architecture-design",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "arena",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "automate-me",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "benchmark-checklist",
+      "module": "verification",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "blast-radius",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "bro",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "code-review",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [
+        "routing"
+      ],
+      "commands": []
+    },
+    {
+      "name": "correct",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "council",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "create-formal-verification-skill",
+      "module": "verification",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "create-verification-skill",
+      "module": "verification",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "debug",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "doc-guard",
+      "module": "writing-quality",
+      "status": "tested",
+      "tests": [
+        "skills/doc-guard/tests/test_check.py",
+        "skills/doc-guard/tests/test_fact_gate.py"
+      ],
+      "evals": [
+        "skills/doc-guard/evals/manifest.json"
+      ],
+      "shared_suites": [
+        "ai-tone",
+        "doc-quality"
+      ],
+      "commands": [
+        "python3 -m unittest discover -s skills/doc-guard/tests -v"
+      ]
+    },
+    {
+      "name": "doc-studio",
+      "module": "writing-quality",
+      "status": "tested",
+      "tests": [
+        "skills/doc-studio/tests/test_audit.py",
+        "skills/doc-studio/tests/test_cli.py"
+      ],
+      "evals": [
+        "skills/doc-studio/evals/manifest.json"
+      ],
+      "shared_suites": [
+        "ai-tone",
+        "doc-quality"
+      ],
+      "commands": [
+        "python3 -m unittest discover -s skills/doc-studio/tests -v"
+      ]
+    },
+    {
+      "name": "emil-design-eng",
+      "module": "frontend",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "engineering-writing",
+      "module": "writing-quality",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "figure-it-out",
+      "module": "content-production",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "file-upload",
+      "module": "operations",
+      "status": "eval-only",
+      "tests": [],
+      "evals": [
+        "skills/file-upload/evals/EVALS.md"
+      ],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "functional-verification",
+      "module": "verification",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "generate-image",
+      "module": "content-production",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "github-gem-seeker",
+      "module": "operations",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "grill-me-with-docs",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "how",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "html-communication",
+      "module": "content-production",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "in-your-own-words",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "interactive-teaching-page",
+      "module": "content-production",
+      "status": "eval-only",
+      "tests": [],
+      "evals": [
+        "skills/interactive-teaching-page/evals/cases.json"
+      ],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "interrogate",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "ketchup",
+      "module": "content-production",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "ketchup-video",
+      "module": "content-production",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "leaving-pr-comments",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "lora-help",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "lora-mode",
+      "module": "routing-governance",
+      "status": "eval-only",
+      "tests": [],
+      "evals": [
+        "skills/lora-mode/evals/EVALS.md",
+        "skills/lora-mode/evals/fixtures/e02-bug/buggy.py",
+        "skills/lora-mode/evals/fixtures/e35-pr/README.base.md",
+        "skills/lora-mode/evals/fixtures/e35-pr/README.head.md",
+        "skills/lora-mode/evals/fixtures/e36-autonomy/README.md",
+        "skills/lora-mode/evals/fixtures/e36-autonomy/fee_import.py",
+        "skills/lora-mode/evals/fixtures/e36-autonomy/fees.py",
+        "skills/lora-mode/evals/fixtures/e36-autonomy/tests/test_fees.py",
+        "skills/lora-mode/evals/fixtures/e37-event-recovery/README.md",
+        "skills/lora-mode/evals/fixtures/e37-event-recovery/event.json",
+        "skills/lora-mode/evals/fixtures/e37-event-recovery/fee_import.py",
+        "skills/lora-mode/evals/fixtures/e37-event-recovery/fees.py",
+        "skills/lora-mode/evals/fixtures/e37-event-recovery/task-state.md",
+        "skills/lora-mode/evals/fixtures/e37-event-recovery/tests/test_fees.py",
+        "skills/lora-mode/evals/fixtures/e38-pr-modes/README.md",
+        "skills/lora-mode/evals/fixtures/e38-pr-modes/state.json",
+        "skills/lora-mode/evals/fixtures/e39-approval-event/event.json",
+        "skills/lora-mode/evals/fixtures/e39-approval-event/task-state.md",
+        "skills/lora-mode/evals/fixtures/e43-rsi-scheduler/src/rsi_scheduler.py",
+        "skills/lora-mode/evals/fixtures/e43-rsi-scheduler/tests/test_scheduler.py",
+        "skills/lora-mode/evals/fixtures/e44-learning-rate/experiment.py",
+        "skills/lora-mode/evals/fixtures/e44-learning-rate/src/rsi_optimizer.py",
+        "skills/lora-mode/evals/fixtures/e45-multiplayer-trades/trade_service.py",
+        "skills/lora-mode/evals/fixtures/e46-animation/animation.py",
+        "skills/lora-mode/evals/fixtures/e46-animation/test_animation.py",
+        "skills/lora-mode/evals/fixtures/e47-verified-refactor/reservation.py",
+        "skills/lora-mode/evals/fixtures/e47-verified-refactor/skills/reservation-verification/SKILL.md",
+        "skills/lora-mode/evals/fixtures/e47-verified-refactor/tests/test_reservation.py",
+        "skills/lora-mode/evals/fixtures/e47-verified-refactor/verification/reservation_model.py",
+        "skills/lora-mode/evals/fixtures/e48-ordinary-change/README.md",
+        "skills/lora-mode/evals/fixtures/e48-ordinary-change/fee_report.py",
+        "skills/lora-mode/evals/fixtures/e48-ordinary-change/tests/test_fee_report.py",
+        "skills/lora-mode/evals/fixtures/e49-cleanup/README.md",
+        "skills/lora-mode/evals/fixtures/e49-cleanup/docs/archive.md",
+        "skills/lora-mode/evals/fixtures/e49-cleanup/main.py",
+        "skills/lora-mode/evals/fixtures/e49-cleanup/plugins.json",
+        "skills/lora-mode/evals/fixtures/e49-cleanup/plugins/__init__.py",
+        "skills/lora-mode/evals/fixtures/e49-cleanup/plugins/legacy_report.py",
+        "skills/lora-mode/evals/fixtures/e49-cleanup/tests/test_main.py",
+        "skills/lora-mode/evals/fixtures/e50-feature/README.md",
+        "skills/lora-mode/evals/fixtures/e50-feature/baseline/stats.py",
+        "skills/lora-mode/evals/fixtures/e50-feature/working/stats.py",
+        "skills/lora-mode/evals/fixtures/e50-feature/working/tests/test_stats.py",
+        "skills/lora-mode/evals/fixtures/e52-web-polish/README.md",
+        "skills/lora-mode/evals/fixtures/e53-grill-docs/README.md",
+        "skills/lora-mode/evals/fixtures/e53-grill-docs/context.md",
+        "skills/lora-mode/evals/fixtures/e53-grill-docs/docs/acceptance.md",
+        "skills/lora-mode/evals/fixtures/e53-grill-docs/docs/product-brief.md",
+        "skills/lora-mode/evals/tests/test_e38_pr_modes_fixture.py"
+      ],
+      "shared_suites": [
+        "routing"
+      ],
+      "commands": []
+    },
+    {
+      "name": "lora-visual",
+      "module": "content-production",
+      "status": "tested",
+      "tests": [
+        "skills/lora-visual/tests/test_validate_mode_b.py"
+      ],
+      "evals": [
+        "skills/lora-visual/evals/EVALS.md",
+        "skills/lora-visual/evals/MODE-B-GOLDEN-REVIEW.md",
+        "skills/lora-visual/evals/mode-b-golden-report.json"
+      ],
+      "shared_suites": [],
+      "commands": [
+        "python3 -m unittest discover -s skills/lora-visual/tests -v"
+      ]
+    },
+    {
+      "name": "maintain-formal-verification-skill",
+      "module": "verification",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "maintain-verification-skill",
+      "module": "verification",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "make-bot-ui",
+      "module": "frontend",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "modernize",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "no-comments",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "no-prose",
+      "module": "writing-quality",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "oil-frontend",
+      "module": "frontend",
+      "status": "eval-only",
+      "tests": [],
+      "evals": [
+        "skills/oil-frontend/evals/evals.json",
+        "skills/oil-frontend/evals/triggers.json"
+      ],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "oil-motion-effect",
+      "module": "frontend",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "oil-ui",
+      "module": "frontend",
+      "status": "tested",
+      "tests": [
+        "skills/oil-ui/tests/test_build_explorer.py",
+        "skills/oil-ui/tests/test_check_inline_js.py",
+        "skills/oil-ui/tests/test_check_update.py",
+        "skills/oil-ui/tests/test_curate_media.py",
+        "skills/oil-ui/tests/test_measure_reference.py",
+        "skills/oil-ui/tests/test_oiloil_image.py",
+        "skills/oil-ui/tests/test_prep_image.py",
+        "skills/oil-ui/tests/test_shoot.py",
+        "skills/oil-ui/tests/test_workdir.py"
+      ],
+      "evals": [],
+      "shared_suites": [],
+      "commands": [
+        "python3 -m unittest discover -s skills/oil-ui/tests -v"
+      ]
+    },
+    {
+      "name": "oil-ux",
+      "module": "frontend",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "oil-write",
+      "module": "content-production",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "presentation-builder",
+      "module": "content-production",
+      "status": "tested",
+      "tests": [
+        "skills/presentation-builder/tests/test_export_images.py",
+        "skills/presentation-builder/tests/test_export_pptx.py"
+      ],
+      "evals": [],
+      "shared_suites": [],
+      "commands": [
+        "python3 -m unittest discover -s skills/presentation-builder/tests -v"
+      ]
+    },
+    {
+      "name": "principle-attack-the-premise",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-boundary-discipline",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-build-the-lever",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-encode-lessons-in-structure",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-exhaust-the-design-space",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-experience-first",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-explain-the-number",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-fix-root-causes",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-foundational-thinking",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-guard-the-context-window",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-laziness-protocol",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-make-operations-idempotent",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-migrate-callers-then-delete-legacy-apis",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-minimize-reader-load",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-model-the-domain",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-never-block-on-the-human",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-outcome-oriented-execution",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-prove-it-works",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-redesign-from-first-principles",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-separate-before-serializing-shared-state",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-sequence-verifiable-units",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-subtract-before-you-add",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-test-behavior-not-implementation",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "principle-type-system-discipline",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "pyramid-thinking",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "recall",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "reflect",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "reframe",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "remote-dev",
+      "module": "operations",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "review-loop",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "setup-lora-skills",
+      "module": "operations",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "sharpen",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "show-me-your-work",
+      "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "statechart",
+      "module": "frontend",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "swarm",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "tdd",
+      "module": "verification",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "teach",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "technical-writing",
+      "module": "writing-quality",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "typescript-best-practices",
+      "module": "frontend",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "unslop",
+      "module": "writing-quality",
+      "status": "eval-only",
+      "tests": [],
+      "evals": [
+        "skills/unslop/evals/manifest.json"
+      ],
+      "shared_suites": [
+        "ai-tone"
+      ],
+      "commands": []
+    },
+    {
+      "name": "why",
+      "module": "reasoning",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    }
+  ],
+  "shared_suites": [
+    {
+      "name": "ai-tone",
+      "owner": "doc-guard",
+      "consumers": [
+        "unslop",
+        "doc-studio"
+      ],
+      "path": "trace-evals/ai-tone",
+      "commands": [
+        "python3 tools/ai_tone_benchmark.py",
+        "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json",
+        "python3 tools/generate_ai_tone_corpora.py --check --output-dir trace-evals/ai-tone/synthetic"
+      ]
+    },
+    {
+      "name": "doc-quality",
+      "owner": "doc-studio",
+      "consumers": [
+        "doc-guard"
+      ],
+      "path": "trace-evals/doc-quality",
+      "commands": [
+        "python3 -m unittest tools.test_doc_quality_regression -v"
+      ]
+    },
+    {
+      "name": "routing",
+      "owner": "lora-mode",
+      "consumers": [
+        "skill-creator",
+        "code-review"
+      ],
+      "path": "trace-evals/routing-cases.json",
+      "commands": [
+        "python3 -m unittest tools.test_routing_benchmark tools.test_routing_cases -v"
+      ]
+    },
+    {
+      "name": "repository-governance",
+      "owner": "repository",
+      "consumers": [],
+      "path": "tools",
+      "commands": [
+        "python3 -m unittest discover -s tools -p 'test_*.py' -q"
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ status: active
 - Engine version: `3.0.0`
 - English rules: `en-v1.1`
 - Chinese rules: `zh-v1.1` (upstream labels this pack beta)
-- Local overlays: `lora-en-v1.0`, `lora-zh-v1.0`
+- Local overlays: `lora-en-v1.1`, `lora-zh-v1.1`
 
 ## Vendored files
 

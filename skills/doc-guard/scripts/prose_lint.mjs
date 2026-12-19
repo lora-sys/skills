@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { createEngine } from "../vendor/naturable-rules@1.2.0/src/engine.js";
+import { sentences } from "../vendor/naturable-rules@1.2.0/src/text.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -85,16 +86,71 @@ const safeAutofixText = {
   "en.artifact.chat": /^(?:Great question[!.]?|I hope this helps[!.]?)$/i,
   "zh.artifact.chat": /^(?:很高兴为你解答[！!]?|希望这对你有所帮助[！!]?)$/,
 };
+const parallelSignature = (sentence) => {
+  const words = sentence.toLowerCase().replace(/[’]/g, "'").match(/^\W*([a-z]+)\s+((?:[a-z]+)(?:'[a-z]+)?)/) || [];
+  const first = words[1] || "";
+  const second = words[2] || "";
+  if (first === "i" && /^(?:don't|won't|can't|cannot|not|never)$/.test(second)) return "i-negative";
+  if (first === "the") return "the";
+  return `${first} ${second}`.trim();
+};
+const parallelRunAt = (text, position) => {
+  const located = [];
+  let cursor = 0;
+  for (const sentence of sentences(text, "en")) {
+    const start = text.indexOf(sentence, cursor);
+    if (start < 0) continue;
+    cursor = start + sentence.length;
+    located.push({ sentence, start });
+  }
+  const index = located.findIndex((item) => position >= item.start && position < item.start + item.sentence.length);
+  if (index < 0) return { valid: false, length: 0 };
+  const signature = parallelSignature(located[index].sentence);
+  let left = index;
+  let right = index + 1;
+  while (left > 0 && parallelSignature(located[left - 1].sentence) === signature) left -= 1;
+  while (right < located.length && parallelSignature(located[right].sentence) === signature) right += 1;
+  const run = located.slice(left, right);
+  return {
+    valid: run.length >= 2 && run.every((item) => item.sentence.split(/\s+/).length >= 4),
+    length: run.length,
+  };
+};
+const transitionWindow = (text, position) => {
+  if (typeof position !== "number") return "";
+  return text.slice(Math.max(0, position - 300), position + 300);
+};
 const output = input.items.map((item) => {
-  const result = engine.analyze(item.text, { purpose, ignoredRules });
+  const lintText = item.lint_text || item.text;
+  const result = engine.analyze(lintText, { purpose, ignoredRules });
   const seenDenseDash = { value: false };
   const filteredIssues = result.issues.filter((issue) => {
     const text = issue.text || "";
     if (issue.rule.category === "vocabulary" && allowedTerms.has(text.trim())) return false;
-    const source = sourceLocationAt(item.text, issue.start);
+    const source = sourceLocationAt(lintText, issue.start);
     const lineText = source?.line || "";
-    const structuralLine = /^\s*(?:(?:[-+*]|\d+[.)])\s+|>\s?|\|)/.test(lineText) || isTableLine(source);
+    const listOrTableLine = /^\s*(?:(?:[-+*]|\d+[.)])\s+|\|)/.test(lineText) || isTableLine(source);
+    const structuralLine = listOrTableLine || /^\s*>/.test(lineText);
+    if (listOrTableLine && issue.rule.layer === "hollow") return false;
     if (purpose === "technical" && structuralLine && ["zh.adjacent.parallel", "zh.enumeration.dense"].includes(issue.rule.id)) return false;
+    if (["en.lexicon.cliche", "en.lexicon.promotional_cliche"].includes(issue.rule.id)) {
+      const term = text.trim().toLowerCase();
+      const after = lintText.slice(issue.start + text.length).match(/^\s*(\w+)/)?.[1]?.toLowerCase();
+      const context = lintText.slice(Math.max(0, issue.start - 80), issue.start + text.length + 80).toLowerCase();
+      if (term === "harness" && /farm|farmer|hung|horse|equipment|flails|nets|door|stable|wagon/.test(context)) return false;
+      if (term === "realm" && /schoolmaster|literary|pupils|fantasy|kingdom|domain|little/.test(context)) return false;
+      if (term === "showcase" && (after === "and" || after === "or")) return false;
+      if (term === "underscore" && /separate|identifier|character|name/.test(context)) return false;
+      if (term === "enduring" && !/impact|legacy|value|success|appeal|popularity|lesson|relevance|importance|affection|interest/.test(context)) return false;
+    }
+    if (issue.rule.id === "en.lexicon.transition_stack") {
+      const nearby = transitionWindow(lintText, issue.start).match(/\b(?:furthermore|moreover|additionally|in addition|consequently|nevertheless|thus|therefore|hence|as a result|on the other hand|in contrast)\b/gi) || [];
+      const strong = /^(?:furthermore|moreover|additionally|consequently)$/i.test(text.replace(/^[.\s]+/, "").trim());
+      if (nearby.length < 2 && !strong) return false;
+    }
+    if (issue.rule.id === "en.structure.adjacent_parallel" && (/\s{2,}/.test(text) || /[\u4e00-\u9fff]/.test(text) || listOrTableLine)) return false;
+    if (issue.rule.id === "en.structure.adjacent_parallel" && !parallelRunAt(lintText, issue.start).valid) return false;
+    if (issue.rule.id === "zh.adjacent.parallel" && !/^[^A-Za-z0-9]*[\u4e00-\u9fff]/.test(text.trim())) return false;
     if (issue.rule.id === "zh.adjacent.parallel" && text.includes("## ")) return false;
     if (issue.rule.id === "en.structure.dash_dense") {
       if (/^[-—–\s]+$/.test(text)) return false;

@@ -1,8 +1,9 @@
 {
-  "version": "lora-zh-v1.0",
+  "version": "lora-zh-v1.1",
   "language": "zh",
   "source": "Lora local scenario overlay",
   "license": "CC-BY-4.0",
+  "changelog": ["v1.1: expand formulaic openers and bureaucratic diction from adversarial evaluation."],
   "rules": [
     {
       "id": "zh.hollow.formulaic_opener",
@@ -23,7 +24,7 @@
       },
       "detect": {
         "type": "regex",
-        "pattern": "(在当今[^。！？]{0,30}(?:时代|背景下)|随着[^。！？]{0,40}(?:不断发展|飞速发展|日益|进步))",
+        "pattern": "(在当今[^。！？]{0,30}(?:时代|背景下)|随着[^。！？]{0,40}(?:不断发展|飞速发展|日益|进步)|纵观全局|众所周知|不难发现|自古以来|放眼未来|可以说)",
         "flags": "g"
       },
       "rewrite": "直接从具体问题、事实或变化开始。",
@@ -143,7 +144,7 @@
       },
       "detect": {
         "type": "regex",
-        "pattern": "(赋能|抓手|闭环|落地|打造|夯实|保驾护航|千行百业|发挥[^。！？]{0,12}作用|具有[^。！？]{0,8}意义)",
+        "pattern": "(赋能|抓手|闭环|落地|打造|夯实|保驾护航|千行百业|发挥[^。！？]{0,12}作用|具有[^。！？]{0,8}意义|提质增效|系统谋划|统筹推进|同向发力|守正创新|固本培元|走深走实|形成[^。！？]{0,8}合力)",
         "flags": "g"
       },
       "rewrite": "说明谁做了什么、产生什么可观察结果。",

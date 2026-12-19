@@ -125,7 +125,10 @@ python3 tools/ablation_prereg.py --check
 python3 tools/check_doc_references.py
 python3 tools/sync_oil_companions.py
 python3 tools/sync_ai_style_catalog.py --check
+python3 tools/generate_ai_tone_corpora.py --check --output-dir trace-evals/ai-tone/synthetic
 python3 tools/ai_tone_benchmark.py
+python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json
+python3 tools/skill_test_map.py --check
 tools/run_doc_guard_ci.sh --skip-install
 npx skills add . --list
 ```
@@ -138,7 +141,7 @@ CI 还会运行 fixture 回归；完整定义以 `.github/workflows/` 为准。
 
 自动化检查与人工判断的边界见 [技能治理](docs/skill-governance.md)，流程和迁移依据见 [工程工作流](docs/engineering-workflow.md)。
 
-[`trace-evals/`](trace-evals/) 用盲测回归真实轨迹里犯过的错：`lora-mode-trace-evals.md` 含 24 道评估题，`test-plan.md` 记录盲测方法和逐轮结果，`final-report.md` 对比优化前后的正确率、token 与调用数。技能内部的 `evals/` 守各自技能，与前者分工不同。
+[`trace-evals/`](trace-evals/) 用盲测回归真实轨迹里犯过的错：`lora-mode-trace-evals.md` 含 24 道评估题，`test-plan.md` 记录盲测方法和逐轮结果，`final-report.md` 对比优化前后的正确率、token 与调用数。技能内部的 `evals/` 守各自技能，与前者分工不同。[技能验证归属](docs/skill-verification.md)与 [`skill-test-map.json`](trace-evals/skill-test-map.json) 提供从上向下、从下向上的测试归属审计。
 
 ## 来源与许可证
 

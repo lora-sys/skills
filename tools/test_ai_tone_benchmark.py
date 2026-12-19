@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import unittest
@@ -38,6 +39,35 @@ class AiToneBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["metrics"]["span_overlap_recall"], 1.0)
         self.assertEqual(report["metrics"]["preservation_pass_rate"], 1.0)
         self.assertEqual(report["rule_smoke"]["pass_rate"], 1.0)
+
+    def test_synthetic_holdout_matches_frozen_manifest(self) -> None:
+        directory = benchmark.ROOT / "trace-evals" / "ai-tone" / "synthetic"
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        holdout_hash = hashlib.sha256((directory / "holdout.json").read_bytes()).hexdigest()
+        self.assertEqual(holdout_hash, manifest["holdout"]["sha256"])
+        self.assertEqual(holdout_hash, "a054e2ddbe279f4e77cd962590eb5d7f7813ce622a59513b0f5a3135636e336e")
+        self.assertEqual(len(json.loads((directory / "dev.json").read_text(encoding="utf-8"))["cases"]), 300)
+        self.assertEqual(len(json.loads((directory / "holdout.json").read_text(encoding="utf-8"))["cases"]), 200)
+
+    def test_public_holdout_manifest_has_unique_hashed_sources(self) -> None:
+        manifest = json.loads((benchmark.ROOT / "trace-evals" / "ai-tone" / "public-holdout-manifest.json").read_text(encoding="utf-8"))
+        documents = manifest["documents"]
+        self.assertEqual(len(documents), 8)
+        self.assertEqual(len({item["id"] for item in documents}), 8)
+        self.assertEqual(len({item["source_sha256"] for item in documents}), 8)
+        self.assertTrue(all(len(item["source_sha256"]) == 64 for item in documents))
+
+    def test_adversarial_corpus_passes_current_engine(self) -> None:
+        corpus = json.loads((benchmark.ROOT / "trace-evals" / "ai-tone" / "adversarial.json").read_text(encoding="utf-8"))
+        report, passed = benchmark.evaluate(corpus)
+        self.assertTrue(passed, report)
+
+    def test_breakdown_reports_each_profile_and_language(self) -> None:
+        report, passed = benchmark.evaluate(self.corpus, breakdown=True)
+        self.assertTrue(passed, report)
+        self.assertEqual(set(report["breakdown"]["profile"]), {case["profile"] for case in self.corpus["cases"]})
+        self.assertEqual(set(report["breakdown"]["language"]), {case["language"] for case in self.corpus["cases"]})
+        self.assertIn("precision_95_wilson", report["metrics"])
 
     def test_missed_rules_fail_the_benchmark(self) -> None:
         def empty_result(case: dict) -> dict:

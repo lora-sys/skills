@@ -41,7 +41,7 @@ description: 仓库文档定稿前强制检查 Markdown、JSON、CSV、规则文
 - 目录策略读取仓库根目录 `documentation-manifest.json`。稳定 ID、未知引用、重复 ID 和循环依赖属于阻断项。
 - `--source` 启用确定性事实门：缺失、强化、反转或强否定新增直接阻断；其他新增项为 warning。事实门不判断语义连贯，也不替代人工批准。
 - `strong` 规则映射为 `error`，建议级规则映射为 `warning`。默认 `error` 阻断交付。场景 profile 可调整严重级或停用不适合该场景的规则，但不得关闭事实、代码保护或人工批准门。
-- 规则包、场景 profile 或 copy catalog 变化后，运行 `python3 tools/sync_ai_style_catalog.py --check` 与 `python3 tools/ai_tone_benchmark.py`。基准测试违例必须修复规则或语料，不得放宽阈值。
+- 规则包、场景 profile 或 copy catalog 变化后，运行 `python3 tools/sync_ai_style_catalog.py --check`、`python3 tools/ai_tone_benchmark.py` 与 `python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json`。基准测试违例必须修复规则或语料，不得放宽阈值。
 - 技术文档模式下，按源行判断的列表和表格行不触发中文相邻句同款与顿号过密规则；密集破折号每个文本块只报告一次。词汇、助手腔和正文段落规则保持启用。
 - 上游规则来自 `assets/ai-style/en.json` 和 `assets/ai-style/zh.json`，新增规则只写入 `local-en.json` 或 `local-zh.json`；场景配置在 `profiles.json`。引擎来自 `vendor/naturable-rules@1.2.0/`。来源和许可见 `references/upstream.md`。
 - 缺少 Node.js 或 `jsonschema` 时按 `requirements.txt` 和技能说明补齐，不绕过检查。

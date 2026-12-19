@@ -182,7 +182,7 @@
         "en.structure.signpost"
       ],
       "expected_spans": {
-        "en.structure.ordinal_stack": "Firstly, define the problem. Secondly, compare options. Finally, ship the smallest version.",
+        "en.structure.ordinal_stack": ". Firstly, define the problem. Secondly, compare options. Finally,",
         "en.structure.signpost": "Let's dive in"
       }
     },

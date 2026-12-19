@@ -71,4 +71,4 @@ jobs:
         if: steps.docs.outputs.count != '0'
         run: |
           mapfile -t files < /tmp/doc-guard-files
-          python3 skills/doc-studio/scripts/audit.py --strict --base-sha "${{ github.event.pull_request.base.sha }}" --format json "${files[@]}"
+          python3 skills/doc-guard/scripts/check.py --full --strict --base-sha "${{ github.event.pull_request.base.sha }}" --format json "${files[@]}"

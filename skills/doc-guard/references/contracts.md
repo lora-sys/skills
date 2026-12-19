@@ -84,7 +84,11 @@ frontmatter 必须位于文件开头，由 `---` 包围，采用检查器支持�
 
 `allowed_terms` 必须是非空字符串数组。匹配区分大小写并要求完整命中，只抑制 vocabulary 类规则；结构、事实、助手腔和人工批准门不受影响。命令行 `--allow-term` 与项目配置叠加，适合一次性验证。产品名与普通同名词分别列出，避免把通用词一起豁免。
 
-## 跨文档 ID 图
+## 统一命令行输出
+
+定稿检查只使用 `scripts/check.py --full`。文本输出按文件分组，包含总行数和汇总计数。每条问题包含位置、命中原文、源行、原因和建议；JSON 输出在 `summary.files` 与 `findings` 中给同样的结构化字段。`--strict` 把必需工具跳过视为阻断，`--article-type` 把文章结构检查并入同一入口。底层 `doc-studio` 适配脚本不是独立交付命令。
+
+## 跨文档标识图
 
 PRD、ADR、plan 和评估用例必须有稳定 `id`。Markdown 使用 frontmatter `id`，JSON 使用顶层 `id`，CSV 使用 `id` 列。
 
@@ -113,7 +117,7 @@ python3 "<doc-guard-dir>/scripts/legacy_report.py" --output trace-evals/doc-guar
 有 source packet 时运行：
 
 ```bash
-python3 "<doc-guard-dir>/scripts/check.py" <candidate.md> --source <source.md>
+python3 "<doc-guard-dir>/scripts/check.py" --full <candidate.md> --source <source.md>
 ```
 
 检查器比较数字、强制情态、否定、标识符和命名实体，并检查数字顺序。缺失、强化、反转或强否定新增即阻断；其他新增项为 warning。该门不证明语义连贯，也不证明所有关系保留；这些仍需语义审查和人工批准。

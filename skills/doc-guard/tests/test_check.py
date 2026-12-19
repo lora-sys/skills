@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
 SCRIPT = SKILL_DIR / "scripts" / "check.py"
@@ -404,7 +405,7 @@ class DocGuardTests(unittest.TestCase):
             findings = json.loads(result.stdout)["findings"]
             cliches = [finding for finding in findings if finding["rule"] == "prose.en.lexicon.cliche"]
             self.assertEqual(len(cliches), 1)
-            self.assertIn(": harness", cliches[0]["message"])
+            self.assertEqual(cliches[0]["evidence"], "harness")
             self.assertTrue(any(finding["rule"] == "prose.en.artifact.chat" for finding in findings))
 
     def test_command_line_allowlist_is_additive_and_case_sensitive(self) -> None:
@@ -418,7 +419,73 @@ class DocGuardTests(unittest.TestCase):
             findings = json.loads(result.stdout)["findings"]
             cliches = [finding for finding in findings if finding["rule"] == "prose.en.lexicon.cliche"]
             self.assertEqual(len(cliches), 1)
-            self.assertIn(": harness", cliches[0]["message"])
+            self.assertEqual(cliches[0]["evidence"], "harness")
+
+    def test_cli_reports_file_lines_location_evidence_and_suggestion(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "report.md"
+            path.write_text("# Report\n\nGreat question. The script checks JSON files.\n", encoding="utf-8")
+            result = self.run_cli(str(path), "--format", "text")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("report.md (3 lines", result.stdout)
+            self.assertIn("3:1", result.stdout)
+            self.assertIn("text: Great question.", result.stdout)
+            self.assertIn("source: Great question. The script checks JSON files.", result.stdout)
+            self.assertIn("suggestion:", result.stdout)
+
+    def test_json_output_includes_file_and_source_details(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "report.md"
+            path.write_text("# Report\n\nGreat question. The script checks JSON files.\n", encoding="utf-8")
+            result = self.run_cli(str(path), "--format", "json")
+            payload = json.loads(result.stdout)
+            finding = next(item for item in payload["findings"] if item["rule"] == "prose.en.artifact.chat")
+            self.assertEqual(finding["file_lines"], 3)
+            self.assertEqual(finding["line"], 3)
+            self.assertEqual(finding["evidence"], "Great question.")
+            self.assertEqual(finding["source_line"], "Great question. The script checks JSON files.")
+            self.assertTrue(finding["suggestion"])
+            self.assertEqual(payload["summary"]["files"][0]["lines"], 3)
+
+    def test_full_mode_merges_mature_tool_findings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "clean.md"
+            path.write_text("# Clean\n\nThe script checks JSON files.\n", encoding="utf-8")
+            payload = {
+                "tools": {"markdownlint": {"status": "ran", "exit_code": 0}},
+                "findings": [{
+                    "tool": "markdownlint",
+                    "path": str(path),
+                    "rule": "MD001",
+                    "severity": "warning",
+                    "message": "Heading levels should increment one at a time",
+                    "line": 1,
+                    "column": 1,
+                }],
+            }
+            completed = subprocess.CompletedProcess([], 0, json.dumps(payload), "")
+            findings: list[check.Finding] = []
+            with patch.object(check.subprocess, "run", return_value=completed) as run:
+                tools = check.run_full_audit([path], "HEAD", True, findings)
+            self.assertIn("--skip-doc-guard", run.call_args.args[0])
+            self.assertIn("--strict", run.call_args.args[0])
+            self.assertEqual(tools["markdownlint"]["status"], "ran")
+            self.assertEqual(findings[0].tool, "markdownlint")
+            self.assertEqual(findings[0].rule, "MD001")
+
+    def test_article_checks_run_through_the_same_cli(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            article = root / "report.md"
+            source = root / "source.md"
+            text = "# Report\n\n## Result\n\nWe tested the script.\n\n## Method\n\nWe ran it.\n\n## Evidence\n\nThe command passed.\n"
+            article.write_text(text, encoding="utf-8")
+            source.write_text(text, encoding="utf-8")
+            result = self.run_cli(str(article), "--article-type", "report", "--source", str(source), "--format", "json")
+            payload = json.loads(result.stdout)
+            self.assertEqual(result.returncode, 1)
+            self.assertTrue(any(item["rule"] == "heading.required" and item["tool"] == "doc-studio-articles" for item in payload["findings"]))
+            self.assertIn("doc-studio-articles", payload["summary"]["tools"])
 
     def test_invalid_allowlist_config_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

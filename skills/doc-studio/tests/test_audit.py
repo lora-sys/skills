@@ -113,6 +113,23 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(seen.get("vale", []), [])
         self.assertEqual(seen.get("lychee", []), [])
 
+    def test_skip_doc_guard_uses_the_callers_findings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "doc.md"
+            path.write_text("# Doc\n\nText.\n", encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(audit, "doc_guard") as doc_guard, \
+                 patch.object(audit, "markdownlint", return_value=([], {"status": "ran"})), \
+                 patch.object(audit, "vale", return_value=([], {"status": "ran"})), \
+                 patch.object(audit, "lychee", return_value=([], {"status": "ran"})), \
+                 patch.object(sys, "argv", ["audit.py", str(path), "--skip-doc-guard", "--format", "json"]), \
+                 redirect_stdout(output):
+                status = audit.main()
+            self.assertEqual(status, 0)
+            doc_guard.assert_not_called()
+            payload = json.loads(output.getvalue())
+            self.assertNotIn("doc-guard", payload["tools"])
+
     def test_finding_has_stable_shape(self) -> None:
         item = audit.finding("vale", Path("a.md"), "Google.WordList", "warning", "Use plain words", 3, 4)
         self.assertEqual(item["tool"], "vale")

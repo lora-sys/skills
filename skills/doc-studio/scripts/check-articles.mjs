@@ -18,6 +18,8 @@ const args = process.argv.slice(2);
 let explicitSource = "";
 let explicitType = "";
 let allowNoSource = false;
+let skipFactGate = false;
+let outputFormat = "text";
 const paths = [];
 for (let index = 0; index < args.length; index += 1) {
   const arg = args[index];
@@ -31,6 +33,15 @@ for (let index = 0; index < args.length; index += 1) {
   }
   if (arg === "--allow-no-source") {
     allowNoSource = true;
+    continue;
+  }
+  if (arg === "--skip-fact-gate") {
+    skipFactGate = true;
+    continue;
+  }
+  if (arg === "--format") {
+    outputFormat = args[++index] || "";
+    if (!["text", "json"].includes(outputFormat)) throw new Error("--format must be text or json");
     continue;
   }
   paths.push(arg);
@@ -99,7 +110,7 @@ for (const input of paths) {
     add(article, 1, "source.missing", "Source packet is missing; pass --source or --allow-no-source");
     continue;
   }
-  if (sourcePath) {
+  if (sourcePath && !skipFactGate) {
     const completed = spawnSync("python3", [factGate, sourcePath, article, "--format", "json"], { cwd: root, encoding: "utf8" });
     if (completed.status !== 0) {
       try {
@@ -112,8 +123,12 @@ for (const input of paths) {
   }
 }
 
-if (findings.length) {
-  for (const finding of findings) console.log(`${finding.file}:${finding.line}: ${finding.severity} [${finding.rule}] ${finding.message}`);
+if (outputFormat === "json") {
+  console.log(JSON.stringify({ summary: { findings: findings.length }, findings }, null, 2));
+} else {
+  if (findings.length) {
+    for (const finding of findings) console.log(`${finding.file}:${finding.line}: ${finding.severity} [${finding.rule}] ${finding.message}`);
+  }
+  console.log(`check:articles: ${findings.length} finding(s)`);
 }
-console.log(`check:articles: ${findings.length} finding(s)`);
 process.exit(findings.length ? 1 : 0);

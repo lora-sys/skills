@@ -42,8 +42,8 @@ def expand(paths: list[str]) -> list[Path]:
     return list(dict.fromkeys(path.resolve() for path in result))
 
 
-def finding(tool: str, path: Path, rule: str, severity: str, message: str, line: int | None = None, column: int | None = None) -> dict:
-    return {"tool": tool, "path": str(path), "rule": rule, "severity": severity, "message": message, "line": line, "column": column}
+def finding(tool: str, path: Path, rule: str, severity: str, message: str, line: int | None = None, column: int | None = None, **extra: Any) -> dict:
+    return {"tool": tool, "path": str(path), "rule": rule, "severity": severity, "message": message, "line": line, "column": column, **extra}
 
 
 def doc_guard(paths: list[Path], base_sha: str = "HEAD") -> tuple[list[dict], dict]:
@@ -52,7 +52,8 @@ def doc_guard(paths: list[Path], base_sha: str = "HEAD") -> tuple[list[dict], di
         payload = json.loads(completed.stdout)
     except json.JSONDecodeError:
         return [finding("doc-guard", Path("."), "parse", "error", completed.stderr or completed.stdout)], {"exit_code": completed.returncode}
-    findings = [finding("doc-guard", Path(item["path"]), item["rule"], item["severity"], item["message"], item.get("line"), item.get("column")) for item in payload.get("findings", [])]
+    fields = ("location", "suggestion", "evidence", "reason", "file_lines", "source_line")
+    findings = [finding("doc-guard", Path(item["path"]), item["rule"], item["severity"], item["message"], item.get("line"), item.get("column"), **{key: item[key] for key in fields if key in item}) for item in payload.get("findings", [])]
     return findings, {"exit_code": completed.returncode, "summary": payload.get("summary")}
 
 
@@ -186,6 +187,7 @@ def main() -> int:
     parser.add_argument("--format", choices=["text", "json"], default="text")
     parser.add_argument("--strict", action="store_true", help="Fail when a required tool is skipped")
     parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
+    parser.add_argument("--skip-doc-guard", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     paths = expand(args.paths)
     existing = [path for path in paths if path.exists()]
@@ -209,6 +211,8 @@ def main() -> int:
         ("check-jsonschema", json_schema, json_paths),
         ("frictionless", csv_schema, csv_paths),
     ]:
+        if name == "doc-guard" and args.skip_doc_guard:
+            continue
         if not inputs:
             continue
         result, status = function(inputs)

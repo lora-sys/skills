@@ -308,6 +308,24 @@ class DocGuardTests(unittest.TestCase):
                 self.assertNotIn("prose.zh.adjacent.parallel", rules)
                 self.assertNotIn("prose.zh.enumeration.dense", rules)
 
+    def test_technical_list_exemption_covers_all_markdown_markers_and_pipe_tables(self) -> None:
+        samples = {
+            "asterisk.md": "* 它会校验权限。它会记录审计。它会发送指标。\n",
+            "plus.md": "+ 它会校验权限。它会记录审计。它会发送指标。\n",
+            "ordered.md": "1. 它会校验权限。它会记录审计。它会发送指标。\n",
+            "ordered-paren.md": "1) 它会校验权限。它会记录审计。它会发送指标。\n",
+            "table.md": "权限 | 审计 | 指标\n--- | --- | ---\n它会校验权限。 | 它会记录审计。 | 它会发送指标。\n",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, body in samples.items():
+                path = root / name
+                path.write_text(f"# 场景\n\n{body}", encoding="utf-8")
+                result = self.run_cli(str(path), "--format", "json")
+                rules = [finding["rule"] for finding in json.loads(result.stdout)["findings"]]
+                self.assertNotIn("prose.zh.adjacent.parallel", rules, name)
+                self.assertNotIn("prose.zh.enumeration.dense", rules, name)
+
     def test_technical_list_exemption_uses_source_line_with_paragraph_control(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             list_path = Path(tmp) / "list.md"

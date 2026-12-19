@@ -1,0 +1,1241 @@
+{
+  "schema_version": 1,
+  "id": "EVAL-AI-TONE-CORPUS",
+  "description": "Curated local benchmark for scenario-aware AI-tone linting. It measures rule recall and clean-control precision; it does not estimate AI authorship probability.",
+  "thresholds": {
+    "seeded_case_recall": 0.9,
+    "expected_rule_recall": 0.85,
+    "min_precision": 0.9,
+    "min_span_overlap_recall": 0.85,
+    "clean_pass_rate": 0.9,
+    "max_false_positive_rate": 0.1,
+    "preservation_pass_rate": 1.0,
+    "rule_smoke_pass_rate": 1.0
+  },
+  "cases": [
+    {
+      "id": "tech-en-01",
+      "profile": "technical",
+      "language": "en",
+      "kind": "seeded",
+      "text": "It is important to note that the parser validates tokens.",
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is important to note that"
+      }
+    },
+    {
+      "id": "tech-en-02",
+      "profile": "technical",
+      "language": "en",
+      "kind": "seeded",
+      "text": "We leverage a robust solution.",
+      "expected": [
+        "en.lexicon.cliche"
+      ],
+      "expected_spans": {
+        "en.lexicon.cliche": [
+          "leverage",
+          "robust"
+        ]
+      }
+    },
+    {
+      "id": "tech-en-03",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "The parser validates tokens. Tests cover expired tokens.",
+      "expected": []
+    },
+    {
+      "id": "tech-en-04",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "We use Postgres with read replicas.",
+      "expected": []
+    },
+    {
+      "id": "tech-en-05",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "Harness is the product name. The gateway owns its state.",
+      "expected": [],
+      "allowed_terms": [
+        "Harness"
+      ]
+    },
+    {
+      "id": "tech-zh-01",
+      "profile": "technical",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "在当今快速发展的时代，该解析器会校验令牌。",
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今快速发展的时代"
+      }
+    },
+    {
+      "id": "tech-zh-02",
+      "profile": "technical",
+      "language": "zh",
+      "kind": "clean",
+      "text": "该解析器会校验令牌。测试覆盖过期令牌。",
+      "expected": []
+    },
+    {
+      "id": "tech-zh-03",
+      "profile": "technical",
+      "language": "zh",
+      "kind": "clean",
+      "text": "断路器打开后，网关拒绝请求。",
+      "expected": []
+    },
+    {
+      "id": "pr-en-01",
+      "profile": "pr",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Not only does this change reduce review time, but it also removes a manual approval step.",
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does this change reduce review time, but it also removes a manual approval step."
+      }
+    },
+    {
+      "id": "pr-en-02",
+      "profile": "pr",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Great question, the migration is ready for review.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question"
+      }
+    },
+    {
+      "id": "pr-en-03",
+      "profile": "pr",
+      "language": "en",
+      "kind": "clean",
+      "text": "The migration removes one approval step. Tests cover rollback.",
+      "expected": []
+    },
+    {
+      "id": "pr-zh-01",
+      "profile": "pr",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "综上所述，这不仅减少了评审时间，更移除了人工审批。",
+      "expected": [
+        "zh.hollow.formulaic_conclusion",
+        "zh.flip.not_only_but_also"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "综上所述",
+        "zh.flip.not_only_but_also": "这不仅减少了评审时间，更移除了人工审批"
+      }
+    },
+    {
+      "id": "pr-zh-02",
+      "profile": "pr",
+      "language": "zh",
+      "kind": "clean",
+      "text": "迁移移除了一步审批。测试覆盖回滚。",
+      "expected": []
+    },
+    {
+      "id": "chat-en-01",
+      "profile": "chat",
+      "language": "en",
+      "kind": "seeded",
+      "text": "I hope this helps! Let me know if you need anything else.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": [
+          "I hope this helps",
+          "Let me know if you need anything else"
+        ]
+      }
+    },
+    {
+      "id": "chat-en-02",
+      "profile": "chat",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Let's dive in. Firstly, define the problem. Secondly, compare options. Finally, ship the smallest version.",
+      "expected": [
+        "en.structure.ordinal_stack",
+        "en.structure.signpost"
+      ],
+      "expected_spans": {
+        "en.structure.ordinal_stack": "Firstly, define the problem. Secondly, compare options. Finally, ship the smallest version.",
+        "en.structure.signpost": "Let's dive in"
+      }
+    },
+    {
+      "id": "chat-en-03",
+      "profile": "chat",
+      "language": "en",
+      "kind": "clean",
+      "text": "The build failed because the fixture is missing. Add it and rerun the test.",
+      "expected": []
+    },
+    {
+      "id": "chat-zh-01",
+      "profile": "chat",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "希望这对你有所帮助！如果还有问题，请随时告诉我。",
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助"
+      }
+    },
+    {
+      "id": "chat-zh-02",
+      "profile": "chat",
+      "language": "zh",
+      "kind": "clean",
+      "text": "构建失败是因为缺少夹具。补上后重跑测试。",
+      "expected": []
+    },
+    {
+      "id": "article-en-01",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "In today's fast-paced world, this comprehensive guide delves into the intricate landscape of AI.",
+      "expected": [
+        "en.hollow.unsourced_everyone",
+        "en.lexicon.promotional_cliche"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": "In today's fast-paced world",
+        "en.lexicon.promotional_cliche": [
+          "comprehensive guide",
+          "intricate landscape"
+        ]
+      }
+    },
+    {
+      "id": "article-en-02",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "In conclusion, the future looks bright.",
+      "expected": [
+        "en.structure.in_conclusion",
+        "en.hollow.generic_conclusion"
+      ],
+      "expected_spans": {
+        "en.structure.in_conclusion": "In conclusion",
+        "en.hollow.generic_conclusion": "the future looks bright"
+      }
+    },
+    {
+      "id": "article-en-03",
+      "profile": "article",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Not only does this approach save time, but it also improves quality.",
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does this approach save time, but it also improves quality."
+      }
+    },
+    {
+      "id": "article-en-04",
+      "profile": "article",
+      "language": "en",
+      "kind": "clean",
+      "text": "The checkout queue caused the delay. We removed one approval step and measured the result.",
+      "expected": []
+    },
+    {
+      "id": "article-zh-01",
+      "profile": "article",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "在当今快速发展的时代，值得注意的是，该方案旨在全面提升效率。",
+      "expected": [
+        "zh.hollow.formulaic_opener",
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今快速发展的时代",
+        "zh.lexicon.empty_modifier": "全面提升"
+      }
+    },
+    {
+      "id": "article-zh-02",
+      "profile": "article",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "该平台赋能千行百业，打造全方位、多维度、深融合的生态。",
+      "expected": [
+        "zh.lexicon.bureaucratic",
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": [
+          "赋能",
+          "千行百业",
+          "打造"
+        ],
+        "zh.lexicon.empty_modifier": [
+          "全方位",
+          "多维度",
+          "深融合"
+        ]
+      }
+    },
+    {
+      "id": "article-zh-03",
+      "profile": "article",
+      "language": "zh",
+      "kind": "clean",
+      "text": "结账排队导致延迟。我们移除了一步审批，并测量了结果。",
+      "expected": []
+    },
+    {
+      "id": "email-en-01",
+      "profile": "email",
+      "language": "en",
+      "kind": "seeded",
+      "text": "I hope this helps! Let me know if you need anything else.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": [
+          "I hope this helps",
+          "Let me know if you need anything else"
+        ]
+      }
+    },
+    {
+      "id": "email-en-02",
+      "profile": "email",
+      "language": "en",
+      "kind": "seeded",
+      "text": "In order to reset your password, visit the settings page.",
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "In order to"
+      }
+    },
+    {
+      "id": "email-en-03",
+      "profile": "email",
+      "language": "en",
+      "kind": "clean",
+      "text": "Your password expires on Friday. Reset it from the settings page.",
+      "expected": []
+    },
+    {
+      "id": "email-zh-01",
+      "profile": "email",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "综上所述，请在周五前重置密码。",
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "综上所述"
+      }
+    },
+    {
+      "id": "email-zh-02",
+      "profile": "email",
+      "language": "zh",
+      "kind": "clean",
+      "text": "密码将在周五过期。请在设置页面重置。",
+      "expected": []
+    },
+    {
+      "id": "academic-en-01",
+      "profile": "academic",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Studies show that this approach is effective.",
+      "expected": [
+        "en.hollow.vague_source"
+      ],
+      "expected_spans": {
+        "en.hollow.vague_source": "Studies show"
+      }
+    },
+    {
+      "id": "academic-en-02",
+      "profile": "academic",
+      "language": "en",
+      "kind": "clean",
+      "text": "The 2024 study measured latency across 120 requests.",
+      "expected": []
+    },
+    {
+      "id": "academic-en-03",
+      "profile": "academic",
+      "language": "en",
+      "kind": "clean",
+      "text": "We cannot infer causation from this sample.",
+      "expected": []
+    },
+    {
+      "id": "academic-zh-01",
+      "profile": "academic",
+      "language": "zh",
+      "kind": "clean",
+      "text": "本研究测量了 120 次请求的延迟。结果不能证明因果关系。",
+      "expected": []
+    },
+    {
+      "id": "social-en-01",
+      "profile": "social",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Unlock the full potential of your workflow with this game-changer.",
+      "expected": [
+        "en.lexicon.journey_unlock"
+      ],
+      "expected_spans": {
+        "en.lexicon.journey_unlock": [
+          "Unlock the full potential",
+          "game-changer"
+        ]
+      }
+    },
+    {
+      "id": "social-en-02",
+      "profile": "social",
+      "language": "en",
+      "kind": "seeded",
+      "text": "In today's ever-changing world, everyone knows that speed matters.",
+      "expected": [
+        "en.hollow.unsourced_everyone"
+      ],
+      "expected_spans": {
+        "en.hollow.unsourced_everyone": [
+          "In today's ever-changing world",
+          "everyone knows that"
+        ]
+      }
+    },
+    {
+      "id": "social-en-03",
+      "profile": "social",
+      "language": "en",
+      "kind": "clean",
+      "text": "The release cuts setup from ten minutes to two.",
+      "expected": []
+    },
+    {
+      "id": "social-zh-01",
+      "profile": "social",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "该平台赋能千行百业，打造全方位生态。",
+      "expected": [
+        "zh.lexicon.bureaucratic",
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.bureaucratic": [
+          "赋能",
+          "千行百业",
+          "打造"
+        ],
+        "zh.lexicon.empty_modifier": [
+          "全方位"
+        ]
+      }
+    },
+    {
+      "id": "social-zh-02",
+      "profile": "social",
+      "language": "zh",
+      "kind": "clean",
+      "text": "新版本把配置时间从十分钟缩短到两分钟。",
+      "expected": []
+    },
+    {
+      "id": "rules-en-01",
+      "profile": "rules",
+      "language": "en",
+      "kind": "seeded",
+      "text": "It is important to note that all services must validate tokens.",
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is important to note that"
+      }
+    },
+    {
+      "id": "rules-en-02",
+      "profile": "rules",
+      "language": "en",
+      "kind": "clean",
+      "text": "Services must validate tokens. They must not log secrets.",
+      "expected": []
+    },
+    {
+      "id": "rules-en-03",
+      "profile": "rules",
+      "language": "en",
+      "kind": "clean",
+      "text": "Firstly, validate input. Secondly, authorize the caller. Finally, emit an audit event.",
+      "expected": []
+    },
+    {
+      "id": "rules-zh-01",
+      "profile": "rules",
+      "language": "zh",
+      "kind": "clean",
+      "text": "服务必须校验令牌。服务不得记录密钥。",
+      "expected": []
+    },
+    {
+      "id": "rules-zh-02",
+      "profile": "rules",
+      "language": "zh",
+      "kind": "clean",
+      "text": "首先校验输入。其次授权调用方。最后写入审计事件。",
+      "expected": []
+    },
+    {
+      "id": "commit-en-01",
+      "profile": "commit",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Great question: add the parser and its tests.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question"
+      }
+    },
+    {
+      "id": "commit-en-02",
+      "profile": "commit",
+      "language": "en",
+      "kind": "clean",
+      "text": "fix(parser): reject unknown fields",
+      "expected": []
+    },
+    {
+      "id": "commit-en-03",
+      "profile": "commit",
+      "language": "en",
+      "kind": "clean",
+      "text": "test(parser): cover empty input and expired tokens",
+      "expected": []
+    },
+    {
+      "id": "commit-zh-01",
+      "profile": "commit",
+      "language": "zh",
+      "kind": "clean",
+      "text": "修复解析器：拒绝未知字段",
+      "expected": []
+    },
+    {
+      "id": "comment-en-01",
+      "profile": "code-comment",
+      "language": "en",
+      "kind": "seeded",
+      "text": "It is important to note that this function returns 0 for empty input.",
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is important to note that"
+      }
+    },
+    {
+      "id": "comment-en-02",
+      "profile": "code-comment",
+      "language": "en",
+      "kind": "clean",
+      "text": "Return 0 for empty input so callers can distinguish it from an error.",
+      "expected": []
+    },
+    {
+      "id": "comment-en-03",
+      "profile": "code-comment",
+      "language": "en",
+      "kind": "clean",
+      "text": "The caller must check the error before reading the body.",
+      "expected": []
+    },
+    {
+      "id": "comment-zh-01",
+      "profile": "code-comment",
+      "language": "zh",
+      "kind": "clean",
+      "text": "输入为空时返回 0，让调用方区分错误。",
+      "expected": []
+    },
+    {
+      "id": "translation-en-01",
+      "profile": "translation",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Not only does the parser validate tokens, but it also records the result.",
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does the parser validate tokens, but it also records the result."
+      }
+    },
+    {
+      "id": "translation-zh-01",
+      "profile": "translation",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "随着技术不断发展，综上所述，该方案值得推广。",
+      "expected": [
+        "zh.hollow.formulaic_opener",
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "随着技术不断发展",
+        "zh.hollow.formulaic_conclusion": "综上所述"
+      }
+    },
+    {
+      "id": "translation-zh-02",
+      "profile": "translation",
+      "language": "zh",
+      "kind": "clean",
+      "text": "该解析器校验令牌，并记录结果。",
+      "expected": []
+    },
+    {
+      "id": "translation-mixed-01",
+      "profile": "translation",
+      "language": "mixed",
+      "kind": "seeded",
+      "text": "The Harness 会校验权限。它记录审计。它发送指标。",
+      "expected": [
+        "zh.adjacent.parallel"
+      ],
+      "allowed_terms": [
+        "Harness"
+      ],
+      "expected_spans": {
+        "zh.adjacent.parallel": "它记录审计"
+      }
+    },
+    {
+      "id": "preserve-en-01",
+      "profile": "technical",
+      "language": "en",
+      "kind": "preservation",
+      "text": "In order to validate the `token`, the parser checks the signature. The parser returns 401.",
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "critical": {
+        "numbers": [
+          "401"
+        ],
+        "code": [
+          "token"
+        ],
+        "urls": [],
+        "tokens": [
+          "returns"
+        ]
+      },
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "In order to"
+      }
+    },
+    {
+      "id": "preserve-en-02",
+      "profile": "chat",
+      "language": "en",
+      "kind": "preservation",
+      "text": "Great question! The API returns 429 when the limit is exceeded.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "critical": {
+        "numbers": [
+          "429"
+        ],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "returns",
+          "when"
+        ]
+      },
+      "expected_spans": {
+        "en.artifact.chat": "Great question"
+      }
+    },
+    {
+      "id": "preserve-zh-01",
+      "profile": "chat",
+      "language": "zh",
+      "kind": "preservation",
+      "text": "希望这对你有所帮助！系统必须返回 0。",
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "critical": {
+        "numbers": [
+          "0"
+        ],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "必须",
+          "返回"
+        ]
+      },
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助"
+      }
+    },
+    {
+      "id": "preserve-zh-02",
+      "profile": "rules",
+      "language": "zh",
+      "kind": "preservation",
+      "text": "我们必须保留该例外。系统不得删除审计记录。",
+      "expected": [],
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "必须",
+          "不得",
+          "保留",
+          "删除"
+        ]
+      }
+    },
+    {
+      "id": "pair-tech-en-clean",
+      "pair_id": "pair-tech-en",
+      "profile": "technical",
+      "language": "en",
+      "kind": "clean",
+      "text": "The parser validates tokens.",
+      "expected": [],
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-tech-en-seeded",
+      "pair_id": "pair-tech-en",
+      "profile": "technical",
+      "language": "en",
+      "kind": "seeded",
+      "text": "It is important to note that the parser validates tokens.",
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is important to note that"
+      },
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-tech-zh-clean",
+      "pair_id": "pair-tech-zh",
+      "profile": "technical",
+      "language": "zh",
+      "kind": "clean",
+      "text": "该解析器会校验令牌。",
+      "expected": [],
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-tech-zh-seeded",
+      "pair_id": "pair-tech-zh",
+      "profile": "technical",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "在当今快速发展的时代，该解析器会校验令牌。",
+      "expected": [
+        "zh.hollow.formulaic_opener"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_opener": "在当今快速发展的时代"
+      },
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-pr-en-clean",
+      "pair_id": "pair-pr-en",
+      "profile": "pr",
+      "language": "en",
+      "kind": "clean",
+      "text": "The change reduces review time and removes an approval step.",
+      "expected": [],
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-pr-en-seeded",
+      "pair_id": "pair-pr-en",
+      "profile": "pr",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Not only does the change reduce review time, but it also removes an approval step.",
+      "expected": [
+        "en.structure.not_only_but_also"
+      ],
+      "expected_spans": {
+        "en.structure.not_only_but_also": "Not only does the change reduce review time, but it also removes an approval step."
+      },
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-chat-en-clean",
+      "pair_id": "pair-chat-en",
+      "profile": "chat",
+      "language": "en",
+      "kind": "clean",
+      "text": "The build failed because the fixture is missing.",
+      "expected": [],
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-chat-en-seeded",
+      "pair_id": "pair-chat-en",
+      "profile": "chat",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Great question! The build failed because the fixture is missing.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question"
+      },
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-article-zh-clean",
+      "pair_id": "pair-article-zh",
+      "profile": "article",
+      "language": "zh",
+      "kind": "clean",
+      "text": "该方案把审批时间从两天缩短到两小时。",
+      "expected": [],
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-article-zh-seeded",
+      "pair_id": "pair-article-zh",
+      "profile": "article",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "该方案旨在全面提升效率，把审批时间从两天缩短到两小时。",
+      "expected": [
+        "zh.lexicon.empty_modifier"
+      ],
+      "expected_spans": {
+        "zh.lexicon.empty_modifier": "全面提升"
+      },
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-email-en-clean",
+      "pair_id": "pair-email-en",
+      "profile": "email",
+      "language": "en",
+      "kind": "clean",
+      "text": "Reset your password from the settings page.",
+      "expected": [],
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-email-en-seeded",
+      "pair_id": "pair-email-en",
+      "profile": "email",
+      "language": "en",
+      "kind": "seeded",
+      "text": "In order to reset your password, visit the settings page.",
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "In order to"
+      },
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-rules-zh-clean",
+      "pair_id": "pair-rules-zh",
+      "profile": "rules",
+      "language": "zh",
+      "kind": "clean",
+      "text": "服务必须校验令牌。服务不得记录密钥。",
+      "expected": [],
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-rules-zh-seeded",
+      "pair_id": "pair-rules-zh",
+      "profile": "rules",
+      "language": "zh",
+      "kind": "seeded",
+      "text": "综上所述，服务必须校验令牌。服务不得记录密钥。",
+      "expected": [
+        "zh.hollow.formulaic_conclusion"
+      ],
+      "expected_spans": {
+        "zh.hollow.formulaic_conclusion": "综上所述"
+      },
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-commit-en-clean",
+      "pair_id": "pair-commit-en",
+      "profile": "commit",
+      "language": "en",
+      "kind": "clean",
+      "text": "fix(parser): reject unknown fields",
+      "expected": [],
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-commit-en-seeded",
+      "pair_id": "pair-commit-en",
+      "profile": "commit",
+      "language": "en",
+      "kind": "seeded",
+      "text": "Great question: fix(parser): reject unknown fields",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question"
+      },
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-comment-en-clean",
+      "pair_id": "pair-comment-en",
+      "profile": "code-comment",
+      "language": "en",
+      "kind": "clean",
+      "text": "Return 0 for empty input.",
+      "expected": [],
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-comment-en-seeded",
+      "pair_id": "pair-comment-en",
+      "profile": "code-comment",
+      "language": "en",
+      "kind": "seeded",
+      "text": "It is important to note that this function returns 0 for empty input.",
+      "expected": [
+        "en.lexicon.filler_phrase"
+      ],
+      "expected_spans": {
+        "en.lexicon.filler_phrase": "It is important to note that"
+      },
+      "allowed_terms": []
+    },
+    {
+      "id": "pair-translation-mixed-clean",
+      "pair_id": "pair-translation-mixed",
+      "profile": "translation",
+      "language": "mixed",
+      "kind": "clean",
+      "text": "The Harness 会校验权限。",
+      "expected": [],
+      "allowed_terms": [
+        "Harness"
+      ]
+    },
+    {
+      "id": "pair-translation-mixed-seeded",
+      "pair_id": "pair-translation-mixed",
+      "profile": "translation",
+      "language": "mixed",
+      "kind": "seeded",
+      "text": "The Harness 会校验权限。它记录审计。它发送指标。",
+      "expected": [
+        "zh.adjacent.parallel"
+      ],
+      "expected_spans": {
+        "zh.adjacent.parallel": "它记录审计"
+      },
+      "allowed_terms": [
+        "Harness"
+      ]
+    },
+    {
+      "id": "preserve-en-03",
+      "profile": "chat",
+      "language": "en",
+      "kind": "preservation",
+      "text": "Great question! You must not log the `token`.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question"
+      },
+      "critical": {
+        "numbers": [],
+        "code": [
+          "token"
+        ],
+        "urls": [],
+        "tokens": [
+          "must",
+          "not",
+          "log"
+        ]
+      }
+    },
+    {
+      "id": "preserve-zh-03",
+      "profile": "chat",
+      "language": "zh",
+      "kind": "preservation",
+      "text": "希望这对你有所帮助！系统不得删除 `audit` 记录。",
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "希望这对你有所帮助"
+      },
+      "critical": {
+        "numbers": [],
+        "code": [
+          "audit"
+        ],
+        "urls": [],
+        "tokens": [
+          "不得",
+          "删除"
+        ]
+      }
+    },
+    {
+      "id": "preserve-en-name",
+      "profile": "chat",
+      "language": "en",
+      "kind": "preservation",
+      "text": "Let me know if Jamie needs the API_KEY.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Let me know if Jamie needs the API_KEY."
+      },
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "Jamie",
+          "API_KEY"
+        ]
+      }
+    },
+    {
+      "id": "preserve-en-uncertainty",
+      "profile": "chat",
+      "language": "en",
+      "kind": "preservation",
+      "text": "Let me know if the API might time out.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Let me know if the API might time out."
+      },
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "might"
+        ]
+      }
+    },
+    {
+      "id": "preserve-en-date",
+      "profile": "chat",
+      "language": "en",
+      "kind": "preservation",
+      "text": "Let me know if we should meet on Monday.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Let me know if we should meet on Monday."
+      },
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "Monday",
+          "should"
+        ]
+      }
+    },
+    {
+      "id": "preserve-zh-name",
+      "profile": "chat",
+      "language": "zh",
+      "kind": "preservation",
+      "text": "如果你还有任何问题，请联系 Jamie，并提供 API_KEY。",
+      "expected": [
+        "zh.artifact.chat"
+      ],
+      "expected_spans": {
+        "zh.artifact.chat": "如果你还有任何问题，请联系 Jamie，并提供 API_KEY。"
+      },
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "Jamie",
+          "API_KEY"
+        ]
+      }
+    },
+    {
+      "id": "preserve-en-url",
+      "profile": "chat",
+      "language": "en",
+      "kind": "preservation",
+      "text": "Great question! See https://example.com/docs.",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question"
+      },
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [
+          "https://example.com/docs"
+        ],
+        "tokens": []
+      }
+    },
+    {
+      "id": "preserve-en-citation",
+      "profile": "chat",
+      "language": "en",
+      "kind": "preservation",
+      "text": "Great question! The result appears in [[123]].",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question"
+      },
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "[[123]]"
+        ]
+      }
+    },
+    {
+      "id": "preserve-en-quote",
+      "profile": "chat",
+      "language": "en",
+      "kind": "preservation",
+      "text": "Great question! The log says \"do not log tokens\".",
+      "expected": [
+        "en.artifact.chat"
+      ],
+      "expected_spans": {
+        "en.artifact.chat": "Great question"
+      },
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "do not log tokens"
+        ]
+      }
+    },
+    {
+      "id": "preserve-en-might",
+      "profile": "academic",
+      "language": "en",
+      "kind": "preservation",
+      "text": "It might be argued that the parser is correct.",
+      "expected": [
+        "en.lexicon.hedge_stack"
+      ],
+      "expected_spans": {
+        "en.lexicon.hedge_stack": "It might be argued that"
+      },
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "might"
+        ]
+      }
+    },
+    {
+      "id": "preserve-en-could",
+      "profile": "academic",
+      "language": "en",
+      "kind": "preservation",
+      "text": "It could be argued that the parser is correct.",
+      "expected": [
+        "en.lexicon.hedge_stack"
+      ],
+      "expected_spans": {
+        "en.lexicon.hedge_stack": "It could be argued that"
+      },
+      "critical": {
+        "numbers": [],
+        "code": [],
+        "urls": [],
+        "tokens": [
+          "could"
+        ]
+      }
+    }
+  ]
+}

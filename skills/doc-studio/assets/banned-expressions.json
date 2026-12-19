@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "source": "Naturable rules 1.2.0",
+  "version": "en-v1.1+lora-en-v1.0+zh-v1.1+lora-zh-v1.0",
+  "source": "Naturable rules 1.2.0 with Lora scenario packs",
   "source_url": "https://github.com/GUCCI-atlasv/naturable-rules",
   "license": "CC-BY-4.0",
   "languages": {
@@ -42,15 +42,6 @@
         "match_type": "regex"
       },
       {
-        "id": "en.hollow.specificity_cover",
-        "pattern": "",
-        "example": "Revenue hit $4.2M. Experts believe growth is strong.",
-        "reason": "A hollow summary sits next to concrete figures that should stay visible.",
-        "suggestion": "Revenue hit $4.2M, up 18% year over year.",
-        "severity": "strong",
-        "match_type": "heuristic"
-      },
-      {
         "id": "en.structure.not_just_but",
         "pattern": "\\b(?:it['’]s|it is|this is|that is|is) not (?:just|only|about)\\b[^.!?]{0,120}?\\b(?:it['’]s|it is)\\b",
         "example": "This technology is not just a tool, it's a pivotal shift.",
@@ -87,15 +78,6 @@
         "match_type": "regex"
       },
       {
-        "id": "en.structure.adjacent_parallel",
-        "pattern": "",
-        "example": "It improves speed. It improves quality. It improves trust.",
-        "reason": "Neighboring sentences share the same template.",
-        "suggestion": "It improves speed. Quality follows when reviews shrink. Trust rises when numbers stay visible.",
-        "severity": "suggestion",
-        "match_type": "heuristic"
-      },
-      {
         "id": "en.structure.rule_of_three_slogans",
         "pattern": "\\b(better|faster|stronger|smarter|simpler),\\s+(better|faster|stronger|smarter|simpler),\\s+and\\s+(better|faster|stronger|smarter|simpler)\\b",
         "example": "Better, faster, and stronger results await.",
@@ -112,15 +94,6 @@
         "suggestion": "Ship the smaller release first.",
         "severity": "suggestion",
         "match_type": "regex"
-      },
-      {
-        "id": "en.structure.dash_dense",
-        "pattern": "",
-        "example": "The plan — including the dates — is ready — and approved.",
-        "reason": "Frequent em dashes are a common chatbot habit. A few are fine; a steady stream reads as a template.",
-        "suggestion": "The plan, including the dates, is ready and approved.",
-        "severity": "suggestion",
-        "match_type": "heuristic"
       },
       {
         "id": "en.structure.positive_negative_parallel",
@@ -211,18 +184,36 @@
         "suggestion": "This frees two engineers from weekly triage.",
         "severity": "suggestion",
         "match_type": "regex"
+      },
+      {
+        "id": "en.structure.not_only_but_also",
+        "pattern": "\\bnot only\\b[^.!?]{1,180}?\\bbut (?:it )?also\\b",
+        "example": "Not only does this change improve efficiency, but it also enhances productivity.",
+        "reason": "The mirrored frame adds emphasis without adding information.",
+        "suggestion": "This change reduces review time and removes a manual approval step.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.structure.ordinal_stack",
+        "pattern": "\\b(?:first|firstly)\\b[\\s\\S]{0,300}?\\b(?:second|secondly)\\b[\\s\\S]{0,300}?\\b(?:third|thirdly|finally)\\b",
+        "example": "Firstly, define the problem. Secondly, compare options. Finally, ship the smallest version.",
+        "reason": "A first-second-third stack often produces a template outline instead of an argument.",
+        "suggestion": "Define the problem, compare two options, then ship the smallest version.",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "en.lexicon.promotional_cliche",
+        "pattern": "\\b(comprehensive (?:guide|overview|approach)|intricate (?:landscape|world|details)|cutting-edge|state-of-the-art|revolutioniz(?:e|ing)|transformative|holistic|synergy|paradigm|multifaceted|ever-evolving)\\b",
+        "example": "This comprehensive guide delves into the intricate landscape of AI.",
+        "reason": "Promotional adjectives make a draft sound broad without telling the reader what changed.",
+        "suggestion": "This guide explains how token limits affect retrieval.",
+        "severity": "suggestion",
+        "match_type": "regex"
       }
     ],
     "zh": [
-      {
-        "id": "zh.para.zero_anaphora",
-        "pattern": "",
-        "example": "值得肯定。产品节奏更快了。",
-        "reason": "段首直接下评价却缺少回指，读起来像模板评论。",
-        "suggestion": "这一点值得肯定：产品节奏更快了。",
-        "severity": "suggestion",
-        "match_type": "heuristic"
-      },
       {
         "id": "zh.metaphor.ideal_persona",
         "pattern": "(智慧的导师|不知疲倦的助手|贴心的伙伴|忠诚的卫士|沉默的守望者|智能助手就像[^。！？]{0,20}老师)",
@@ -278,33 +269,6 @@
         "match_type": "regex"
       },
       {
-        "id": "zh.dash.dense",
-        "pattern": "",
-        "example": "方案——包括排期——已经——确认。",
-        "reason": "破折号过密会形成可辨认的模型痕迹（Claude/DeepSeek 更重）。",
-        "suggestion": "方案（含排期）已经确认。",
-        "severity": "suggestion",
-        "match_type": "heuristic"
-      },
-      {
-        "id": "zh.adjacent.parallel",
-        "pattern": "",
-        "example": "它提升了效率。它降低了成本。它改善了体验。",
-        "reason": "相邻句同一模板是中文 AI 稿常见结构问题。",
-        "suggestion": "效率先上去；成本随批量下降。体验则来自更短的等待。",
-        "severity": "suggestion",
-        "match_type": "heuristic"
-      },
-      {
-        "id": "zh.enumeration.dense",
-        "pattern": "",
-        "example": "涵盖效率、质量、体验、成本、安全、合规、扩展。",
-        "reason": "顿号过密会让信息变成清单而不是论述。",
-        "suggestion": "先看效率与质量；成本、安全另开一节。",
-        "severity": "suggestion",
-        "match_type": "heuristic"
-      },
-      {
         "id": "zh.translationese.passive",
         "pattern": "(被[^。！？]{0,8}所[^。！？]{1,12}|被进行|被予以)",
         "example": "方案被团队所认可。",
@@ -356,6 +320,51 @@
         "reason": "这是对话助手残留，不属于正文。",
         "suggestion": "成本已下降。",
         "severity": "strong",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.hollow.formulaic_opener",
+        "pattern": "(在当今[^。！？]{0,30}(?:时代|背景下)|随着[^。！？]{0,40}(?:不断发展|飞速发展|日益|进步))",
+        "example": "在当今快速发展的时代，值得注意的是，该方案旨在全面提升效率。",
+        "reason": "时代背景句常常不提供本文特有的信息。",
+        "suggestion": "该方案把人工审批从三步减为一步。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.hollow.formulaic_conclusion",
+        "pattern": "(综上所述|总而言之|总的来说|总之)[，,]?",
+        "example": "综上所述，这不仅是一个机遇，更是一个挑战。",
+        "reason": "套话总结代替了明确的收尾判断。",
+        "suggestion": "试点可以继续，但必须先补齐审计日志。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.flip.not_only_but_also",
+        "pattern": "不仅[^。！？]{1,50}更[^。！？]{1,60}",
+        "example": "这不仅是一个机遇，更是一个挑战。",
+        "reason": "镜像递进只增加强调，没有增加信息。",
+        "suggestion": "试点能验证需求，但审计缺口必须先补上。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.lexicon.empty_modifier",
+        "pattern": "(全面提升|显著提升|深度融合|全方位|多维度|深融合|持续赋能|不断赋能)",
+        "example": "该方案旨在全面提升效率。",
+        "reason": "强化修饰堆叠会制造规模感，但不说明实际变化。",
+        "suggestion": "该方案把审批时间从两天缩短到两小时。",
+        "severity": "suggestion",
+        "match_type": "regex"
+      },
+      {
+        "id": "zh.lexicon.bureaucratic",
+        "pattern": "(赋能|抓手|闭环|落地|打造|夯实|保驾护航|千行百业|发挥[^。！？]{0,12}作用|具有[^。！？]{0,8}意义)",
+        "example": "该平台赋能千行百业，打造全方位、多维度、深融合的生态。",
+        "reason": "公文套话把具体动作换成抽象口号。",
+        "suggestion": "该平台让工厂在同一界面管理设备和订单。",
+        "severity": "suggestion",
         "match_type": "regex"
       }
     ]

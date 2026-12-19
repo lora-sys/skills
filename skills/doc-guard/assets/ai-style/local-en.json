@@ -1,0 +1,98 @@
+{
+  "version": "lora-en-v1.0",
+  "language": "en",
+  "source": "Lora local scenario overlay",
+  "license": "CC-BY-4.0",
+  "rules": [
+    {
+      "id": "en.structure.not_only_but_also",
+      "name_en": "Not-only / but-also frame",
+      "name_zh": "不仅而且翻案腔（英文）",
+      "layer": "structure",
+      "category": "sentence",
+      "severity": "suggestion",
+      "confidence": "high",
+      "purpose_weights": {
+        "blog": 1.2,
+        "email": 0.9,
+        "marketing": 1.2,
+        "general": 1,
+        "academic": 0.7,
+        "social": 1.1,
+        "technical": 0.6
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "\\bnot only\\b[^.!?]{1,180}?\\bbut (?:it )?also\\b",
+        "flags": "gi"
+      },
+      "rewrite": "State the two facts directly and order them by importance.",
+      "reason": "The mirrored frame adds emphasis without adding information.",
+      "before": "Not only does this change improve efficiency, but it also enhances productivity.",
+      "after": "This change reduces review time and removes a manual approval step.",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/en/signs-of-ai-writing/#not-just-frame"
+    },
+    {
+      "id": "en.structure.ordinal_stack",
+      "name_en": "Formulaic ordinal stack",
+      "name_zh": "公式化序数提纲（英文）",
+      "layer": "structure",
+      "category": "structure",
+      "severity": "suggestion",
+      "confidence": "medium",
+      "purpose_weights": {
+        "blog": 1.2,
+        "email": 0.8,
+        "marketing": 1.1,
+        "general": 1,
+        "academic": 0.6,
+        "social": 1,
+        "technical": 0.4
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "\\b(?:first|firstly)\\b[\\s\\S]{0,300}?\\b(?:second|secondly)\\b[\\s\\S]{0,300}?\\b(?:third|thirdly|finally)\\b",
+        "flags": "gi"
+      },
+      "rewrite": "Use descriptive headings or state the sequence without stock markers.",
+      "reason": "A first-second-third stack often produces a template outline instead of an argument.",
+      "before": "Firstly, define the problem. Secondly, compare options. Finally, ship the smallest version.",
+      "after": "Define the problem, compare two options, then ship the smallest version.",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/en/signs-of-ai-writing/#template-openers"
+    },
+    {
+      "id": "en.lexicon.promotional_cliche",
+      "name_en": "Promotional AI diction",
+      "name_zh": "宣传式 AI 用词",
+      "layer": "lexicon",
+      "category": "vocabulary",
+      "severity": "suggestion",
+      "confidence": "medium",
+      "purpose_weights": {
+        "blog": 1.2,
+        "email": 0.7,
+        "marketing": 1.3,
+        "general": 1,
+        "academic": 0.4,
+        "social": 1.1,
+        "technical": 0.3
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "\\b(comprehensive (?:guide|overview|approach)|intricate (?:landscape|world|details)|cutting-edge|state-of-the-art|revolutioniz(?:e|ing)|transformative|holistic|synergy|paradigm|multifaceted|ever-evolving)\\b",
+        "flags": "gi"
+      },
+      "rewrite": "Replace the promotional adjective with the concrete scope, mechanism, or result.",
+      "reason": "Promotional adjectives make a draft sound broad without telling the reader what changed.",
+      "before": "This comprehensive guide delves into the intricate landscape of AI.",
+      "after": "This guide explains how token limits affect retrieval.",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/en/ai-words-to-avoid/#top-words"
+    }
+  ]
+}

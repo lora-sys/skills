@@ -86,7 +86,13 @@ frontmatter 必须位于文件开头，由 `---` 包围，采用检查器支持�
 
 ## 统一命令行输出
 
-定稿检查只使用 `scripts/check.py --full`。文本输出按文件分组，包含总行数和汇总计数。每条问题包含位置与源行；命中原文、原因和建议按工具可用性填充。JSON 输出在 `summary.files` 与 `findings` 中给同样的结构化字段。`location` 主要给 JSON 或 CSV 字段路径，Markdown 使用 `line`, `column`, `source_line`。`--strict` 把必需工具跳过或失败视为阻断，`--article-type` 把文章结构检查并入同一入口。底层 `doc-studio` 适配脚本不是独立交付命令。
+定稿检查只使用 `scripts/check.py --full`。文本输出按文件分组，包含总行数和汇总计数。每条问题包含位置与源行；命中原文、原因和建议按工具可用性填充。JSON 输出在 `summary.files` 与 `findings` 中给同样的结构化字段。prose finding 还记录 `profile` 与 `rules_version`，便于复现规则版本。`location` 主要给 JSON 或 CSV 字段路径，Markdown 使用 `line`, `column`, `range_unit`, `source_line`。prose 规则的 `range_unit` 为 `unicode-scalar`，列号按 Unicode 码点计算，避免 emoji 改变编辑器位置。`--strict` 把必需工具跳过或失败视为阻断，`--article-type` 把文章结构检查并入同一入口。底层 `doc-studio` 适配脚本不是独立交付命令。
+
+## 场景 profile
+
+`assets/ai-style/profiles.json` 是场景规则的唯一配置源。profile 选择引擎 purpose，并可调整规则严重级或停用不适合该场景的规则。词汇表规则默认建议级，不作为阻断项。技术、PR、规则、提交和代码注释场景会停用公文套话；规则场景允许规范句的平行结构；提交和代码注释场景停用只适用于长文的节奏规则。profile 不得停用事实、代码保护或人工批准门。
+
+规则包与 `doc-studio/assets/banned-expressions.json` 必须由 `tools/sync_ai_style_catalog.py` 同步。`trace-evals/ai-tone/corpus.json` 与 `tools/ai_tone_benchmark.py` 守 seeded recall、clean-control pass rate、false-positive rate 和关键内容保留。分数是写作质量指标，不是 AI 作者身份概率。
 
 ## 跨文档标识图
 

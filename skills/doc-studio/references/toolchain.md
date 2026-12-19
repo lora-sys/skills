@@ -33,11 +33,12 @@ python3 "<doc-guard-dir>/scripts/check.py" --full docs/example.md --source sourc
 
 统一入口按文件输出总行数、位置、命中词、原因和建议。prose 规则目录是 `assets/banned-expressions.json`，由固定版本的 Naturable packs 生成；`--article-type` 校验必需章节、本地图片、alt text 和 source fact gate。底层适配脚本只由该入口调用，不再作为独立交付命令。
 
-The unified entry point runs `doc-guard`, markdownlint, Vale, lychee, check-jsonschema, and Frictionless when the relevant inputs and tools are available. It reports missing tools as skipped.
+The unified entry point runs `doc-guard`, markdownlint, Vale, lychee, check-jsonschema, and Frictionless when the relevant inputs and tools are available. It reports missing tools as skipped. `--profile` selects scenario rules from `doc-guard/assets/ai-style/profiles.json`. `--text` applies the same prose engine to inline drafts. Rule changes must pass `tools/sync_ai_style_catalog.py --check` and `tools/ai_tone_benchmark.py`.
 
 ## Calibration
 
 - Vale ignores Markdown links because this repository uses link lists as navigation, not prose.
+- Prose lint and Vale ignore `unslop-examples` blocks so rule catalogs can quote bad examples. proselint exclamation density is off because those examples otherwise distort document-level counts.
 - Turn off Google and Microsoft heading capitalization for Chinese headings.
 - Turn off Microsoft terms, avoid-list, plural, contraction, auto-hyphenation, and negative-number rules because they conflict with developer terminology such as agent, backend, auto-merge, command-line flags, and compact measurements.
 - Turn off Google unit-spacing because repository prose uses ordinary spaces in mixed Chinese/English text.

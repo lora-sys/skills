@@ -15,6 +15,7 @@ status: active
 - Engine version: `3.0.0`
 - English rules: `en-v1.1`
 - Chinese rules: `zh-v1.1` (upstream labels this pack beta)
+- Local overlays: `lora-en-v1.0`, `lora-zh-v1.0`
 
 ## Vendored files
 
@@ -25,17 +26,20 @@ status: active
 - `vendor/naturable-rules@1.2.0/src/text.js`
 - `assets/ai-style/en.json`
 - `assets/ai-style/zh.json`
+- `assets/ai-style/local-en.json`
+- `assets/ai-style/local-zh.json`
+- `assets/ai-style/profiles.json`
 
-The local wrapper loads the vendored engine and the visible rule packs. It does not call a hosted service and does not use a model to classify prose.
+The local wrapper combines the vendored engine, pristine upstream packs, visible local overlays, and scenario profiles. It runs locally without a hosted service or model classifier.
 
 ## Licenses
 
-Engine code is MIT licensed. The license is preserved at `vendor/naturable-rules@1.2.0/LICENSE`.
+Engine code uses the MIT license. Keep the license at `vendor/naturable-rules@1.2.0/LICENSE`.
 
-Rule data is licensed under CC BY 4.0. The license notice is preserved at `vendor/naturable-rules@1.2.0/LICENSE-DATA.md`.
+Rule data uses CC BY 4.0. Keep the license notice at `vendor/naturable-rules@1.2.0/LICENSE-DATA.md`.
 
-Attribution: Rules from Naturable (https://naturable.app), CC BY 4.0.
+Attribution: rules from Naturable (https://naturable.app), CC BY 4.0.
 
 ## Update rule
 
-Update the package, commit, engine version, rule pack versions, tests, and this file together. Do not hand-edit individual rules in this skill. If a rule is wrong for this repository, record the false positive and evaluate an upstream fix or a documented local exclusion.
+Update the package, commit, engine version, upstream rule pack versions, tests, and this file together. Do not hand-edit the upstream `en.json` or `zh.json` packs. Add repository-specific rules to `local-en.json` or `local-zh.json`, record the false positive or coverage gap, then run `tools/sync_ai_style_catalog.py --check` and `tools/ai_tone_benchmark.py`.

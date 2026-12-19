@@ -30,6 +30,7 @@ DOC_STUDIO_DIR = SKILL_DIR.parent / "doc-studio"
 AUDIT_SCRIPT = DOC_STUDIO_DIR / "scripts" / "audit.py"
 ARTICLE_SCRIPT = DOC_STUDIO_DIR / "scripts" / "check-articles.mjs"
 COPY_CATALOG_PATH = DOC_STUDIO_DIR / "assets" / "banned-expressions.json"
+PROFILES_PATH = SKILL_DIR / "assets" / "ai-style" / "profiles.json"
 COPY_CATALOG: dict[str, dict[str, str]] | None = None
 FRONTMATTER_MAX_LINES = 60
 FRONTMATTER_MAX_KEYS = 64
@@ -96,6 +97,9 @@ class Finding:
     reason: str = ""
     file_lines: int | None = None
     source_line: str = ""
+    range_unit: str = ""
+    profile: str = ""
+    rules_version: str = ""
 
 
 def add(
@@ -114,6 +118,9 @@ def add(
     reason: str = "",
     file_lines: int | None = None,
     source_line: str = "",
+    range_unit: str = "",
+    profile: str = "",
+    rules_version: str = "",
 ) -> None:
     findings.append(
         Finding(
@@ -130,6 +137,9 @@ def add(
             reason=reason,
             file_lines=file_lines,
             source_line=source_line,
+            range_unit=range_unit,
+            profile=profile,
+            rules_version=rules_version,
         )
     )
 
@@ -251,6 +261,10 @@ def load_manifest(findings: list[Finding]) -> dict[str, Any] | None:
     for error in jsonschema.Draft202012Validator(schema).iter_errors(manifest):
         add(findings, MANIFEST_PATH, "manifest.schema", "error", error.message)
     return manifest
+
+
+def load_profiles() -> dict[str, Any]:
+    return json.loads(PROFILES_PATH.read_text(encoding="utf-8"))
 
 
 def copy_catalog() -> dict[str, dict[str, str]]:
@@ -498,6 +512,7 @@ def mask_markdown_code(text: str) -> str:
             continue
         masked.append(line)
     prose = "".join(masked)
+    prose = re.sub(r"<!--\s*unslop-examples:start\s*-->[\s\S]*?<!--\s*unslop-examples:end\s*-->", lambda m: mask_preserving_newlines(m.group(0)), prose)
     prose = re.sub(r"<!--.*?-->", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
     prose = re.sub(r"(`+)(.*?)\1", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
     return mask_preserving_newlines(frontmatter) + prose
@@ -676,13 +691,13 @@ def check_csv(path: Path, text: str, contract: dict[str, Any], findings: list[Fi
     return items
 
 
-def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_terms: Iterable[str] = ()) -> None:
+def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_terms: Iterable[str] = (), profile: str = "technical") -> None:
     if not items:
         return
     try:
         proc = subprocess.run(
             ["node", str(PROSE_SCRIPT)],
-            input=json.dumps({"purpose": "technical", "items": items, "allowed_terms": list(allowed_terms)}, ensure_ascii=False),
+            input=json.dumps({"profile": profile, "items": items, "allowed_terms": list(allowed_terms)}, ensure_ascii=False),
             text=True,
             capture_output=True,
             check=False,
@@ -691,7 +706,8 @@ def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_ter
         add(findings, Path("."), "dependency.node", "error", "Node.js is required for prose linting")
         return
     if proc.returncode != 0:
-        add(findings, Path("."), "prose.engine", "error", f"Prose engine failed: {proc.stderr.strip()}")
+        detail = proc.stderr.strip().splitlines()[0] if proc.stderr.strip() else "unknown engine error"
+        add(findings, Path("."), "prose.engine", "error", f"Prose engine failed: {detail}")
         return
     try:
         results = json.loads(proc.stdout)
@@ -720,6 +736,9 @@ def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_ter
                 suggestion=suggestion,
                 evidence=issue.get("text", ""),
                 reason=reason,
+                range_unit=issue.get("range_unit", ""),
+                profile=profile,
+                rules_version=issue.get("rules_version") or result["rules_version"],
             )
 
 
@@ -835,6 +854,7 @@ def run_full_audit(paths: list[Path], base_sha: str, strict: bool, findings: lis
             tool=item.get("tool", "doc-studio"),
             evidence=item.get("evidence", ""),
             reason=item.get("reason") or reason,
+            range_unit=item.get("range_unit", ""),
         )
     return payload.get("tools", {})
 
@@ -942,15 +962,27 @@ def main() -> int:
     parser.add_argument("--format", choices=["text", "json", "github"], default="text")
     parser.add_argument("--fail-on", choices=["error", "warning", "suggestion"], default="error")
     parser.add_argument("--no-prose", action="store_true", help="Skip prose linting")
+    parser.add_argument("--profile", default="technical", metavar="NAME", help="Prose profile: technical, pr, chat, article, email, academic, social, rules, commit, code-comment, or translation")
     parser.add_argument("--full", action="store_true", help="Run doc-guard plus the doc-studio mature-tool audit")
     parser.add_argument("--strict", action="store_true", help="With --full, fail when a required audit tool is skipped")
     parser.add_argument("--source", type=Path, help="Source packet for deterministic fact preservation checks")
     parser.add_argument("--article-type", help="Run article structure and image checks for prd, adr, plan, report, or rules")
     parser.add_argument("--allow-term", action="append", default=[], metavar="TERM", help="Allow an exact project vocabulary term in prose linting")
     parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
+    parser.add_argument("--text", help="Lint an inline text snippet instead of files")
     args = parser.parse_args()
-    if not args.paths:
-        parser.error("at least one path is required")
+    if args.text is None and not args.paths:
+        parser.error("at least one path or --text is required")
+    if args.text is not None and args.paths:
+        parser.error("--text cannot be combined with paths")
+    if args.text is not None and (args.full or args.strict or args.source or args.article_type or args.no_prose):
+        parser.error("--text only supports prose linting with --profile, --allow-term, --format, and --fail-on")
+    try:
+        profiles = load_profiles()
+    except (OSError, json.JSONDecodeError) as exc:
+        parser.error(f"cannot load prose profiles: {exc}")
+    if args.profile not in profiles.get("profiles", {}):
+        parser.error(f"unknown prose profile: {args.profile}")
     if args.source and len(args.paths) != 1:
         parser.error("--source requires exactly one candidate path")
     if args.article_type and len(args.paths) != 1:
@@ -960,6 +992,23 @@ def main() -> int:
     contracts = json.loads(CONTRACTS_PATH.read_text(encoding="utf-8"))
     findings: list[Finding] = []
     allowed_terms = load_allowed_terms(args.allow_term, findings)
+    if args.text is not None:
+        lint_prose([{"id": "text", "path": "<text>", "text": markdown_prose(args.text)}], findings, allowed_terms, args.profile)
+        lines = args.text.splitlines()
+        for finding in findings:
+            if finding.path == "." and finding.rule in {"dependency.node", "prose.engine"}:
+                finding.path = "<text>"
+            if finding.path != "<text>":
+                continue
+            finding.file_lines = len(lines)
+            if finding.line is not None and 1 <= finding.line <= len(lines):
+                finding.source_line = lines[finding.line - 1].strip()
+        threshold = SEVERITY_RANK[args.fail_on]
+        failures = sum(SEVERITY_RANK[finding.severity] >= threshold for finding in findings)
+        files = collect_file_details([finding for finding in findings if finding.path != "<text>"], [])
+        files.insert(0, {"path": "<text>", "lines": len(lines), "findings": sum(finding.path == "<text>" for finding in findings), "failures": sum(finding.path == "<text>" and SEVERITY_RANK[finding.severity] >= threshold for finding in findings)})
+        render(findings, args.format, args.fail_on, files)
+        return 1 if failures else 0
     source_text = read_text(args.source, findings) if args.source else None
     manifest = load_manifest(findings)
     checked_paths = expand_paths(args.paths)
@@ -1009,7 +1058,7 @@ def main() -> int:
         if not args.no_prose and items:
             for item in items:
                 item["path"] = str(path)
-            lint_prose(items, findings, allowed_terms)
+            lint_prose(items, findings, allowed_terms, args.profile)
     check_graph(checked_paths, findings, deleted_paths, args.base_sha)
     tools = run_full_audit(checked_paths, args.base_sha, args.strict, findings) if args.full else None
     if args.article_type:

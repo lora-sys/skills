@@ -65,7 +65,7 @@ npx skills list --global --agent codex
 
 其他宿主把 `codex` 换成 `claude-code` 或 `opencode`；只装一个技能时把 `'*'` 换成技能名。去掉 `--global` 就装到当前项目。
 
-`skills` 把项目级技能装到 `.agents/skills/`，全局副本装到 `~/.agents/skills/`。Qoder 从 `~/.qoder-cn/skills/` 读取的副本不受 skills CLI 管理，修改后必须手动同步；漂移检查见 [AGENTS.md](AGENTS.md)。宿主不暴露专用技能时，直接读 `~/.agents/skills/<name>/SKILL.md` 并注明 fallback。
+`skills` 把项目级技能装到 `.agents/skills/`，全局副本装到 `~/.agents/skills/`。Qoder 从 `~/.qoder-cn/skills/` 读取的副本不受 skills command-line tool 管理，修改后必须手动同步；漂移检查见 [AGENTS.md](AGENTS.md)。宿主不暴露专用技能时，直接读 `~/.agents/skills/<name>/SKILL.md` 并注明 fallback。
 
 ## 技能怎么选
 
@@ -124,6 +124,8 @@ python3 tools/agent_text_inventory.py --check
 python3 tools/ablation_prereg.py --check
 python3 tools/check_doc_references.py
 python3 tools/sync_oil_companions.py
+python3 tools/sync_ai_style_catalog.py --check
+python3 tools/ai_tone_benchmark.py
 tools/run_doc_guard_ci.sh --skip-install
 npx skills add . --list
 ```

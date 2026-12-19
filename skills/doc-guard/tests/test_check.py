@@ -43,6 +43,20 @@ class DocGuardTests(unittest.TestCase):
             result = self.run_cli(str(path))
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_quoted_example_blocks_are_not_prose_linted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "rules.md"
+            path.write_text(
+                "# Rules\n\n<!-- unslop-examples:start -->\n"
+                "1. **Bad example.** Great question! We leverage a robust solution.\n"
+                "<!-- unslop-examples:end -->\n\nThe script checks JSON files.\n",
+                encoding="utf-8",
+            )
+            result = self.run_cli(str(path), "--format", "json")
+            rules = [finding["rule"] for finding in json.loads(result.stdout)["findings"]]
+            self.assertNotIn("prose.en.artifact.chat", rules)
+            self.assertNotIn("prose.en.lexicon.cliche", rules)
+
     def test_ai_chatter_blocks_and_code_fences_are_ignored(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "draft.md"
@@ -590,6 +604,83 @@ class DocGuardTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertTrue(any(item["rule"] == "heading.required" and item["tool"] == "doc-studio-articles" for item in payload["findings"]))
             self.assertIn("doc-studio-articles", payload["summary"]["tools"])
+
+    def test_prose_columns_use_unicode_scalar_values(self) -> None:
+        result = self.run_cli("--text", "😀 Great question.", "--profile", "chat", "--format", "json")
+        finding = next(item for item in json.loads(result.stdout)["findings"] if item["rule"] == "prose.en.artifact.chat")
+        self.assertEqual(finding["column"], 3)
+        self.assertEqual(finding["range_unit"], "unicode-scalar")
+
+    def test_inline_text_uses_profile_and_reports_lines(self) -> None:
+        result = self.run_cli("--text", "Great question. The script checks JSON files.", "--profile", "chat", "--format", "json")
+        self.assertEqual(result.returncode, 1)
+        payload = json.loads(result.stdout)
+        self.assertEqual(payload["summary"]["files"][0]["path"], "<text>")
+        self.assertEqual(payload["summary"]["files"][0]["lines"], 1)
+        finding = next(item for item in payload["findings"] if item["rule"] == "prose.en.artifact.chat")
+        self.assertEqual(finding["source_line"], "Great question. The script checks JSON files.")
+        self.assertEqual(finding["profile"], "chat")
+        self.assertIn("lora-", finding["rules_version"])
+
+    def test_vocabulary_findings_remain_advisory_across_profiles(self) -> None:
+        text = "We leverage a robust solution."
+        for profile in ("technical", "article"):
+            result = self.run_cli("--text", text, "--profile", profile, "--format", "json")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            finding = next(item for item in json.loads(result.stdout)["findings"] if item["rule"] == "prose.en.lexicon.cliche")
+            self.assertEqual(finding["severity"], "warning")
+
+    def test_technical_profile_disables_bureaucratic_diction(self) -> None:
+        text = "该平台赋能千行百业。"
+        technical = self.run_cli("--text", text, "--profile", "technical", "--format", "json")
+        article = self.run_cli("--text", text, "--profile", "article", "--format", "json")
+        self.assertFalse(any(item["rule"] == "prose.zh.lexicon.bureaucratic" for item in json.loads(technical.stdout)["findings"]))
+        self.assertTrue(any(item["rule"] == "prose.zh.lexicon.bureaucratic" for item in json.loads(article.stdout)["findings"]))
+
+    def test_all_vocabulary_rules_remain_advisory_across_profiles(self) -> None:
+        for profile in ("chat", "technical", "article"):
+            result = self.run_cli("--text", "它像一位智慧的导师，指引方向。", "--profile", profile, "--format", "json")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            finding = next(item for item in json.loads(result.stdout)["findings"] if item["rule"] == "prose.zh.metaphor.ideal_persona")
+            self.assertEqual(finding["severity"], "warning")
+
+    def test_inline_text_matches_file_markdown_masking(self) -> None:
+        samples = [
+            "`Great question`",
+            "[Great question](https://example.com)",
+            "<!-- unslop-examples:start -->\nGreat question.\n<!-- unslop-examples:end -->",
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            for index, text in enumerate(samples):
+                path = Path(tmp) / f"sample-{index}.md"
+                path.write_text(text + "\n", encoding="utf-8")
+                file_result = self.run_cli(str(path), "--profile", "chat", "--format", "json")
+                text_result = self.run_cli("--text", text, "--profile", "chat", "--format", "json")
+                file_rules = [item["rule"] for item in json.loads(file_result.stdout)["findings"]]
+                text_rules = [item["rule"] for item in json.loads(text_result.stdout)["findings"]]
+                self.assertEqual(text_rules, file_rules, text)
+
+    def test_mixed_language_findings_use_the_matching_pack_version(self) -> None:
+        result = self.run_cli(
+            "--text",
+            "The Harness 会校验权限。它记录审计。它发送指标。",
+            "--profile",
+            "translation",
+            "--allow-term",
+            "Harness",
+            "--format",
+            "json",
+        )
+        finding = next(item for item in json.loads(result.stdout)["findings"] if item["rule"] == "prose.zh.adjacent.parallel")
+        self.assertIn("zh-v1.1", finding["rules_version"])
+        self.assertNotIn("en-v1.1", finding["rules_version"])
+
+    def test_unknown_profile_fails_cleanly(self) -> None:
+        result = self.run_cli("--text", "The script checks JSON files.", "--profile", "unknown", "--format", "json")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("unknown prose profile", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(result.stdout, "")
 
     def test_invalid_allowlist_config_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

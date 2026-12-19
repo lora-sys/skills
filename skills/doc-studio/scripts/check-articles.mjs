@@ -49,7 +49,7 @@ for (let index = 0; index < args.length; index += 1) {
 const findings = [];
 
 function add(file, line, rule, message) {
-  findings.push({ file: relative(root, file) || file, line, rule, severity: "error", message });
+  findings.push({ file, line, rule, severity: "error", message });
 }
 
 function frontmatter(text) {

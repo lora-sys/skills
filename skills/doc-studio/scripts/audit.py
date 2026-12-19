@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
-REPO_ROOT = SKILL_DIR.parents[1]
+REPO_ROOT = Path.cwd().resolve()
 DOC_GUARD = SKILL_DIR.parent / "doc-guard/scripts/check.py"
 MARKDOWN_CONFIG = SKILL_DIR / ".markdownlint-cli2.jsonc"
 VALE_CONFIG = SKILL_DIR / "vale.ini"
@@ -27,8 +27,8 @@ sys.modules[SPEC.name] = guard
 SPEC.loader.exec_module(guard)
 
 
-def run(command: list[str], cwd: Path = REPO_ROOT) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(command, cwd=cwd, text=True, capture_output=True, check=False)
+def run(command: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(command, cwd=cwd or REPO_ROOT, text=True, capture_output=True, check=False)
 
 
 def expand(paths: list[str]) -> list[Path]:
@@ -158,7 +158,7 @@ def csv_schema(paths: list[Path]) -> tuple[list[dict], dict]:
         for name in sorted(required_names - set(header)):
             findings.append(finding("frictionless", path, "table-schema", "error", f"Missing required column: {name}"))
         fields = [field for field in fields if field["name"] in header]
-        with tempfile.TemporaryDirectory(dir=REPO_ROOT / "trace-evals") as tmp:
+        with tempfile.TemporaryDirectory(prefix=".doc-guard-", dir=REPO_ROOT) as tmp:
             schema_path = Path(tmp) / "table-schema.json"
             schema_path.write_text(json.dumps({"fields": fields}), encoding="utf-8")
             data_path = path.relative_to(REPO_ROOT).as_posix() if path.is_relative_to(REPO_ROOT) else str(path)
@@ -187,8 +187,11 @@ def main() -> int:
     parser.add_argument("--format", choices=["text", "json"], default="text")
     parser.add_argument("--strict", action="store_true", help="Fail when a required tool is skipped")
     parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd(), help="Repository root used by adapters and relative paths")
     parser.add_argument("--skip-doc-guard", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    global REPO_ROOT
+    REPO_ROOT = args.repo_root.resolve()
     paths = expand(args.paths)
     existing = [path for path in paths if path.exists()]
     markdown = []

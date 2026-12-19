@@ -779,7 +779,7 @@ def run_full_audit(paths: list[Path], base_sha: str, strict: bool, findings: lis
     if not AUDIT_SCRIPT.exists():
         add(findings, AUDIT_SCRIPT, "dependency.doc-studio", "error", "--full requires the doc-studio skill")
         return {}
-    command = [sys.executable, str(AUDIT_SCRIPT), *map(str, paths), "--base-sha", base_sha, "--format", "json", "--skip-doc-guard"]
+    command = [sys.executable, str(AUDIT_SCRIPT), *map(str, paths), "--base-sha", base_sha, "--format", "json", "--skip-doc-guard", "--repo-root", str(REPO_ROOT)]
     if strict:
         command.append("--strict")
     completed = subprocess.run(command, cwd=REPO_ROOT, text=True, capture_output=True, check=False)

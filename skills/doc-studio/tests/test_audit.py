@@ -130,6 +130,50 @@ class AuditTests(unittest.TestCase):
             payload = json.loads(output.getvalue())
             self.assertNotIn("doc-guard", payload["tools"])
 
+    def test_repo_root_option_controls_adapter_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "results.csv"
+            path.write_text("id,result\nR01,PASS\n", encoding="utf-8")
+            observed: list[Path] = []
+
+            def csv_schema(paths: list[Path]) -> tuple[list[dict], dict]:
+                observed.append(audit.REPO_ROOT)
+                return [], {"status": "ran"}
+
+            output = io.StringIO()
+            old_root = audit.REPO_ROOT
+            with patch.object(audit, "csv_schema", side_effect=csv_schema), \
+                 patch.object(sys, "argv", ["audit.py", str(path), "--repo-root", str(root), "--skip-doc-guard", "--format", "json"]), \
+                 redirect_stdout(output):
+                status = audit.main()
+            audit.REPO_ROOT = old_root
+            self.assertEqual(status, 0)
+            self.assertEqual(observed, [root.resolve()])
+
+    def test_csv_schema_uses_caller_root_for_temporary_storage(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "results.csv"
+            path.write_text("case,result,summary\nR01,PASS,The check ran\n", encoding="utf-8")
+            completed = subprocess.CompletedProcess([], 0, "", "")
+            old_root = audit.REPO_ROOT
+            audit.REPO_ROOT = root
+            try:
+                with patch.object(audit.importlib.util, "find_spec", return_value=object()), \
+                     patch.object(audit.guard, "select_contract", return_value=("eval-results", {"schema": "eval-results.schema.json"})), \
+                     patch.object(audit, "run", return_value=completed) as run:
+                    findings, status = audit.csv_schema([path])
+            finally:
+                audit.REPO_ROOT = old_root
+            self.assertEqual(findings, [])
+            self.assertEqual(status["status"], "ran")
+            command = run.call_args.args[0]
+            schema_arg = command[command.index("--schema") + 1]
+            self.assertFalse(Path(schema_arg).is_absolute())
+            self.assertTrue(schema_arg.startswith(".doc-guard-"))
+            self.assertFalse((root / "trace-evals").exists())
+
     def test_finding_has_stable_shape(self) -> None:
         item = audit.finding("vale", Path("a.md"), "Google.WordList", "warning", "Use plain words", 3, 4)
         self.assertEqual(item["tool"], "vale")

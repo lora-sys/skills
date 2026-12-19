@@ -473,6 +473,37 @@ class DocGuardTests(unittest.TestCase):
             self.assertEqual(findings[0].tool, "markdownlint")
             self.assertEqual(findings[0].rule, "MD001")
 
+    def test_full_audit_passes_caller_repo_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "clean.md"
+            path.write_text("# Clean\n\nThe script checks JSON files.\n", encoding="utf-8")
+            completed = subprocess.CompletedProcess([], 0, '{"tools": {}, "findings": []}', "")
+            findings: list[check.Finding] = []
+            with patch.object(check.subprocess, "run", return_value=completed) as run:
+                check.run_full_audit([path], "HEAD", False, findings)
+            command = run.call_args.args[0]
+            self.assertIn("--repo-root", command)
+            self.assertEqual(command[command.index("--repo-root") + 1], str(check.REPO_ROOT))
+
+    def test_article_findings_keep_absolute_source_path(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs = root / "docs"
+            docs.mkdir()
+            article = docs / "report.md"
+            text = "# Report\n\n## Result\n\nWe tested the script.\n\n## Method\n\nWe ran it.\n\n## Evidence\n\nThe command passed.\n"
+            article.write_text(text, encoding="utf-8")
+            old_root = check.REPO_ROOT
+            check.REPO_ROOT = root
+            try:
+                findings: list[check.Finding] = []
+                check.run_article_audit(article, article, "report", findings)
+            finally:
+                check.REPO_ROOT = old_root
+            self.assertTrue(findings)
+            self.assertTrue(all(Path(item.path).resolve() == article.resolve() for item in findings))
+
     def test_article_checks_run_through_the_same_cli(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

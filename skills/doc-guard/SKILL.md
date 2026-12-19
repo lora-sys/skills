@@ -16,10 +16,10 @@ description: 仓库文档定稿前强制检查 Markdown、JSON、CSV、规则文
 
    ```bash
    python3 -m pip install -r "<doc-guard-dir>/requirements.txt"
-   python3 "<doc-guard-dir>/scripts/check.py" --full <changed-docs...>
+   python3 "<doc-guard-dir>/scripts/check.py" --full --profile <profile> <changed-docs...>
    ```
 
-   有 source packet 时追加 `--source <source.md>`，检查数字、情态和否定是否丢失。文章结构、本地图片和 alt text 使用同一入口：对单篇文章追加 `--article-type <prd|adr|plan|report|rules>`。`--full` 接入 markdownlint、Vale、lychee、check-jsonschema 和 Frictionless；CI 再加 `--strict`，必需工具被跳过或失败时阻断。需要机器可读结果时加 `--format json`；CI 注解使用 `--format github`。只检查格式时加 `--no-prose`，但不能把该选项用于最终交付。
+   行内文本使用同一入口：`python3 "<doc-guard-dir>/scripts/check.py" --text "<draft>" --profile <profile>`。可用 profile 为 `technical`, `pr`, `chat`, `article`, `email`, `academic`, `social`, `rules`, `commit`, `code-comment`, `translation`。有 source packet 时追加 `--source <source.md>`，检查数字、情态和否定是否丢失。文章结构、本地图片和 alt text 使用同一入口：对单篇文章追加 `--article-type <prd|adr|plan|report|rules>`。`--full` 接入 markdownlint、Vale、lychee、check-jsonschema 和 Frictionless；CI 再加 `--strict`，必需工具被跳过或失败时阻断。需要机器可读结果时加 `--format json`；CI 注解使用 `--format github`。只检查格式时加 `--no-prose`，但不能把该选项用于最终交付。
 5. 项目术语放入仓库根目录 `.doc-guard.json`：
 
    ```json
@@ -32,7 +32,7 @@ description: 仓库文档定稿前强制检查 Markdown、JSON、CSV、规则文
 
 ## 输出契约
 
-默认文本输出按文件分组，先给总行数、finding 数和失败数。每条问题给出行号、列号、规则和严重级。内容字段包含命中原文、源行、原因和建议；工具没有对应信息时留空。无问题的文件也列出行数。`--format json` 在 `summary.files` 中给每个文件的行数与计数，在 `findings` 中给 `line`, `column`, `location`, `evidence`, `source_line`, `reason`, `suggestion`, `file_lines`。退出码由 `--fail-on` 控制，默认有 `error` 即非零。
+默认文本输出按文件分组，先给总行数、finding 数和失败数。每条问题给出行号、列号、规则和严重级。内容字段包含命中原文、源行、原因和建议；工具没有对应信息时留空。无问题的文件也列出行数。`--format json` 在 `summary.files` 中给每个文件的行数与计数，在 `findings` 中给 `line`, `column`, `range_unit`, `location`, `evidence`, `source_line`, `reason`, `suggestion`, `file_lines`, `profile`, `rules_version`。退出码由 `--fail-on` 控制，默认有 `error` 即非零。
 
 ## 强制规则
 
@@ -40,9 +40,10 @@ description: 仓库文档定稿前强制检查 Markdown、JSON、CSV、规则文
 - Markdown 代码块、行内代码、frontmatter 和链接地址不参与 prose lint。frontmatter 只接受文件开头、有闭合分隔线、最多 60 行和 64 个顶层键且键名受支持的元数据块；未知、超限或格式不符的块保留为正文。frontmatter 按原行数屏蔽，报告行号始终对应原文件。JSON 与 CSV 只检查契约声明的自然语言字段。
 - 目录策略读取仓库根目录 `documentation-manifest.json`。稳定 ID、未知引用、重复 ID 和循环依赖属于阻断项。
 - `--source` 启用确定性事实门：缺失、强化、反转或强否定新增直接阻断；其他新增项为 warning。事实门不判断语义连贯，也不替代人工批准。
-- `strong` 规则映射为 `error`，建议级规则映射为 `warning`。默认 `error` 阻断交付。
+- `strong` 规则映射为 `error`，建议级规则映射为 `warning`。默认 `error` 阻断交付。场景 profile 可调整严重级或停用不适合该场景的规则，但不得关闭事实、代码保护或人工批准门。
+- 规则包、场景 profile 或 copy catalog 变化后，运行 `python3 tools/sync_ai_style_catalog.py --check` 与 `python3 tools/ai_tone_benchmark.py`。基准测试违例必须修复规则或语料，不得放宽阈值。
 - 技术文档模式下，按源行判断的列表和表格行不触发中文相邻句同款与顿号过密规则；密集破折号每个文本块只报告一次。词汇、助手腔和正文段落规则保持启用。
-- 规则来自 `assets/ai-style/en.json` 和 `assets/ai-style/zh.json`，引擎来自 `vendor/naturable-rules@1.2.0/`。来源和许可见 `references/upstream.md`。
+- 上游规则来自 `assets/ai-style/en.json` 和 `assets/ai-style/zh.json`，新增规则只写入 `local-en.json` 或 `local-zh.json`；场景配置在 `profiles.json`。引擎来自 `vendor/naturable-rules@1.2.0/`。来源和许可见 `references/upstream.md`。
 - 缺少 Node.js 或 `jsonschema` 时按 `requirements.txt` 和技能说明补齐，不绕过检查。
 - 本技能不批准需求、不裁决文档冲突、不替代独立审查。需要人类判断的事项交给所有者或用户。
 

@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "default": "technical",
+  "default_severity_overrides": {
+    "en.lexicon.cliche": "suggestion",
+    "en.lexicon.promotional_cliche": "suggestion"
+  },
+  "profiles": {
+    "technical": {
+      "purpose": "technical",
+      "description": "Repository docs, technical explanations, and code-adjacent prose.",
+      "disabled_rules": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "severity_overrides": {
+        "en.lexicon.cliche": "suggestion",
+        "en.lexicon.promotional_cliche": "suggestion"
+      }
+    },
+    "pr": {
+      "purpose": "technical",
+      "description": "Pull requests, review comments, and change summaries.",
+      "disabled_rules": [
+        "zh.lexicon.bureaucratic"
+      ],
+      "severity_overrides": {
+        "en.lexicon.cliche": "suggestion",
+        "en.lexicon.promotional_cliche": "suggestion"
+      }
+    },
+    "chat": {
+      "purpose": "general",
+      "description": "Replies, status updates, and conversational answers."
+    },
+    "article": {
+      "purpose": "blog",
+      "description": "Essays, blog posts, talks, and narrative technical writing."
+    },
+    "email": {
+      "purpose": "email",
+      "description": "Direct messages, email, and short professional notes."
+    },
+    "academic": {
+      "purpose": "academic",
+      "description": "Papers, abstracts, literature reviews, and formal research prose.",
+      "disabled_rules": [
+        "en.structure.rule_of_three_slogans"
+      ]
+    },
+    "social": {
+      "purpose": "social",
+      "description": "Short posts, announcements, and community updates."
+    },
+    "rules": {
+      "purpose": "technical",
+      "description": "Policies, specifications, contracts, and normative requirements.",
+      "disabled_rules": [
+        "en.structure.ordinal_stack",
+        "zh.ordinal.fake_heading",
+        "en.structure.rule_of_three_slogans",
+        "zh.lexicon.bureaucratic",
+        "en.structure.adjacent_parallel",
+        "zh.adjacent.parallel"
+      ]
+    },
+    "commit": {
+      "purpose": "technical",
+      "description": "Commit subjects and bodies.",
+      "disabled_rules": [
+        "en.structure.adjacent_parallel",
+        "en.structure.dash_dense",
+        "zh.adjacent.parallel",
+        "zh.dash.dense",
+        "zh.lexicon.bureaucratic"
+      ]
+    },
+    "code-comment": {
+      "purpose": "technical",
+      "description": "Source comments, docstrings, and inline explanations.",
+      "disabled_rules": [
+        "en.structure.adjacent_parallel",
+        "en.structure.dash_dense",
+        "zh.adjacent.parallel",
+        "zh.dash.dense",
+        "zh.lexicon.bureaucratic"
+      ]
+    },
+    "translation": {
+      "purpose": "technical",
+      "description": "Translation review and mixed-language technical prose.",
+      "severity_overrides": {
+        "en.lexicon.cliche": "suggestion",
+        "en.lexicon.promotional_cliche": "suggestion"
+      }
+    }
+  }
+}

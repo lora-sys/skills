@@ -1,0 +1,158 @@
+{
+  "version": "lora-zh-v1.0",
+  "language": "zh",
+  "source": "Lora local scenario overlay",
+  "license": "CC-BY-4.0",
+  "rules": [
+    {
+      "id": "zh.hollow.formulaic_opener",
+      "name_en": "Formulaic era opener",
+      "name_zh": "时代背景套话开头",
+      "layer": "hollow",
+      "category": "structure",
+      "severity": "suggestion",
+      "confidence": "high",
+      "purpose_weights": {
+        "blog": 1.2,
+        "email": 0.7,
+        "marketing": 1.2,
+        "general": 1,
+        "academic": 0.6,
+        "social": 1.1,
+        "technical": 0.4
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "(在当今[^。！？]{0,30}(?:时代|背景下)|随着[^。！？]{0,40}(?:不断发展|飞速发展|日益|进步))",
+        "flags": "g"
+      },
+      "rewrite": "直接从具体问题、事实或变化开始。",
+      "reason": "时代背景句常常不提供本文特有的信息。",
+      "before": "在当今快速发展的时代，值得注意的是，该方案旨在全面提升效率。",
+      "after": "该方案把人工审批从三步减为一步。",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/zh-cn/how-it-works/"
+    },
+    {
+      "id": "zh.hollow.formulaic_conclusion",
+      "name_en": "Formulaic conclusion opener",
+      "name_zh": "公式化总结开头",
+      "layer": "hollow",
+      "category": "structure",
+      "severity": "suggestion",
+      "confidence": "high",
+      "purpose_weights": {
+        "blog": 1.1,
+        "email": 0.8,
+        "marketing": 1,
+        "general": 1,
+        "academic": 0.7,
+        "social": 1,
+        "technical": 0.5
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "(综上所述|总而言之|总的来说|总之)[，,]?",
+        "flags": "g"
+      },
+      "rewrite": "直接写结论、限制或下一步。",
+      "reason": "套话总结代替了明确的收尾判断。",
+      "before": "综上所述，这不仅是一个机遇，更是一个挑战。",
+      "after": "试点可以继续，但必须先补齐审计日志。",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/zh-cn/how-it-works/"
+    },
+    {
+      "id": "zh.flip.not_only_but_also",
+      "name_en": "Not-only / but-also flip",
+      "name_zh": "不仅而且翻案腔",
+      "layer": "structure",
+      "category": "sentence",
+      "severity": "suggestion",
+      "confidence": "high",
+      "purpose_weights": {
+        "blog": 1.2,
+        "email": 0.9,
+        "marketing": 1.2,
+        "general": 1,
+        "academic": 0.7,
+        "social": 1.1,
+        "technical": 0.6
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "不仅[^。！？]{1,50}更[^。！？]{1,60}",
+        "flags": "g"
+      },
+      "rewrite": "直接陈述两件事，按重要性排序。",
+      "reason": "镜像递进只增加强调，没有增加信息。",
+      "before": "这不仅是一个机遇，更是一个挑战。",
+      "after": "试点能验证需求，但审计缺口必须先补上。",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/zh-cn/how-it-works/"
+    },
+    {
+      "id": "zh.lexicon.empty_modifier",
+      "name_en": "Empty intensifier stack",
+      "name_zh": "空泛强化修饰",
+      "layer": "lexicon",
+      "category": "vocabulary",
+      "severity": "suggestion",
+      "confidence": "medium",
+      "purpose_weights": {
+        "blog": 1.1,
+        "email": 0.7,
+        "marketing": 1.3,
+        "general": 1,
+        "academic": 0.5,
+        "social": 1.1,
+        "technical": 0.4
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "(全面提升|显著提升|深度融合|全方位|多维度|深融合|持续赋能|不断赋能)",
+        "flags": "g"
+      },
+      "rewrite": "改成具体范围、数字、机制或结果。",
+      "reason": "强化修饰堆叠会制造规模感，但不说明实际变化。",
+      "before": "该方案旨在全面提升效率。",
+      "after": "该方案把审批时间从两天缩短到两小时。",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/zh-cn/how-it-works/"
+    },
+    {
+      "id": "zh.lexicon.bureaucratic",
+      "name_en": "Bureaucratic AI diction",
+      "name_zh": "公文式 AI 套话",
+      "layer": "lexicon",
+      "category": "vocabulary",
+      "severity": "suggestion",
+      "confidence": "medium",
+      "purpose_weights": {
+        "blog": 1.2,
+        "email": 0.6,
+        "marketing": 1.3,
+        "general": 1,
+        "academic": 0.4,
+        "social": 1.1,
+        "technical": 0.2
+      },
+      "detect": {
+        "type": "regex",
+        "pattern": "(赋能|抓手|闭环|落地|打造|夯实|保驾护航|千行百业|发挥[^。！？]{0,12}作用|具有[^。！？]{0,8}意义)",
+        "flags": "g"
+      },
+      "rewrite": "说明谁做了什么、产生什么可观察结果。",
+      "reason": "公文套话把具体动作换成抽象口号。",
+      "before": "该平台赋能千行百业，打造全方位、多维度、深融合的生态。",
+      "after": "该平台让工厂在同一界面管理设备和订单。",
+      "auto": false,
+      "evidence_policy": "never_invent",
+      "docs": "https://naturable.app/zh-cn/how-it-works/"
+    }
+  ]
+}

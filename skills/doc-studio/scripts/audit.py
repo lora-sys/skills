@@ -54,7 +54,7 @@ def doc_guard(paths: list[Path], base_sha: str = "HEAD") -> tuple[list[dict], di
         payload = json.loads(completed.stdout)
     except json.JSONDecodeError:
         return [finding("doc-guard", Path("."), "parse", "error", completed.stderr or completed.stdout)], {"exit_code": completed.returncode}
-    fields = ("location", "suggestion", "evidence", "reason", "file_lines", "source_line")
+    fields = ("location", "suggestion", "evidence", "reason", "file_lines", "source_line", "range_unit")
     findings = [finding("doc-guard", Path(item["path"]), item["rule"], item["severity"], item["message"], item.get("line"), item.get("column"), **{key: item[key] for key in fields if key in item}) for item in payload.get("findings", [])]
     return findings, {"exit_code": completed.returncode, "summary": payload.get("summary")}
 

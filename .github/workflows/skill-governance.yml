@@ -53,5 +53,9 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
+      - name: Check AI-style catalog and benchmark
+        run: |
+          python3 tools/sync_ai_style_catalog.py --check
+          python3 tools/ai_tone_benchmark.py
       - name: Verify skills CLI discovery
         run: npx --yes skills add . --list

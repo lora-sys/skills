@@ -4383,7 +4383,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "2b823fd069e031c1420180be8e0d4f5e2fd25bf2c428049e5c835c59a489b5e0",
-          "local_sha256": "ce9f1d3c05ebfb362afb8738a7b81c779356e031746baaf19b6c1ce061b213bd",
+          "local_sha256": "0b7487e45d5034a1851716f7844ac1efd438f79ad2c53d9c58e004d6988408c6",
           "changed": true
         },
         {

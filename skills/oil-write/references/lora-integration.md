@@ -53,7 +53,7 @@ status: active
 
 - 底稿、大纲和正文默认与正文放在同一目录；项目指定目录时按项目目录。
 - 文章不进入仓库文档体系时，使用受限 `skill:unslop` 自检并交付底稿、大纲、参考说法清单和正文，不强制 `skill:doc-studio` 或 `skill:doc-guard` prose lint。
-- 文章或改写结果写入 `docs/`、`trace-evals/`、`skills/*/references/` 等受 `documentation-manifest.json` 管理的路径时，按仓库文档契约执行：走 `skill:doc-guard`，有 source packet 时加 `--source`，Markdown 再运行 `skill:doc-studio` 的 `scripts/audit.py --strict`。需要 `check:articles` 时按其支持的 `doc_type` 分类；个人文章不伪装成 `report` 或 `prd`。
+- 文章或改写结果写入 `docs/`、`trace-evals/`、`skills/*/references/` 等受 `documentation-manifest.json` 管理的路径时，按仓库文档契约执行：只运行 `skill:doc-guard` 的 `scripts/check.py --full`，有 source packet 时加 `--source`，文章按真实 `doc_type` 追加 `--article-type`；个人文章不伪装成 `report` 或 `prd`。
 - 作者原话与仓库 lint 冲突时停在人工决定：保留事实记录，由作者决定改写还是调整文档类型，不静默改写作者观点来通过 lint。
 
 ## 逐轮确认与自主执行

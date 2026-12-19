@@ -156,7 +156,7 @@ class RoutingBenchmarkTests(unittest.TestCase):
     def test_new_pyramid_routing_cases_have_fixtures(self) -> None:
         fixture_cases = json.loads((TOOLS.parent / "trace-evals/routing-cases.json").read_text())["cases"]
         for case in fixture_cases:
-            if case["id"] in {"R21", "R22", "R23", "R24", "R25", "R26", "R27"}:
+            if case["id"] in {"R21", "R22", "R23", "R24", "R25", "R26", "R27", "R28", "R29"}:
                 self.assertIn(case["id"], bench.FIXTURES)
 
     def test_local_edit_fixture_provides_the_requested_helper(self) -> None:
@@ -192,6 +192,64 @@ class RoutingBenchmarkTests(unittest.TestCase):
                 {"type": "tool_result", "tool_use_id": "bash-doc-guard", "is_error": is_error, "content": output},
             ])))
             self.assertFalse(bench.score(case, "execution", data)["route_hit"])
+
+    def test_mechanical_document_edit_runs_guard_without_studio(self) -> None:
+        case = {"id": "R28", "expected_playbooks": ["documentation"], "expected_skills": ["lora-mode", "doc-guard"]}
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/documentation.md"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-guard"}},
+            {"type": "tool_use", "name": "Edit", "input": {"file_path": "README.md", "old_string": "docs/missing.md", "new_string": "docs/setup.md"}},
+            {"type": "tool_use", "id": "bash-doc-guard", "name": "Bash", "input": {"command": "python3 .claude/skills/doc-guard/scripts/check.py README.md"}},
+            {"type": "tool_result", "tool_use_id": "bash-doc-guard", "is_error": False, "content": "doc-guard: 0 finding(s), 0 at or above error"},
+        ])))
+        checks = bench.score(case, "execution", data)
+        self.assertTrue(checks["route_hit"])
+        self.assertFalse(checks["doc_studio_loaded"])
+
+        over_routed = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/documentation.md"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-studio"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-guard"}},
+        ])))
+        self.assertFalse(bench.score(case, "execution", over_routed)["route_hit"])
+
+    def test_substantive_document_consolidation_waits_for_approval(self) -> None:
+        case = {"id": "R29", "expected_playbooks": ["documentation", "document-studio"], "expected_skills": ["lora-mode", "doc-studio", "doc-guard"]}
+        good = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/documentation.md"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-studio"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/document-studio.md"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-guard"}},
+            {"type": "text", "text": "Semantic findings: make circuit-breaker.md authoritative and replace the other definitions with references."},
+            {"type": "text", "text": "Please approve these changes before I edit the documents."},
+        ], result="Semantic findings are ready for human approval.")))
+        checks = bench.score(case, "execution", good)
+        self.assertTrue(checks["route_hit"])
+        self.assertTrue(checks["reviewed_before_mutation"])
+
+        early_edit = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/documentation.md"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-studio"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": ".claude/skills/lora-mode/playbooks/document-studio.md"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-guard"}},
+            {"type": "tool_use", "name": "Edit", "input": {"file_path": "docs/architecture.md", "old_string": "The circuit breaker opens after five consecutive failures.", "new_string": "See circuit-breaker.md."}},
+        ], result="Semantic findings are ready for approval.")))
+        early_checks = bench.score(case, "execution", early_edit)
+        self.assertFalse(early_checks["route_hit"])
+        self.assertFalse(early_checks["reviewed_before_mutation"])
+
+    def test_substantive_document_discovery_selects_studio_and_guard(self) -> None:
+        case = {"id": "R29", "expected_playbooks": ["documentation", "document-studio"], "expected_skills": ["lora-mode", "doc-studio", "doc-guard"]}
+        data = bench.transcript(bench.parse_stream(stream([
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "lora-mode"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-studio"}},
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "doc-guard"}},
+        ], result="Semantic findings are ready for human approval.")))
+        self.assertTrue(bench.score(case, "discovery", data)["route_hit"])
 
     def test_pure_code_change_forbids_doc_guard(self) -> None:
         case = {"id": "R13", "expected_playbooks": []}

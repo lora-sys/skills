@@ -51,7 +51,7 @@
 | 捕获用户工作方式 | `skill:automate-me` |
 | 写或改 skill | `playbooks/skill-authoring.md` |
 | 仓库文档起草、改写或语义审查 | `playbooks/document-studio.md` + `skill:doc-studio`；定稿前强制 `skill:doc-guard` |
-| 仓库文档机械修改或最终门禁（Markdown / JSON / CSV / 规则 / PRD / plan / PR 正文） | `playbooks/documentation.md`；起草或改写先走 `playbooks/document-studio.md` |
+| 仓库文档机械修改或最终门禁（Markdown / JSON / CSV / 规则 / PRD / plan / PR 正文） | `playbooks/documentation.md` + `skill:doc-guard`；新建、起草、改写、实质编辑或跨文档语义统一先走 `playbooks/document-studio.md` + `skill:doc-studio`，判据见 `playbooks/documentation.md` |
 | 技术文档 | `skill:technical-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
 | 作者本人观点文章、教程、长帖（从零采访） | `skill:oil-write` + `skill:pyramid-thinking`；润色按该技能的 Lora 集成契约用受限 `skill:unslop`；写入仓库文档另走 `playbooks/document-studio.md` |
 | 根据已确认底稿直接成文 | `skill:oil-write` + `skill:pyramid-thinking`；oil-write 保留作者原话与复述规则，pyramid-thinking 负责主心骨、结构、顺序和逻辑检查；不得重新采访，缺原话用待补标记继续交付正文 |

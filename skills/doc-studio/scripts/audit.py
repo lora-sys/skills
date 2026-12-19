@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
-REPO_ROOT = SKILL_DIR.parents[1]
+REPO_ROOT = Path.cwd().resolve()
 DOC_GUARD = SKILL_DIR.parent / "doc-guard/scripts/check.py"
 MARKDOWN_CONFIG = SKILL_DIR / ".markdownlint-cli2.jsonc"
 VALE_CONFIG = SKILL_DIR / "vale.ini"
@@ -27,14 +27,16 @@ sys.modules[SPEC.name] = guard
 SPEC.loader.exec_module(guard)
 
 
-def run(command: list[str], cwd: Path = REPO_ROOT) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(command, cwd=cwd, text=True, capture_output=True, check=False)
+def run(command: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(command, cwd=cwd or REPO_ROOT, text=True, capture_output=True, check=False)
 
 
 def expand(paths: list[str]) -> list[Path]:
     result = []
     for raw in paths:
         path = Path(raw)
+        if not path.is_absolute():
+            path = REPO_ROOT / path
         if path.is_dir():
             result.extend(sorted(item for item in path.rglob("*") if item.is_file() and item.suffix.lower() in {".md", ".json", ".csv"}))
         else:
@@ -42,8 +44,8 @@ def expand(paths: list[str]) -> list[Path]:
     return list(dict.fromkeys(path.resolve() for path in result))
 
 
-def finding(tool: str, path: Path, rule: str, severity: str, message: str, line: int | None = None, column: int | None = None) -> dict:
-    return {"tool": tool, "path": str(path), "rule": rule, "severity": severity, "message": message, "line": line, "column": column}
+def finding(tool: str, path: Path, rule: str, severity: str, message: str, line: int | None = None, column: int | None = None, **extra: Any) -> dict:
+    return {"tool": tool, "path": str(path), "rule": rule, "severity": severity, "message": message, "line": line, "column": column, **extra}
 
 
 def doc_guard(paths: list[Path], base_sha: str = "HEAD") -> tuple[list[dict], dict]:
@@ -52,7 +54,8 @@ def doc_guard(paths: list[Path], base_sha: str = "HEAD") -> tuple[list[dict], di
         payload = json.loads(completed.stdout)
     except json.JSONDecodeError:
         return [finding("doc-guard", Path("."), "parse", "error", completed.stderr or completed.stdout)], {"exit_code": completed.returncode}
-    findings = [finding("doc-guard", Path(item["path"]), item["rule"], item["severity"], item["message"], item.get("line"), item.get("column")) for item in payload.get("findings", [])]
+    fields = ("location", "suggestion", "evidence", "reason", "file_lines", "source_line")
+    findings = [finding("doc-guard", Path(item["path"]), item["rule"], item["severity"], item["message"], item.get("line"), item.get("column"), **{key: item[key] for key in fields if key in item}) for item in payload.get("findings", [])]
     return findings, {"exit_code": completed.returncode, "summary": payload.get("summary")}
 
 
@@ -68,7 +71,11 @@ def markdownlint(paths: list[Path]) -> tuple[list[dict], dict]:
             if not path.is_absolute():
                 path = (SKILL_DIR / path).resolve()
             findings.append(finding("markdownlint", path, match.group(5), match.group(4), match.group(6), int(match.group(2)), int(match.group(3)) if match.group(3) else None))
-    return findings, {"exit_code": completed.returncode, "status": "ran"}
+    status = "failed" if completed.returncode != 0 else "ran"
+    if completed.returncode != 0 and not findings:
+        message = completed.stderr.strip() or completed.stdout.strip() or f"markdownlint exited {completed.returncode} without findings"
+        findings.append(finding("markdownlint", Path("."), "process", "error", message))
+    return findings, {"exit_code": completed.returncode, "status": status}
 
 
 def vale(paths: list[Path]) -> tuple[list[dict], dict]:
@@ -157,7 +164,7 @@ def csv_schema(paths: list[Path]) -> tuple[list[dict], dict]:
         for name in sorted(required_names - set(header)):
             findings.append(finding("frictionless", path, "table-schema", "error", f"Missing required column: {name}"))
         fields = [field for field in fields if field["name"] in header]
-        with tempfile.TemporaryDirectory(dir=REPO_ROOT / "trace-evals") as tmp:
+        with tempfile.TemporaryDirectory(prefix=".doc-guard-", dir=REPO_ROOT) as tmp:
             schema_path = Path(tmp) / "table-schema.json"
             schema_path.write_text(json.dumps({"fields": fields}), encoding="utf-8")
             data_path = path.relative_to(REPO_ROOT).as_posix() if path.is_relative_to(REPO_ROOT) else str(path)
@@ -186,7 +193,12 @@ def main() -> int:
     parser.add_argument("--format", choices=["text", "json"], default="text")
     parser.add_argument("--strict", action="store_true", help="Fail when a required tool is skipped")
     parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd(), help="Repository root used by adapters and relative paths")
+    parser.add_argument("--skip-doc-guard", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    global REPO_ROOT
+    REPO_ROOT = args.repo_root.resolve()
+    guard.REPO_ROOT = REPO_ROOT
     paths = expand(args.paths)
     existing = [path for path in paths if path.exists()]
     markdown = []
@@ -209,6 +221,8 @@ def main() -> int:
         ("check-jsonschema", json_schema, json_paths),
         ("frictionless", csv_schema, csv_paths),
     ]:
+        if name == "doc-guard" and args.skip_doc_guard:
+            continue
         if not inputs:
             continue
         result, status = function(inputs)
@@ -216,6 +230,8 @@ def main() -> int:
         tools[name] = status
         if args.strict and status.get("status") == "skipped":
             findings.append(finding(name, Path("."), "tool.missing", "error", status.get("reason", "required tool is unavailable")))
+        elif args.strict and status.get("status") == "failed":
+            findings.append(finding(name, Path("."), "tool.failed", "error", f"{name} exited {status.get('exit_code', 'nonzero')}"))
     render(findings, tools, args.format)
     return 1 if any(item["severity"] == "error" for item in findings) else 0
 

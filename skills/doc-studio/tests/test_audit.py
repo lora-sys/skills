@@ -113,6 +113,120 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(seen.get("vale", []), [])
         self.assertEqual(seen.get("lychee", []), [])
 
+    def test_skip_doc_guard_uses_the_callers_findings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "doc.md"
+            path.write_text("# Doc\n\nText.\n", encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(audit, "doc_guard") as doc_guard, \
+                 patch.object(audit, "markdownlint", return_value=([], {"status": "ran"})), \
+                 patch.object(audit, "vale", return_value=([], {"status": "ran"})), \
+                 patch.object(audit, "lychee", return_value=([], {"status": "ran"})), \
+                 patch.object(sys, "argv", ["audit.py", str(path), "--skip-doc-guard", "--format", "json"]), \
+                 redirect_stdout(output):
+                status = audit.main()
+            self.assertEqual(status, 0)
+            doc_guard.assert_not_called()
+            payload = json.loads(output.getvalue())
+            self.assertNotIn("doc-guard", payload["tools"])
+
+    def test_repo_root_option_controls_adapter_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "results.csv"
+            path.write_text("id,result\nR01,PASS\n", encoding="utf-8")
+            observed: list[Path] = []
+
+            def csv_schema(paths: list[Path]) -> tuple[list[dict], dict]:
+                observed.append(audit.REPO_ROOT)
+                return [], {"status": "ran"}
+
+            output = io.StringIO()
+            old_root = audit.REPO_ROOT
+            old_guard_root = audit.guard.REPO_ROOT
+            with patch.object(audit, "csv_schema", side_effect=csv_schema), \
+                 patch.object(sys, "argv", ["audit.py", str(path), "--repo-root", str(root), "--skip-doc-guard", "--format", "json"]), \
+                 redirect_stdout(output):
+                status = audit.main()
+            audit.REPO_ROOT = old_root
+            audit.guard.REPO_ROOT = old_guard_root
+            self.assertEqual(status, 0)
+            self.assertEqual(observed, [root.resolve()])
+
+    def test_csv_schema_uses_caller_root_for_temporary_storage(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "results.csv"
+            path.write_text("case,result,summary\nR01,PASS,The check ran\n", encoding="utf-8")
+            completed = subprocess.CompletedProcess([], 0, "", "")
+            old_root = audit.REPO_ROOT
+            audit.REPO_ROOT = root
+            try:
+                with patch.object(audit.importlib.util, "find_spec", return_value=object()), \
+                     patch.object(audit.guard, "select_contract", return_value=("eval-results", {"schema": "eval-results.schema.json"})), \
+                     patch.object(audit, "run", return_value=completed) as run:
+                    findings, status = audit.csv_schema([path])
+            finally:
+                audit.REPO_ROOT = old_root
+            self.assertEqual(findings, [])
+            self.assertEqual(status["status"], "ran")
+            command = run.call_args.args[0]
+            schema_arg = command[command.index("--schema") + 1]
+            self.assertFalse(Path(schema_arg).is_absolute())
+            self.assertTrue(schema_arg.startswith(".doc-guard-"))
+            self.assertFalse((root / "trace-evals").exists())
+
+    def test_markdownlint_failure_without_findings_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            binary = root / "markdownlint"
+            binary.write_text("", encoding="utf-8")
+            path = root / "doc.md"
+            path.write_text("# Doc\n\nText.\n", encoding="utf-8")
+            completed = subprocess.CompletedProcess([], 127, "", "node: command not found")
+            with patch.object(audit, "MARKDOWN_BIN", binary), patch.object(audit, "run", return_value=completed):
+                findings, status = audit.markdownlint([path])
+            self.assertEqual(status["status"], "failed")
+            self.assertEqual(status["exit_code"], 127)
+            self.assertTrue(any(item["rule"] == "process" and item["severity"] == "error" for item in findings))
+
+    def test_strict_mode_blocks_failed_tools(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "doc.md"
+            path.write_text("# Doc\n\nText.\n", encoding="utf-8")
+            failed = audit.finding("markdownlint", path, "process", "error", "Tool exited 127")
+            output = io.StringIO()
+            with patch.object(audit, "markdownlint", return_value=([failed], {"status": "failed", "exit_code": 127})), \
+                 patch.object(audit, "vale", return_value=([], {"status": "ran"})), \
+                 patch.object(audit, "lychee", return_value=([], {"status": "ran"})), \
+                 patch.object(sys, "argv", ["audit.py", str(path), "--skip-doc-guard", "--strict", "--format", "json"]), \
+                 redirect_stdout(output):
+                status = audit.main()
+            self.assertEqual(status, 1)
+            rules = [item["rule"] for item in json.loads(output.getvalue())["findings"]]
+            self.assertIn("tool.failed", rules)
+
+    def test_repo_root_reaches_guard_and_relative_inputs_from_neutral_cwd(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            caller = root / "caller"
+            neutral = root / "neutral"
+            (caller / "trace-evals").mkdir(parents=True)
+            neutral.mkdir()
+            path = caller / "trace-evals" / "results.csv"
+            path.write_text("case,result,summary\nR01,MAYBE,The check ran\n", encoding="utf-8")
+            completed = subprocess.run(
+                [sys.executable, str(SKILL_DIR / "scripts" / "audit.py"), "trace-evals/results.csv", "--repo-root", str(caller), "--skip-doc-guard", "--format", "json"],
+                cwd=neutral,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+            findings = json.loads(completed.stdout)["findings"]
+            self.assertTrue(any(item["rule"] == "table-schema" for item in findings), findings)
+            self.assertTrue(all(Path(item["path"]).resolve() == path.resolve() for item in findings), findings)
+
     def test_finding_has_stable_shape(self) -> None:
         item = audit.finding("vale", Path("a.md"), "Google.WordList", "warning", "Use plain words", 3, 4)
         self.assertEqual(item["tool"], "vale")

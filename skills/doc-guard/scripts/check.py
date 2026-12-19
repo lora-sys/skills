@@ -24,7 +24,42 @@ REPO_ROOT = next(
 )
 CONTRACTS_PATH = SKILL_DIR / "references" / "contracts.json"
 MANIFEST_PATH = REPO_ROOT / "documentation-manifest.json"
+CONFIG_PATH = REPO_ROOT / ".doc-guard.json"
 PROSE_SCRIPT = SKILL_DIR / "scripts" / "prose_lint.mjs"
+DOC_STUDIO_DIR = SKILL_DIR.parent / "doc-studio"
+AUDIT_SCRIPT = DOC_STUDIO_DIR / "scripts" / "audit.py"
+ARTICLE_SCRIPT = DOC_STUDIO_DIR / "scripts" / "check-articles.mjs"
+COPY_CATALOG_PATH = DOC_STUDIO_DIR / "assets" / "banned-expressions.json"
+COPY_CATALOG: dict[str, dict[str, str]] | None = None
+FRONTMATTER_MAX_LINES = 60
+FRONTMATTER_MAX_KEYS = 64
+FRONTMATTER_KEYS = {
+    "aliases",
+    "allowed-tools",
+    "author",
+    "authors",
+    "compatibility",
+    "date",
+    "depends_on",
+    "description",
+    "disable-model-invocation",
+    "doc_type",
+    "draft",
+    "id",
+    "license",
+    "metadata",
+    "name",
+    "owner",
+    "parent_id",
+    "paths",
+    "references",
+    "slug",
+    "source_id",
+    "status",
+    "supersedes",
+    "tags",
+    "title",
+}
 DOC_EXTENSIONS = {".md", ".txt", ".json", ".csv", ""}
 MARKDOWN_EXTENSIONS = {".md", ".txt", ""}
 SEVERITY_RANK = {"suggestion": 0, "warning": 1, "error": 2}
@@ -56,6 +91,11 @@ class Finding:
     column: int | None = None
     location: str = ""
     suggestion: str = ""
+    tool: str = "doc-guard"
+    evidence: str = ""
+    reason: str = ""
+    file_lines: int | None = None
+    source_line: str = ""
 
 
 def add(
@@ -69,6 +109,11 @@ def add(
     column: int | None = None,
     location: str = "",
     suggestion: str = "",
+    tool: str = "doc-guard",
+    evidence: str = "",
+    reason: str = "",
+    file_lines: int | None = None,
+    source_line: str = "",
 ) -> None:
     findings.append(
         Finding(
@@ -80,6 +125,11 @@ def add(
             column=column,
             location=location,
             suggestion=suggestion,
+            tool=tool,
+            evidence=evidence,
+            reason=reason,
+            file_lines=file_lines,
+            source_line=source_line,
         )
     )
 
@@ -92,23 +142,36 @@ def read_text(path: Path, findings: list[Finding]) -> str | None:
         return None
 
 
-def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
+def split_frontmatter(text: str) -> tuple[dict[str, str], str, str]:
     if not text.startswith("---\n"):
-        return {}, text
+        return {}, text, ""
     end = text.find("\n---\n", 4)
     if end == -1:
-        return {}, text
-    values: dict[str, str] = {}
+        return {}, text, ""
     lines = text[4:end].splitlines()
+    if len(lines) > FRONTMATTER_MAX_LINES:
+        return {}, text, ""
+    values: dict[str, str] = {}
+    current_key = ""
+    current_value = ""
     index = 0
     while index < len(lines):
         line = lines[index]
         index += 1
-        if ":" not in line or line.lstrip().startswith("#"):
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
+        if line[:1].isspace():
+            if current_key == "metadata" or current_value in {"|", "|-", "|+", ">", ">-", ">+"}:
+                continue
+            return {}, text, ""
+        if ":" not in line:
+            return {}, text, ""
         key, value = line.split(":", 1)
         key = key.strip()
+        if key not in FRONTMATTER_KEYS or key in values:
+            return {}, text, ""
         value = value.strip()
+        current_key, current_value = key, value
         if value.startswith("[") and value.endswith("]"):
             values[key] = ", ".join(item.strip().strip("\"'") for item in value[1:-1].split(",") if item.strip())
             continue
@@ -121,7 +184,14 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
                 values[key] = ", ".join(items)
                 continue
         values[key] = value.strip("\"'")
-    return values, text[end + 5 :]
+    if not values or len(values) > FRONTMATTER_MAX_KEYS:
+        return {}, text, ""
+    return values, text[end + 5 :], text[: end + 5]
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
+    values, body, _ = split_frontmatter(text)
+    return values, body
 
 
 def select_contract(path: Path, text: str, contracts: dict[str, Any]) -> tuple[str, dict[str, Any]]:
@@ -151,6 +221,16 @@ def relative_path(path: Path) -> str:
     return path.relative_to(REPO_ROOT).as_posix() if path.is_relative_to(REPO_ROOT) else path.name
 
 
+def display_path(path: Path) -> str:
+    root = REPO_ROOT.resolve()
+    return path.relative_to(root).as_posix() if path.is_relative_to(root) else str(path)
+
+
+def resolve_display_path(value: str) -> Path:
+    path = Path(value)
+    return path.resolve() if path.is_absolute() else (REPO_ROOT / path).resolve()
+
+
 def load_manifest(findings: list[Finding]) -> dict[str, Any] | None:
     if not MANIFEST_PATH.exists():
         return None
@@ -171,6 +251,37 @@ def load_manifest(findings: list[Finding]) -> dict[str, Any] | None:
     for error in jsonschema.Draft202012Validator(schema).iter_errors(manifest):
         add(findings, MANIFEST_PATH, "manifest.schema", "error", error.message)
     return manifest
+
+
+def copy_catalog() -> dict[str, dict[str, str]]:
+    global COPY_CATALOG
+    if COPY_CATALOG is None:
+        COPY_CATALOG = {}
+        if COPY_CATALOG_PATH.exists():
+            payload = json.loads(COPY_CATALOG_PATH.read_text(encoding="utf-8"))
+            for items in payload.get("languages", {}).values():
+                for item in items:
+                    COPY_CATALOG[item["id"]] = item
+    return COPY_CATALOG
+
+
+def load_allowed_terms(cli_terms: Iterable[str], findings: list[Finding]) -> list[str]:
+    terms: list[str] = []
+    if CONFIG_PATH.exists():
+        text = read_text(CONFIG_PATH, findings)
+        if text is not None:
+            try:
+                config = json.loads(text)
+            except json.JSONDecodeError as exc:
+                add(findings, CONFIG_PATH, "config.allowlist", "error", f"Invalid .doc-guard.json: {exc.msg}", line=exc.lineno, column=exc.colno)
+            else:
+                configured = config.get("allowed_terms", []) if isinstance(config, dict) else None
+                if not isinstance(configured, list) or any(not isinstance(term, str) or not term.strip() for term in configured):
+                    add(findings, CONFIG_PATH, "config.allowlist", "error", ".doc-guard.json allowed_terms must be a list of non-empty strings")
+                else:
+                    terms.extend(term.strip() for term in configured)
+    terms.extend(term.strip() for term in cli_terms)
+    return list(dict.fromkeys(term for term in terms if term))
 
 
 def directory_policy(path: Path, manifest: dict[str, Any] | None) -> dict[str, Any]:
@@ -366,7 +477,7 @@ def mask_preserving_newlines(text: str) -> str:
 
 
 def mask_markdown_code(text: str) -> str:
-    _, body = parse_frontmatter(text)
+    _, body, frontmatter = split_frontmatter(text)
     lines = body.splitlines(keepends=True)
     masked: list[str] = []
     fence: str | None = None
@@ -389,7 +500,7 @@ def mask_markdown_code(text: str) -> str:
     prose = "".join(masked)
     prose = re.sub(r"<!--.*?-->", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
     prose = re.sub(r"(`+)(.*?)\1", lambda m: mask_preserving_newlines(m.group(0)), prose, flags=re.DOTALL)
-    return prose
+    return mask_preserving_newlines(frontmatter) + prose
 
 
 def markdown_prose(text: str) -> str:
@@ -498,7 +609,7 @@ def check_json(path: Path, text: str, contract: dict[str, Any], findings: list[F
                 path,
                 "dependency.jsonschema",
                 "error",
-                "jsonschema is required for schema validation; install skills/doc-guard/requirements.txt",
+                "jsonschema is required for schema validation; install requirements.txt from the doc-guard skill directory",
             )
         else:
             schema = json.loads((SKILL_DIR / "schemas" / schema_name).read_text(encoding="utf-8"))
@@ -565,13 +676,13 @@ def check_csv(path: Path, text: str, contract: dict[str, Any], findings: list[Fi
     return items
 
 
-def lint_prose(items: list[dict[str, str]], findings: list[Finding]) -> None:
+def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_terms: Iterable[str] = ()) -> None:
     if not items:
         return
     try:
         proc = subprocess.run(
             ["node", str(PROSE_SCRIPT)],
-            input=json.dumps({"purpose": "technical", "items": items}, ensure_ascii=False),
+            input=json.dumps({"purpose": "technical", "items": items, "allowed_terms": list(allowed_terms)}, ensure_ascii=False),
             text=True,
             capture_output=True,
             check=False,
@@ -594,22 +705,21 @@ def lint_prose(items: list[dict[str, str]], findings: list[Finding]) -> None:
         for issue in result["issues"]:
             severity = "error" if issue["severity"] == "strong" else "warning"
             location = "" if result["id"] == "markdown" else result["id"]
-            suggestion = issue.get("suggestion") or ""
-            message = issue["name"]
-            if issue.get("text"):
-                message += f": {issue['text']}"
-            if issue.get("why"):
-                message += f" ({issue['why']})"
+            catalog = copy_catalog().get(issue["rule"], {})
+            suggestion = issue.get("suggestion") or catalog.get("suggestion", "")
+            reason = issue.get("why") or catalog.get("reason", "")
             add(
                 findings,
                 path,
                 f"prose.{issue['rule']}",
                 severity,
-                message,
+                issue["name"],
                 line=issue.get("line"),
                 column=issue.get("column"),
                 location=location,
                 suggestion=suggestion,
+                evidence=issue.get("text", ""),
+                reason=reason,
             )
 
 
@@ -636,34 +746,194 @@ def expand_paths(raw_paths: Iterable[str]) -> list[Path]:
     return unique
 
 
-def render(findings: list[Finding], output_format: str, fail_on: str) -> None:
+def normalized_reason_suggestion(tool: str, rule: str, message: str) -> tuple[str, str]:
+    reason = message
+    suggestion = ""
+    if rule == "heading.required":
+        suggestion = f"Add the required heading: {message.removeprefix('Missing required heading: ')}"
+    elif rule == "image.missing":
+        suggestion = "Create the image or update the link."
+    elif rule == "image.alt":
+        suggestion = "Add descriptive alt text."
+    elif rule == "source.missing":
+        suggestion = "Provide --source or add the default source file."
+    elif rule == "type.invalid":
+        suggestion = "Use a supported article type: prd, adr, plan, report, or rules."
+    elif rule == "fact-gate":
+        suggestion = "Restore the missing or changed source fact."
+    elif tool == "markdownlint" and rule == "process":
+        suggestion = "Install or repair markdownlint-cli2, then rerun."
+    elif re.match(r"^(?:Use|Avoid|Remove|Replace|Add|Keep|Turn)\b", message):
+        suggestion = message
+    return reason, suggestion
+
+
+def run_article_audit(path: Path, source: Path | None, article_type: str, findings: list[Finding]) -> dict[str, Any]:
+    if not ARTICLE_SCRIPT.exists():
+        add(findings, ARTICLE_SCRIPT, "dependency.doc-studio", "error", "--article-type requires the doc-studio skill")
+        return {"status": "skipped", "reason": "doc-studio is not installed"}
+    command = ["node", str(ARTICLE_SCRIPT), str(path), "--type", article_type, "--format", "json", "--repo-root", str(REPO_ROOT)]
+    if source is not None:
+        command.extend(["--source", str(source), "--skip-fact-gate"])
+    try:
+        completed = subprocess.run(command, cwd=REPO_ROOT, text=True, capture_output=True, check=False)
+    except OSError as exc:
+        add(findings, Path("."), "dependency.node", "error", f"Node.js is required for article checks: {exc}")
+        return {"status": "skipped", "reason": "Node.js is unavailable"}
+    try:
+        payload = json.loads(completed.stdout)
+    except json.JSONDecodeError:
+        add(findings, Path("."), "article.parse", "error", completed.stderr or completed.stdout or "article check returned invalid JSON")
+        return {"status": "ran", "exit_code": completed.returncode}
+    for item in payload.get("findings", []):
+        item_path = Path(item["file"])
+        if not item_path.is_absolute():
+            item_path = (REPO_ROOT / item_path).resolve()
+        reason, suggestion = normalized_reason_suggestion("doc-studio-articles", item["rule"], item["message"])
+        add(
+            findings,
+            item_path,
+            item["rule"],
+            item["severity"],
+            item["message"],
+            line=item.get("line"),
+            tool="doc-studio-articles",
+            reason=reason,
+            suggestion=suggestion,
+        )
+    return {"status": "ran", "exit_code": completed.returncode}
+
+
+def run_full_audit(paths: list[Path], base_sha: str, strict: bool, findings: list[Finding]) -> dict[str, Any]:
+    if not AUDIT_SCRIPT.exists():
+        add(findings, AUDIT_SCRIPT, "dependency.doc-studio", "error", "--full requires the doc-studio skill")
+        return {}
+    command = [sys.executable, str(AUDIT_SCRIPT), *map(str, paths), "--base-sha", base_sha, "--format", "json", "--skip-doc-guard", "--repo-root", str(REPO_ROOT)]
+    if strict:
+        command.append("--strict")
+    completed = subprocess.run(command, cwd=REPO_ROOT, text=True, capture_output=True, check=False)
+    try:
+        payload = json.loads(completed.stdout)
+    except json.JSONDecodeError:
+        add(findings, Path("."), "audit.parse", "error", completed.stderr or completed.stdout or "doc-studio audit returned invalid JSON")
+        return {}
+    for item in payload.get("findings", []):
+        path = Path(item["path"])
+        if not path.is_absolute():
+            path = (REPO_ROOT / path).resolve()
+        reason, suggestion = normalized_reason_suggestion(item.get("tool", "doc-studio"), item["rule"], item["message"])
+        add(
+            findings,
+            path,
+            item["rule"],
+            item["severity"],
+            item["message"],
+            line=item.get("line"),
+            column=item.get("column"),
+            location=item.get("location", ""),
+            suggestion=item.get("suggestion") or suggestion,
+            tool=item.get("tool", "doc-studio"),
+            evidence=item.get("evidence", ""),
+            reason=item.get("reason") or reason,
+        )
+    return payload.get("tools", {})
+
+
+def collect_file_details(findings: list[Finding], paths: Iterable[Path]) -> list[dict[str, Any]]:
+    ordered: list[Path] = []
+    seen: set[str] = set()
+    for path in [*paths, *(resolve_display_path(item.path) for item in findings)]:
+        key = str(path.resolve())
+        if key not in seen:
+            seen.add(key)
+            ordered.append(path.resolve())
+    details: list[dict[str, Any]] = []
+    cache: dict[str, list[str] | None] = {}
+    for path in ordered:
+        lines: list[str] | None = None
+        if path.is_file():
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeDecodeError):
+                lines = None
+        cache[str(path)] = lines
+        details.append({
+            "path": display_path(path),
+            "lines": len(lines) if lines is not None else None,
+            "findings": 0,
+            "failures": 0,
+        })
+    by_path: dict[str, dict[str, Any]] = {}
+    for item in details:
+        resolved = resolve_display_path(item["path"])
+        by_path[str(resolved)] = item
+    for finding in findings:
+        path = resolve_display_path(finding.path)
+        item = by_path.get(str(path))
+        lines = cache.get(str(path))
+        finding.file_lines = len(lines) if lines is not None else None
+        if lines is not None and finding.line is not None and 1 <= finding.line <= len(lines):
+            if path.suffix.lower() in MARKDOWN_EXTENSIONS or finding.rule.startswith("config."):
+                finding.source_line = lines[finding.line - 1].strip()
+        if item is not None:
+            item["findings"] += 1
+    return details
+
+
+def render(findings: list[Finding], output_format: str, fail_on: str, files: list[dict[str, Any]], tools: dict[str, Any] | None = None) -> None:
     threshold = SEVERITY_RANK[fail_on]
     failures = [finding for finding in findings if SEVERITY_RANK[finding.severity] >= threshold]
+    for item in files:
+        resolved = resolve_display_path(item["path"])
+        item["failures"] = sum(str(resolve_display_path(finding.path)) == str(resolved) for finding in failures)
+    summary: dict[str, Any] = {
+        "files": files,
+        "findings": len(findings),
+        "failures": len(failures),
+        "fail_on": fail_on,
+    }
+    if tools is not None:
+        summary["tools"] = tools
     if output_format == "json":
-        print(json.dumps({"summary": {"findings": len(findings), "failures": len(failures), "fail_on": fail_on}, "findings": [asdict(item) for item in findings]}, ensure_ascii=False, indent=2))
+        print(json.dumps({"summary": summary, "findings": [asdict(item) for item in findings]}, ensure_ascii=False, indent=2))
         return
-    for finding in findings:
-        location = finding.path
-        if finding.line is not None:
-            location += f":{finding.line}"
-            if finding.column is not None:
-                location += f":{finding.column}"
-        if finding.location:
-            location += f" [{finding.location}]"
-        message = f"{finding.severity} [{finding.rule}] {finding.message}"
-        if finding.suggestion:
-            message += f" Suggestion: {finding.suggestion}"
-        if output_format == "github":
+    if output_format == "github":
+        for finding in findings:
             props = f"file={finding.path}"
             if finding.line is not None:
                 props += f",line={finding.line}"
             if finding.column is not None:
                 props += f",col={finding.column}"
+            message = f"{finding.severity} [{finding.rule}] {finding.message}"
+            if finding.location:
+                message += f" [{finding.location}]"
+            if finding.evidence:
+                message += f" Text: {finding.evidence}"
+            if finding.suggestion:
+                message += f" Suggestion: {finding.suggestion}"
             print(f"::{finding.severity} {props}::{message}")
-        else:
-            print(f"{location}: {message}")
-    if output_format != "github":
-        print(f"doc-guard: {len(findings)} finding(s), {len(failures)} at or above {fail_on}")
+        return
+    findings_by_path: dict[str, list[Finding]] = {}
+    for finding in findings:
+        findings_by_path.setdefault(str(resolve_display_path(finding.path)), []).append(finding)
+    for item in files:
+        resolved = resolve_display_path(item["path"])
+        line_count = "unknown lines" if item["lines"] is None else f"{item['lines']} lines"
+        print(f"{item['path']} ({line_count}, {item['findings']} finding(s), {item['failures']} failure(s))")
+        for finding in findings_by_path.get(str(resolved), []):
+            location = f"{finding.line or 1}:{finding.column or 1}" if finding.line is not None else "1:1"
+            print(f"  {location} {finding.severity} [{finding.rule}] {finding.message}")
+            if finding.location:
+                print(f"    location: {finding.location}")
+            if finding.evidence:
+                print(f"    text: {finding.evidence}")
+            if finding.source_line:
+                print(f"    source: {finding.source_line}")
+            if finding.reason and finding.reason != finding.message:
+                print(f"    reason: {finding.reason}")
+            if finding.suggestion:
+                print(f"    suggestion: {finding.suggestion}")
+    print(f"doc-guard: {len(files)} file(s), {len(findings)} finding(s), {len(failures)} at or above {fail_on}")
 
 
 def main() -> int:
@@ -672,18 +942,29 @@ def main() -> int:
     parser.add_argument("--format", choices=["text", "json", "github"], default="text")
     parser.add_argument("--fail-on", choices=["error", "warning", "suggestion"], default="error")
     parser.add_argument("--no-prose", action="store_true", help="Skip prose linting")
+    parser.add_argument("--full", action="store_true", help="Run doc-guard plus the doc-studio mature-tool audit")
+    parser.add_argument("--strict", action="store_true", help="With --full, fail when a required audit tool is skipped")
     parser.add_argument("--source", type=Path, help="Source packet for deterministic fact preservation checks")
+    parser.add_argument("--article-type", help="Run article structure and image checks for prd, adr, plan, report, or rules")
+    parser.add_argument("--allow-term", action="append", default=[], metavar="TERM", help="Allow an exact project vocabulary term in prose linting")
     parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
     args = parser.parse_args()
     if not args.paths:
         parser.error("at least one path is required")
     if args.source and len(args.paths) != 1:
         parser.error("--source requires exactly one candidate path")
+    if args.article_type and len(args.paths) != 1:
+        parser.error("--article-type requires exactly one candidate path")
+    if args.strict and not args.full:
+        parser.error("--strict requires --full")
     contracts = json.loads(CONTRACTS_PATH.read_text(encoding="utf-8"))
     findings: list[Finding] = []
+    allowed_terms = load_allowed_terms(args.allow_term, findings)
     source_text = read_text(args.source, findings) if args.source else None
     manifest = load_manifest(findings)
     checked_paths = expand_paths(args.paths)
+    if args.article_type and (len(checked_paths) != 1 or not checked_paths[0].is_file()):
+        parser.error("--article-type requires exactly one existing file")
     deleted_paths: list[Path] = []
     for path in checked_paths:
         if not path.exists():
@@ -728,9 +1009,14 @@ def main() -> int:
         if not args.no_prose and items:
             for item in items:
                 item["path"] = str(path)
-            lint_prose(items, findings)
+            lint_prose(items, findings, allowed_terms)
     check_graph(checked_paths, findings, deleted_paths, args.base_sha)
-    render(findings, args.format, args.fail_on)
+    tools = run_full_audit(checked_paths, args.base_sha, args.strict, findings) if args.full else None
+    if args.article_type:
+        tools = tools if tools is not None else {}
+        tools["doc-studio-articles"] = run_article_audit(checked_paths[0], args.source, args.article_type, findings)
+    files = collect_file_details(findings, checked_paths)
+    render(findings, args.format, args.fail_on, files, tools)
     threshold = SEVERITY_RANK[args.fail_on]
     return 1 if any(SEVERITY_RANK[finding.severity] >= threshold for finding in findings) else 0
 

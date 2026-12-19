@@ -33,6 +33,20 @@ status: active
 
 新文档可在 Markdown frontmatter 中声明 `doc_type`、`owner`、`status`。`status` 取 `draft`、`active`、`deprecated`、`archived`。未声明时按路径契约或格式基础契约检查。
 
+## Frontmatter 边界
+
+frontmatter 必须位于文件开头，由 `---` 包围，采用检查器支持的扁平键值、键下列表、`metadata` 缩进映射或块标量形式。块最多 60 行、64 个顶层键；未知键、重复键、超限块或无法识别的行都不视为 frontmatter，整块留在正文中参与 prose lint。
+
+支持的键分为三组：
+
+- 技能元数据：`name`、`description`、`license`、`compatibility`、`metadata`、`allowed-tools`、`disable-model-invocation`、`references`、`paths`。
+- 文档元数据：`doc_type`、`id`、`owner`、`status`。
+- 显示元数据：`title`、`date`、`tags`、`author`。
+- 作者与发布元数据：`authors`、`aliases`、`slug`、`draft`。
+- 文档引用：`depends_on`、`references`、`supersedes`、`source_id`、`parent_id`。
+
+合法 frontmatter 在 lint 前按原行数屏蔽，因此报告行号与列号对应原文件，不因剥离头部而偏移。该边界防止设计 Token、YAML 配置或长正文被误判为元数据。
+
 ## 权威顺序
 
 冲突时按以下顺序裁决：
@@ -60,18 +74,32 @@ status: active
 
 生成文档必须标记生成器和源文件。手改生成产物视为无效变更，除非同时修改生成器并重新生成。
 
-## 跨文档 ID 图
+## 项目术语
+
+仓库根目录 `.doc-guard.json` 可声明项目词汇白名单：
+
+```json
+{"allowed_terms": ["Harness"]}
+```
+
+`allowed_terms` 必须是非空字符串数组。匹配区分大小写并要求完整命中，只抑制 vocabulary 类规则；结构、事实、助手腔和人工批准门不受影响。命令行 `--allow-term` 与项目配置叠加，适合一次性验证。产品名与普通同名词分别列出，避免把通用词一起豁免。
+
+## 统一命令行输出
+
+定稿检查只使用 `scripts/check.py --full`。文本输出按文件分组，包含总行数和汇总计数。每条问题包含位置与源行；命中原文、原因和建议按工具可用性填充。JSON 输出在 `summary.files` 与 `findings` 中给同样的结构化字段。`location` 主要给 JSON 或 CSV 字段路径，Markdown 使用 `line`, `column`, `source_line`。`--strict` 把必需工具跳过或失败视为阻断，`--article-type` 把文章结构检查并入同一入口。底层 `doc-studio` 适配脚本不是独立交付命令。
+
+## 跨文档标识图
 
 PRD、ADR、plan 和评估用例必须有稳定 `id`。Markdown 使用 frontmatter `id`，JSON 使用顶层 `id`，CSV 使用 `id` 列。
 
-引用可写在 frontmatter 或 JSON 的 `depends_on`、`references`、`supersedes`、`source_id`、`parent_id` 字段中，也可在 Markdown 正文使用 `[[ID]]`。检查脚本会报告重复 ID、未知引用和循环依赖。
+引用可写在 frontmatter 或 JSON 的 `depends_on`, `references`, `supersedes`, `source_id`, `parent_id` 字段中，也可在 Markdown 正文使用 `[[ID]]`。检查脚本会报告重复 ID、未知引用和循环依赖。
 
 ## Schema 迁移
 
-Schema 版本变化必须提供确定性迁移。首版支持：
+Schema 版本变化必须提供确定性迁移。首版支持。以下 `<doc-guard-dir>` 指宿主加载本技能时给出的绝对目录：
 
 ```bash
-python3 skills/doc-guard/scripts/migrate.py <files...> --contract eval-cases --write
+python3 "<doc-guard-dir>/scripts/migrate.py" <files...> --contract eval-cases --write
 ```
 
 该命令把评估用例从 schema version 1 升到 2，补充顶层 `id` 和每条用例的 `priority`。默认 dry-run，加 `--write` 才落盘。
@@ -79,7 +107,7 @@ python3 skills/doc-guard/scripts/migrate.py <files...> --contract eval-cases --w
 ## 旧文档分批迁移
 
 ```bash
-python3 skills/doc-guard/scripts/legacy_report.py --output trace-evals/doc-guard-legacy.json
+python3 "<doc-guard-dir>/scripts/legacy_report.py" --output trace-evals/doc-guard-legacy.json
 ```
 
 报告按目录分组，列出缺失元数据、稳定 ID 或旧 Schema 的文件。CI 只阻断变更文件；删除文档导致未变更文件出现悬空引用时，引用文件也会阻断。未变更文档按报告分批迁移，不要求一次性重写。
@@ -89,7 +117,7 @@ python3 skills/doc-guard/scripts/legacy_report.py --output trace-evals/doc-guard
 有 source packet 时运行：
 
 ```bash
-python3 skills/doc-guard/scripts/check.py <candidate.md> --source <source.md>
+python3 "<doc-guard-dir>/scripts/check.py" --full <candidate.md> --source <source.md>
 ```
 
 检查器比较数字、强制情态、否定、标识符和命名实体，并检查数字顺序。缺失、强化、反转或强否定新增即阻断；其他新增项为 warning。该门不证明语义连贯，也不证明所有关系保留；这些仍需语义审查和人工批准。

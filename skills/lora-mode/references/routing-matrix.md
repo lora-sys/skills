@@ -78,6 +78,7 @@
 | 演示文稿 | `skill:presentation-builder` |
 | 图像生成或编辑 | `skill:generate-image` |
 | Lora 风格插画 | `skill:lora-visual` |
+| loraSys 图标选择、品牌标与地图 pin | `skill:lora-icons` |
 | 多文档目标与约束共识 | `skill:grill-me-with-docs` |
 | 开源方案调查 | `skill:github-gem-seeker` |
 

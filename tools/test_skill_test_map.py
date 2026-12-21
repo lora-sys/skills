@@ -18,7 +18,7 @@ class SkillTestMapTests(unittest.TestCase):
 
     def test_map_covers_every_skill_and_declared_paths_exist(self) -> None:
         self.assertEqual(mapping.validate(self.payload), [])
-        self.assertEqual(len(self.payload["skills"]), 88)
+        self.assertEqual(len(self.payload["skills"]), 89)
 
     def test_ai_tone_has_one_owner_and_explicit_consumers(self) -> None:
         suite = next(item for item in self.payload["shared_suites"] if item["name"] == "ai-tone")

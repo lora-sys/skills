@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 175,
+  "total_files": 176,
   "batches": [
     {
       "directory": "docs",
@@ -55,12 +55,12 @@
     },
     {
       "directory": "skills",
-      "files": 129,
+      "files": 130,
       "issues": {
-        "missing frontmatter doc_type": 128,
-        "missing frontmatter id": 128,
-        "missing frontmatter owner": 128,
-        "missing frontmatter status": 128,
+        "missing frontmatter doc_type": 129,
+        "missing frontmatter id": 129,
+        "missing frontmatter owner": 129,
+        "missing frontmatter status": 129,
         "missing stable id": 1
       },
       "paths": [
@@ -323,6 +323,16 @@
         },
         {
           "path": "skills/lora-help/references/recipes.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/lora-icons/references/icon-index.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",

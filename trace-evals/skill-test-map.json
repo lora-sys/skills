@@ -57,6 +57,7 @@
         "interactive-teaching-page",
         "ketchup",
         "ketchup-video",
+        "lora-icons",
         "lora-visual",
         "oil-write",
         "presentation-builder"
@@ -430,6 +431,15 @@
     {
       "name": "lora-help",
       "module": "routing-governance",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "lora-icons",
+      "module": "content-production",
       "status": "gap",
       "tests": [],
       "evals": [],

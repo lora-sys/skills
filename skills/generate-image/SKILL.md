@@ -3,7 +3,7 @@ name: generate-image
 description: 使用七牛云 Modelink 生成、编辑或合成位图图像；代码级 SVG 与矢量图表除外。
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.4"
   author: lora
   api: Qiniu Modelink (https://api.qnaigc.com/v1)
   primaryEnv: MODELINK_API_KEY
@@ -11,7 +11,9 @@ metadata:
 
 # Generate Image（七牛云 Modelink）
 
-通过七牛云 Modelink 网关生成和编辑图片，一个 key 可用 GPT Image 系列和 Gemini 图像系列。
+通过七牛云 Modelink 网关生成和编辑图片，默认模型是 GPT-Image-2.5-Flare（Modelink 模型 ID `openai/gpt-image-2.5-flare`）。一个 key 可用 GPT Image 系列和 Gemini 图像系列。
+
+在 Modelink 调用时以详情页的完整模型 ID 为准：`openai/gpt-image-2.5-flare`（别名 `gpt-image-2.5-flare`）。列表接口不一定显示完整 ID。
 
 ## 何时使用
 
@@ -33,41 +35,79 @@ metadata:
 ## 快速开始
 
 ```bash
-# 文生图
+# 文生图（默认 openai/gpt-image-2.5-flare，quality medium / 1024x1024 / n 1 / png）
 python scripts/generate_image.py "山顶日落，photorealistic，暖色，无文字"
 
-# 编辑已有图片（图生图）
+# 横版海报
+python scripts/generate_image.py "..." --size 1536x1024
+
+# 编辑已有图片（图生图，最多 16 张参考图）
 python scripts/generate_image.py "把天空改成紫色" -i photo.jpg -o edited.png
 
-# 指定尺寸与质量
-python scripts/generate_image.py "海报背景" --size 1536x1024 --quality high
-
-# 透明底
+# 透明底（PNG）
 python scripts/generate_image.py "吉祥物贴纸" --background transparent -o mascot.png
+
+# 更高质量档（更贵，慎用）
+python scripts/generate_image.py "..." --quality high
+
+# Gemini 备选（14 档画幅 / 1K–8K / 思考深度）
+python scripts/generate_image.py "..." -m google/gemini-nano-banana-3 --resolution 1K --aspect-ratio 16:9
 ```
 
 路径相对本 skill 目录。输出默认写到当前目录 `generated_image.<ext>`，扩展名跟随 API 返回格式。**生成后必须回读图片检查**：构图、画幅、文字是否正确，模型不会主动报错。
 
 ## 选模型
 
-默认 `openai/gpt-image-2`。
+默认 `openai/gpt-image-2.5-flare`。
 
 | 需求 | 模型 |
 | --- | --- |
-| 默认，草稿到定稿全流程 | `openai/gpt-image-2` |
-| 更高画质（2.5 系列，额外支持 `xhigh`/`max` 质量档） | `openai/gpt-image-2.5-flare`、`openai/gpt-image-2.5-sunburst` |
-| 多图合成、GPT 反复做不好的对话式改图（备选） | `google/gemini-3.1-flash-image`（chat 路由，约 $0.067/张） |
+| 默认：日常生图、编辑、创作者素材、快速原型 | `openai/gpt-image-2.5-flare` |
+| 同系列备选 | `openai/gpt-image-2.5-sunburst`、`openai/gpt-image-2` |
+| Gemini 备选：14 档画幅、1K–8K、思考深度、透明通道/分层 SVG | `google/gemini-nano-banana-3`、`google/gemini-3.1-flash-image` |
 
-在七牛刊例价下 **gpt-image-2 才是便宜的那个**：1024² 一张，low 约 $0.006、medium 约 $0.053、high 约 $0.211；Gemini 1K 图约 $0.067，比 GPT low 贵 10 倍。省钱靠 quality 档位，不靠换模型。路由由脚本自动处理：模型名含 `gemini` 走 chat 接口，其余走 images 接口。
+路由由脚本自动处理：模型名含 `gemini` 走 chat 接口（`/v1/chat/completions`），其余走 OpenAI Images 原厂直通接口（`/bypass/openai/v1/images/generations|edits`）。
+
+### GPT-Image-2.5-Flare
+
+- 厂商 OpenAI；Modelink 模型 ID `openai/gpt-image-2.5-flare`，别名 `gpt-image-2.5-flare`。
+- 面向速度的图像生成与编辑模型，适合高并发日常生图、创作者内容和快速原型；上下文 400K。
+- 支持文生图与参考图编辑，最多 16 张参考图和可选遮罩；支持 `background`（auto/transparent/opaque）、`output_format`（png/jpeg/webp）、`output_compression`（0–100，jpeg/webp）。
+- `quality` 可选 auto/low/medium/high/xhigh/max（GPT Image 2 只到 high）。
+- **默认 quality 是 high，不是 medium。** 不写 `quality` 就按 high 跑，1K 约 $0.053/张；必须每次显式写 `"quality": "medium"`，1K 约 $0.0132/张。脚本默认总是显式发送 `quality: medium`。
+- 推荐默认配置：
+
+```json
+{
+  "model": "openai/gpt-image-2.5-flare",
+  "quality": "medium",
+  "size": "1024x1024",
+  "n": 1,
+  "output_format": "png"
+}
+```
+
+- 计费：图片输出 $30/M tokens、图片输入 $8/M tokens、文本输入 $5/M tokens；medium 1K 约 $0.0132/张，1000 张约 $13.2；high 1K 约 $0.053/张，是 medium 的 4 倍。以控制台账单为准。
+
+### Gemini-Nano-Banana-3（备选）
+
+- 厂商 Google；Modelink 模型 ID `google/gemini-nano-banana-3`，别名 `gemini-nano-banana-3`；Google 官方 Model ID `gemini-nano-banana-3`。
+- 多模态：输入和输出含文本、图片；上下文 128K，最大输出 64K。
+- 能力：高分辨率图像生成、对话式编辑、原生透明通道、图层拆分、对象分割、可提示的密集视觉感知、Google 网页与图片搜索增强、minimal/medium/high 三档思考深度、可编辑分层 SVG 输出；适用于电商素材、信息图、多轮图像编辑和高分辨率创意生产。
+- 输入参考图格式：PNG、JPEG、WebP、HEIC、HEIF；最多 14 张。
+- 输出：PNG、JPEG、分层 SVG。8K 下的 4:1、1:4、8:1、1:8 画幅不支持 WebP。
+- 参数（Gemini 原生名）：`imageSize`（1K/2K/4K/8K，也可自定义宽高，约 512×512–2048×2048）、`aspectRatio`（1:1、2:3、3:2、3:4、4:3、4:5、5:4、9:16、16:9、21:9、1:4、4:1、1:8、8:1 共 14 档）、`thinkingLevel`（MINIMAL/MEDIUM/HIGH）、`background`（AUTO/OPAQUE/TRANSPARENT）、`task`（TEXT_TO_IMAGE/EDIT/IMAGE_TO_IMAGE/VIDEO_TO_IMAGE）。这些参数名是 Gemini 原生写法；chat 路由对应 `image_config.image_size`、`image_config.aspect_ratio`、`reasoning_effort`、`image_config.background`，脚本按是否传 `-i` 自动选择生成或编辑。
+- 不支持 `temperature`、`topP`、`topK`、`seed`，传了会报错。
+- 计费：图片输出 $30/M tokens（¥207/M），按张估算 1K 约 $0.0336、2K 约 $0.0504、4K 约 $0.113、8K 约 $0.3402；输入 $1.50/M（¥10.35/M）、文本输出 $7.50/M、联网搜索 $0.014/次（¥0.0966/次）。Modelink 详情页未提 Batch 半价，按无半价估算。以控制台账单为准。
 
 ## 参数按模型路由分流
 
 发一个模型不支持的参数会被拒绝，脚本会在**发请求前**本地拦截并提示：
 
-- **GPT Image 系列（images 路由）**：`--size`（`auto`、`宽x高` 或预设 `1024x1024`/`1536x1024`/`1024x1536`/`2048x2048`/`2048x1152`/`3840x2160`/`2160x3840`；自定义要求 16 的倍数、最长边 ≤3840、长短边比 ≤3:1、总像素 655360–8294400）、`--quality`（low/medium/high/auto）、`--background`（auto/transparent/opaque）、`--output-format`（png/jpeg/webp）、`--output-compression`（0–100，仅 jpeg/webp）、`--n`（多张，上游透传）。
-- **Gemini 系列（chat 路由）**：`--aspect-ratio`（1:1、16:9、9:16、4:3、3:2、21:9 等 14 档）、`--resolution`（512/1K/2K/4K）、`--output-format`（png/jpeg，部分 gemini lite 模型默认 jpeg）。
+- **GPT Image 系列（images 路由）**：`--quality`（auto/low/medium/high，2.5/2.6 另有 xhigh/max；默认 `medium`，总是显式发送）、`--size`（默认 `1024x1024`；可选 `auto`、`宽x高` 或预设 `1024x1024`/`1536x1024`/`1024x1536`/`2048x2048`/`2048x1152`/`3840x2160`/`2160x3840`；自定义要求 16 的倍数、最长边 ≤3840、长短边比 ≤3:1、总像素 655360–8294400）、`--n`（默认 1）、`--output-format`（png/jpeg/webp，默认 png）、`--background`（auto/transparent/opaque）、`--output-compression`（0–100，仅 jpeg/webp）。
+- **Gemini 系列（chat 路由）**：`--aspect-ratio`（14 档，默认 `3:4`）、`--resolution`（1K/2K/4K/8K，默认 `2K`）、`--thinking-level`（minimal/medium/high，默认 `medium`）、`--background`（auto/transparent/opaque，默认 auto；透明背景仅 PNG）、`--output-format`（png/jpeg，默认 png）。
 
-`--dry-run` 免费打印完整请求体，先验证再花钱。
+默认配置：GPT Image 系列为 `quality=medium`、`size=1024x1024`、`n=1`、`output_format=png`；Gemini 系列为 `imageSize=2K`、`aspectRatio=3:4`、`background=AUTO`、`thinkingLevel=MEDIUM`。`--dry-run` 免费打印完整请求体，先验证再花钱。
 
 ## 写 prompt
 
@@ -81,19 +121,20 @@ prompt 质量比选模型更影响产出。每方面一句话：
 
 迭代措辞时走下面的「默认工作流」。
 
-## 默认工作流：GPT low 草稿，GPT high 定稿
+## 默认工作流：GPT-Image-2.5-Flare，每次显式 quality medium
 
-**全程用 `openai/gpt-image-2`，省钱靠 quality 档位：**
+1. **默认配置**：`openai/gpt-image-2.5-flare` + `quality: medium` + `1024x1024` + `n: 1` + `output_format: png`，1K 约 $0.0132/张。脚本已把 `quality: medium` 作为默认并每次显式发送，避免落到 API 默认的 high（约 $0.053/张，是 medium 的 4 倍）。
+2. **试方向/迭代**：保持 medium 和默认 `1024x1024`，改措辞和构图；需要横版/竖版用 `--size 1536x1024` 或 `1024x1536`。
+3. **定稿**：满意后用更大的 size（如 `2048x2048`），或需要更多细节时再考虑 `--quality high`/`xhigh`/`max`，先看单价再决定。
+4. **需要 14 档画幅、1K–8K、思考深度或透明通道/分层 SVG** 时切到 Gemini-Nano-Banana-3（`-m google/gemini-nano-banana-3`），按 1K 试方向、2K 定稿，4K/8K 按需。
 
-1. **草稿/迭代**：`--quality low`（1024² 约 $0.006/张），快速试措辞、构图、风格，随便废
-2. **定稿**：措辞认可后，用定稿 prompt 以 `--quality high` 正式出图（1024² 约 $0.21/张，海报/封面首选）；质量要求一般的配图用 `medium`（约 $0.053）即可；要微调而非重画时，把 low 草稿作为 `-i` 参考图喂给定稿请求
-3. **Gemini 只做特殊场景备选**：多参考图合成、GPT 反复做不好的对话式改图；不要用它出草稿——七牛价格下它比 GPT low 贵约 10 倍
-
-简单一次性图片直接 medium/high 一步出图，跳过草稿。价格为刊例价估算，以控制台账单为准。
+价格为刊例价估算，以控制台账单为准。
 
 ## 编辑与参考图
 
-`-i/--input` 可重复，最多 16 张；接受本地路径、HTTP(S) URL 或 data URL。本地文件自动 base64 编码。支持 png/jpeg/webp/gif。
+`-i/--input` 可重复，最多 16 张（`google/gemini-nano-banana-3` 最多 14 张）；接受本地路径、HTTP(S) URL 或 data URL。本地文件自动 base64 编码。支持 png/jpeg/webp/gif/heic/heif。
+
+GPT Image 2.5 的 JSON 编辑请求使用 `images` 数组（每项 `{"image_url": ...}`）；脚本已处理，直连时不要用 `image` 字段。
 
 ```bash
 # 单图编辑
@@ -105,24 +146,28 @@ python scripts/generate_image.py "把这两种风格融合" -i style_a.png -i st
 
 编辑时指令要具体："把天空换成日落色" 好过 "改一下天空"。
 
+蒙版局部编辑、图层拆分、图片放大、分层 SVG 走 Modelink 的 FAL 队列接口（`/queue/google/nano-banana-3/...`），当前脚本只封装同步生成与编辑。
+
 ## 脚本参数
 
 | 参数 | 作用 |
 | --- | --- |
 | `prompt` | 图片描述或编辑指令（必填） |
-| `-m`, `--model` | 模型 ID（默认 `openai/gpt-image-2`） |
+| `-m`, `--model` | 模型 ID（默认 `openai/gpt-image-2.5-flare`） |
 | `-o`, `--output` | 输出路径（默认 `generated_image.<ext>`） |
-| `-i`, `--input` | 参考图：路径/URL/data URL，可重复，最多 16 张 |
-| `--n` | 单次请求数量（gpt-image，上游透传） |
-| `--size` | `auto`/`宽x高`/预设（gpt-image） |
-| `--quality` | low/medium/high/auto（gpt-image；2.5 另有 xhigh/max） |
-| `--background` | auto/transparent/opaque（gpt-image） |
-| `--output-format` | png/jpeg/webp |
-| `--output-compression` | 0–100，仅 jpeg/webp |
-| `--aspect-ratio` | 画幅比例（gemini） |
-| `--resolution` | 512/1K/2K/4K（gemini） |
+| `-i`, `--input` | 参考图：路径/URL/data URL，可重复，最多 16 张（nano-banana-3 为 14 张） |
+| `--n` | 单次请求数量（gpt-image，默认 1） |
+| `--size` | `auto`/`宽x高`/预设（gpt-image，默认 `1024x1024`） |
+| `--quality` | auto/low/medium/high（gpt-image 2）；2.5/2.6 另有 xhigh/max；默认 `medium`，总是显式发送 |
+| `--background` | auto/transparent/opaque（gpt-image；gemini 走 `image_config.background`） |
+| `--output-format` | png/jpeg/webp（gpt-image，默认 png）；gemini 仅 png/jpeg |
+| `--output-compression` | 0–100，仅 jpeg/webp（gpt-image） |
+| `--aspect-ratio` | 画幅比例，14 档（gemini，默认 3:4） |
+| `--resolution` | 1K/2K/4K/8K（gemini，默认 2K） |
+| `--thinking-level` | minimal/medium/high（gemini，默认 medium） |
 | `--api-key` | 临时覆盖 key 解析 |
-| `--base-url` | 覆盖 API 地址（默认 `https://api.qnaigc.com/v1`） |
+| `--base-url` | 覆盖 chat API 地址（默认 `https://api.qnaigc.com/v1`） |
+| `--images-base-url` | 覆盖 GPT Image API 地址（默认 `https://api.qnaigc.com/bypass/openai/v1`） |
 | `--timeout` | 单请求超时秒数（默认 300） |
 | `--retries` | 429/5xx/网络错误重试次数（默认 2） |
 | `--dry-run` | 打印请求体后退出，不发送不计费 |
@@ -130,20 +175,64 @@ python scripts/generate_image.py "把这两种风格融合" -i style_a.png -i st
 
 ## API 形态（不经脚本直连时）
 
+GPT Image 2.5 Flare 走同步 OpenAI Images 原厂直通接口。
+
+文生图 `POST /bypass/openai/v1/images/generations`：
+
 ```bash
-curl -s https://api.qnaigc.com/v1/images/generations \
+curl -s https://api.qnaigc.com/bypass/openai/v1/images/generations \
   -H "Authorization: Bearer $MODELINK_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model": "openai/gpt-image-2", "prompt": "白墙前的红色自行车", "quality": "high"}'
+  -d '{
+    "model": "openai/gpt-image-2.5-flare",
+    "prompt": "白墙前的红色自行车",
+    "quality": "medium",
+    "size": "1024x1024",
+    "n": 1,
+    "output_format": "png"
+  }'
 ```
 
-响应中 `data[].b64_json` 是裸 base64（非 data URL），`data[].output_format` 指示真实格式；`usage` 返回 token 与张数计数。图生图用 `POST /v1/images/edits`，`image` 字段接受 URL、data URI 或裸 base64 的数组。Gemini 系列走 `POST /v1/chat/completions`，图片在 `choices[0].message.images[].image_url.url`（data URL）。
+编辑 `POST /bypass/openai/v1/images/edits`：
+
+```bash
+curl -s https://api.qnaigc.com/bypass/openai/v1/images/edits \
+  -H "Authorization: Bearer $MODELINK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "openai/gpt-image-2.5-flare",
+    "prompt": "把背景改成日落海滩",
+    "images": [{"image_url": "https://example.com/source.png"}],
+    "quality": "medium",
+    "size": "1024x1024",
+    "n": 1,
+    "output_format": "png"
+  }'
+```
+
+响应中 `data[].b64_json` 是裸 base64（非 data URL），`usage` 返回 token 计数；图片输出按 $30/M tokens 计费。
+
+Gemini 系列走 `POST /v1/chat/completions`，图片在 `choices[0].message.images[].image_url.url`（data URL）。`image_config.background` 可传 `AUTO`/`TRANSPARENT`/`OPAQUE`（透明背景仅 PNG）。参考图作为 `image_url` 放在 `messages[].content` 中。
+
+```bash
+curl -s https://api.qnaigc.com/v1/chat/completions \
+  -H "Authorization: Bearer $MODELINK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "google/gemini-nano-banana-3",
+    "messages": [{"role": "user", "content": [{"type": "text", "text": "白墙前的红色自行车"}]}],
+    "modalities": ["image", "text"],
+    "reasoning_effort": "medium",
+    "image_config": {"aspect_ratio": "3:4", "image_size": "2K", "background": "AUTO"}
+  }'
+```
 
 ## 注意事项
 
+- **默认 quality 陷阱**：GPT-Image-2.5-Flare 省略 `quality` 时按 high 计费（1K 约 $0.053/张）；直连时每次都写 `"quality": "medium"`（1K 约 $0.0132/张）。脚本已默认显式发送 medium。
 - **模型不可信于文字**：图内文字常拼错或乱码，需要文字时让模型"no text"，再用代码叠加真实文字。
 - **生成图是插画不是证据**：永远不要把生成图当作显微、成像、实验结果的替代；配图需标注"AI 生成/示意"。
-- **计费请求**：迭代措辞时用低质量/低分辨率省钱；`--dry-run` 免费。生成耗时约 5–60 秒。
+- **计费请求**：迭代措辞时用 medium 和默认 `1024x1024`；`--dry-run` 免费。生成耗时约 5–60 秒。
 - **隐私**：参考图会上传到七牛云网关，不要发送未公开的敏感数据或受隐私约束的图片。
 - **安全**：key 只放环境变量或 gitignored 文件；不要写进仓库、日志或截图。一旦泄露立即在控制台禁用并轮换。
 - **拒绝**：内容政策拒绝通常表现为无图返回或 400/403，改写措辞重试；临床与解剖类题材更容易触发。

@@ -2,8 +2,8 @@
 """Generate or edit images through the Qiniu Modelink API (OpenAI-compatible).
 
 Routes:
-  - openai/gpt-image-*          -> POST /v1/images/generations | /v1/images/edits
-  - google/gemini-*-image*      -> POST /v1/chat/completions (image_config)
+  - openai/gpt-image-*          -> POST /bypass/openai/v1/images/generations | /images/edits
+  - google/gemini-*             -> POST /v1/chat/completions (image_config)
 
 Stdlib only; Python 3.9+. The API key is resolved from (never logged):
   1. --api-key
@@ -24,11 +24,22 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_BASE_URL = "https://api.qnaigc.com/v1"
-DEFAULT_MODEL = "openai/gpt-image-2"
+DEFAULT_IMAGES_BASE_URL = "https://api.qnaigc.com/bypass/openai/v1"
+DEFAULT_MODEL = "openai/gpt-image-2.5-flare"
 GPT_IMAGE_MODELS = [
-    "openai/gpt-image-2",
     "openai/gpt-image-2.5-flare",
     "openai/gpt-image-2.5-sunburst",
+    "openai/gpt-image-2",
+]
+GPT_DEFAULTS = {
+    "quality": "medium",
+    "size": "1024x1024",
+    "n": 1,
+    "output_format": "png",
+}
+GEMINI_IMAGE_MODELS = [
+    "google/gemini-nano-banana-3",
+    "google/gemini-3.1-flash-image",
 ]
 SIZE_PRESETS = [
     "1024x1024", "1536x1024", "1024x1536",
@@ -36,13 +47,22 @@ SIZE_PRESETS = [
 ]
 ASPECT_RATIOS = ["1:1", "1:4", "1:8", "2:3", "3:2", "3:4", "4:1", "4:3",
                  "4:5", "5:4", "8:1", "9:16", "16:9", "21:9"]
-IMAGE_SIZES = ["512", "1K", "2K", "4K"]
+GEMINI_RESOLUTIONS = ["1K", "2K", "4K", "8K"]
+GEMINI_THINKING_LEVELS = ["minimal", "medium", "high"]
+GEMINI_DEFAULTS = {
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "background": "auto",
+    "thinking_level": "medium",
+}
 MIME_BY_EXT = {
     ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
     ".webp": "image/webp", ".gif": "image/gif",
+    ".heic": "image/heic", ".heif": "image/heif",
 }
 EXT_BY_MIME = {
-    "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "image/gif": ".gif",
+    "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp",
+    "image/gif": ".gif", "image/heic": ".heic", "image/heif": ".heif",
 }
 USER_AGENT = "lora-generate-image-skill/1.0"
 
@@ -129,7 +149,7 @@ def read_reference(source):
     if not mime:
         sys.stderr.write(
             f"Error: unsupported reference format {path.suffix!r} "
-            "(png, jpeg, webp, gif are accepted): {source}\n".format(source=source)
+            f"(png, jpeg, webp, gif, heic, heif are accepted): {source}\n"
         )
         sys.exit(1)
     data = base64.b64encode(path.read_bytes()).decode("ascii")
@@ -168,22 +188,45 @@ def check_route_params(args):
     """Fail fast, before any billed request, on parameters the route ignores."""
     route = route_for(args.model)
     problems = []
+    if args.background and args.background not in ("auto", "transparent", "opaque"):
+        problems.append("--background must be auto, transparent, or opaque")
     if route == "images":
         if args.aspect_ratio:
-            problems.append(f"--aspect-ratio only applies to gemini models (use --size)")
+            problems.append("--aspect-ratio only applies to gemini models (use --size)")
         if args.resolution:
-            problems.append(f"--resolution only applies to gemini models (use --size)")
+            problems.append("--resolution only applies to gemini models (use --size)")
+        if args.thinking_level:
+            problems.append("--thinking-level only applies to gemini models")
+        if args.quality:
+            model = args.model.lower()
+            allowed = (["auto", "low", "medium", "high", "xhigh", "max"]
+                       if "2.5" in model or "2.6" in model
+                       else ["auto", "low", "medium", "high"])
+            if args.quality not in allowed:
+                problems.append(
+                    f"--quality for {args.model} must be one of: {', '.join(allowed)}"
+                )
+        if args.n is not None and args.n < 1:
+            problems.append("--n must be at least 1")
     else:
         if args.size:
             problems.append("--size only applies to gpt-image models (use --aspect-ratio/--resolution)")
         if args.quality:
             problems.append("--quality only applies to gpt-image models")
-        if args.background:
-            problems.append("--background only applies to gpt-image models")
+        if args.n is not None:
+            problems.append("--n only applies to gpt-image models")
+        if args.output_compression is not None:
+            problems.append("--output-compression only applies to gpt-image models")
+        if args.output_format and args.output_format not in ("png", "jpeg"):
+            problems.append("--output-format for gemini models must be png or jpeg")
         if args.aspect_ratio and args.aspect_ratio not in ASPECT_RATIOS:
             problems.append(f"--aspect-ratio must be one of: {', '.join(ASPECT_RATIOS)}")
-        if args.resolution and args.resolution not in IMAGE_SIZES:
-            problems.append(f"--resolution must be one of: {', '.join(IMAGE_SIZES)}")
+        if args.resolution and args.resolution not in GEMINI_RESOLUTIONS:
+            problems.append(f"--resolution must be one of: {', '.join(GEMINI_RESOLUTIONS)}")
+        if args.thinking_level and args.thinking_level not in GEMINI_THINKING_LEVELS:
+            problems.append(
+                f"--thinking-level must be one of: {', '.join(GEMINI_THINKING_LEVELS)}"
+            )
     if args.output_compression is not None:
         if args.output_format not in ("jpeg", "webp"):
             problems.append("--output-compression requires --output-format jpeg|webp")
@@ -228,21 +271,20 @@ def http_json(url, payload, key, timeout, retries):
 
 
 def build_images_payload(args, references):
-    payload = {"model": args.model, "prompt": args.prompt}
-    if args.size:
-        payload["size"] = args.size
-    if args.quality:
-        payload["quality"] = args.quality
+    payload = {
+        "model": args.model,
+        "prompt": args.prompt,
+        "quality": args.quality or GPT_DEFAULTS["quality"],
+        "size": args.size or GPT_DEFAULTS["size"],
+        "n": args.n if args.n is not None else GPT_DEFAULTS["n"],
+        "output_format": args.output_format or GPT_DEFAULTS["output_format"],
+    }
     if args.background:
         payload["background"] = args.background
-    if args.output_format:
-        payload["output_format"] = args.output_format
     if args.output_compression is not None:
         payload["output_compression"] = args.output_compression
-    if args.n is not None:
-        payload["n"] = args.n
     if references:
-        payload["image"] = [ref for ref, _ in references]
+        payload["images"] = [{"image_url": ref} for ref, _ in references]
     return payload
 
 
@@ -254,18 +296,18 @@ def build_chat_payload(args, references):
         "model": args.model,
         "messages": [{"role": "user", "content": content}],
         "modalities": ["image", "text"],
+        "reasoning_effort": args.thinking_level or GEMINI_DEFAULTS["thinking_level"],
     }
-    image_config = {}
-    if args.aspect_ratio:
-        image_config["aspect_ratio"] = args.aspect_ratio
-    if args.resolution:
-        image_config["image_size"] = args.resolution
+    image_config = {
+        "aspect_ratio": args.aspect_ratio or GEMINI_DEFAULTS["aspect_ratio"],
+        "image_size": args.resolution or GEMINI_DEFAULTS["resolution"],
+        "background": (args.background or GEMINI_DEFAULTS["background"]).upper(),
+    }
     if args.output_format:
         image_config["image_output_options"] = {
             "mime_type": "image/png" if args.output_format == "png" else "image/jpeg"
         }
-    if image_config:
-        payload["image_config"] = image_config
+    payload["image_config"] = image_config
     return payload
 
 
@@ -361,6 +403,8 @@ def list_models(args, base_url):
     print(
         "\nGPT Image models (images endpoints, not always listed above):\n"
         + "\n".join(f"  {m}" for m in GPT_IMAGE_MODELS)
+        + "\nGemini image models (chat endpoint, not always listed above):\n"
+        + "\n".join(f"  {m}" for m in GEMINI_IMAGE_MODELS)
     )
 
 
@@ -368,12 +412,12 @@ def list_models(args, base_url):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate or edit images via Qiniu Modelink (GPT Image 2 / Gemini).",
+        description="Generate or edit images via Qiniu Modelink (GPT-Image-2.5-Flare / Gemini).",
         epilog="Examples:\n"
                '  %(prog)s "sunset over mountains, photorealistic"\n'
+               '  %(prog)s "poster concept" --size 1536x1024\n'
                '  %(prog)s "make the sky purple" -i photo.jpg -o edited.png\n'
-               '  %(prog)s "poster bg" -m openai/gpt-image-2 --size 1536x1024 --quality high\n'
-               '  %(prog)s "mascot" -m google/gemini-3.1-flash-image --aspect-ratio 16:9\n'
+               '  %(prog)s "mascot" -m google/gemini-nano-banana-3 --resolution 1K --aspect-ratio 16:9\n'
                '  %(prog)s "test" --dry-run',
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -383,26 +427,33 @@ def main():
     parser.add_argument("-o", "--output", default=None,
                         help="output path (default: generated_image.<ext> in cwd)")
     parser.add_argument("-i", "--input", action="append", default=[], dest="inputs",
-                        help="reference image: local path, URL, or data URL (repeatable, max 16)")
+                        help="reference image: local path, URL, or data URL "
+                             "(repeatable; max 16, gemini-nano-banana-3 max 14)")
     parser.add_argument("--n", type=int, default=None,
                         help="number of images per request (gpt-image models; upstream passthrough)")
     parser.add_argument("--size", default=None,
-                        help="auto | WxH (16-multiples, <=3840, ratio<=3:1) | preset like 1536x1024 (gpt-image)")
+                        help="auto | WxH (16-multiples, <=3840, ratio<=3:1) | preset like 1536x1024 "
+                             "(gpt-image; default 1024x1024)")
     parser.add_argument("--quality", default=None,
-                        help="low | medium | high | auto (gpt-image; 2.5 also xhigh/max)")
+                        help="auto | low | medium | high | xhigh | max (gpt-image; "
+                             "default medium, always sent explicitly because the API default is high)")
     parser.add_argument("--background", default=None,
-                        help="auto | transparent | opaque (gpt-image)")
+                        help="auto | transparent | opaque (gpt-image; gemini chat passes it in image_config)")
     parser.add_argument("--output-format", default=None, choices=["png", "jpeg", "webp"],
-                        help="output container (default png)")
+                        help="output container (default png; gemini: png/jpeg)")
     parser.add_argument("--output-compression", type=int, default=None,
                         help="0-100, jpeg/webp only")
     parser.add_argument("--aspect-ratio", default=None,
-                        help="1:1, 16:9, 9:16, ... (gemini models)")
+                        help="1:1, 16:9, 9:16, ... (gemini; default 3:4)")
     parser.add_argument("--resolution", default=None,
-                        help="512 | 1K | 2K | 4K (gemini models)")
+                        help="1K | 2K | 4K | 8K (gemini; default 2K)")
+    parser.add_argument("--thinking-level", default=None, choices=GEMINI_THINKING_LEVELS,
+                        help="minimal | medium | high (gemini; default medium)")
     parser.add_argument("--api-key", default=None, help="override key resolution")
     parser.add_argument("--base-url", default=None,
-                        help=f"override API base (default {DEFAULT_BASE_URL})")
+                        help=f"override chat API base (default {DEFAULT_BASE_URL})")
+    parser.add_argument("--images-base-url", default=None,
+                        help=f"override GPT Image API base (default {DEFAULT_IMAGES_BASE_URL})")
     parser.add_argument("--timeout", type=int, default=300, help="seconds per request")
     parser.add_argument("--retries", type=int, default=2, help="retries for 429/5xx/network")
     parser.add_argument("--dry-run", action="store_true",
@@ -412,6 +463,11 @@ def main():
     args = parser.parse_args()
 
     base_url = (args.base_url or os.environ.get("MODELINK_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+    images_base_url = (
+        args.images_base_url
+        or os.environ.get("MODELINK_IMAGES_BASE_URL")
+        or DEFAULT_IMAGES_BASE_URL
+    ).rstrip("/")
 
     if args.list_models is not None:
         list_models(args, base_url)
@@ -419,33 +475,46 @@ def main():
 
     if not args.prompt:
         parser.error("a prompt is required (or use --list-models / --dry-run with a prompt)")
-    if len(args.inputs) > 16:
-        sys.stderr.write("Error: at most 16 reference images per request.\n")
+    route = route_for(args.model)
+    max_refs = 14 if "nano-banana-3" in args.model.lower() else 16
+    if len(args.inputs) > max_refs:
+        sys.stderr.write(
+            f"Error: at most {max_refs} reference images per request for {args.model}.\n"
+        )
         sys.exit(1)
 
     check_route_params(args)
-    if args.size:
-        validate_size(args.size)
+    if route == "images":
+        validate_size(args.size or GPT_DEFAULTS["size"])
 
     references = [read_reference(src) for src in args.inputs]
-    route = route_for(args.model)
     payload = (build_images_payload(args, references) if route == "images"
                else build_chat_payload(args, references))
 
+    endpoint = "/images/edits" if (route == "images" and references) else \
+               "/images/generations" if route == "images" else "/chat/completions"
+    api_base = images_base_url if route == "images" else base_url
+
     if args.dry_run:
-        endpoint = "/images/edits" if (route == "images" and references) else \
-                   "/images/generations" if route == "images" else "/chat/completions"
-        print(f"POST {base_url}{endpoint}")
+        print(f"POST {api_base}{endpoint}")
         print(json.dumps(summarize_body(payload), indent=2, ensure_ascii=False))
         print("(dry run — nothing sent, nothing billed)")
         return
 
     key = require_key(args)
-    endpoint = "/images/edits" if (route == "images" and references) else \
-               "/images/generations" if route == "images" else "/chat/completions"
 
-    print(f"Generating with {args.model} ({len(references)} reference image(s))...")
-    response = http_json(f"{base_url}{endpoint}", payload, key, args.timeout, args.retries)
+    if route == "chat":
+        cfg = payload["image_config"]
+        print(
+            f"Generating with {args.model} ({len(references)} reference image(s), "
+            f"{cfg['image_size']}, {cfg['aspect_ratio']}, thinking {payload['reasoning_effort']})..."
+        )
+    else:
+        print(
+            f"Generating with {args.model} ({len(references)} reference image(s), "
+            f"quality {payload['quality']}, {payload['size']}, n {payload['n']})..."
+        )
+    response = http_json(f"{api_base}{endpoint}", payload, key, args.timeout, args.retries)
 
     if route == "images":
         items = response.get("data") or []

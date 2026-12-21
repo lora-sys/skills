@@ -105,7 +105,7 @@ python scripts/generate_image.py "..." -m google/gemini-nano-banana-3 --resoluti
 发一个模型不支持的参数会被拒绝，脚本会在**发请求前**本地拦截并提示：
 
 - **GPT Image 系列（images 路由）**：`--quality`（auto/low/medium/high，2.5/2.6 另有 xhigh/max；默认 `medium`，总是显式发送）、`--size`（默认 `1024x1024`；可选 `auto`、`宽x高` 或预设 `1024x1024`/`1536x1024`/`1024x1536`/`2048x2048`/`2048x1152`/`3840x2160`/`2160x3840`；自定义要求 16 的倍数、最长边 ≤3840、长短边比 ≤3:1、总像素 655360–8294400）、`--n`（默认 1）、`--output-format`（png/jpeg/webp，默认 png）、`--background`（auto/transparent/opaque）、`--output-compression`（0–100，仅 jpeg/webp）。
-- **Gemini 系列（chat 路由）**：`--aspect-ratio`（14 档，默认 `3:4`）、`--resolution`（1K/2K/4K/8K，默认 `2K`）、`--thinking-level`（minimal/medium/high，默认 `medium`）、`--background`（auto/transparent/opaque，默认 auto；透明背景仅 PNG）、`--output-format`（png/jpeg，默认 png）。
+- **Gemini 系列（chat 路由）**：`--aspect-ratio`（14 档，默认 `3:4`）、`--resolution`（1K/2K/4K/8K，默认 `2K`）、`--thinking-level`（minimal/medium/high，默认 `medium`）、`--background`（auto/transparent/opaque，默认 auto；透明背景仅 PNG）、`--output-format`（png/jpeg，不传时由 API 输出 PNG）。
 
 默认配置：GPT Image 系列为 `quality=medium`、`size=1024x1024`、`n=1`、`output_format=png`；Gemini 系列为 `imageSize=2K`、`aspectRatio=3:4`、`background=AUTO`、`thinkingLevel=MEDIUM`。`--dry-run` 免费打印完整请求体，先验证再花钱。
 

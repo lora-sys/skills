@@ -219,6 +219,8 @@ def check_route_params(args):
             problems.append("--output-compression only applies to gpt-image models")
         if args.output_format and args.output_format not in ("png", "jpeg"):
             problems.append("--output-format for gemini models must be png or jpeg")
+        if args.background == "transparent" and args.output_format == "jpeg":
+            problems.append("transparent background requires PNG output (use --output-format png)")
         if args.aspect_ratio and args.aspect_ratio not in ASPECT_RATIOS:
             problems.append(f"--aspect-ratio must be one of: {', '.join(ASPECT_RATIOS)}")
         if args.resolution and args.resolution not in GEMINI_RESOLUTIONS:

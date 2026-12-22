@@ -29,7 +29,7 @@ LINE_STROKE_WIDTH = "1.7"
 MARKER_STROKE_WIDTHS = {"2", "2.5"}
 ICON_VIEWBOX = "0 0 24 24"
 MARKER_VIEWBOX = "0 0 48 60"
-ARROWS = {"arrow-ne", "arrow-right"}
+ARROWS = {"arrow-ne", "arrow-right", "arrow-up", "arrow-down", "arrow-left"}
 SIZES = (16, 20, 24)
 ZIP_DATE = (2026, 12, 22, 0, 0, 0)
 
@@ -233,9 +233,8 @@ def audit_pack(pack_dir: Path = PACK_DIR, zip_path: Path = ZIP_PATH) -> list[str
         elif path.read_text(encoding="utf-8") != content:
             problems.append(f"{filename} is out of date; run generate.py build")
 
-    if not zip_path.exists():
-        problems.append(f"missing zip {zip_path.name}; run generate.py build")
-    else:
+    # The zip is a gitignored local export; check it only when present.
+    if zip_path.exists():
         with zipfile.ZipFile(zip_path) as zf:
             zip_names = set(zf.namelist())
             wanted = {f"lora-icons/{n}.svg" for n in names}

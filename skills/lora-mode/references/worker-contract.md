@@ -14,7 +14,7 @@ Read /absolute/path/to/skills/show-me-your-work/SKILL.md before starting work.
 随后给出：
 
 - 目标与完成谓词。使用可观察结果，不写“把任务做完”。
-- 允许范围与禁止操作。写清文件、模块、命令、外部写入、提交和删除权限。
+- 允许范围与禁止操作。写清文件、模块、命令、外部写入、提交和删除权限。浏览器自动化只允许 Orca 内置浏览器、ego lite 或 Ardia；禁止自行启动无头 Chromium、Playwright、Puppeteer、chrome-headless-shell 等额外浏览器内核。
 - 文件、模块、数据与运行环境所有权。共享写入默认串行或拆分。
 - 进程与资源生命周期。列出本任务需要启动的浏览器、终端、dev server、构建/测试进程及关闭时机。未列出的进程不得预开；任务结束前必须关闭并清理临时产物。
 - 收尾检查与释放。worker 返回前必须运行 `~/.local/bin/orca-clean-lint`，退出码必须为 0，并逐项完成下方收尾清单；派发者在 worker 完成后及时关闭或释放会话与终端，清理 worktree、临时文件、截图和日志，只保留主工作区、最终报告和审计记录。
@@ -33,6 +33,7 @@ Read /absolute/path/to/skills/show-me-your-work/SKILL.md before starting work.
 - 可逆技术选择自行决定，并按 `skill:show-me-your-work` 记录依据。不向用户提问，除非触及明确的产品偏好、授权边界或不可逆操作。
 - 保持分配范围内的行为契约，不顺手重构或修改其他 owner 的文件。发现阻塞先报告，不静默扩大 diff。
 - 按需启动进程，不预开闲置资源。浏览器（含 ego lite）、终端、dev server、构建/测试进程只开当前任务需要的数量。
+- 浏览器自动化只允许 Orca 内置浏览器、ego lite 或 Ardia；禁止自行启动无头 Chromium、Playwright、Puppeteer、chrome-headless-shell 等额外浏览器内核。
 - 验证完成立即关闭自己启动的浏览器标签/渲染器、dev server、预览、测试 runner、临时终端和后台任务，不留到下次。
 - 返回前检查自己的进程树（`ps` 或 Orca 面板），确认没有本任务残留的 node、ego/Chromium 渲染器、codegraph、magpie MCP、SkyComputerUse、uvx、dev server 等子进程。有则 TERM，并清理临时文件、截图和日志。只清理本任务启动或明确归属本任务的资源，不杀共享服务、其他会话或系统进程。
 - 返回前运行 `~/.local/bin/orca-clean-lint`（每会话子进程上限 15，并检查空闲会话挂子进程、孤儿 MCP 进程和陈旧浏览器渲染器），退出码必须为 0，并逐项完成下方收尾清单。若失败，先清理本任务、本会话残留并重跑；其他 bot 的违规只报告，不越权清理。
@@ -46,7 +47,7 @@ worker 返回前必须逐项确认，并运行 `~/.local/bin/orca-clean-lint`，
 
 | 检查项 | 通过条件 |
 | --- | --- |
-| 浏览器 | 本任务打开的浏览器标签和渲染器已关闭。 |
+| 浏览器 | 只使用 Orca 内置浏览器、ego lite 或 Ardia；无自起无头浏览器或 Playwright 进程；本任务打开的标签和渲染器已关闭。 |
 | 会话子树 | 已检查本会话子树，无重复 MCP 或闲置子进程；闲置会话已重启或关闭。 |
 | 临时产物 | 本任务产生的临时文件、截图和日志已清理。 |
 | worktree 和工作区 | 本任务创建的临时 worktree 和工作区已关闭或删除；只保留主工作区、最终报告和审计记录。 |

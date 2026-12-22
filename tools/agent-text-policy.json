@@ -34,6 +34,12 @@
       "classification": "irreducible-judgment"
     },
     {
+      "glob": "rules/**",
+      "scope": "lazy",
+      "classification": "procedure",
+      "owner": "lora-sys"
+    },
+    {
       "glob": "trace-evals/fixtures/**",
       "scope": "fixture",
       "classification": "fixture"

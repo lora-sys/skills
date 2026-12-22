@@ -1,6 +1,6 @@
 ---
 name: lora-icons
-description: loraSys 专用手绘细线图标包：65 个 SVG、sprite.svg、preview.html 与地图 marker 资产；为 loraSys 页面、海报和文档选图标并遵守墨黑/朱红、16、20、24 px 尺寸和 ↗/→ 箭头规范。
+description: loraSys 专用手绘细线图标包：71 个 SVG、sprite.svg、preview.html 与地图 marker 资产；为 loraSys 页面、海报和文档选图标并遵守墨黑/朱红、16、20、24 px 尺寸和箭头规范。
 ---
 
 # Lora Icons
@@ -9,16 +9,16 @@ loraSys 专用图标资产包。图标是手绘细线风格，墨黑 `#2b2620` �
 
 ## 三层结构
 
-1. **图标库**：`assets/lora-icons/*.svg`，65 个 SVG 本体是唯一来源，不是散文件。
+1. **图标库**：`assets/lora-icons/*.svg`，71 个 SVG 本体是唯一来源，不是散文件。
 2. **生成器**：`scripts/generate.py`，颜色、线宽、画布、箭头和品牌标规范都固化在脚本里。`build` 一次重新生成全部派生文件。
 3. **技能说明**：本文件写风格铁律与用法，`references/icon-index.md` 是按用途分组的图标索引。
 
 ## 资产位置
 
-- `assets/lora-icons/`：65 个 SVG 图标、`sprite.svg`（63 个线框图标的 symbol 合集，不含两个 marker）、`preview.html`（全量预览）、`README.md`（原始说明）。
-- `assets/lora-icons.zip`：可直接下载和上传的完整包，包含 `lora-icons/` 下的全部图标、sprite、预览和 README。
+- `assets/lora-icons/`：71 个 SVG 图标、`sprite.svg`（69 个线框图标的 symbol 合集，不含两个 marker）、`preview.html`（全量预览）、`README.md`（原始说明）。
+- `assets/lora-icons.zip`：由 `build` 生成的完整上传包（含全部图标、sprite、预览和 README）。仓库 `.gitignore` 排除 `*.zip`，所以它是本地产物：需要上传时在本机跑一次 `build` 取用。
 - `scripts/generate.py`：构建、审计与新增图标的唯一入口。
-- `references/icon-index.md`：按用途分组的 65 个图标索引。
+- `references/icon-index.md`：按用途分组的 71 个图标索引。
 - 来源基准是 `/Users/lora/Downloads/lora-icons (1).zip`；`lora-icons.zip` 是旧版，没有 `sprite.svg`，不要用。
 
 ## 视觉规范
@@ -28,9 +28,10 @@ loraSys 专用图标资产包。图标是手绘细线风格，墨黑 `#2b2620` �
 - 线宽：普通图标 1.7；marker 为 2 和 2.5。
 - 画布：普通图标 `viewBox="0 0 24 24"`；地图 pin 为 `48x60`，底部居中锚点。
 - 尺寸：16、20、24 px，按界面层级选，不要放大到失真。
-- 箭头：只用 `arrow-ne.svg`（↗）和 `arrow-right.svg`（→），不要新增其他箭头样式。
+- 箭头：装饰性外链/跳转只用 `arrow-ne.svg`（↗）和 `arrow-right.svg`（→）；功能方向控件可用 `arrow-up.svg`、`arrow-down.svg`、`arrow-left.svg`，不用于装饰。
 - 品牌标：`brand-*.svg` 为细线单色，只使用墨黑，不加彩色填充。
 - 复用：顶栏、页脚、搜索共用同一套图标，搜索统一用 `search.svg`。
+- 控制：缩放用 `plus.svg` / `minus.svg`；暂停用 `pause.svg`（与 `play.svg` 成对）。
 - 地图 pin：西安用 `marker-xian.svg`，鹿儿岛用 `marker-kagoshima.svg`。
 
 ## 用法

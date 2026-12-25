@@ -16,9 +16,12 @@ the LICENSE file inside the skill directory governs. Upstream sources:
   t3dotgg/tstack (MIT), pinned at commit
   1085050f3baed1ac724caa4a8166145fb2ac88af. See LICENSE in each skill directory.
 - All skills listed in docs/pstack-skill-coverage.md, except the excluded
-  poteto-mode directory, are imported from or adapted from Cursor Plugins
-  pstack at commit c1a4e9f5775f9230341c4863b8cbf2be90d668d8,
-  Lauren Tan (MIT). See LICENSE in each skill directory.
+  poteto-mode directory, are imported from or adapted from pstack
+  (cursor/plugins/pstack; mirror backnotprop/pstack) at commit
+  c1a4e9f5775f9230341c4863b8cbf2be90d668d8, Lauren Tan (MIT).
+  See LICENSE in each skill directory. Coverage is audited against mirror
+  main at commit 8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7; see
+  docs/pstack-skill-coverage.md.
 - skills/lora-visual — adapted from oil-oil/oil-visual (MIT).
   See THIRD_PARTY_NOTICES.md in the skill directory.
 - skills/oil-write — adapted from oil-oil/oil-write (MIT, Copyright (c) 2026

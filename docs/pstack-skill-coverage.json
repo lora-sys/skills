@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream": "https://github.com/backnotprop/pstack",
-  "commit": "c1a4e9f5775f9230341c4863b8cbf2be90d668d8",
+  "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
   "skills": [
     {
       "source": "architect",
@@ -1217,7 +1217,7 @@
       "files": [
         {
           "path": "SKILL.md",
-          "upstream_sha256": "6f19adda85213b36d0728d2fadea3bf9211e64143ce92555b3a0475839ce77f9",
+          "upstream_sha256": "7224b8d792c02f0fad06da77a437958b9c4eee3971df5f5ebcce822c4b5251ed",
           "local_sha256": "3ab1f6136c5715925ca28b72d1e3b2bff82604c2c7237ce92096fef145e431bb",
           "changed": true
         }

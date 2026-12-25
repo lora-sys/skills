@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 176,
+  "total_files": 177,
   "batches": [
     {
       "directory": "docs",
@@ -55,12 +55,12 @@
     },
     {
       "directory": "skills",
-      "files": 130,
+      "files": 131,
       "issues": {
-        "missing frontmatter doc_type": 129,
-        "missing frontmatter id": 129,
-        "missing frontmatter owner": 129,
-        "missing frontmatter status": 129,
+        "missing frontmatter doc_type": 130,
+        "missing frontmatter id": 130,
+        "missing frontmatter owner": 130,
+        "missing frontmatter status": 130,
         "missing stable id": 1
       },
       "paths": [
@@ -913,6 +913,16 @@
         },
         {
           "path": "skills/oil-ui/references/direction-persuasion.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/oil-ui/references/goal-directives.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",

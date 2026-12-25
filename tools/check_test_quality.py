@@ -12,12 +12,21 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
+import json
+import os
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+BASELINE_VERSION = 1
+BASELINE_TOOL = "check_test_quality"
+PYTHON_SOURCE_ASSERTION_CODE = "python-source-string-assertion"
+JS_SOURCE_ASSERTION_CODE = "js-source-string-assertion"
 
 IGNORED_PARTS = {
     ".git",
@@ -118,6 +127,21 @@ class Finding:
     path: Path
     line: int
     message: str
+    code: str
+    source: str
+
+
+@dataclass(frozen=True)
+class BaselineEntry:
+    fingerprint: str
+    path: str
+    code: str
+    source: str
+    count: int
+
+
+class BaselineError(ValueError):
+    pass
 
 
 @dataclass(frozen=True)
@@ -425,13 +449,24 @@ def _python_function_name_markers(func: ast.AST, markers: list[Marker], file_hea
     return allowed
 
 
+def _normalize_source_line(line: str) -> str:
+    return " ".join(line.split())
+
+
+def _source_line(lines: list[str], line: int) -> str:
+    if 1 <= line <= len(lines):
+        return _normalize_source_line(lines[line - 1])
+    return ""
+
+
 def _audit_python(path: Path) -> list[Finding]:
     text = path.read_text(encoding="utf-8", errors="replace")
     try:
         tree = ast.parse(text)
     except SyntaxError:
         return []
-    markers = _line_markers(text.splitlines())
+    lines = text.splitlines()
+    markers = _line_markers(lines)
     scope_nodes = list(_scope_nodes(tree.body))
     module_scope = _analyze_scope(tree.body)
     first_def = min(
@@ -444,14 +479,22 @@ def _audit_python(path: Path) -> list[Finding]:
     )
     header_limit = max(0, min(15, first_def - 1))
     header_markers = [m for m in markers if m.line <= header_limit]
-    findings: list[tuple[int, str]] = []
+    findings: list[Finding] = []
     seen: set[tuple[int, str]] = set()
 
     def record(line: int, message: str) -> None:
         key = (line, message)
         if key not in seen:
             seen.add(key)
-            findings.append((line, message))
+            findings.append(
+                Finding(
+                    path,
+                    line,
+                    message,
+                    PYTHON_SOURCE_ASSERTION_CODE,
+                    _source_line(lines, line),
+                )
+            )
 
     def source_message(expr: ast.AST, scope: Scope) -> str:
         labels: set[str] = set()
@@ -490,10 +533,7 @@ def _audit_python(path: Path) -> list[Finding]:
         and _is_assert_call(node)
     ]
     scan_nodes(module_nodes, module_scope, header_markers)
-    return [
-        Finding(path, line, message)
-        for line, message in sorted(findings, key=lambda item: item[0])
-    ]
+    return sorted(findings, key=lambda finding: finding.line)
 
 
 JS_READ_RE = re.compile(
@@ -626,7 +666,15 @@ def _audit_js(path: Path) -> list[Finding]:
         key = (line, message)
         if key not in seen:
             seen.add(key)
-            findings.append(Finding(path, line, message))
+            findings.append(
+                Finding(
+                    path,
+                    line,
+                    message,
+                    JS_SOURCE_ASSERTION_CODE,
+                    _source_line(lines, line),
+                )
+            )
 
     for number, line in enumerate(lines, 1):
         stripped = line.lstrip()
@@ -702,16 +750,237 @@ def audit(paths: list[Path]) -> list[Finding]:
     return findings
 
 
+def _is_relative_to(path: Path, root: Path) -> bool:
+    try:
+        path.relative_to(root)
+    except ValueError:
+        return False
+    return True
+
+
+def _git_root(path: Path) -> Path | None:
+    probe = path if path.is_dir() else path.parent
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(probe), "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    if result.returncode != 0 or not result.stdout.strip():
+        return None
+    return Path(result.stdout.strip()).resolve()
+
+
+def _fingerprint_root(paths: list[Path]) -> Path:
+    resolved = [path.resolve() for path in paths]
+    git_roots = {_git_root(path) for path in resolved}
+    if len(git_roots) == 1:
+        root = next(iter(git_roots))
+        if root is not None:
+            return root
+    cwd = Path.cwd().resolve()
+    if all(_is_relative_to(path, cwd) for path in resolved):
+        return cwd
+    dirs = [path if path.is_dir() else path.parent for path in resolved]
+    try:
+        return Path(os.path.commonpath([str(directory) for directory in dirs]))
+    except ValueError:
+        return cwd
+
+
+def _relative_path(path: Path, root: Path) -> str:
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(root).as_posix()
+    except ValueError:
+        return Path(os.path.relpath(resolved, root)).as_posix()
+
+
+def _fingerprint(relative_path: str, code: str, source: str) -> str:
+    payload = "\0".join((relative_path, code, source))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _finding_fingerprint(finding: Finding, root: Path) -> str:
+    return _fingerprint(_relative_path(finding.path, root), finding.code, finding.source)
+
+
+def _baseline_entries(findings: list[Finding], root: Path) -> list[BaselineEntry]:
+    counts: dict[tuple[str, str, str], int] = {}
+    for finding in findings:
+        key = (_relative_path(finding.path, root), finding.code, finding.source)
+        counts[key] = counts.get(key, 0) + 1
+    entries = [
+        BaselineEntry(_fingerprint(path, code, source), path, code, source, count)
+        for (path, code, source), count in counts.items()
+    ]
+    entries.sort(key=lambda entry: (entry.path, entry.code, entry.source, entry.fingerprint))
+    return entries
+
+
+def _write_baseline(path: Path, entries: list[BaselineEntry]) -> None:
+    payload = {
+        "version": BASELINE_VERSION,
+        "tool": BASELINE_TOOL,
+        "findings": [
+            {
+                "fingerprint": entry.fingerprint,
+                "path": entry.path,
+                "code": entry.code,
+                "source": entry.source,
+                "count": entry.count,
+            }
+            for entry in entries
+        ],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _require_string(item: dict, key: str, index: int, path: Path) -> str:
+    value = item.get(key)
+    if not isinstance(value, str) or not value:
+        raise BaselineError(
+            f"malformed baseline {path}: findings[{index}].{key} must be a non-empty string"
+        )
+    return value
+
+
+def _load_baseline(path: Path) -> list[BaselineEntry]:
+    if not path.exists():
+        raise BaselineError(f"baseline not found: {path}")
+    if not path.is_file():
+        raise BaselineError(f"baseline is not a file: {path}")
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise BaselineError(f"malformed baseline {path}: invalid JSON: {error}") from error
+    except (OSError, UnicodeDecodeError) as error:
+        raise BaselineError(f"cannot read baseline {path}: {error}") from error
+    if not isinstance(raw, dict):
+        raise BaselineError(f"malformed baseline {path}: top-level value must be an object")
+    if raw.get("tool") != BASELINE_TOOL:
+        raise BaselineError(f"malformed baseline {path}: tool must be '{BASELINE_TOOL}'")
+    version = raw.get("version")
+    if type(version) is not int or version != BASELINE_VERSION:
+        raise BaselineError(
+            f"malformed baseline {path}: unsupported version {version!r}; expected {BASELINE_VERSION}"
+        )
+    raw_findings = raw.get("findings")
+    if not isinstance(raw_findings, list):
+        raise BaselineError(f"malformed baseline {path}: findings must be a list")
+    entries: list[BaselineEntry] = []
+    seen: set[str] = set()
+    for index, item in enumerate(raw_findings):
+        if not isinstance(item, dict):
+            raise BaselineError(f"malformed baseline {path}: findings[{index}] must be an object")
+        fingerprint = _require_string(item, "fingerprint", index, path)
+        relative = _require_string(item, "path", index, path)
+        code = _require_string(item, "code", index, path)
+        source = item.get("source")
+        if not isinstance(source, str):
+            raise BaselineError(
+                f"malformed baseline {path}: findings[{index}].source must be a string"
+            )
+        count = item.get("count")
+        if type(count) is not int or count < 1:
+            raise BaselineError(
+                f"malformed baseline {path}: findings[{index}].count must be a positive integer"
+            )
+        if Path(relative).is_absolute():
+            raise BaselineError(
+                f"malformed baseline {path}: findings[{index}].path must be repo-relative"
+            )
+        expected = _fingerprint(relative, code, source)
+        if fingerprint != expected:
+            raise BaselineError(
+                f"malformed baseline {path}: findings[{index}].fingerprint does not match "
+                "path, code, and source"
+            )
+        if fingerprint in seen:
+            raise BaselineError(f"malformed baseline {path}: duplicate fingerprint {fingerprint}")
+        seen.add(fingerprint)
+        entries.append(BaselineEntry(fingerprint, relative, code, source, count))
+    return entries
+
+
+def _compare_with_baseline(
+    findings: list[Finding], entries: list[BaselineEntry], root: Path
+) -> tuple[list[Finding], list[tuple[BaselineEntry, int]], int]:
+    remaining = {entry.fingerprint: entry.count for entry in entries}
+    new_findings: list[Finding] = []
+    unchanged = 0
+    for finding in findings:
+        fingerprint = _finding_fingerprint(finding, root)
+        if remaining.get(fingerprint, 0) > 0:
+            remaining[fingerprint] -= 1
+            unchanged += 1
+        else:
+            new_findings.append(finding)
+    resolved = [
+        (entry, remaining[entry.fingerprint])
+        for entry in entries
+        if remaining.get(entry.fingerprint, 0) > 0
+    ]
+    return new_findings, resolved, unchanged
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paths", nargs="*", type=Path)
+    parser.add_argument(
+        "--write-baseline",
+        type=Path,
+        metavar="PATH",
+        help="write current findings as a versioned baseline and exit 0",
+    )
+    parser.add_argument(
+        "--baseline",
+        type=Path,
+        metavar="PATH",
+        help="compare with a baseline; fail only on new findings",
+    )
     args = parser.parse_args(argv)
+    if args.write_baseline and args.baseline:
+        print("--write-baseline cannot be combined with --baseline", file=sys.stderr)
+        return 2
     paths = args.paths or [ROOT]
     for path in paths:
         if not path.exists():
             print(f"{path}: path not found", file=sys.stderr)
             return 2
+    root = _fingerprint_root(paths)
     findings = audit(paths)
+    if args.write_baseline:
+        entries = _baseline_entries(findings, root)
+        _write_baseline(args.write_baseline, entries)
+        noun = "entry" if len(entries) == 1 else "entries"
+        print(
+            f"wrote {len(entries)} baseline {noun} from "
+            f"{len(findings)} test-quality finding(s) to {args.write_baseline}"
+        )
+        return 0
+    if args.baseline:
+        try:
+            entries = _load_baseline(args.baseline)
+        except BaselineError as error:
+            print(error, file=sys.stderr)
+            return 2
+        new_findings, resolved, unchanged = _compare_with_baseline(findings, entries, root)
+        for finding in new_findings:
+            print(f"{finding.path}:{finding.line}: test-quality: {finding.message} [new]")
+        for entry, count in resolved:
+            suffix = f" (x{count})" if count > 1 else ""
+            print(f"baseline resolved: {entry.path}: {entry.code}: {entry.source}{suffix}")
+        resolved_total = sum(count for _, count in resolved)
+        print(
+            f"{len(new_findings)} new test-quality finding(s), "
+            f"{resolved_total} resolved, {unchanged} unchanged"
+        )
+        return 1 if new_findings else 0
     for finding in findings:
         print(f"{finding.path}:{finding.line}: test-quality: {finding.message}")
     if findings:

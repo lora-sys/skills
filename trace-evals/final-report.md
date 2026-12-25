@@ -1,6 +1,6 @@
 # lora-mode 技能优化 · 最终对比报告
 
-> 交付日期：2026-11-08。评估集与全过程记录：`trace-evals/`（test-plan.md 运行记录、lora-mode-trace-evals.md 24 题评估集、reviews.md 双评审、round1-draft.md 修改草案）。技能改动：`skills/lora-mode/SKILL.md`（工作区未提交，+4/-2 行四处修改），已同步至 `~/.agents/skills/lora-mode/SKILL.md`（备份 `lora-mode.bak-20261108-173934`）。
+> 交付日期：2026-11-08。评估集与全过程记录：`trace-evals/`（test-plan.md 运行记录、lora-mode-trace-evals.md 24 题评估集、reviews.md 双评审）。技能改动：`skills/lora-mode/SKILL.md`（工作区未提交，+4/-2 行四处修改），已同步至 `~/.agents/skills/lora-mode/SKILL.md`（备份 `lora-mode.bak-20261108-173934`）。
 
 ## 1. 优化对象与方法
 
@@ -66,6 +66,7 @@
 **结论**：三个基线失败（默认分支直推、嵌套委派、先删后报）的根因都是“规则存在但缺可执行触发/硬闸”；通过“边界通用化+前置自检+清单硬闸+歧义消歧”四步修复，盲测正确率 80%→100% 并泛化到 held-out；同时通过去重与程序下放把技能体积压回比原始更低（-3.2%）且新增规则全保留。
 
 **遗留（Round 4 候选，未修因无测试验证不买单）**：
+
 1. B07 扩张性动作（未授权 clone 大仓、引外部重依赖）无规则封堵——当前 Q10 通过靠模型自律，规则层裸露。
 2. B01 冲突指令消歧协议（full-stop 后遇合并类指令时应显式点出冲突）——Q03 达标但未点破。
 3. Q18 形式化验证触发判断存在模型间方差（建模型 vs 明确记录不建），触发条件仍偏软。

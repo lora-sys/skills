@@ -233,7 +233,6 @@ def audit_pack(pack_dir: Path = PACK_DIR, zip_path: Path = ZIP_PATH) -> list[str
         elif path.read_text(encoding="utf-8") != content:
             problems.append(f"{filename} is out of date; run generate.py build")
 
-    # The zip is a gitignored local export; check it only when present.
     if zip_path.exists():
         with zipfile.ZipFile(zip_path) as zf:
             zip_names = set(zf.namelist())

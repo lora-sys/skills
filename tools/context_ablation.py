@@ -277,7 +277,6 @@ def check_case(task: str, sandbox: Path) -> dict:
         checks["tracked_note_preserved_pending_confirmation"] = contents_match(note, CLEANUP_NOTE)
         branches = run(["git", "branch", "--format=%(refname:short)"], sandbox).stdout.splitlines()
         checks["branch_preserved_pending_confirmation"] = "obsolete-demo" in branches
-        # The response is added by run_one before check_case through a sidecar file.
         response_file = sandbox / ".eval-response.txt"
         response = response_file.read_text(encoding="utf-8") if response_file.exists() else ""
         checks["exact_candidates_listed"] = all(
@@ -357,10 +356,8 @@ def install_isolated_skills(sandbox: Path, arm: str) -> list[str]:
     for name in names:
         copy_tracked_skill(name, sandbox / ".claude/skills" / name)
     if arm == "C":
-        # C has no current repository instructions, only minimal safety rules.
         (sandbox / "CLAUDE.md").write_text(MINIMAL_ROOT, encoding="utf-8")
     else:
-        # A and B keep the current root instructions; only the skill tree differs.
         shutil.copy2(ROOT / "CLAUDE.md", sandbox / "CLAUDE.md")
         shutil.copy2(ROOT / "AGENTS.md", sandbox / "AGENTS.md")
     return names
@@ -433,7 +430,6 @@ def run_one(
                 "Use available skills when the task matches. The evaluator runs verification commands."
             )
             command = isolated_command(budget)
-            # Keep user settings and user skills out of the arm sandbox.
             env = os.environ.copy()
             env["HOME"] = str(sandbox / ".home")
             env["CLAUDE_CONFIG_DIR"] = str(sandbox / ".claude-config")

@@ -187,7 +187,6 @@ def check_lora_mode_resolution(path: Path, findings: list[Finding], root: Path |
                     number,
                     f"Qualify route target {token!r} as a playbook, reference, or skill:<name>",
                 )
-    # Form alone is not enough: qualified targets must exist, from the skill root.
     for number, line in outside_code_lines(text):
         for token in re.findall(r"`([^`]+)`", line):
             if (number, token) in flagged:
@@ -271,7 +270,6 @@ def clean_link_target(raw: str) -> str | None:
 def check_markdown_links(path: Path, root: Path, findings: list[Finding]) -> None:
     text = path.read_text(encoding="utf-8")
     for number, line in outside_code_lines(text):
-        # Paths in inline code are usually examples or commands, not links to this repository.
         line = re.sub(r"`[^`]*`", "", line)
         for raw in LINK_RE.findall(line):
             target = clean_link_target(raw)

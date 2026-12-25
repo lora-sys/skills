@@ -134,6 +134,7 @@ test('same artifactId with distinct group or version stays distinct while duplic
  assert.equal(facts.calls[0].resolution,'unresolved');
  assert.equal(facts.calls[0].reason,'java-inherited-build-scope');
 });
+// test-quality: allow text-artifact - source reads only mutate Maven fixtures; assertions verify extractor output
 test('a Maven archetype template POM is not a project or resolution input',t=>{
  const args=fixture(t),template=path.join(args.root,'caller/src/main/resources/archetype-resources/pom.xml');
  fs.mkdirSync(path.dirname(template),{recursive:true});
@@ -231,6 +232,7 @@ test('paired declared dependency references keep BOM metadata fresh and disable 
  const stale=buildChangeQuestion(input);assert.equal(stale.status,'partial');
  const ref=stale.changedDefinitions.items.find(item=>item.head.definition.name==='run').head.knownReferences.items[0];assert.equal(ref.navigation.status,'resolution-input-changed');assert.equal(ref.navigation.location,null);
 });
+// test-quality: allow text-artifact - source reads only mutate Maven fixtures; assertions verify extractor output
 test('an inherited profile property that changes a nested dependency version cannot establish a default project route',t=>{
  const args=fixture(t,{version:'${route}'}),caller=path.join(args.root,'caller/pom.xml');
  fs.writeFileSync(caller,fs.readFileSync(caller,'utf8').replace('<artifactId>caller</artifactId>','<artifactId>caller</artifactId><properties><route>${chosen}</route><chosen>1</chosen></properties>'));
@@ -241,6 +243,7 @@ test('an inherited profile property that changes a nested dependency version can
  assert.ok(facts.languageScope.unknowns.some(p=>p.file==='caller/pom.xml' && p.detail.includes('conditional')));
 });
 
+// test-quality: allow text-artifact - source reads only mutate Maven fixtures; assertions verify extractor output
 test('unresolved explicit scope, type or classifier properties cannot silently become default jar visibility',t=>{
  for(const field of ['scope','type','classifier']){
   const args=fixture(t),caller=path.join(args.root,'caller/pom.xml');

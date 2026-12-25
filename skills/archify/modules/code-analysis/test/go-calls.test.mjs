@@ -121,6 +121,7 @@ test('Go imported module identity differs from directory names and package-decla
   assert.ok(facts.languageScope.typing.externalPackagesNotLoaded.includes('wrong.org/app/local'));
 });
 
+// test-quality: allow text-artifact - expected UTF-16 column is derived from the Go fixture source
 test('Go UTF-16 ranges, saved metadata freshness and paired changed-definition callers reuse source evidence', t => {
   const root = fixture(t, { 'lib/work.go': 'package lib\nfunc Work() { _ = "😀"; println("x"); }\n',
     'entry.go': 'package app\nimport "example.org/app/lib"\nfunc Entry() { lib.Work() }\n' });

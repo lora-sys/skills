@@ -590,25 +590,34 @@ def _audit_js(path: Path) -> list[Finding]:
     path_vars: dict[str, str] = {}
     read_vars: dict[str, str] = {}
     read_lines: set[int] = set()
+    module_path_vars: dict[str, str] = {}
+    module_read_vars: dict[str, str] = {}
+    read_vars_at_line: dict[int, dict[str, str]] = {}
     for number, line in enumerate(lines, 1):
-        if line.lstrip().startswith(("//", "*", "/*")):
-            continue
-        assignment = JS_ASSIGN_RE.search(line)
-        if not assignment:
-            continue
-        name = assignment.group(1)
-        rhs = assignment.group(2)
-        literal = _js_source_literal(rhs)
-        referenced_path = None
-        for known, label in path_vars.items():
-            if re.search(rf"\b{re.escape(known)}\b", rhs):
-                referenced_path = label
-                break
-        if has_read_indicator(rhs) and (literal or referenced_path):
-            read_vars[name] = literal or referenced_path or "source file"
-            read_lines.add(number)
-        elif literal and not has_read_indicator(rhs):
-            path_vars[name] = literal
+        if number in test_starts and number != first_test:
+            path_vars = dict(module_path_vars)
+            read_vars = dict(module_read_vars)
+            read_lines = set()
+        if not line.lstrip().startswith(("//", "*", "/*")):
+            assignment = JS_ASSIGN_RE.search(line)
+            if assignment:
+                name = assignment.group(1)
+                rhs = assignment.group(2)
+                literal = _js_source_literal(rhs)
+                referenced_path = None
+                for known, label in path_vars.items():
+                    if re.search(rf"\b{re.escape(known)}\b", rhs):
+                        referenced_path = label
+                        break
+                if has_read_indicator(rhs) and (literal or referenced_path):
+                    read_vars[name] = literal or referenced_path or "source file"
+                    read_lines.add(number)
+                elif literal and not has_read_indicator(rhs):
+                    path_vars[name] = literal
+        if first_test is None or number < first_test:
+            module_path_vars = dict(path_vars)
+            module_read_vars = dict(read_vars)
+        read_vars_at_line[number] = dict(read_vars)
 
     findings: list[Finding] = []
     seen: set[tuple[int, str]] = set()
@@ -627,7 +636,7 @@ def _audit_js(path: Path) -> list[Finding]:
             continue
         referenced = [
             (name, label)
-            for name, label in read_vars.items()
+            for name, label in read_vars_at_line.get(number, {}).items()
             if re.search(rf"\b{re.escape(name)}\b", line)
         ]
         if referenced:

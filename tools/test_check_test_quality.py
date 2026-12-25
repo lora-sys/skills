@@ -96,6 +96,22 @@ class TestQualityCheckerTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("0 test-quality findings", output)
 
+    def test_js_read_scope_does_not_leak_between_tests(self) -> None:
+        self.write(
+            "scope.test.mjs",
+            "import fs from 'node:fs';\n"
+            "test('first', () => {\n"
+            "  const source = fs.readFileSync('src/app.ts', 'utf8');\n"
+            "  assert.ok(source.includes('app'));\n"
+            "});\n"
+            "test('second', () => {\n"
+            "  assert.ok(source.includes('app'));\n"
+            "});\n",
+        )
+        findings = module.audit([self.root])
+        self.assertEqual(len(findings), 1)
+        self.assertIn("src/app.ts", findings[0].message)
+
     def test_ignores_agent_install_copies(self) -> None:
         self.write(
             ".agents/skills/example/test_bad.py",

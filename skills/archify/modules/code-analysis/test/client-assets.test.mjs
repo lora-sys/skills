@@ -44,6 +44,7 @@ test('client assets: nothing can close the tag they are inlined in', () => {
   }
 });
 
+// test-quality: allow text-artifact - verifies vendored text assets cannot escape or misstate their license
 test('client assets: the embedded three.js cannot close or escape its inert script element', () => {
   const three = fs.readFileSync(new URL('../overlay/vendor/three.min.js', import.meta.url), 'utf8');
   assert.doesNotMatch(three, /<\/script|<!--|<script/i);

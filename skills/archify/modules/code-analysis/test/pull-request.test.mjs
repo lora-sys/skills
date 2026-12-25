@@ -101,6 +101,7 @@ test('live PR analysis verifies tasks against captured head, retains merge-base 
   assert.equal(fs.readFileSync(path.join(view.out,'analysis/repo.analysis.html'),'utf8'),last);
 });
 
+// test-quality: allow text-artifact - source reads build git fixtures; assertions verify generated PR receipt markdown
 test('pinned CLI reviews an exact base and head with renamed source and preserves the last complete report', t => {
   const f = fixture(t);
   const source = fs.readFileSync(path.join(f.root, 'b.ts'), 'utf8');

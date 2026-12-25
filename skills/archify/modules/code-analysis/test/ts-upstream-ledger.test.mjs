@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { PROJECT_CASES, MODULE_CASES, SYNTAX_CASES, DEFINITION_CASES } from './ts-official-cases.mjs';
 
+// test-quality: allow text-artifact - ledger consistency intentionally reads the executable projection test file
 test('selected upstream observations have a unique reviewed status and executable projection', () => {
   const ledger = JSON.parse(fs.readFileSync(new URL('./ts-upstream-cases.json', import.meta.url), 'utf8'));
   const tests = fs.readFileSync(new URL('./ts-upstream-alignment.test.mjs', import.meta.url), 'utf8');

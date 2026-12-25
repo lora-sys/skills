@@ -20,7 +20,7 @@
 
 ## 步骤
 
-1. **分类。** 先确定场景、文档类型和文件格式，再确定读者、所有者和权威来源。类型与格式分开记录，例如“PRD / Markdown”或“评估用例 / JSON”。
+1. **分类。** 先确定场景、文档类型和文件格式，再确定读者、所有者和权威来源。类型与格式分开记录，例如“PRD / Markdown”或“评估用例 / JSON”。DESIGN、交互矩阵、AGENTS、README、生成文档和历史文档的权威归属按 `references/document-authority.md`；同一关注点只保留一份当前权威。
 2. **定来源。** 只读当前任务相关来源。冲突按 `skill:doc-guard` 的权威顺序处理；格式规范不能推翻内容权威。无法裁决时保留冲突并交给所有者。
 3. **定契约。** 读取 `../doc-guard/references/contracts.md`。没有契约时使用格式基础检查，并记录契约缺口。生成文档先确认生成器和源文件。
 4. **执行分流。** 机械修改直接应用并进入第 5 步；实质编辑转 `playbooks/document-studio.md`，先产生 source packet、fact ledger 和语义 findings，取得人工批准后再改稿。技术文档用 `skill:technical-writing`，PR、Issue、审查意见和工程文档用 `skill:engineering-writing`；生成文档先确认生成器和源文件。

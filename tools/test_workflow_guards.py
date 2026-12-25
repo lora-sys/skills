@@ -29,6 +29,7 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("python3 tools/check_doc_references.py", workflow)
 
     def test_local_ci_mirror_matches_workflow_tool_versions(self) -> None:
+        # test-quality: allow config - verifies CI workflow pins required tool versions and actions
         versions = json.loads((ROOT / "tools/ci-tool-versions.json").read_text(encoding="utf-8"))
         script = (ROOT / "tools/run_doc_guard_ci.sh").read_text(encoding="utf-8")
         workflow = (WORKFLOWS / "doc-guard.yml").read_text(encoding="utf-8")

@@ -20,7 +20,7 @@ Read /absolute/path/to/skills/show-me-your-work/SKILL.md before starting work.
 - 收尾检查与释放。worker 返回前必须运行 `~/.local/bin/orca-clean-lint`，退出码必须为 0，并逐项完成下方收尾清单；派发者在 worker 完成后及时关闭或释放会话与终端，清理 worktree、临时文件、截图和日志，只保留主工作区、最终报告和审计记录。
 - 输入材料与基线。绝对路径、当前 head、已有改动、启动与测试命令。
 - 必须保留的行为、相关工程原则和项目约束。只引用本任务需要的段落。
-- 交付物与证据。要求返回改动路径、实际命令、观察结果、限制和临时产物。
+- 交付物与证据。要求返回改动路径、实际命令、观察结果、限制和临时产物，证据包含 `references/dead-code-prevention.md` 要求的局部清理、测试质量、临时代码和文档权威检查。
 - 决策轨迹。第二行要求 worker 读取 `show-me-your-work/SKILL.md`。worker 继承协调者已经完成的目标/验收/边界复述，因此创建 start 行的首个 shell 记账动作不算业务工作。第一个 shell 动作只能创建分配日志目录并追加 `phase=start` 行；该行必须包含 task/session id、assigned scope 和 evidence pointer，不得在同一调用里 `ls`、搜索或做其他侦察。每个决定完成后、下一个工具调用前立即追加对应行；审计时补写不算实时日志。多个 worker 各写各的文件。主代理检查工具轨迹中确实读取了该文件或运行其脚本，并核对日志内容。只有手工 TSV、没有技能读取或脚本证据时返回 `ISSUES`。
 - 聚合状态：`PASS`、`ISSUES` 或 `BLOCKED`。证据缺口不算 `PASS`。
 
@@ -39,6 +39,7 @@ Read /absolute/path/to/skills/show-me-your-work/SKILL.md before starting work.
 - 返回前运行 `~/.local/bin/orca-clean-lint`（每会话子进程上限 15，并检查空闲会话挂子进程、孤儿 MCP 进程和陈旧浏览器渲染器），退出码必须为 0，并逐项完成下方收尾清单。若失败，先清理本任务、本会话残留并重跑；其他 bot 的违规只报告，不越权清理。
 - 任务结束时释放 worker 会话、终端和子进程，不让闲置会话长期挂载 MCP 或浏览器子进程。
 - 返回 `PASS` 必须包含当前 head 的真实证据。没有运行、工具缺失、范围未覆盖或只能推测时返回 `ISSUES` 或 `BLOCKED`。
+- 交付前按 `references/dead-code-prevention.md` 记录本次局部清理完成项、删除候选证据、测试质量例外、文档权威更新和临时代码元数据。改动测试或可能含临时代码时实际运行 `python3 tools/check_test_quality.py <相关路径>` 与 `python3 tools/check_temporary_code.py <相关路径>`，项目有等价检查时用项目命令；记录命令、输出、未覆盖范围，失败或未运行不得返回 `PASS`。
 - 不提交、不推送、不创建 PR，除非 kickoff 明确包含该授权。
 
 ## 收尾清单
@@ -53,6 +54,7 @@ worker 返回前必须逐项确认，并运行 `~/.local/bin/orca-clean-lint`，
 | worktree 和工作区 | 本任务创建的临时 worktree 和工作区已关闭或删除；只保留主工作区、最终报告和审计记录。 |
 | 闲置 helper | 闲置 bot 会话 helper 已释放。 |
 | dev server 和 MCP | 无残留 dev server 或孤儿 MCP 进程。 |
+| 死代码预防与测试质量 | 按 `references/dead-code-prevention.md` 记录规则 1 完成项及规则 4、6 检查结果；检查器失败、未运行或范围外项已标为 `ISSUES`。 |
 | lint | `~/.local/bin/orca-clean-lint` 退出码为 0。 |
 
 只清理本任务创建或明确归属本任务的资源，不删其他 bot 的临时文件、工作区或活跃进程。

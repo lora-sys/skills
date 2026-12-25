@@ -3,6 +3,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -35,6 +36,22 @@ class TestQualityCheckerTests(unittest.TestCase):
         with contextlib.redirect_stdout(stdout):
             code = module.main([str(path) for path in paths])
         return code, stdout.getvalue()
+
+    def run_cli_args(self, *args: str) -> tuple[int, str, str]:
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            code = module.main(list(args))
+        return code, stdout.getvalue(), stderr.getvalue()
+
+    def write_bad_python(self, relative: str, marker: str) -> Path:
+        return self.write(
+            relative,
+            "from pathlib import Path\n"
+            "def test_bad():\n"
+            "    source = Path('src/app.py').read_text()\n"
+            f"    assert '{marker}' in source\n",
+        )
 
     def test_flags_python_test_reading_source_and_asserting_substring(self) -> None:
         self.write(
@@ -228,6 +245,116 @@ class TestQualityCheckerTests(unittest.TestCase):
         code, output = self.run_cli(bad)
         self.assertEqual(code, 1)
         self.assertIn("test-quality finding", output)
+
+    def test_existing_baseline_passes(self) -> None:
+        self.write_bad_python("test_bad.py", "app")
+        baseline = self.root / "baseline.json"
+        code, _, stderr = self.run_cli_args(
+            "--write-baseline", str(baseline), str(self.root)
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(stderr, "")
+        code, output, stderr = self.run_cli_args("--baseline", str(baseline), str(self.root))
+        self.assertEqual(code, 0)
+        self.assertEqual(stderr, "")
+        self.assertIn("0 new test-quality finding(s), 0 resolved, 1 unchanged", output)
+
+    def test_new_finding_fails_against_baseline(self) -> None:
+        self.write_bad_python("test_known.py", "known")
+        baseline = self.root / "baseline.json"
+        self.run_cli_args("--write-baseline", str(baseline), str(self.root))
+        self.write_bad_python("test_new.py", "fresh")
+        code, output, _ = self.run_cli_args("--baseline", str(baseline), str(self.root))
+        self.assertEqual(code, 1)
+        self.assertIn("test_new.py", output)
+        self.assertIn("[new]", output)
+        self.assertIn("1 new test-quality finding(s)", output)
+
+    def test_line_number_shift_does_not_create_new_finding(self) -> None:
+        self.write_bad_python("test_shift.py", "app")
+        baseline = self.root / "baseline.json"
+        self.run_cli_args("--write-baseline", str(baseline), str(self.root))
+        self.write(
+            "test_shift.py",
+            "\n\n\nfrom pathlib import Path\n"
+            "def test_bad():\n"
+            "    source = Path('src/app.py').read_text()\n"
+            "    assert 'app' in source\n",
+        )
+        code, output, _ = self.run_cli_args("--baseline", str(baseline), str(self.root))
+        self.assertEqual(code, 0)
+        self.assertIn("0 new test-quality finding(s)", output)
+
+    def test_resolved_findings_are_reported_without_failing(self) -> None:
+        self.write_bad_python("test_keep.py", "keep")
+        self.write_bad_python("test_fixed.py", "fixed")
+        baseline = self.root / "baseline.json"
+        self.run_cli_args("--write-baseline", str(baseline), str(self.root))
+        self.write("test_fixed.py", "def test_ok():\n    assert True\n")
+        code, output, _ = self.run_cli_args("--baseline", str(baseline), str(self.root))
+        self.assertEqual(code, 0)
+        self.assertIn("baseline resolved: test_fixed.py:", output)
+        self.assertIn("0 new test-quality finding(s), 1 resolved, 1 unchanged", output)
+
+    def test_malformed_baseline_fails_closed(self) -> None:
+        self.write_bad_python("test_bad.py", "app")
+        invalid = self.write("invalid.json", "{not json")
+        code, _, stderr = self.run_cli_args("--baseline", str(invalid), str(self.root))
+        self.assertEqual(code, 2)
+        self.assertIn("malformed baseline", stderr)
+
+        missing = self.root / "missing.json"
+        code, _, stderr = self.run_cli_args("--baseline", str(missing), str(self.root))
+        self.assertEqual(code, 2)
+        self.assertIn("baseline not found", stderr)
+
+        baseline = self.root / "baseline.json"
+        self.run_cli_args("--write-baseline", str(baseline), str(self.root))
+        data = json.loads(baseline.read_text(encoding="utf-8"))
+        data["findings"][0]["fingerprint"] = "0" * 64
+        tampered = self.write("tampered.json", json.dumps(data))
+        code, _, stderr = self.run_cli_args("--baseline", str(tampered), str(self.root))
+        self.assertEqual(code, 2)
+        self.assertIn("malformed baseline", stderr)
+
+    def test_write_baseline_is_deterministic(self) -> None:
+        self.write_bad_python("test_b.py", "beta")
+        self.write_bad_python("test_a.py", "alpha")
+        first = self.root / "first.json"
+        second = self.root / "second.json"
+        self.run_cli_args("--write-baseline", str(first), str(self.root))
+        self.run_cli_args("--write-baseline", str(second), str(self.root))
+        first_text = first.read_text(encoding="utf-8")
+        second_text = second.read_text(encoding="utf-8")
+        self.assertEqual(first_text, second_text)
+        data = json.loads(first_text)
+        self.assertEqual(data["version"], 1)
+        self.assertEqual(data["tool"], "check_test_quality")
+        self.assertEqual(
+            [entry["path"] for entry in data["findings"]],
+            ["test_a.py", "test_b.py"],
+        )
+        self.assertNotIn(str(self.root), first_text)
+        self.assertTrue(all("line" not in entry for entry in data["findings"]))
+
+    def test_duplicate_identical_findings_use_counts(self) -> None:
+        self.write(
+            "test_dupes.py",
+            "from pathlib import Path\n"
+            "def test_one():\n"
+            "    source = Path('src/app.py').read_text()\n"
+            "    assert 'app' in source\n"
+            "def test_two():\n"
+            "    source = Path('src/app.py').read_text()\n"
+            "    assert 'app' in source\n",
+        )
+        baseline = self.root / "baseline.json"
+        self.run_cli_args("--write-baseline", str(baseline), str(self.root))
+        data = json.loads(baseline.read_text(encoding="utf-8"))
+        self.assertEqual([entry["count"] for entry in data["findings"]], [2])
+        code, output, _ = self.run_cli_args("--baseline", str(baseline), str(self.root))
+        self.assertEqual(code, 0)
+        self.assertIn("0 new test-quality finding(s), 0 resolved, 2 unchanged", output)
 
 
 if __name__ == "__main__":

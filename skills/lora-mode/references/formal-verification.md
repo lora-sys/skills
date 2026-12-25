@@ -23,7 +23,7 @@
 - 先将模型中的动作、原子步骤和不变量逐项对应到实际源码。Model checker 的 PASS 只说明给定模型、边界和假设，不自动证明真实程序正确；把每条反例路径带回实现验证。
 - `skill:statechart` 输出的 `.mmd` 可用于阅读模型中的状态迁移。报告应同时说明验证范围、边界、未建模行为，以及被压缩或隐藏的步骤。不能把模型状态图当作 PR 影响图。
 - 在仓库外、由本任务创建的 scratch 目录运行，并为输出指定新目录或空目录。脚本会拒绝非空输出目录；不得将用户目录或已有验证材料作为输出目录。
-- 此仓库的 Statechart CLI 不会自动安装工具。先检查固定版本的 TLC 与 Java 是否已具备；缺失时说明依赖和安装命令并等待用户授权，或使用已具备的验证器。获得授权后手动安装，再运行 CLI。
+- 此仓库的 Statechart 命令行工具不会自动安装依赖。先检查固定版本的 TLC 与 Java 是否已具备；缺失时说明依赖和安装命令并等待用户授权，或使用已具备的验证器。获得授权后手动安装，再运行该工具。
 - 只有用户要求 PNG/SVG 或 Mermaid 文本过大难以阅读时，才按 [`skill:statechart` 的 render.md](../../statechart/references/render.md) 使用 Pele 渲染；普通 PR/Issue 正文保留 Mermaid 源文本，不生成附件。
 - 结束时删除本任务创建且确认无用的 scratch 目录和输出；保留的证明材料要写明位置与用途。不要删除目录之外或归属未确认的文件。
 
@@ -38,6 +38,6 @@
 
 ## 上游与同步
 
-- `skill:statechart`：[`cursor/plugins/pstack/skills/statechart`](https://github.com/cursor/plugins/tree/c1a4e9f5775f9230341c4863b8cbf2be90d668d8/pstack/skills/statechart)，上游 Cursor commit `c1a4e9f5775f9230341c4863b8cbf2be90d668d8`。本地保留相对 `JAVA` / `TLA2TOOLS` 路径解析、TLA+ 不安全整数拒绝、超大区间投影限制、缺工具时不自动安装及对应回归测试；本次合入 Lean `v4.34.1` 证明审计入口、进程清理与测试。
-- `skill:create-formal-verification-skill`：[`cursor/plugins/pstack/skills/create-formal-verification-skill`](https://github.com/cursor/plugins/tree/c1a4e9f5775f9230341c4863b8cbf2be90d668d8/pstack/skills/create-formal-verification-skill)，同一上游 commit；本地要求在临时副本或隔离工作树中执行破坏性复测，避免修改用户正在使用的工作树。
+- `skill:statechart`：[`backnotprop/pstack/skills/statechart`](https://github.com/backnotprop/pstack/tree/c1a4e9f5775f9230341c4863b8cbf2be90d668d8/skills/statechart)，上游 `cursor/plugins/pstack` commit `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`，镜像 commit `c1a4e9f5775f9230341c4863b8cbf2be90d668d8`。本地保留相对 `JAVA` / `TLA2TOOLS` 路径解析、TLA+ 不安全整数拒绝、超大区间投影限制、缺工具时不自动安装及对应回归测试；本次合入 Lean `v4.34.1` 证明审计入口、进程清理与测试。
+- `skill:create-formal-verification-skill`：[`backnotprop/pstack/skills/create-formal-verification-skill`](https://github.com/backnotprop/pstack/tree/c1a4e9f5775f9230341c4863b8cbf2be90d668d8/skills/create-formal-verification-skill)，同一上游与镜像 commit；本地要求在临时副本或隔离工作树中执行破坏性复测，避免修改用户正在使用的工作树。
 - 两个技能各自目录保留 pstack MIT License。同步前查看 Cursor 上游差异，不从仓库根目录整体覆盖；保留许可证，更新来源 SHA，并运行本地 skill validator、statechart 脚本测试与本文件规定的路由 eval。

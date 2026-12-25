@@ -1,10 +1,12 @@
 # Pstack 技能覆盖清单
 
-上游：`c1a4e9f5775f9230341c4863b8cbf2be90d668d8`。逐文件 SHA-256 见 [`pstack-skill-coverage.json`](pstack-skill-coverage.json)。
+上游：`8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7`（`backnotprop/pstack`，镜像自 `cursor/plugins/pstack` `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`）。逐文件 SHA-256 见 [`pstack-skill-coverage.json`](pstack-skill-coverage.json)。
 
 ## 结论
 
 60 个上游目录中 59 个已迁入，`poteto-mode` 明确排除。非排除技能共 623 个上游文件，本地无缺失；部分文件因 Lora 权限、模型和宿主覆盖而有意修改。文件级差异见 JSON 的 `files` 数组：`changed=true` 表示有意修改，`missing=true` 表示本地缺失。
+
+2026-12-25 上游对齐审计未发现缺失技能；自基线以来上游变更只涉及模型写入、排除技能、未支持的宿主和仓库元数据，均未迁入，逐项原因见 [`pstack-upstream-sync-20261225.md`](../trace-evals/pstack-upstream-sync-20261225.md)。
 
 | 上游 | 本地 | 状态 | 文件 | 变更 |
 |---|---|---|---:|---:|

@@ -1,29 +1,19 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 177,
+  "total_files": 170,
   "batches": [
     {
       "directory": "docs",
-      "files": 4,
+      "files": 3,
       "issues": {
-        "missing frontmatter doc_type": 3,
-        "missing frontmatter id": 3,
-        "missing frontmatter owner": 3,
-        "missing frontmatter status": 3,
+        "missing frontmatter doc_type": 2,
+        "missing frontmatter id": 2,
+        "missing frontmatter owner": 2,
+        "missing frontmatter status": 2,
         "missing stable id": 1
       },
       "paths": [
-        {
-          "path": "docs/drafts/lora-mode-token-eval.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
         {
           "path": "docs/pstack-skill-coverage.json",
           "type": "json",
@@ -1375,13 +1365,13 @@
     },
     {
       "directory": "trace-evals",
-      "files": 42,
+      "files": 36,
       "issues": {
-        "missing frontmatter doc_type": 29,
-        "missing frontmatter id": 29,
-        "missing frontmatter owner": 29,
-        "missing frontmatter status": 29,
-        "missing stable id": 13
+        "missing frontmatter doc_type": 24,
+        "missing frontmatter id": 24,
+        "missing frontmatter owner": 24,
+        "missing frontmatter status": 24,
+        "missing stable id": 12
       },
       "paths": [
         {
@@ -1406,16 +1396,6 @@
           "type": "json",
           "issues": [
             "missing stable id"
-          ]
-        },
-        {
-          "path": "trace-evals/ablation-judge/response.raw.txt",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
           ]
         },
         {
@@ -1453,16 +1433,6 @@
           ]
         },
         {
-          "path": "trace-evals/batch5-pending.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
-        {
           "path": "trace-evals/context-ablation-cleanup-final.json",
           "type": "json",
           "issues": [
@@ -1488,23 +1458,6 @@
         },
         {
           "path": "trace-evals/context-ablation-cleanup.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
-        {
-          "path": "trace-evals/context-ablation-initial.json",
-          "type": "json",
-          "issues": [
-            "missing stable id"
-          ]
-        },
-        {
-          "path": "trace-evals/context-ablation-initial.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",
@@ -1632,16 +1585,6 @@
           ]
         },
         {
-          "path": "trace-evals/held-out-pending.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
-        {
           "path": "trace-evals/lora-mode-trace-evals.md",
           "type": "markdown",
           "issues": [
@@ -1693,16 +1636,6 @@
         },
         {
           "path": "trace-evals/reviews.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
-        {
-          "path": "trace-evals/round1-draft.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",

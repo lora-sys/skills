@@ -35,7 +35,6 @@ def slugify(value: str) -> str:
             cjk_parts.append(ch)
         elif ch.isspace() or ch in "/\\":
             ascii_parts.append("-")
-        # Other punctuation is dropped.
 
     ascii_slug = re.sub(r"-+", "-", "".join(ascii_parts)).strip("-")
     if ascii_slug and cjk_parts:

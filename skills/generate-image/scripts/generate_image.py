@@ -67,8 +67,6 @@ EXT_BY_MIME = {
 USER_AGENT = "lora-generate-image-skill/1.0"
 
 
-# ---------------------------------------------------------------- credentials
-
 def load_env_file(path):
     """Parse KEY=VALUE lines; returns dict. Ignores comments and blanks."""
     values = {}
@@ -128,14 +126,10 @@ def require_key(args):
     sys.exit(1)
 
 
-# ------------------------------------------------------------------- routing
-
 def route_for(model):
     """gemini image models use the chat endpoint; everything else images endpoints."""
     return "chat" if "gemini" in model.lower() else "images"
 
-
-# -------------------------------------------------------------- input images
 
 def read_reference(source):
     """Return (url_or_data_uri, label). Local files become base64 data URIs."""
@@ -155,8 +149,6 @@ def read_reference(source):
     data = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"data:{mime};base64,{data}", path.name
 
-
-# ------------------------------------------------------------- validation
 
 def validate_size(size):
     if size == "auto":
@@ -238,8 +230,6 @@ def check_route_params(args):
             sys.stderr.write(f"  - {p}\n")
         sys.exit(1)
 
-
-# ------------------------------------------------------------------ requests
 
 def http_json(url, payload, key, timeout, retries):
     """POST JSON, retrying 429/5xx and network errors. Never logs the key."""
@@ -326,8 +316,6 @@ def summarize_body(payload):
     return shrink(payload)
 
 
-# ------------------------------------------------------------------- output
-
 def decode_image(item):
     """Return (bytes, extension). Accepts b64_json or a data/HTTP URL."""
     b64 = item.get("b64_json")
@@ -379,8 +367,6 @@ def print_usage(usage):
         print("Usage — " + ", ".join(parts))
 
 
-# ------------------------------------------------------------------ helpers
-
 def list_models(args, base_url):
     url = f"{base_url}/models"
     req = urllib.request.Request(url, headers={"Accept": "application/json",
@@ -409,8 +395,6 @@ def list_models(args, base_url):
         + "\n".join(f"  {m}" for m in GEMINI_IMAGE_MODELS)
     )
 
-
-# --------------------------------------------------------------------- main
 
 def main():
     parser = argparse.ArgumentParser(

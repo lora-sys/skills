@@ -33,7 +33,6 @@ SKILL_PATH_RE = re.compile(
 PLAYBOOK_RE = re.compile(r"playbooks/(?P<name>[a-z0-9][a-z0-9-]*)\.md")
 SKILL_TOKEN_RE = re.compile(r"skill:(?P<skill>[a-z0-9][a-z0-9-]*)")
 
-# Broad keyword candidates, not ground truth. The report states this limit.
 LORA_HINT_RE = re.compile(
     r"(页面|前端|组件|界面|布局|样式|动效|web|Web|UI|bug|报错|崩溃|异常|失败|重构|"
     r"清理|治理|规范|文档|skill|技能|PR|Issue|发布|部署|测试|调研|调查|排查|"
@@ -65,11 +64,6 @@ CONTINUATION_RE = re.compile(
     r"^(继续|接着|继续做|继续吧|继续完成|go on|continue|keep going|好[，,]?继续|可以[，,]?继续)",
     re.IGNORECASE,
 )
-
-
-# ---------------------------------------------------------------------------
-# Small shared helpers
-# ---------------------------------------------------------------------------
 
 
 def read_jsonl(path: Path) -> Iterator[tuple[int, dict[str, Any] | None]]:
@@ -185,11 +179,6 @@ def skill_names_from_strings(strings: Iterable[str]) -> tuple[set[str], set[str]
     return skills, playbooks
 
 
-# ---------------------------------------------------------------------------
-# Normalized model
-# ---------------------------------------------------------------------------
-
-
 @dataclass
 class Item:
     kind: str  # task | continuation | automated | injected | assistant | tool | system
@@ -292,11 +281,6 @@ def build_turns(items: list[Item]) -> list[Turn]:
             _, playbooks = skill_names_from_strings(flatten_strings(item.tool_input))
             current.playbooks |= playbooks
     return turns
-
-
-# ---------------------------------------------------------------------------
-# Adapters
-# ---------------------------------------------------------------------------
 
 
 def parse_claude(path: Path, store: str = "claude") -> Session:
@@ -569,11 +553,6 @@ def unsupported_store(adapter: str, root: Path, reason: str) -> dict[str, Any]:
     elif root.is_dir():
         count = sum(1 for _ in root.rglob("*.db"))
     return {"adapter": adapter, "root": root, "reason": reason, "records": count}
-
-
-# ---------------------------------------------------------------------------
-# Aggregation and reporting
-# ---------------------------------------------------------------------------
 
 
 @dataclass

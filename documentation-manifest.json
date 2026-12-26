@@ -8,6 +8,16 @@
   },
   "directories": [
     {
+      "path": "rules",
+      "policy": {
+        "owner": "lora-sys",
+        "allowed_formats": ["md"],
+        "allowed_types": ["rules", "markdown"],
+        "require_owner": false,
+        "generated": false
+      }
+    },
+    {
       "path": "docs",
       "policy": {
         "owner": "lora-sys",

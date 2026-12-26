@@ -23,6 +23,8 @@
     { "pattern": "skills/oil-ux/README.md", "type": "upstream-reference" },
     { "pattern": "skills/oil-motion-effect/references/*.md", "type": "upstream-reference" },
     { "pattern": "skills/oil-motion-effect/README.md", "type": "upstream-reference" },
+    { "pattern": "skills/archify/*.md", "type": "upstream-reference" },
+    { "pattern": "skills/archify/**/*.md", "type": "upstream-reference" },
     { "pattern": "documentation-manifest.json", "type": "documentation-manifest" },
     { "pattern": "trace-evals/*cases*.json", "type": "eval-cases" },
     { "pattern": "trace-evals/*.csv", "type": "eval-results" },

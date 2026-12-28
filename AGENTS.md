@@ -6,6 +6,7 @@
 
 - `lora-sys/skills` 是个人技能的唯一权威源。安装副本和宿主专用技能都不是维护入口。
 - `skills/oil-ui/`、`skills/oil-frontend/` 是上游镜像；`skills/oil-ux/`、`skills/oil-motion-effect/` 由 `tools/sync_oil_companions.py` 同步。禁止手动改这些目录。
+- 只有 `debug` 与 `oil-ui`、`oil-frontend`、`oil-ux`、`oil-motion-effect` 保留隐式调用；其余技能必须显式调用，宿主元数据由 `tools/check_host_policy.py` 检查。
 - 禁止提交凭据、私有部署细节、个人敏感信息、截图和临时产物。
 
 ## 安装与同步
@@ -24,4 +25,5 @@
 ## 提交
 
 - 文档保持简洁、直接，定稿前运行 `doc-guard` 和 `unslop`。
+- `trace-evals/doc-guard-baseline.json` 只豁免未改动行的既有 doc-guard error；改动行上的 finding 永不被基线豁免。
 - 使用 Conventional Commits，例如 `feat(<skill>): add ...` 或 `fix(<skill>): correct ...`。

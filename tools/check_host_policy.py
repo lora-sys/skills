@@ -11,6 +11,15 @@ from pathlib import Path
 
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", re.DOTALL)
 BOOLEAN = re.compile(r"^\s*(true|false)\s*(?:#.*)?$", re.IGNORECASE | re.MULTILINE)
+IMPLICIT_ALLOWED = frozenset(
+    {
+        "debug",
+        "oil-ui",
+        "oil-frontend",
+        "oil-ux",
+        "oil-motion-effect",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -55,11 +64,22 @@ def audit(root: Path) -> list[Finding]:
             findings.append(Finding(str(skill.relative_to(root)), "invalid disable-model-invocation; expected true or false"))
             continue
         disabled = bool(disabled)
+        name = skill.parent.name
         implicit = codex_implicit(skill.parent / "agents" / "openai.yaml")
         if disabled and implicit is not False:
             findings.append(Finding(str(skill.relative_to(root)), "explicit-only Claude skill needs agents/openai.yaml policy.allow_implicit_invocation: false"))
         if not disabled and implicit is False:
             findings.append(Finding(str(skill.relative_to(root)), "auto-routable Claude skill conflicts with Codex explicit-only policy"))
+        if name in IMPLICIT_ALLOWED:
+            if disabled:
+                findings.append(Finding(str(skill.relative_to(root)), "debug and the four oil-* exception skills must keep implicit invocation"))
+        elif not disabled:
+            findings.append(
+                Finding(
+                    str(skill.relative_to(root)),
+                    "skill must be explicit-only; only debug and oil-ui, oil-frontend, oil-ux, oil-motion-effect allow implicit invocation",
+                )
+            )
     return findings
 
 

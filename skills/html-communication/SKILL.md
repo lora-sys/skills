@@ -1,6 +1,7 @@
 ---
 name: html-communication
-description: Create standalone HTML reports, diagrams, teaching pages, or static sites; publish to a Postplan public draft by default unless local-only output is requested.
+description: 创建独立 HTML 报告、图表、教学页或静态站点；默认发布到 Postplan 公共草稿，除非用户要求仅本地输出。
+disable-model-invocation: true
 ---
 
 # HTML communication through Postplan

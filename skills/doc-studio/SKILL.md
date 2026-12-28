@@ -1,6 +1,7 @@
 ---
 name: doc-studio
-description: 仓库文档起草、改写和语义审查的工作台。用于 PRD、ADR、plan、技术说明、规则、报告和 PR 正文；先建 source packet 与 fact ledger，再生成语义 findings，人工批准后运行 doc-guard、成熟工具审计与盲评。不用于纯代码改动，不自动批准语义改写。
+description: 仓库文档起草、改写与语义审查工作台，用于 PRD、ADR、plan、技术说明、规则、报告与 PR 正文；不用于纯代码改动，不自动批准语义改写。
+disable-model-invocation: true
 ---
 
 # Doc Studio

@@ -1,6 +1,7 @@
 ---
 name: lora-visual
-description: Create consistent lora-and-Mochi anime-style explanatory images or transparent character illustrations for technical concepts, workflows, and editorial layouts, with both characters included by default.
+description: 创作风格一致的 lora 与 Mochi 动漫风技术概念说明图或透明角色插画，默认包含两个角色。
+disable-model-invocation: true
 ---
 
 # Lora Visual

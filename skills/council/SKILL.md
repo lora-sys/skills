@@ -1,6 +1,7 @@
 ---
 name: council
-description: 用户明确要求 council、跨模型评审或对抗审查（interrogate、adversarial review、challenge this、找盲点、stress test）时收集独立只读意见，或用多个对手尝试击破改动且只保留经运行证明的发现；常规代码审查走 code-review 或 review-loop。
+description: 用户明确要求 council、跨模型评审或对抗审查（interrogate、adversarial review、challenge this、找盲点、stress test）时收集独立只读意见或用多个对手击破改动，只保留经运行证明的发现；常规审查走 code-review 或 review-loop。
+disable-model-invocation: true
 ---
 
 # Council

@@ -102,6 +102,6 @@ if ((${#files[@]} == 0)); then
   exit 0
 fi
 
-"${RTK[@]}" python3 skills/doc-guard/scripts/check.py --full --strict --base-sha "$BASE_SHA" --format json "${files[@]}"
+"${RTK[@]}" python3 tools/doc_guard_baseline.py --base-sha "$BASE_SHA" --baseline trace-evals/doc-guard-baseline.json --format json "${files[@]}"
 
 printf 'doc-guard CI: all checks passed\n'

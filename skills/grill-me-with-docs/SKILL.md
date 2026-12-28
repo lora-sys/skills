@@ -1,6 +1,7 @@
 ---
 name: grill-me-with-docs
-description: Align a user and development agent on a document-driven, multi-file task. Use when the user asks to reconcile project docs or agree on scope and acceptance, then save context.md.
+description: 让用户与开发 agent 就文档驱动的多文件任务达成一致；核对项目文档、对齐范围与验收并保存 context.md。
+disable-model-invocation: true
 ---
 
 # Grill Me with Docs

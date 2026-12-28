@@ -1,6 +1,7 @@
 ---
 name: remote-dev
 description: Execute dependency installation, tests, or service checks on a configured remote development host when explicitly requested; not for local-only tasks or production deployment.
+disable-model-invocation: true
 ---
 
 # Remote development

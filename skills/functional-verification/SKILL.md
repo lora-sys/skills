@@ -1,6 +1,7 @@
 ---
 name: functional-verification
 description: 从真实用户入口验收 Web、桌面、命令行工具、API、后台任务及集成，或生成、维护项目级可复跑验收技能。
+disable-model-invocation: true
 ---
 
 # functional-verification

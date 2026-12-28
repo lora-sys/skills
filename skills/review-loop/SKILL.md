@@ -1,6 +1,7 @@
 ---
 name: review-loop
 description: 用户要求独立多轮代码审查时，按预算只读审查并逐项修复或有证据地驳回发现；单轮审查走 code-review。
+disable-model-invocation: true
 ---
 
 # Review loop

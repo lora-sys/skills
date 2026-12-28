@@ -17,7 +17,7 @@
 - `skills/` 是个人技能的唯一权威源。
 - 安装目录是生成副本，不能作为维护入口。
 - 宿主自带或宿主专用的技能属于适配层，不属于本仓库的个人技能集合。
-- 所有技能都可以按名称显式调用；`lora-mode` 负责常规任务路由。
+- 所有技能都可以按名称显式调用。自有技能中只有 `debug` 保留隐式调用（bug 类问题自动路由），`lora-mode` 是完整工作流的显式入口；`oil-ui`、`oil-frontend`、`oil-ux`、`oil-motion-effect` 作为上游镜像例外保留隐式调用。其余技能都必须显式调用。
 
 ## 安装
 
@@ -36,11 +36,12 @@ npx skills list --global --agent codex
 
 ## 技能怎么选
 
-日常任务交给 `lora-mode` 自动路由；也可以直接点名：
+除 bug 类问题自动路由到 `debug`，以及 `oil-ui`、`oil-frontend`、`oil-ux`、`oil-motion-effect` 沿用上游隐式调用外，其余技能都按名称点名调用；需要完整 Lora 工作流时点名 `lora-mode`。用户明确要求自主执行时，直接读取 [autonomous-run](skills/lora-mode/playbooks/autonomous-run.md)，无需先调用整个 `lora-mode`：
 
 | 你想做的事 | 从这里开始 |
 | --- | --- |
-| 接手陌生项目、排查 bug、重构 | `lora-mode` 或 `debug` |
+| 接手陌生项目、重构、完整工作流 | `lora-mode` |
+| 排查 bug 或异常行为 | `debug`（自动路由） |
 | 比较方案、定接口或数据模型 | `architecture-design` |
 | 查工程原则或 TypeScript 规则 | `engineering-principles` |
 | 审查 PR、分支 diff 或本地改动 | `code-review`；多轮修复用 `review-loop` |
@@ -84,7 +85,7 @@ Issue 和 PR 都欢迎。操作规则与护栏见 [AGENTS.md](AGENTS.md)。
 
 1. 从 `main` 拉分支，只改任务涉及的文件。
 2. 新技能放进 `skills/<name>/SKILL.md`，并通过 `tools/skill_audit.py`。
-3. 提交前运行下面的检查；失败就修，不放宽阈值。
+3. 提交前运行下面的检查；失败就修，不放宽阈值。`trace-evals/doc-guard-baseline.json` 只登记未改动行的既有 doc-guard error；改动行上的 finding 永不被基线豁免，新增问题必须修复。
 4. 提交信息使用 Conventional Commits；PR 写清改动和验证结果。
 
 <details>
@@ -93,6 +94,7 @@ Issue 和 PR 都欢迎。操作规则与护栏见 [AGENTS.md](AGENTS.md)。
 ```bash
 python3 tools/skill_audit.py
 python3 tools/check_skill_routes.py
+python3 tools/check_host_policy.py
 tools/run_doc_guard_ci.sh --skip-install
 npx skills add . --list
 ```

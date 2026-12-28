@@ -1,6 +1,7 @@
 ---
 name: emil-design-eng
-description: After the first implementation of a web component with visible interaction, state, or motion, always invoke this as a separate refinement pass. Not for page direction, design systems, or pure logic.
+description: 在网页组件初版实现后做独立的视觉、交互、状态与动效细节打磨；不用于页面方向、设计系统或纯逻辑。
+disable-model-invocation: true
 ---
 
 # Emil Design Eng

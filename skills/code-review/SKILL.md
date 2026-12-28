@@ -1,6 +1,7 @@
 ---
 name: code-review
-description: 用户要求代码 review、代码审查或审查改动（含 PR、分支 diff、工作区改动）时，梳理需求与改动范围，交给独立 Agent 审查，核实发现并汇总结果；按用户要求支持多个 Agent 并行审查。单轮普通审查走本技能，多轮迭代修复走 skill:review-loop。
+description: 用户要求代码 review、代码审查或审查改动（含 PR、分支 diff、工作区改动）时，梳理需求与改动范围，交给独立 Agent 审查并汇总结果；单轮普通审查用本技能，多轮迭代修复用 review-loop。
+disable-model-invocation: true
 license: MIT
 ---
 

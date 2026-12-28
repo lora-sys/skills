@@ -1,6 +1,7 @@
 ---
 name: github-gem-seeker
-description: Find and adopt battle-tested open-source GitHub projects to solve common engineering, media, conversion, or automation tasks instead of writing custom code from scratch.
+description: 寻找并采用成熟的开源 GitHub 项目，解决常见工程、媒体、转换或自动化任务，避免从零编写。
+disable-model-invocation: true
 ---
 
 # GitHub Gem Seeker

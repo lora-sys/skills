@@ -1,6 +1,6 @@
 ---
 name: statechart
-description: Check TLA+ system behavior with TLC or audit a Lean 4 theorem, and render the state or proof graph. Use for /statechart or to explain an invariant violation or proof gap.
+description: 用 TLC 检查 TLA+ 系统行为或审计 Lean 4 定理，并渲染状态图或证明图；用于 /statechart 或解释不变量违反与证明缺口。
 disable-model-invocation: true
 ---
 

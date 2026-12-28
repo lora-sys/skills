@@ -1,6 +1,7 @@
 ---
 name: generate-image
 description: 使用七牛云 Modelink 生成、编辑或合成位图图像；代码级 SVG 与矢量图表除外。
+disable-model-invocation: true
 license: MIT
 metadata:
   version: "1.4"

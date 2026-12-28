@@ -1,12 +1,12 @@
 ---
 name: lora-help
-description: "Explain Lora Skills's setup: installation, independent skill calls, playbooks, and principles. Use for /lora-help; do not start the requested work."
+description: 解释 Lora Skills 的技能环境：安装、独立技能调用、playbooks 与原则；用于 /lora-help，不启动用户请求的工作。
 disable-model-invocation: true
 ---
 
 # Lora help
 
-Reply to the user's question and link the local file that defines the detail. A request to do work is not a help question. Route it through `skill:lora-mode`.
+Reply to the user's question and link the local file that defines the detail. A request to do work is not a help question. Bug reports are auto-routed to `skill:debug`. Other work starts with `skill:lora-mode` or the skill identifier the user gave. The `oil-ui`, `oil-frontend`, `oil-ux`, and `oil-motion-effect` mirrors keep upstream implicit invocation. Every other skill except `debug` needs an explicit call.
 
 ## Find the answer
 
@@ -27,15 +27,15 @@ Reply to the user's question and link the local file that defines the detail. A 
 - Understand and improve a request: `in-your-own-words` (含 plain-language `/bro` 模式), `sharpen`, `reframe`.
 - Investigate and explain: `how`, `why`, `teach`, `recall`, `figure-it-out`, `show-me-your-work`.
 - Design and assess: `architecture-design`, `arena`, `council`, `blast-radius`.
-- Implement and verify: `technical-writing`, `unslop`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart`.
+- Use and verify: `technical-writing`, `unslop`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart`.
 - Clean and improve: `no-comments`, `no-prose`, `correct`; 复盘、教训捕获与工作方式捕获见 `lora-mode` 的 playbooks/references。
 - Parallel work: `swarm`, under `lora-mode` worker rules.
 - Setup: `setup-lora-skills`.
 - Engineering principles and TypeScript rules: `engineering-principles`.
 
-Read a skill's frontmatter before recommending it. Give one example explicit call, such as `$sharpen` or `/no-comments`; use `lora-mode` as the automatic task entry rather than an explicit-only example. Do not recommend `/poteto-mode`; it is not installed.
+Read a skill's frontmatter before recommending it. Give one explicit call, such as `$sharpen` or `/no-comments`. Bug reports use `debug` automatically; `oil-ui`, `oil-frontend`, `oil-ux`, and `oil-motion-effect` keep upstream implicit invocation. Do not recommend `/poteto-mode`. Absent from this installation.
 
-For Codex global installs, the shared copy is `~/.agents/skills/`. Codex may hide explicit-only skills from its model-visible list. Use `$skill` only when the host actually exposes it; otherwise read the installed `SKILL.md` and label that as a fallback, not native discovery.
+For Codex global installs, the shared copy is `~/.agents/skills/`. Codex may hide skills marked for explicit calls from its model-visible list. Use `$skill` when the host exposes it. Otherwise read the installed `SKILL.md` and label that as a fallback, not native discovery.
 
 ## Troubleshooting
 
@@ -44,4 +44,4 @@ For Codex global installs, the shared copy is `~/.agents/skills/`. Codex may hid
 - A model is unavailable: use the current configuration and report the host restriction. Do not substitute an upstream default.
 - A command is missing: check the host and installation scope. Do not initialize CodeGraph or install dependencies without authorization.
 
-Lead with the answer. Give at most one example prompt. Reply briefly unless the user asks for the full map.
+Lead with the answer. Give at most one example prompt. Limit the reply to the map unless the user asks for more.

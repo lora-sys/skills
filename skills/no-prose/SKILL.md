@@ -6,9 +6,8 @@ disable-model-invocation: true
 ## Lora runtime overrides
 
 - Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults.
-- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults.
+- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults.
 - Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires.
-
 
 # No prose
 
@@ -18,25 +17,25 @@ Scope defaults to the repository root, or to the directories and files the calle
 
 ## 1. Inventory and classify
 
-List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, your harness's rules and skills folders (`.cursor/rules/**` and `.cursor/skills/**` in Cursor, `.claude/rules/**` and `.claude/skills/**` in Claude Code, `.agents/skills/**` in Codex, OpenCode, and others), and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
+List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, your harness's rules and skills folders (`.cursor/rules/**` and `.cursor/skills/**` in Cursor, `.claude/rules/**` and `.claude/skills/**` in Claude Code, `.agents/skills/**` in Codex, OpenCode, and others), and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment.
 
 ## 2. Enforce first and delete dead prose
 
-Apply the **principle-encode-lessons-in-structure** skill before ablating any prose.
+Apply the **encode-lessons-in-structure** principle in `skill:engineering-principles` before ablating any prose.
 
 1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.
-2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages name the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.
+2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages state the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.
 3. Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.
 4. Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills or path-scoped rules instead of moving them into always-on root files.
 
-If zero prose survives Step 2, or if you are reviewing a single short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. When the caller only asked for an audit and pruned files across multiple docs, close with a brief next-step pointer to Step 3 for the surviving prose instead of padding the reply with an unrun plan.
+If zero prose survives Step 2, or if you are reviewing one short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. When the caller only asked for an audit and pruned files across multiple docs, close with a brief next-step pointer to Step 3 for the surviving prose instead of padding the reply with an unrun plan.
 
 ## 3. Run a blinded ablation eval on surviving prose
 
 Follow the [Eval playbook](../lora-mode/playbooks/eval.md) of the **lora-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
-2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
+2. Pre-register the prune rule before running any arm. Drop the larger text set unless its median is at least 2 points higher than the smaller set's and it doesn't add probe regressions.
 3. Run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test:
    - Condition A has the full current instructions and skills.
    - Condition B has domain-only instructions.

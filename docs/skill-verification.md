@@ -38,18 +38,18 @@ python3 tools/skill_test_map.py --format json
 
 ## Module snapshot
 
-Counts come from `trace-evals/skill-test-map.json` on 2026-12-19.
+Counts come from `trace-evals/skill-test-map.json` on 2026-12-28.
 
 | Module | Skills | Tested | Model eval | Gap |
 |---|---:|---:|---:|---:|
 | writing-quality | 6 | 2 | 1 | 3 |
-| routing-governance | 14 | 0 | 1 | 13 |
-| frontend | 8 | 1 | 1 | 6 |
+| routing-governance | 13 | 0 | 1 | 12 |
+| frontend | 7 | 1 | 1 | 5 |
 | content-production | 10 | 2 | 1 | 7 |
 | verification | 7 | 0 | 0 | 7 |
-| reasoning | 15 | 0 | 0 | 15 |
+| reasoning | 14 | 0 | 0 | 14 |
 | operations | 4 | 0 | 1 | 3 |
-| principles | 24 | 0 | 0 | 24 |
+| principles | 1 | 0 | 0 | 1 |
 
 The writing-quality module has the strongest current coverage because doc-guard, doc-studio, and unslop share the AI-tone benchmark. The next priorities are routing-governance and verification, followed by frontend and content-production.
 

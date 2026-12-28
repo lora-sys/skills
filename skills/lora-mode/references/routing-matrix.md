@@ -10,16 +10,16 @@
 
 | 场景 | 入口 |
 |---|---|
-| 跨模块、公开接口、数据模型 | `skill:architecture-design`；先画形状再实现 → `skill:architect` |
+| 跨模块、公开接口、数据模型 | `skill:architecture-design` |
 | 多候选同场比较、race、bakeoff | `skill:arena` |
-| 竞争设计、对抗审查、找盲点 | `skill:interrogate` |
+| 竞争设计、对抗审查、找盲点 | `skill:council` |
 | 并行切片、race、gauntlet | `skill:swarm`，并遵循 `references/worker-contract.md` |
-| 新行为或测试驱动开发 | `skill:tdd` |
-| TypeScript 类型、签名或模式 | `skill:typescript-best-practices` |
+| 新行为或测试驱动开发 | `playbooks/backend-feature.md` / `playbooks/web-feature.md`；回归测试先行见 `playbooks/bug-fix.md` |
+| TypeScript 类型、签名或模式 | `skill:engineering-principles`（TypeScript 规则） |
 | 真实入口验收 | `skill:functional-verification` |
 | 生成项目验收技能 | `skill:create-verification-skill` |
 | 维护项目验收技能 | `skill:maintain-verification-skill` |
-| 测量、速度或吞吐声明 | `skill:benchmark-checklist`，再走 `playbooks/perf-issue.md` |
+| 测量、速度或吞吐声明 | `skill:debug`，再走 `playbooks/perf-issue.md`；先过 [benchmark checklist](../../debug/references/benchmark-checklist.md) |
 | 性能回退、优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md` |
 | 活进程 CPU、内存、事件循环或 CDP | `playbooks/runtime-forensics.md` |
 | 已有 trace、heap 或性能日志 | `playbooks/trace-forensics.md`，不重跑覆盖原始 artifact |
@@ -47,8 +47,8 @@
 | 死代码、无用抽象、重复实现 | `playbooks/code-cleanup.md` |
 | agent-facing prose、规则或文档 | `skill:no-prose`；仓库范围清理走 `playbooks/code-cleanup.md` |
 | 用户纠正或重复错误 | `skill:correct` |
-| 系统性复盘 | `playbooks/reflect.md`，加载 `skill:reflect` |
-| 捕获用户工作方式 | `skill:automate-me` |
+| 系统性复盘 | `playbooks/reflect.md`；教训捕获见 `playbooks/skill-authoring.md` |
+| 捕获用户工作方式 | `references/automate-me.md` |
 | 写或改 skill | `playbooks/skill-authoring.md` |
 | 仓库文档起草、改写或语义审查 | `playbooks/document-studio.md` + `skill:doc-studio`；定稿前强制 `skill:doc-guard` |
 | 仓库文档机械修改或最终门禁（Markdown / JSON / CSV / 规则 / PRD / plan / PR 正文） | `playbooks/documentation.md` + `skill:doc-guard`；新建、起草、改写、实质编辑或跨文档语义统一先走 `playbooks/document-studio.md` + `skill:doc-studio`，判据见 `playbooks/documentation.md` |
@@ -59,7 +59,7 @@
 | PR、Issue、审查意见与工程文档 | `skill:engineering-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
 | 所有 prose 与回复 | `skill:unslop` |
 | 显式深化或重写任务 | `skill:sharpen` |
-| 用户目标复述 | `skill:in-your-own-words`；简单人话 → `skill:bro` |
+| 用户目标复述或简单人话 | `skill:in-your-own-words` |
 | 领域术语与相邻领域重构 | `skill:reframe` |
 
 ## Web、可视化与专项
@@ -90,9 +90,6 @@
 | 历史设计动机 | `skill:why`，读 commit、PR 和讨论并标记推断 |
 | 系统教学 | `skill:teach` |
 | 跨会话恢复 | `skill:recall`，再走 `playbooks/session-pickup.md` |
-| 更新知识库 | `skill:ketchup` |
-| 视频形式的知识更新 | `skill:ketchup-video` |
-| bot UI | `skill:make-bot-ui` |
 | 长任务或无人值守 | `playbooks/autonomous-run.md`，加载 `skill:show-me-your-work` |
 | 多 PR 自主验证，不合并 | `playbooks/autopilot-stack.md` |
 | 已授权合并的多 PR 自主执行 | `playbooks/autopilot-full.md`；没有合并授权时用 stack |
@@ -113,7 +110,7 @@
 | 合并后清理 | `playbooks/post-merge-cleanup.md` |
 | 项目初始化或 AGENTS.md | `references/codebase-governance.md`、`references/project-agents-md.md` |
 | 宿主工具、目录或 transcript 差异 | `references/host-adapters.md` |
-| 原则选择 | `references/engineering-principles.md`，覆盖全部 24 个 `principle-*` |
+| 原则选择 | `skill:engineering-principles`，覆盖全部 24 条原则与 TypeScript 规则 |
 
 ## 边界
 

@@ -50,7 +50,7 @@ status: active
 
 ## 4. 测试质量
 
-测试断言用户可从公开接口观察的行为，遵循 `skill:principle-test-behavior-not-implementation`。
+测试断言用户可从公开接口观察的行为，遵循 `skill:engineering-principles` 的 test-behavior-not-implementation 原则。
 
 - 禁止读取仓库源码文件（`.py`、`.js`、`.ts`、`.astro` 等）后断言其内容包含或等于某个字符串、子串或正则；禁止断言私有 helper 名称、内部调用顺序或源码快照。
 - 例外是测试目标本身为生成器、配置或文本产物：生成结果、配置内容和文本内容就是产品。此类测试在测试函数或文件头写 `test-quality: allow <generator|config|text-artifact> - <reason>`（Python 用 `#`，JS/TS 用 `//`），原因必填。读取非代码配置、数据或文本产物不会被当成源码断言；对生成代码的断言需要标注 `generator`。

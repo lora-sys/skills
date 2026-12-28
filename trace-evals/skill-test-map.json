@@ -17,7 +17,6 @@
     {
       "name": "routing-governance",
       "skills": [
-        "architect",
         "architecture-design",
         "code-review",
         "debug",
@@ -38,13 +37,11 @@
       "name": "frontend",
       "skills": [
         "emil-design-eng",
-        "make-bot-ui",
         "oil-frontend",
         "oil-motion-effect",
         "oil-ui",
         "oil-ux",
-        "statechart",
-        "typescript-best-practices"
+        "statechart"
       ]
     },
     {
@@ -55,8 +52,6 @@
         "generate-image",
         "html-communication",
         "interactive-teaching-page",
-        "ketchup",
-        "ketchup-video",
         "lora-icons",
         "lora-visual",
         "oil-write",
@@ -66,30 +61,24 @@
     {
       "name": "verification",
       "skills": [
-        "benchmark-checklist",
         "create-formal-verification-skill",
         "create-verification-skill",
         "functional-verification",
         "maintain-formal-verification-skill",
-        "maintain-verification-skill",
-        "tdd"
+        "maintain-verification-skill"
       ]
     },
     {
       "name": "reasoning",
       "skills": [
         "arena",
-        "automate-me",
         "blast-radius",
-        "bro",
         "correct",
         "council",
         "grill-me-with-docs",
         "how",
         "in-your-own-words",
-        "interrogate",
         "recall",
-        "reflect",
         "swarm",
         "teach",
         "why"
@@ -106,7 +95,9 @@
     },
     {
       "name": "principles",
-      "skills": []
+      "skills": [
+        "engineering-principles"
+      ]
     },
     {
       "name": "general",
@@ -117,15 +108,6 @@
     {
       "name": "archify",
       "module": "content-production",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "architect",
-      "module": "routing-governance",
       "status": "gap",
       "tests": [],
       "evals": [],
@@ -151,34 +133,7 @@
       "commands": []
     },
     {
-      "name": "automate-me",
-      "module": "reasoning",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "benchmark-checklist",
-      "module": "verification",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
       "name": "blast-radius",
-      "module": "reasoning",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "bro",
       "module": "reasoning",
       "status": "gap",
       "tests": [],
@@ -290,6 +245,15 @@
       "commands": []
     },
     {
+      "name": "engineering-principles",
+      "module": "principles",
+      "status": "gap",
+      "tests": [],
+      "evals": [],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
       "name": "engineering-writing",
       "module": "writing-quality",
       "status": "gap",
@@ -389,33 +353,6 @@
       "evals": [
         "skills/interactive-teaching-page/evals/cases.json"
       ],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "interrogate",
-      "module": "reasoning",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "ketchup",
-      "module": "content-production",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "ketchup-video",
-      "module": "content-production",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
       "shared_suites": [],
       "commands": []
     },
@@ -543,15 +480,6 @@
       "commands": []
     },
     {
-      "name": "make-bot-ui",
-      "module": "frontend",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
       "name": "modernize",
       "module": "routing-governance",
       "status": "gap",
@@ -653,222 +581,6 @@
       ]
     },
     {
-      "name": "principle-attack-the-premise",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-boundary-discipline",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-build-the-lever",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-encode-lessons-in-structure",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-exhaust-the-design-space",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-experience-first",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-explain-the-number",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-fix-root-causes",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-foundational-thinking",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-guard-the-context-window",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-laziness-protocol",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-make-operations-idempotent",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-migrate-callers-then-delete-legacy-apis",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-minimize-reader-load",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-model-the-domain",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-never-block-on-the-human",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-outcome-oriented-execution",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-prove-it-works",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-redesign-from-first-principles",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-separate-before-serializing-shared-state",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-sequence-verifiable-units",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-subtract-before-you-add",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-test-behavior-not-implementation",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "principle-type-system-discipline",
-      "module": "principles",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
       "name": "pyramid-thinking",
       "module": "routing-governance",
       "status": "gap",
@@ -879,15 +591,6 @@
     },
     {
       "name": "recall",
-      "module": "reasoning",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "reflect",
       "module": "reasoning",
       "status": "gap",
       "tests": [],
@@ -968,15 +671,6 @@
       "commands": []
     },
     {
-      "name": "tdd",
-      "module": "verification",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
       "name": "teach",
       "module": "reasoning",
       "status": "gap",
@@ -988,15 +682,6 @@
     {
       "name": "technical-writing",
       "module": "writing-quality",
-      "status": "gap",
-      "tests": [],
-      "evals": [],
-      "shared_suites": [],
-      "commands": []
-    },
-    {
-      "name": "typescript-best-practices",
-      "module": "frontend",
       "status": "gap",
       "tests": [],
       "evals": [],

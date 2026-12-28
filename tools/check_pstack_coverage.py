@@ -26,6 +26,10 @@ def audit(root: Path, manifest_path: Path, *, require_full: bool = True) -> list
             if source != "poteto-mode" or target.exists():
                 errors.append(f"invalid exclusion: {source}")
             continue
+        if row["status"] == "removed":
+            if target.exists():
+                errors.append(f"removed skill still present: {source}")
+            continue
         if not (target / "SKILL.md").is_file():
             errors.append(f"missing entry: {source} -> {row['target']}")
         if not (target / "LICENSE").is_file():

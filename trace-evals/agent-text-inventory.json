@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T09:02:24+00:00",
+  "generated_at": "2026-12-28T10:18:44+00:00",
   "policy_version": 1,
   "totals": {
-    "files": 517,
-    "bytes": 4206005,
-    "resident_bytes": 388612,
-    "resident_files": 89
+    "files": 513,
+    "bytes": 4239903,
+    "resident_bytes": 317435,
+    "resident_files": 55
   },
   "scopes": {
-    "resident": 89,
+    "resident": 55,
     "human": 25,
-    "lazy": 263,
+    "lazy": 293,
     "historical": 58,
     "fixture": 19,
     "upstream": 63
   },
   "claims": {
-    "restates-code": 1241,
-    "irreducible-judgment": 16288,
-    "enforceable": 468,
-    "historical": 177,
+    "irreducible-judgment": 16541,
+    "restates-code": 1298,
+    "historical": 197,
+    "enforceable": 483,
     "fixture": 60,
     "upstream": 3092
   },
   "files": [
     {
       "path": "AGENTS.md",
-      "bytes": 3265,
-      "lines": 34,
+      "bytes": 1587,
+      "lines": 27,
       "scope": "resident",
       "role": "enforceable",
       "resident": true,
@@ -37,25 +37,24 @@
       "last_verified": "2026-12-06",
       "checker": "tools/skill_audit.py",
       "claims": {
-        "restates-code": 10,
-        "irreducible-judgment": 9,
-        "enforceable": 1
+        "irreducible-judgment": 8,
+        "restates-code": 5
       },
       "examples": [
         {
           "line": "3",
-          "kind": "restates-code",
-          "text": "本文件是仓库的常驻契约，只记录本仓库特有、违反代价高且无法由代码或工具直接得出的事实。通用任务流程、权限和验证规则由 lora-mode 承担（权限正文见 `skills/lora-mode/references/authorization.md`）。项目禁令优先于技能默认流程；可机械检查的规则由 `tools/` 与"
+          "kind": "irreducible-judgment",
+          "text": "本文件只记录仓库特有的高风险约束。通用流程、权限和验证规则由 `lora-mode` 承担。"
         },
         {
           "line": "7",
           "kind": "restates-code",
-          "text": "- `lora-sys/skills` 是唯一权威源；不得把安装副本当作权威源，也不得只在安装副本上维护改动。"
+          "text": "- `lora-sys/skills` 是个人技能的唯一权威源。安装副本和宿主专用技能都不是维护入口。"
         },
         {
           "line": "8",
           "kind": "restates-code",
-          "text": "- `skills/oil-frontend/` 与 `skills/oil-ui/` 是上游镜像；`skills/oil-ux/` 与 `skills/oil-motion-effect/` 由 `tools/sync_oil_companions.py` 从 oil-ui 同步并叠加 Lora 集成说明。这些目录禁"
+          "text": "- `skills/oil-ui/`、`skills/oil-frontend/` 是上游镜像；`skills/oil-ux/`、`skills/oil-motion-effect/` 由 `tools/sync_oil_companions.py` 同步。禁止手动改这些目录。"
         }
       ]
     },
@@ -83,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7457,
-      "lines": 150,
+      "bytes": 4906,
+      "lines": 110,
       "scope": "human",
       "role": "historical",
       "resident": false,
@@ -93,8 +92,8 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 45,
-        "restates-code": 4
+        "irreducible-judgment": 40,
+        "restates-code": 2
       },
       "examples": [
         {
@@ -105,7 +104,7 @@
         {
           "line": "2",
           "kind": "irreducible-judgment",
-          "text": "<img src=\"./assets/readme/hero.jpg\" width=\"100%\" alt=\"Lora Skills，可安装、可复用的个人 Agent Skills 集合\">"
+          "text": "<img src=\"./assets/readme/hero.jpg\" width=\"100%\" alt=\"Lora Skills 的个人 Agent Skills 集合\">"
         },
         {
           "line": "3",
@@ -116,8 +115,8 @@
     },
     {
       "path": "docs/engineering-workflow.md",
-      "bytes": 7252,
-      "lines": 93,
+      "bytes": 8545,
+      "lines": 97,
       "scope": "human",
       "role": "irreducible-judgment",
       "resident": false,
@@ -126,9 +125,9 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 33,
-        "restates-code": 13,
-        "historical": 4
+        "irreducible-judgment": 32,
+        "restates-code": 14,
+        "historical": 6
       },
       "examples": [
         {
@@ -150,7 +149,7 @@
     },
     {
       "path": "docs/pstack-skill-coverage.md",
-      "bytes": 6382,
+      "bytes": 6721,
       "lines": 72,
       "scope": "human",
       "role": "irreducible-judgment",
@@ -161,8 +160,8 @@
       "checker": null,
       "claims": {
         "restates-code": 1,
-        "irreducible-judgment": 61,
-        "historical": 2
+        "historical": 3,
+        "irreducible-judgment": 60
       },
       "examples": [
         {
@@ -172,8 +171,8 @@
         },
         {
           "line": "7",
-          "kind": "irreducible-judgment",
-          "text": "60 个上游目录中 59 个已迁入，`poteto-mode` 明确排除。非排除技能共 623 个上游文件，本地无缺失；部分文件因 Lora 权限、模型和宿主覆盖而有意修改。文件级差异见 JSON 的 `files` 数组：`changed=true` 表示有意修改，`missing=true` 表示本地缺失。"
+          "kind": "historical",
+          "text": "60 个上游目录中 59 个已迁入，`poteto-mode` 明确排除。2026-12-28 精简后，24 个 `principle-*` 与 `typescript-best-practices` 并入 `engineering-principles`，`architect` 并入 `architecture-de"
         },
         {
           "line": "9",
@@ -218,7 +217,7 @@
     },
     {
       "path": "docs/skill-verification.md",
-      "bytes": 2783,
+      "bytes": 2781,
       "lines": 64,
       "scope": "human",
       "role": "irreducible-judgment",
@@ -253,7 +252,7 @@
     },
     {
       "path": "docs/skills-catalog.md",
-      "bytes": 5207,
+      "bytes": 2934,
       "lines": 18,
       "scope": "human",
       "role": "irreducible-judgment",
@@ -263,8 +262,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 7,
-        "historical": 1
+        "irreducible-judgment": 8
       },
       "examples": [
         {
@@ -280,48 +278,14 @@
         {
           "line": "13",
           "kind": "irreducible-judgment",
-          "text": "- **理解与表达**：[in-your-own-words](../skills/in-your-own-words/) · [sharpen](../skills/sharpen/) · [reframe](../skills/reframe/) · [bro](../skills/bro/) · [how](.."
+          "text": "- **理解与表达**：[in-your-own-words](../skills/in-your-own-words/) · [sharpen](../skills/sharpen/) · [reframe](../skills/reframe/) · [how](../skills/how/) · [why](.."
         }
       ]
     },
     {
-      "path": "skills/archify/SKILL.md",
-      "bytes": 25479,
-      "lines": 160,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 49,
-        "restates-code": 19,
-        "enforceable": 8
-      },
-      "examples": [
-        {
-          "line": "12",
-          "kind": "irreducible-judgment",
-          "text": "Create checked HTML as a native diagram, explainer, story, or standalone Code Analysis workbench."
-        },
-        {
-          "line": "14",
-          "kind": "restates-code",
-          "text": "Run commands from your working directory. Unless the user names another location, give each new artifact request its own folder `.archify/<type>-<slug>-<YYYYMMD"
-        },
-        {
-          "line": "16",
-          "kind": "irreducible-judgment",
-          "text": "For a native diagram of a real codebase, read [Repository authoring](references/repository-authoring.md) while tracing the requested behavior. A system descript"
-        }
-      ]
-    },
-    {
-      "path": "skills/archify/THIRD_PARTY_NOTICES.md",
-      "bytes": 7376,
-      "lines": 109,
+      "path": "rules/remote-dev-routing.md",
+      "bytes": 7280,
+      "lines": 69,
       "scope": "lazy",
       "role": "procedure",
       "resident": false,
@@ -330,8 +294,77 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 67,
-        "restates-code": 9
+        "irreducible-judgment": 28,
+        "restates-code": 4,
+        "historical": 1,
+        "enforceable": 1
+      },
+      "examples": [
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "降低本机 Mac 的开发负载。开发任务由负责该任务的 bot 自行选择执行环境，不为分发而分发。远程主节点优先承接较重任务，轻量和中等节点按任务特性分担。"
+        },
+        {
+          "line": "9",
+          "kind": "restates-code",
+          "text": "实际环境 selector 和主机名等标识，连同 VM 名称、SSH 别名、网关地址与端口，只保存在本地 gitignored 配置（`skills/remote-dev/local-targets.md`）中，不写入仓库。本文用角色名指代各节点："
+        },
+        {
+          "line": "11",
+          "kind": "irreducible-judgment",
+          "text": "| 角色 | Orca selector | 定位 |"
+        }
+      ]
+    },
+    {
+      "path": "skills/archify/SKILL.md",
+      "bytes": 24601,
+      "lines": 159,
+      "scope": "resident",
+      "role": "trigger-surface",
+      "resident": true,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 48,
+        "restates-code": 21,
+        "enforceable": 8
+      },
+      "examples": [
+        {
+          "line": "12",
+          "kind": "irreducible-judgment",
+          "text": "**Composition & substance.** Show a complete behavior within the requested scope. Put the decisive guard or failure path and outcome on canvas. Distinguish role"
+        },
+        {
+          "line": "14",
+          "kind": "restates-code",
+          "text": "Run commands from your working directory. Replace `bin/archify.mjs` with the installed CLI's absolute or relative path. CLI input and output paths resolve from "
+        },
+        {
+          "line": "16",
+          "kind": "restates-code",
+          "text": "For batches, investigate repositories and write candidate JSON in parallel. To avoid `delivery/concurrent-attempt`, serialize complete `finalize` and `deliver` "
+        }
+      ]
+    },
+    {
+      "path": "skills/archify/THIRD_PARTY_NOTICES.md",
+      "bytes": 8071,
+      "lines": 121,
+      "scope": "lazy",
+      "role": "procedure",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 75,
+        "restates-code": 10
       },
       "examples": [
         {
@@ -415,8 +448,8 @@
     },
     {
       "path": "skills/archify/locales/README.md",
-      "bytes": 2759,
-      "lines": 46,
+      "bytes": 3367,
+      "lines": 49,
       "scope": "human",
       "role": "historical",
       "resident": false,
@@ -425,8 +458,8 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "restates-code": 2,
-        "irreducible-judgment": 33
+        "restates-code": 3,
+        "irreducible-judgment": 35
       },
       "examples": [
         {
@@ -448,8 +481,8 @@
     },
     {
       "path": "skills/archify/modules/code-analysis/ARCHITECTURE.md",
-      "bytes": 20755,
-      "lines": 164,
+      "bytes": 21742,
+      "lines": 170,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -458,10 +491,10 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 70,
-        "historical": 1,
+        "irreducible-judgment": 71,
+        "historical": 2,
         "restates-code": 26,
-        "enforceable": 7
+        "enforceable": 8
       },
       "examples": [
         {
@@ -483,8 +516,8 @@
     },
     {
       "path": "skills/archify/modules/code-analysis/README.md",
-      "bytes": 10993,
-      "lines": 148,
+      "bytes": 11074,
+      "lines": 152,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -494,7 +527,7 @@
       "checker": null,
       "claims": {
         "historical": 1,
-        "irreducible-judgment": 104,
+        "irreducible-judgment": 108,
         "restates-code": 12
       },
       "examples": [
@@ -550,8 +583,8 @@
     },
     {
       "path": "skills/archify/modules/code-analysis/docs/EXTERNAL-DIAGNOSTICS.md",
-      "bytes": 24375,
-      "lines": 231,
+      "bytes": 25306,
+      "lines": 232,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -560,7 +593,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 65,
+        "irreducible-judgment": 66,
         "enforceable": 10,
         "restates-code": 4
       },
@@ -584,8 +617,8 @@
     },
     {
       "path": "skills/archify/modules/code-analysis/docs/FUNCTION-ANALYSIS.md",
-      "bytes": 20814,
-      "lines": 277,
+      "bytes": 21191,
+      "lines": 281,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -594,7 +627,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 244,
+        "irreducible-judgment": 248,
         "restates-code": 2,
         "enforceable": 2
       },
@@ -686,9 +719,9 @@
       ]
     },
     {
-      "path": "skills/archify/modules/code-analysis/docs/LANGUAGE-REFERENCE.md",
-      "bytes": 4832,
-      "lines": 101,
+      "path": "skills/archify/modules/code-analysis/docs/KOTLIN.md",
+      "bytes": 4708,
+      "lines": 89,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -697,8 +730,42 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 48,
-        "restates-code": 4,
+        "irreducible-judgment": 58,
+        "enforceable": 3,
+        "restates-code": 2
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "From the `archify/` package directory:"
+        },
+        {
+          "line": "9",
+          "kind": "irreducible-judgment",
+          "text": "The diagram workflow accepts the same `--language kotlin`. When the scan finds"
+        },
+        {
+          "line": "10",
+          "kind": "irreducible-judgment",
+          "text": "Kotlin alongside another supported language, Kotlin is eligible for automatic"
+        }
+      ]
+    },
+    {
+      "path": "skills/archify/modules/code-analysis/docs/LANGUAGE-REFERENCE.md",
+      "bytes": 5702,
+      "lines": 118,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 56,
+        "restates-code": 6,
         "enforceable": 2
       },
       "examples": [
@@ -710,7 +777,7 @@
         {
           "line": "4",
           "kind": "irreducible-judgment",
-          "text": "JavaScript/TypeScript, Python and Java examples use checked-in fixtures and do"
+          "text": "JavaScript/TypeScript, Python, Java and Kotlin examples use checked-in fixtures and do"
         },
         {
           "line": "5",
@@ -721,8 +788,8 @@
     },
     {
       "path": "skills/archify/modules/code-analysis/docs/PYTHON.md",
-      "bytes": 10888,
-      "lines": 187,
+      "bytes": 11905,
+      "lines": 200,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -731,7 +798,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 116,
+        "irreducible-judgment": 129,
         "restates-code": 4,
         "historical": 2,
         "enforceable": 1
@@ -791,8 +858,8 @@
     },
     {
       "path": "skills/archify/modules/code-analysis/docs/RUST.md",
-      "bytes": 18279,
-      "lines": 208,
+      "bytes": 18931,
+      "lines": 218,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -801,7 +868,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 154,
+        "irreducible-judgment": 163,
         "enforceable": 3
       },
       "examples": [
@@ -824,8 +891,8 @@
     },
     {
       "path": "skills/archify/modules/code-analysis/docs/TECH-GUIDE.md",
-      "bytes": 69442,
-      "lines": 594,
+      "bytes": 72004,
+      "lines": 600,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -834,9 +901,9 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 166,
+        "irreducible-judgment": 167,
         "restates-code": 61,
-        "enforceable": 23,
+        "enforceable": 25,
         "historical": 3
       },
       "examples": [
@@ -962,8 +1029,8 @@
     },
     {
       "path": "skills/archify/modules/code-analysis/docs/USAGE.md",
-      "bytes": 59689,
-      "lines": 664,
+      "bytes": 64696,
+      "lines": 710,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -972,10 +1039,10 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 305,
-        "restates-code": 42,
-        "enforceable": 16,
-        "historical": 1
+        "irreducible-judgment": 321,
+        "restates-code": 45,
+        "enforceable": 17,
+        "historical": 2
       },
       "examples": [
         {
@@ -1261,8 +1328,8 @@
     },
     {
       "path": "skills/archify/references/architecture-layout-repair.md",
-      "bytes": 5197,
-      "lines": 20,
+      "bytes": 5477,
+      "lines": 24,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -1271,32 +1338,32 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 7,
+        "irreducible-judgment": 8,
         "enforceable": 1,
         "restates-code": 1
       },
       "examples": [
         {
-          "line": "3",
+          "line": "5",
           "kind": "irreducible-judgment",
-          "text": "Use this after actual visual review finds several tangled routes. A successful machine receipt does not settle composition. Work on the existing candidate, reta"
+          "text": "Use `affectedRoutes` and any `hints` to find the crossing. Trace each line from its source to its arrowhead at the intended reading size. If both paths read cle"
         },
         {
           "line": "7",
           "kind": "irreducible-judgment",
-          "text": "If the main and secondary chains already read clearly, repair the isolated defect locally. If a main chain is blocked, several routes tangle, or a local fix mov"
+          "text": "If the crossing obscures a connection in an editable draft, save the passing candidate. Use the placement guidance below for **one edit to unfixed node position"
         },
         {
           "line": "9",
           "kind": "irreducible-judgment",
-          "text": "The receipt's `directCorridorBlockers`, when present, names nodes between an edge's aligned endpoints. This is geometric evidence, not proof that the edge is th"
+          "text": "Rerun the complete `finalize` with a fresh `--out-dir <folder>/review-2`. Compare the same paths at the same size. If the run fails, the path reads worse, cross"
         }
       ]
     },
     {
       "path": "skills/archify/references/authoring-contract.md",
-      "bytes": 44243,
-      "lines": 669,
+      "bytes": 49375,
+      "lines": 753,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -1305,8 +1372,8 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "enforceable": 14,
-        "irreducible-judgment": 434,
+        "enforceable": 13,
+        "irreducible-judgment": 503,
         "restates-code": 27,
         "historical": 2
       },
@@ -1330,8 +1397,8 @@
     },
     {
       "path": "skills/archify/references/authoring-defaults.md",
-      "bytes": 14952,
-      "lines": 63,
+      "bytes": 29067,
+      "lines": 216,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -1340,25 +1407,25 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 25,
-        "enforceable": 3,
-        "restates-code": 1
+        "enforceable": 11,
+        "irreducible-judgment": 86,
+        "restates-code": 3
       },
       "examples": [
         {
           "line": "3",
-          "kind": "irreducible-judgment",
-          "text": "Read once before writing a fresh candidate. An existing frozen candidate going straight to `finalize` needs this only if repair changes its authorship."
+          "kind": "enforceable",
+          "text": "For fresh drafts read the checks below, [shared rules](#composition-and-meaning) through [Presentation and modes](#presentation-and-modes) and your type. Frozen"
         },
         {
           "line": "7",
           "kind": "irreducible-judgment",
-          "text": "For Architecture, default to a system overview led by the main user journey unless the user asks for a narrower mechanism, module map, or deployment topology. G"
+          "text": "**Composition & substance.** Show a complete behavior on canvas with distinct roles, the key guard or failure path and outcome. Use semantic types and short rol"
         },
         {
           "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "Preserve every requested responsibility, relationship direction, protocol, and behavior-changing condition. Show approval, authorization, and state-transition g"
+          "kind": "enforceable",
+          "text": "Respect a narrow request. Otherwise trace adjacent responsibilities until the reader can explain the result before opening Focus. Clarify ambiguous nodes, inclu"
         }
       ]
     },
@@ -1397,8 +1464,8 @@
     },
     {
       "path": "skills/archify/references/delivery-contract.md",
-      "bytes": 56721,
-      "lines": 745,
+      "bytes": 58760,
+      "lines": 774,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -1408,8 +1475,8 @@
       "checker": null,
       "claims": {
         "enforceable": 15,
-        "irreducible-judgment": 513,
-        "restates-code": 34,
+        "irreducible-judgment": 533,
+        "restates-code": 36,
         "historical": 6
       },
       "examples": [
@@ -1421,19 +1488,19 @@
         {
           "line": "7",
           "kind": "irreducible-judgment",
-          "text": "When every diagnostic from the first embedded validation is"
+          "text": "With `--candidate-sha256`, `finalize` checks the supplied digest and leaves the candidate unchanged. A validation failure returns the diagnostic without an auto"
         },
         {
-          "line": "8",
-          "kind": "restates-code",
-          "text": "`repository-evidence/line-out-of-range`, `finalize` may narrow an existing"
+          "line": "9",
+          "kind": "irreducible-judgment",
+          "text": "For an editable candidate without that flag, when every diagnostic from the first embedded validation is"
         }
       ]
     },
     {
       "path": "skills/archify/references/explainer-authoring.md",
-      "bytes": 24227,
-      "lines": 290,
+      "bytes": 26142,
+      "lines": 294,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -1442,9 +1509,9 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 100,
+        "irreducible-judgment": 101,
         "restates-code": 2,
-        "enforceable": 1
+        "enforceable": 2
       },
       "examples": [
         {
@@ -1466,8 +1533,8 @@
     },
     {
       "path": "skills/archify/references/pr-review.md",
-      "bytes": 14427,
-      "lines": 209,
+      "bytes": 14624,
+      "lines": 212,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -1476,7 +1543,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 133,
+        "irreducible-judgment": 136,
         "enforceable": 4,
         "restates-code": 19
       },
@@ -1500,8 +1567,8 @@
     },
     {
       "path": "skills/archify/references/repository-authoring.md",
-      "bytes": 11564,
-      "lines": 180,
+      "bytes": 19816,
+      "lines": 247,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -1510,9 +1577,9 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "enforceable": 1,
-        "irreducible-judgment": 149,
-        "restates-code": 1
+        "enforceable": 2,
+        "irreducible-judgment": 174,
+        "restates-code": 2
       },
       "examples": [
         {
@@ -1529,6 +1596,39 @@
           "line": "5",
           "kind": "irreducible-judgment",
           "text": "diagram is complete when the requested meaning is covered and every asserted"
+        }
+      ]
+    },
+    {
+      "path": "skills/archify/references/repository-manual.md",
+      "bytes": 5224,
+      "lines": 30,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 6,
+        "enforceable": 6
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "For new diagrams follow [Repository authoring](repository-authoring.md)."
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "Use `inspect` and `build --answers` for targeted searches and existing inspection sessions."
+        },
+        {
+          "line": "9",
+          "kind": "enforceable",
+          "text": "Start with the user's question verbatim. Add one `--cover` per required case, including failures and exceptions that must appear. Check the returned coverage li"
         }
       ]
     },
@@ -1633,8 +1733,8 @@
     },
     {
       "path": "skills/archify/renderers/class/README.md",
-      "bytes": 6781,
-      "lines": 130,
+      "bytes": 8203,
+      "lines": 151,
       "scope": "human",
       "role": "historical",
       "resident": false,
@@ -1643,7 +1743,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 78,
+        "irreducible-judgment": 97,
         "restates-code": 6,
         "enforceable": 1
       },
@@ -1667,8 +1767,8 @@
     },
     {
       "path": "skills/archify/renderers/dataflow/README.md",
-      "bytes": 9193,
-      "lines": 176,
+      "bytes": 12676,
+      "lines": 234,
       "scope": "human",
       "role": "historical",
       "resident": false,
@@ -1677,7 +1777,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 118,
+        "irreducible-judgment": 168,
         "restates-code": 5
       },
       "examples": [
@@ -1700,8 +1800,8 @@
     },
     {
       "path": "skills/archify/renderers/erd/README.md",
-      "bytes": 16049,
-      "lines": 269,
+      "bytes": 16016,
+      "lines": 272,
       "scope": "human",
       "role": "historical",
       "resident": false,
@@ -1710,7 +1810,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 201,
+        "irreducible-judgment": 203,
         "restates-code": 7,
         "enforceable": 1
       },
@@ -1734,8 +1834,8 @@
     },
     {
       "path": "skills/archify/renderers/lifecycle/README.md",
-      "bytes": 6286,
-      "lines": 104,
+      "bytes": 7686,
+      "lines": 126,
       "scope": "human",
       "role": "historical",
       "resident": false,
@@ -1744,7 +1844,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 58,
+        "irreducible-judgment": 78,
         "restates-code": 5,
         "enforceable": 1
       },
@@ -1768,8 +1868,8 @@
     },
     {
       "path": "skills/archify/renderers/sequence/README.md",
-      "bytes": 8667,
-      "lines": 146,
+      "bytes": 9291,
+      "lines": 152,
       "scope": "human",
       "role": "historical",
       "resident": false,
@@ -1778,7 +1878,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 88,
+        "irreducible-judgment": 93,
         "restates-code": 5,
         "enforceable": 1
       },
@@ -1802,7 +1902,7 @@
     },
     {
       "path": "skills/archify/renderers/shared/atomic-output.md",
-      "bytes": 10820,
+      "bytes": 10959,
       "lines": 213,
       "scope": "lazy",
       "role": "procedure",
@@ -1812,8 +1912,8 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "restates-code": 9,
-        "irreducible-judgment": 145
+        "restates-code": 8,
+        "irreducible-judgment": 146
       },
       "examples": [
         {
@@ -1934,8 +2034,8 @@
     },
     {
       "path": "skills/archify/renderers/workflow/README.md",
-      "bytes": 19192,
-      "lines": 364,
+      "bytes": 22863,
+      "lines": 425,
       "scope": "human",
       "role": "historical",
       "resident": false,
@@ -1944,9 +2044,9 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 215,
-        "restates-code": 9,
-        "historical": 4,
+        "irreducible-judgment": 264,
+        "restates-code": 11,
+        "historical": 5,
         "enforceable": 2
       },
       "examples": [
@@ -1969,8 +2069,8 @@
     },
     {
       "path": "skills/archify/schemas/README.md",
-      "bytes": 15938,
-      "lines": 269,
+      "bytes": 17926,
+      "lines": 302,
       "scope": "human",
       "role": "historical",
       "resident": false,
@@ -1979,10 +2079,10 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 183,
+        "irreducible-judgment": 206,
         "restates-code": 20,
-        "historical": 5,
-        "enforceable": 2
+        "enforceable": 3,
+        "historical": 6
       },
       "examples": [
         {
@@ -2035,9 +2135,9 @@
       ]
     },
     {
-      "path": "skills/architect/SKILL.md",
-      "bytes": 1184,
-      "lines": 17,
+      "path": "skills/architecture-design/SKILL.md",
+      "bytes": 1450,
+      "lines": 13,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -2052,56 +2152,24 @@
         {
           "line": "8",
           "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
+          "text": "写代码前先追踪改动触及的系统，画两种不同形状（类型、签名、模块边界），选每块状态只有一个 owner、每项任务只有一种做法、调用方需要知道最少的那个。workaround 反复出现时重设计而不是打补丁。大型或有争议的设计用 `skill:arena`，不要独自起草。"
         },
         {
           "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/architecture-design/SKILL.md",
-      "bytes": 1060,
-      "lines": 11,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 4
-      },
-      "examples": [
-        {
-          "line": "8",
           "kind": "irreducible-judgment",
           "text": "1. 从真实入口追到调用者、状态所有者和外部边界。引用源码，写清数据形状、允许的状态转换和必须维持的行为。"
         },
         {
-          "line": "9",
+          "line": "11",
           "kind": "irreducible-judgment",
           "text": "2. 先复用现有模式。实质方案至少比较两个不同形状，标明每块状态的唯一 owner、调用方需要知道的最少契约和读者追踪路径。两个以上方案在正确性、迁移成本或可维护性上有差异时，用相同输入和验收指标比较。可通过低成本实验解决的问题先跑实验。"
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "3. 列出选择、依据、未证实假设、迁移顺序及各阶段可执行的验收。用户要求独立审查时，让审查者尝试推翻当前方案，只保留真实运行或源码证据支持的发现；设计审查不直接改代码。"
         }
       ]
     },
     {
       "path": "skills/arena/SKILL.md",
-      "bytes": 4058,
-      "lines": 54,
+      "bytes": 4137,
+      "lines": 53,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -2121,74 +2189,7 @@
         {
           "line": "9",
           "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/automate-me/SKILL.md",
-      "bytes": 9171,
-      "lines": 117,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 56,
-        "restates-code": 2,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/benchmark-checklist/SKILL.md",
-      "bytes": 5429,
-      "lines": 45,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 20,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
+          "text": "- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
         },
         {
           "line": "10",
@@ -2211,38 +2212,6 @@
       "claims": {
         "irreducible-judgment": 24,
         "restates-code": 3
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/bro/SKILL.md",
-      "bytes": 729,
-      "lines": 13,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 4
       },
       "examples": [
         {
@@ -2363,8 +2332,8 @@
     },
     {
       "path": "skills/council/SKILL.md",
-      "bytes": 2239,
-      "lines": 21,
+      "bytes": 4370,
+      "lines": 45,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -2373,13 +2342,13 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 8
+        "irreducible-judgment": 16
       },
       "examples": [
         {
           "line": "8",
           "kind": "irreducible-judgment",
-          "text": "只在用户明确要求 council 或多模型评审时启动。普通代码审查继续走 `code-review` 或 `review-loop`，不要自动增加跨 provider 调用。"
+          "text": "只在用户明确要求 council、多模型评审或对抗审查时启动。普通代码审查继续走 `code-review` 或 `review-loop`，不要自动增加跨 provider 调用。"
         },
         {
           "line": "12",
@@ -2558,8 +2527,8 @@
     },
     {
       "path": "skills/debug/SKILL.md",
-      "bytes": 3572,
-      "lines": 48,
+      "bytes": 3749,
+      "lines": 50,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -2568,7 +2537,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 15,
+        "irreducible-judgment": 16,
         "restates-code": 1,
         "historical": 1
       },
@@ -3019,6 +2988,849 @@
       ]
     },
     {
+      "path": "skills/engineering-principles/SKILL.md",
+      "bytes": 5497,
+      "lines": 46,
+      "scope": "resident",
+      "role": "trigger-surface",
+      "resident": true,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 6,
+        "restates-code": 25,
+        "historical": 1
+      },
+      "examples": [
+        {
+          "line": "8",
+          "kind": "irreducible-judgment",
+          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
+        },
+        {
+          "line": "9",
+          "kind": "irreducible-judgment",
+          "text": "- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
+        },
+        {
+          "line": "10",
+          "kind": "irreducible-judgment",
+          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/attack-the-premise.md",
+      "bytes": 701,
+      "lines": 9,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 4,
+        "enforceable": 1
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "- Write the premise down: the one sentence every failed fix assumed."
+        },
+        {
+          "line": "6",
+          "kind": "enforceable",
+          "text": "- Test it before the next fix. Find an observation that would come out differently if the premise were false, and make it. Look at how the failures are distribu"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/boundary-discipline.md",
+      "bytes": 610,
+      "lines": 5,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 2
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Validate, narrow types, and handle errors where data crosses a system boundary (CLI args, config files, external APIs, network). Inside, trust the types: no re-"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "Two tests. Is this data crossing a boundary right now? If not, the validation is redundant. Can this be a pure function the shell just calls? If yes, extract it"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/build-the-lever.md",
+      "bytes": 817,
+      "lines": 8,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "enforceable": 1,
+        "irreducible-judgment": 4
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "enforceable",
+          "text": "When the work isn't trivial, build the tool that does it (a codemod, script, generator, or rerunnable check) instead of doing it by hand. The bar is triviality,"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "- Do the first unit by hand, then build the tool and prove it by rerunning it on that unit. Make it safe to rerun."
+        },
+        {
+          "line": "6",
+          "kind": "irreducible-judgment",
+          "text": "- A deterministic tool is better than delegating to several workers. When you do delegate, write the recipe, the verification contract, and the fences as one sk"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/data-before-logic.md",
+      "bytes": 509,
+      "lines": 7,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 3
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Get the data structure right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "Before sharing state between actors, ask what happens if another actor modifies it concurrently. If the answer is not \"nothing,\" isolate."
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "Scaffold first. Whatever helps every later phase (CI, tests, shared types) goes first, after removing dead code. Make commits small and single-purpose."
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/encode-lessons-in-structure.md",
+      "bytes": 262,
+      "lines": 5,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 2
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure mode."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "**Corollary:** if the fix is structural, only use the structural fix. The instruction is the symptom."
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/exhaust-the-design-space.md",
+      "bytes": 122,
+      "lines": 3,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 1
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "It also applies to product design decisions where user experience depends on feel, not logic."
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/experience-first.md",
+      "bytes": 941,
+      "lines": 13,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 8
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "When implementation convenience conflicts with user delight, choose delight."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "- Every feature, control, and option must be justified"
+        },
+        {
+          "line": "6",
+          "kind": "irreducible-judgment",
+          "text": "- Build less, build better (a polished experience with three features is better than a rough one with ten)"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/explain-the-number.md",
+      "bytes": 882,
+      "lines": 8,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 5
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "- **Write the decision before you run.** State the result that would change it, and the noise floor. Stop when the run-to-run spread is larger than the effect."
+        },
+        {
+          "line": "4",
+          "kind": "irreducible-judgment",
+          "text": "- **Ask \"why not double?\"** State the resource or code path that bounds the result, from a profile or counters taken during a run. A guess from reading the code"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "- **List what else the number could be measuring** (errors, skipped or cached work, code that never ran, an untuned side, noise, a piece too small to matter) an"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/fix-root-causes.md",
+      "bytes": 805,
+      "lines": 8,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 4,
+        "enforceable": 1
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it shou"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "- Reproduce first. Ask \"why\" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state."
+        },
+        {
+          "line": "6",
+          "kind": "enforceable",
+          "text": "- Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bu"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/guard-the-context-window.md",
+      "bytes": 251,
+      "lines": 7,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 3
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "**Why:** context overflow degrades reasoning quality, creates compression artifacts, and halts progress."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "**Pattern:**"
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "- **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs."
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/laziness-protocol.md",
+      "bytes": 279,
+      "lines": 4,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 2
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "- **Consolidate decisions.** Do not repeat a choice in several places. Put it behind one source of truth and pass the result as a simple flag."
+        },
+        {
+          "line": "4",
+          "kind": "irreducible-judgment",
+          "text": "- **Minimize the diff.** Make the smallest change that solves the problem. Fewer lines beat \"elegant\" boilerplate."
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/make-operations-idempotent.md",
+      "bytes": 783,
+      "lines": 9,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 4
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "Derive each step from the state that exists, not from what the previous run meant to do. Read the current state, compare it to the goal, and apply only the diff"
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "Anything a run leaves behind (a lock, a temporary file, a half-written record, a claimed job) must be recognizable as stale by the next run, by evidence that ho"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/migrate-callers-then-delete-legacy-apis.md",
+      "bytes": 354,
+      "lines": 9,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "enforceable": 1,
+        "irreducible-judgment": 4
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "enforceable",
+          "text": "- Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "**When this applies:**"
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "- No external users depend on backward compatibility"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/minimize-reader-load.md",
+      "bytes": 722,
+      "lines": 9,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 5
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mut"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "- Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them."
+        },
+        {
+          "line": "6",
+          "kind": "irreducible-judgment",
+          "text": "- Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync."
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/model-the-domain.md",
+      "bytes": 832,
+      "lines": 9,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 4
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Encode the domain in a data structure instead of scattering it across conditionals. The right structure makes invalid states unrepresentable and deletes branche"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "Use a state machine instead of scattered booleans or phase checks, a typed model instead of loose parameters, a map, registry, or discriminated union instead of"
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "Do not force it. Keep boring code when the structure is clear, local, and unlikely to grow, and distrust an abstraction that adds indirection without removing b"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/never-block-on-the-human.md",
+      "bytes": 751,
+      "lines": 9,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 6
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "The human supervises asynchronously. Agents must stay unblocked. Make reasonable decisions, proceed, and let the human course-correct after the fact. Since code"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "- Proceed, then present. Do the work, show the result. Don't ask \"should I do X?\" Do X, explain why."
+        },
+        {
+          "line": "6",
+          "kind": "irreducible-judgment",
+          "text": "- Make the system self-healing. When you notice a problem, log it and fix it in the next round."
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/outcome-oriented-execution.md",
+      "bytes": 786,
+      "lines": 17,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 10
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Optimize for the intended, verifiable end state rather than preserving smooth intermediate states."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "**Why:** when every intermediate step must stay fully stable, temporary compatibility code often becomes long-lived debt. Converge on the target architecture an"
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "**Core rule:**"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/prove-it-works.md",
+      "bytes": 507,
+      "lines": 5,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 1,
+        "enforceable": 1
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached ou"
+        },
+        {
+          "line": "5",
+          "kind": "enforceable",
+          "text": "Script the check when you can. A deterministic script that reruns the comparison is more reliable than a one-time look. Keep its output where the human can see "
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/redesign-from-first-principles.md",
+      "bytes": 586,
+      "lines": 10,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 6
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "When integrating a change, don't bolt it onto the existing design. Redesign as if the requirement had been an initial assumption from the start."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "- Read all affected files and understand the current design"
+        },
+        {
+          "line": "6",
+          "kind": "irreducible-judgment",
+          "text": "- Ask: \"if we were writing this from scratch with this new requirement, what would we build?\""
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/separate-before-serializing-shared-state.md",
+      "bytes": 640,
+      "lines": 5,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "restates-code": 1,
+        "enforceable": 1
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "restates-code",
+          "text": "When concurrent actors might write the same file, branch, key, or object, first ask whether they need one shared object or are publishing independent facts. Def"
+        },
+        {
+          "line": "5",
+          "kind": "enforceable",
+          "text": "Only when one shared write target is a real invariant, serialize access structurally (a lockfile, one writer, sequential phases, compare-and-swap). Instructions"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/sequence-verifiable-units.md",
+      "bytes": 515,
+      "lines": 7,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 3
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Order work as small units that each end in a state you can check, and do not advance until the current one is green."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "In a migration or run of similar edits, each unit is a bracket: known-good state, one change, run the check, proceed. Run the per-unit check even when a tool do"
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "Deliver in the order that proves the work: the failing test first, then the fix. The subtraction before the reshape. The baseline before the treatment. Verify e"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/subtract-before-you-add.md",
+      "bytes": 658,
+      "lines": 12,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 8
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "When changing a system, remove complexity first, then build. Default to subtraction."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "Make simplification a continual investment. Leave the design slightly simpler and more capable behind the same or smaller surface than you found it."
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "- Sequence removal before construction"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/test-behavior-not-implementation.md",
+      "bytes": 1140,
+      "lines": 10,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 4,
+        "enforceable": 1
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "A test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside system"
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "Judge each test against two imagined edits:"
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "- **Break the behavior** (a wrong value, a skipped or doubled effect). If the test still passes, it doesn't prove anything. The usual causes are a loose asserti"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/type-system-discipline.md",
+      "bytes": 680,
+      "lines": 9,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 4,
+        "restates-code": 1
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "irreducible-judgment",
+          "text": "Make the compiler reject impossible states, mismatched primitives, and unhandled variants."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "- **Brand semantic primitives.** If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation."
+        },
+        {
+          "line": "6",
+          "kind": "irreducible-judgment",
+          "text": "- **External data is untyped until parsed.** JSON, RPC payloads, CLI args, config, environment variables, and database rows go through a parse function at the b"
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/typescript-patterns.md",
+      "bytes": 9331,
+      "lines": 328,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "restates-code": 2,
+        "irreducible-judgment": 36,
+        "enforceable": 5
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "restates-code",
+          "text": "Code examples for each rule in `SKILL.md`. These principles apply beyond TypeScript. See [`type-system-discipline.md`](type-system-discipline.md) and [`boundary"
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "Brand primitives so they can't be mixed up. Validate once at the boundary. Downstream code relies on the type."
+        },
+        {
+          "line": "26",
+          "kind": "irreducible-judgment",
+          "text": "Match the `readonly __brand: 'X'` shape. Don't invent a new convention."
+        }
+      ]
+    },
+    {
+      "path": "skills/engineering-principles/references/typescript.md",
+      "bytes": 2611,
+      "lines": 24,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "restates-code": 3,
+        "irreducible-judgment": 12,
+        "enforceable": 4
+      },
+      "examples": [
+        {
+          "line": "3",
+          "kind": "restates-code",
+          "text": "Apply [`type-system-discipline.md`](type-system-discipline.md) first."
+        },
+        {
+          "line": "5",
+          "kind": "irreducible-judgment",
+          "text": "| Rule | Summary |"
+        },
+        {
+          "line": "7",
+          "kind": "irreducible-judgment",
+          "text": "| Discriminated unions | Model variants with a `kind` literal discriminant so impossible states can't be represented. No optional-field bags. |"
+        }
+      ]
+    },
+    {
       "path": "skills/engineering-writing/SKILL.md",
       "bytes": 4312,
       "lines": 63,
@@ -3053,8 +3865,8 @@
     },
     {
       "path": "skills/figure-it-out/SKILL.md",
-      "bytes": 4542,
-      "lines": 58,
+      "bytes": 4753,
+      "lines": 57,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -3075,7 +3887,7 @@
         {
           "line": "9",
           "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
+          "text": "- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
         },
         {
           "line": "10",
@@ -3434,8 +4246,8 @@
     },
     {
       "path": "skills/in-your-own-words/SKILL.md",
-      "bytes": 777,
-      "lines": 13,
+      "bytes": 1058,
+      "lines": 16,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -3444,7 +4256,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 4
+        "irreducible-judgment": 5
       },
       "examples": [
         {
@@ -3455,7 +4267,7 @@
         {
           "line": "9",
           "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
+          "text": "- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
         },
         {
           "line": "10",
@@ -3659,104 +4471,6 @@
       ]
     },
     {
-      "path": "skills/interrogate/SKILL.md",
-      "bytes": 2815,
-      "lines": 37,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 12
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/ketchup-video/SKILL.md",
-      "bytes": 4349,
-      "lines": 35,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 9,
-        "enforceable": 2
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/ketchup/SKILL.md",
-      "bytes": 6974,
-      "lines": 49,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 16,
-        "enforceable": 2
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
       "path": "skills/leaving-pr-comments/SKILL.md",
       "bytes": 1527,
       "lines": 30,
@@ -3790,8 +4504,8 @@
     },
     {
       "path": "skills/lora-help/SKILL.md",
-      "bytes": 3562,
-      "lines": 48,
+      "bytes": 3485,
+      "lines": 47,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -3801,13 +4515,13 @@
       "checker": null,
       "claims": {
         "irreducible-judgment": 20,
-        "restates-code": 7
+        "restates-code": 6
       },
       "examples": [
         {
           "line": "9",
           "kind": "irreducible-judgment",
-          "text": "Answer the user's question and link the local file that owns the detail. A request to do work is not a help question. Route it through `skill:lora-mode`."
+          "text": "Reply to the user's question and link the local file that defines the detail. A request to do work is not a help question. Route it through `skill:lora-mode`."
         },
         {
           "line": "13",
@@ -3856,8 +4570,8 @@
     },
     {
       "path": "skills/lora-help/references/recipes.md",
-      "bytes": 3860,
-      "lines": 53,
+      "bytes": 3836,
+      "lines": 52,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -3866,7 +4580,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 35,
+        "irreducible-judgment": 34,
         "enforceable": 1
       },
       "examples": [
@@ -3987,7 +4701,7 @@
     },
     {
       "path": "skills/lora-mode/SKILL.md",
-      "bytes": 8952,
+      "bytes": 8994,
       "lines": 87,
       "scope": "resident",
       "role": "trigger-surface",
@@ -3997,8 +4711,8 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 22,
-        "restates-code": 30,
+        "irreducible-judgment": 23,
+        "restates-code": 29,
         "historical": 1
       },
       "examples": [
@@ -4659,8 +5373,8 @@
     },
     {
       "path": "skills/lora-mode/playbooks/bug-fix.md",
-      "bytes": 3159,
-      "lines": 22,
+      "bytes": 4764,
+      "lines": 38,
       "scope": "lazy",
       "role": "procedure",
       "resident": false,
@@ -4670,7 +5384,7 @@
       "checker": null,
       "claims": {
         "restates-code": 4,
-        "irreducible-judgment": 6,
+        "irreducible-judgment": 15,
         "enforceable": 1
       },
       "examples": [
@@ -4693,8 +5407,8 @@
     },
     {
       "path": "skills/lora-mode/playbooks/code-cleanup.md",
-      "bytes": 6218,
-      "lines": 54,
+      "bytes": 6965,
+      "lines": 56,
       "scope": "lazy",
       "role": "procedure",
       "resident": false,
@@ -4703,26 +5417,26 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "restates-code": 1,
-        "irreducible-judgment": 12,
+        "restates-code": 3,
+        "irreducible-judgment": 11,
         "enforceable": 3,
-        "historical": 1
+        "historical": 2
       },
       "examples": [
         {
           "line": "3",
           "kind": "restates-code",
-          "text": "> **适用**：用户明确要求清理 AI slop、死代码、无用抽象、过期文档或注释。功能 PR 的局部清理走 `playbooks/pr-open.md`，不执行本 playbook 的全仓审计。"
+          "text": "> **适用**：用户明确要求清理 AI slop、死代码、无用抽象、过期文档或注释，或明确要求全仓审计。PR 的局部清理按 `references/dead-code-prevention.md` 与 `playbooks/pr-open.md` 执行，不调用本 playbook 的全仓审计。"
         },
         {
           "line": "7",
-          "kind": "irreducible-judgment",
-          "text": "- 用户指定文件或功能时，仅审查指定范围及其直接调用方。"
+          "kind": "restates-code",
+          "text": "- PR 局部清理是默认路径：触发条件、完成定义、候选证据和删除后复验统一按 `references/dead-code-prevention.md` 规则 1–6 执行；不能等到项目结束或单独的清理任务。"
         },
         {
           "line": "8",
           "kind": "irreducible-judgment",
-          "text": "- 用户要求整理整个代码库时，先执行全仓审计并输出候选清单，仅处理已获授权的低风险项。"
+          "text": "- 只有用户明确要求整理整个代码库或指定全仓范围时，才执行下方全仓审计并输出候选清单，仅处理已获授权的低风险项。全仓审计不替代每个 PR 的局部清理。"
         }
       ]
     },
@@ -4761,7 +5475,7 @@
     },
     {
       "path": "skills/lora-mode/playbooks/documentation.md",
-      "bytes": 4032,
+      "bytes": 4202,
       "lines": 46,
       "scope": "lazy",
       "role": "procedure",
@@ -4771,8 +5485,9 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 25,
-        "restates-code": 4
+        "irreducible-judgment": 24,
+        "restates-code": 4,
+        "historical": 1
       },
       "examples": [
         {
@@ -5215,7 +5930,7 @@
     },
     {
       "path": "skills/lora-mode/playbooks/pr-open.md",
-      "bytes": 8689,
+      "bytes": 9392,
       "lines": 56,
       "scope": "lazy",
       "role": "procedure",
@@ -5225,8 +5940,8 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 11,
-        "restates-code": 10
+        "irreducible-judgment": 10,
+        "restates-code": 11
       },
       "examples": [
         {
@@ -5382,8 +6097,8 @@
     },
     {
       "path": "skills/lora-mode/playbooks/reflect.md",
-      "bytes": 4107,
-      "lines": 41,
+      "bytes": 4276,
+      "lines": 44,
       "scope": "lazy",
       "role": "procedure",
       "resident": false,
@@ -5393,7 +6108,7 @@
       "checker": null,
       "claims": {
         "irreducible-judgment": 22,
-        "restates-code": 3
+        "restates-code": 4
       },
       "examples": [
         {
@@ -5480,8 +6195,8 @@
     },
     {
       "path": "skills/lora-mode/playbooks/skill-authoring.md",
-      "bytes": 2147,
-      "lines": 22,
+      "bytes": 3240,
+      "lines": 31,
       "scope": "lazy",
       "role": "procedure",
       "resident": false,
@@ -5490,8 +6205,8 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 7,
-        "restates-code": 4
+        "irreducible-judgment": 10,
+        "restates-code": 6
       },
       "examples": [
         {
@@ -5945,6 +6660,40 @@
       ]
     },
     {
+      "path": "skills/lora-mode/references/dead-code-prevention.md",
+      "bytes": 8813,
+      "lines": 80,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "irreducible-judgment": 31,
+        "restates-code": 5,
+        "historical": 5
+      },
+      "examples": [
+        {
+          "line": "10",
+          "kind": "irreducible-judgment",
+          "text": "本文件是六条死代码预防规则的唯一权威正文。playbook、worker 契约和项目规则引用本文件，不复制规则；通用检查器位于仓库 `tools/`。"
+        },
+        {
+          "line": "14",
+          "kind": "restates-code",
+          "text": "每个改动代码、配置、资源或文档的 PR 在声明 ready、请求合并或执行合并前触发局部清理。范围覆盖本次 diff 及其直接调用方、关联配置和资源引用，还包括受影响的测试与文档。项目结束、独立清理任务或用户笼统要求「清理」都不构成等待理由；全仓审计仅在用户明确要求时按 `playbooks/code-cleanup."
+        },
+        {
+          "line": "16",
+          "kind": "irreducible-judgment",
+          "text": "完成定义 (DoD) 必须全部满足，并写入 PR Evidence 或 worker 交付证据："
+        }
+      ]
+    },
+    {
       "path": "skills/lora-mode/references/decision-log.md",
       "bytes": 207,
       "lines": 3,
@@ -5967,8 +6716,8 @@
       ]
     },
     {
-      "path": "skills/lora-mode/references/engineering-principles.md",
-      "bytes": 3573,
+      "path": "skills/lora-mode/references/document-authority.md",
+      "bytes": 4039,
       "lines": 34,
       "scope": "lazy",
       "role": "reference",
@@ -5978,25 +6727,54 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 26,
-        "historical": 1,
-        "restates-code": 1
+        "restates-code": 3,
+        "irreducible-judgment": 5,
+        "historical": 6,
+        "enforceable": 1
+      },
+      "examples": [
+        {
+          "line": "10",
+          "kind": "restates-code",
+          "text": "本文件规定常见项目文档各自对什么负责、哪些内容必须生成、被取代时删除什么。格式和事实检查由 `skill:doc-guard` 定义；代码库文档布局见 `references/codebase-governance.md`。"
+        },
+        {
+          "line": "14",
+          "kind": "irreducible-judgment",
+          "text": "| 文档 | 权威范围 | 不负责 | 生成与更新 | 被取代时 |"
+        },
+        {
+          "line": "16",
+          "kind": "historical",
+          "text": "| `DESIGN.md` | 设计意图、视觉语言、颜色/字体/间距 token、资产与构图约束 | 控件交互状态和停止条件（交互矩阵）、Agent 规则、源码已有字段清单 | 人工维护；可机械推导的 token 和示例值从源生成；视觉或 token 变化随同一 PR 更新 | 删除被替换的旧规则和旧视觉方向；历史决策"
+        }
+      ]
+    },
+    {
+      "path": "skills/lora-mode/references/engineering-principles.md",
+      "bytes": 379,
+      "lines": 5,
+      "scope": "lazy",
+      "role": "reference",
+      "resident": false,
+      "consumer": "claude/codex/opencode",
+      "owner": "lora-sys",
+      "last_verified": "2026-12-06",
+      "checker": null,
+      "claims": {
+        "restates-code": 1,
+        "irreducible-judgment": 1
       },
       "examples": [
         {
           "line": "3",
-          "kind": "irreducible-judgment",
-          "text": "本文件按场景选择原则，不预载全部 leaf。主文件的常驻触发负责高频规则；本文件覆盖全部 24 个原则。应用时完整读取对应 skill，并在决定改变处引用。"
+          "kind": "restates-code",
+          "text": "工程原则与 TypeScript 实践索引位于 `skill:engineering-principles`：按其 SKILL.md 的场景表选择，并完整读取对应 `references/<slug>.md`。常驻高频规则由 `lora-mode/SKILL.md` 负责。"
         },
         {
           "line": "5",
           "kind": "irreducible-judgment",
-          "text": "| 场景 | 读取 | 改变什么 |"
-        },
-        {
-          "line": "7",
-          "kind": "irreducible-judgment",
-          "text": "| 加抽象、层、配置或信号传递 | `skill:principle-laziness-protocol` | 先删死代码和单调用者包装，缩小 diff。 |"
+          "text": "来源：Cursor Plugins pstack `c1a4e9f5775f9230341c4863b8cbf2be90d668d8` 的 24 个 `principle-*` 与 `typescript-best-practices`，MIT。"
         }
       ]
     },
@@ -6235,8 +7013,8 @@
     },
     {
       "path": "skills/lora-mode/references/routing-matrix.md",
-      "bytes": 8855,
-      "lines": 124,
+      "bytes": 8878,
+      "lines": 121,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -6245,8 +7023,8 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 51,
-        "restates-code": 44,
+        "irreducible-judgment": 47,
+        "restates-code": 45,
         "historical": 2
       },
       "examples": [
@@ -6466,8 +7244,8 @@
     },
     {
       "path": "skills/lora-mode/references/worker-contract.md",
-      "bytes": 7517,
-      "lines": 79,
+      "bytes": 8305,
+      "lines": 81,
       "scope": "lazy",
       "role": "reference",
       "resident": false,
@@ -6476,9 +7254,9 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 43,
+        "irreducible-judgment": 42,
         "enforceable": 4,
-        "restates-code": 2
+        "restates-code": 5
       },
       "examples": [
         {
@@ -6700,38 +7478,6 @@
       ]
     },
     {
-      "path": "skills/make-bot-ui/SKILL.md",
-      "bytes": 5111,
-      "lines": 121,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 54
-      },
-      "examples": [
-        {
-          "line": "11",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "12",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "13",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
       "path": "skills/modernize/SKILL.md",
       "bytes": 2550,
       "lines": 35,
@@ -6766,8 +7512,8 @@
     },
     {
       "path": "skills/no-comments/SKILL.md",
-      "bytes": 3970,
-      "lines": 30,
+      "bytes": 3988,
+      "lines": 29,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -6789,7 +7535,7 @@
         {
           "line": "9",
           "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
+          "text": "- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
         },
         {
           "line": "10",
@@ -6833,8 +7579,8 @@
     },
     {
       "path": "skills/no-prose/SKILL.md",
-      "bytes": 4956,
-      "lines": 52,
+      "bytes": 4979,
+      "lines": 51,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -6856,7 +7602,7 @@
         {
           "line": "9",
           "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
+          "text": "- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
         },
         {
           "line": "10",
@@ -11957,782 +12703,6 @@
       ]
     },
     {
-      "path": "skills/principle-attack-the-premise/SKILL.md",
-      "bytes": 1420,
-      "lines": 21,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 7,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-boundary-discipline/SKILL.md",
-      "bytes": 1373,
-      "lines": 17,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 5
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-build-the-lever/SKILL.md",
-      "bytes": 1589,
-      "lines": 20,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 7,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-encode-lessons-in-structure/SKILL.md",
-      "bytes": 1020,
-      "lines": 17,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 5
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-exhaust-the-design-space/SKILL.md",
-      "bytes": 857,
-      "lines": 15,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 4
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-experience-first/SKILL.md",
-      "bytes": 1646,
-      "lines": 25,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 11
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-explain-the-number/SKILL.md",
-      "bytes": 1662,
-      "lines": 20,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 8
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-fix-root-causes/SKILL.md",
-      "bytes": 1522,
-      "lines": 20,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 7,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-foundational-thinking/SKILL.md",
-      "bytes": 1269,
-      "lines": 19,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 6
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-guard-the-context-window/SKILL.md",
-      "bytes": 981,
-      "lines": 18,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 6
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-laziness-protocol/SKILL.md",
-      "bytes": 1014,
-      "lines": 16,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 5
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-make-operations-idempotent/SKILL.md",
-      "bytes": 1514,
-      "lines": 21,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 7
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
-      "bytes": 1099,
-      "lines": 20,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 7,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-minimize-reader-load/SKILL.md",
-      "bytes": 1466,
-      "lines": 21,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 8
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-model-the-domain/SKILL.md",
-      "bytes": 1497,
-      "lines": 21,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 7
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-never-block-on-the-human/SKILL.md",
-      "bytes": 1372,
-      "lines": 21,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 9
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-outcome-oriented-execution/SKILL.md",
-      "bytes": 1540,
-      "lines": 27,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 13
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-prove-it-works/SKILL.md",
-      "bytes": 1230,
-      "lines": 17,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 4,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-redesign-from-first-principles/SKILL.md",
-      "bytes": 1220,
-      "lines": 22,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 9
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-separate-before-serializing-shared-state/SKILL.md",
-      "bytes": 1409,
-      "lines": 17,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 3,
-        "restates-code": 1,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-sequence-verifiable-units/SKILL.md",
-      "bytes": 1345,
-      "lines": 19,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 6
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-subtract-before-you-add/SKILL.md",
-      "bytes": 1371,
-      "lines": 24,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 11
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-test-behavior-not-implementation/SKILL.md",
-      "bytes": 1870,
-      "lines": 22,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 7,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/principle-type-system-discipline/SKILL.md",
-      "bytes": 1498,
-      "lines": 21,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 8
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
       "path": "skills/pyramid-thinking/SKILL.md",
       "bytes": 13626,
       "lines": 236,
@@ -12866,8 +12836,8 @@
     },
     {
       "path": "skills/recall/SKILL.md",
-      "bytes": 6520,
-      "lines": 47,
+      "bytes": 6573,
+      "lines": 46,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -12889,41 +12859,7 @@
         {
           "line": "9",
           "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/reflect/SKILL.md",
-      "bytes": 2205,
-      "lines": 23,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 5,
-        "enforceable": 2,
-        "restates-code": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
+          "text": "- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
         },
         {
           "line": "10",
@@ -13132,8 +13068,8 @@
     },
     {
       "path": "skills/show-me-your-work/SKILL.md",
-      "bytes": 8292,
-      "lines": 96,
+      "bytes": 8429,
+      "lines": 97,
       "scope": "resident",
       "role": "trigger-surface",
       "resident": true,
@@ -13142,7 +13078,7 @@
       "last_verified": "2026-12-06",
       "checker": null,
       "claims": {
-        "irreducible-judgment": 34,
+        "irreducible-judgment": 36,
         "restates-code": 3,
         "enforceable": 2
       },
@@ -13155,7 +13091,7 @@
         {
           "line": "9",
           "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
+          "text": "- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
         },
         {
           "line": "10",
@@ -14638,39 +14574,6 @@
       ]
     },
     {
-      "path": "skills/tdd/SKILL.md",
-      "bytes": 3605,
-      "lines": 48,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 21,
-        "enforceable": 1
-      },
-      "examples": [
-        {
-          "line": "8",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
       "path": "skills/teach/SKILL.md",
       "bytes": 5832,
       "lines": 27,
@@ -14732,74 +14635,6 @@
           "line": "10",
           "kind": "irreducible-judgment",
           "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/typescript-best-practices/SKILL.md",
-      "bytes": 3227,
-      "lines": 37,
-      "scope": "resident",
-      "role": "trigger-surface",
-      "resident": true,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "irreducible-judgment": 17,
-        "enforceable": 4,
-        "restates-code": 1
-      },
-      "examples": [
-        {
-          "line": "9",
-          "kind": "irreducible-judgment",
-          "text": "- Follow `skill:lora-mode` for opening restatement, routing, permissions, and completion. It overrides conflicting upstream defaults."
-        },
-        {
-          "line": "10",
-          "kind": "irreducible-judgment",
-          "text": "- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults."
-        },
-        {
-          "line": "11",
-          "kind": "irreducible-judgment",
-          "text": "- Map Cursor tools and paths through `skill:lora-mode` host adapters. Do not commit, push, publish, deploy, or delete without the authorization Lora requires."
-        }
-      ]
-    },
-    {
-      "path": "skills/typescript-best-practices/references/patterns.md",
-      "bytes": 9287,
-      "lines": 328,
-      "scope": "lazy",
-      "role": "reference",
-      "resident": false,
-      "consumer": "claude/codex/opencode",
-      "owner": "lora-sys",
-      "last_verified": "2026-12-06",
-      "checker": null,
-      "claims": {
-        "restates-code": 1,
-        "irreducible-judgment": 37,
-        "enforceable": 5
-      },
-      "examples": [
-        {
-          "line": "3",
-          "kind": "restates-code",
-          "text": "Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the **type-system-discipline** and **boundary-discipline** princ"
-        },
-        {
-          "line": "7",
-          "kind": "irreducible-judgment",
-          "text": "Brand primitives so they can't be mixed up. Validate once at the boundary. Downstream code trusts the type."
-        },
-        {
-          "line": "26",
-          "kind": "irreducible-judgment",
-          "text": "Match the `readonly __brand: 'X'` shape. Don't invent a new convention."
         }
       ]
     },
@@ -15015,7 +14850,7 @@
     },
     {
       "path": "trace-evals/agent-text-inventory.md",
-      "bytes": 2940,
+      "bytes": 2873,
       "lines": 76,
       "scope": "historical",
       "role": "historical",
@@ -15033,7 +14868,7 @@
         {
           "line": "3",
           "kind": "historical",
-          "text": "Generated: `2026-12-06T07:58:05+00:00`"
+          "text": "Generated: `2026-12-28T09:57:17+00:00`"
         },
         {
           "line": "5",
@@ -15350,7 +15185,7 @@
     },
     {
       "path": "trace-evals/coverage-completion-20261114.md",
-      "bytes": 15055,
+      "bytes": 15047,
       "lines": 157,
       "scope": "historical",
       "role": "historical",
@@ -16168,8 +16003,8 @@
     },
     {
       "path": "trace-evals/final-report.md",
-      "bytes": 6692,
-      "lines": 75,
+      "bytes": 6693,
+      "lines": 76,
       "scope": "historical",
       "role": "historical",
       "resident": false,

@@ -41,13 +41,13 @@ references: EVAL-TEST-PLAN
 
 | Pstack 来源 | Lora 落点 | 迁移依据 |
 |---|---|---|
-| `skills/architect`、`skills/arena`、`skills/interrogate` | `architecture-design`、`code-review` | 在同一验收条件下比较有实质取舍的候选，独立审查检验关键假设。 |
+| `skills/architect`、`skills/arena`、`skills/interrogate` | `architecture-design`、`code-review`、`council` | 在同一验收条件下比较有实质取舍的候选，独立审查检验关键假设；`architect` 的草图与实现参与规则并入 `architecture-design`，`interrogate` 的对抗审查流程并入 `council`。 |
 | `skills/create-verification-skill`、`skills/maintain-verification-skill` | 同名独立技能、`functional-verification` | 保留上游生成与维护入口，Lora 负责真实入口验收与权限。 |
 | `skills/poteto-mode/playbooks/bug-fix.md`、`eval.md`、重构流程 | `lora-mode` 排障、评测和清理 playbook | 复核重复失败的共同前提，设相邻负对照，重构前后使用同样的输入和入口。 |
 | `skills/swarm`、`agents/poteto-agent.md`、`worker.md`、`show-me-your-work` | Orca worker、`references/worker-contract.md`、`references/decision-log.md` | 并行按职责划分，以观察到的结果汇总；决策轨迹可审计，保留 Lora 模型配置。 |
-| `skills/in-your-own-words`、`sharpen`、`reframe`、`bro` | 同名独立技能 | 保留独立显式调用入口与用途区分，补 Codex 调用策略和许可证。 |
+| `skills/in-your-own-words`、`sharpen`、`reframe`、`bro` | `in-your-own-words`（含 `bro` plain-language 模式）、`sharpen`、`reframe` | 保留显式调用与用途区分；`bro` 作为低频复述别名并入 `in-your-own-words`。 |
 | `poteto-mode/playbooks/{perf-issue,hillclimb,runtime-forensics,trace-forensics,visual-parity,multi-phase-plan,pause-safely}`、`figure-it-out` | 同名 `lora-mode` playbook | 补性能测量、运行时取证、视觉基准、计划和安全暂停；不复制默认模型、提交或发布规则。 |
-| `principle-*`、`correct`、`no-comments`、`no-prose` | 同名独立技能与 Lora 路由 | 全部迁入；可执行检查优先于散文，注释审查成为每次代码审查前的必经步骤。 |
+| `principle-*`、`typescript-best-practices`、`correct`、`no-comments`、`no-prose` | `engineering-principles`、`correct`、`no-comments`、`no-prose` 与 Lora 路由 | 24 条原则与 TypeScript 规则合并为一个显式技能，内容保存在 `references/*.md`；可执行检查优先于散文，注释审查成为每次代码审查前的必经步骤。 |
 | `how`、`why`、`teach`、`recall` | `investigation`、`session-pickup` 与直接回答 | 区分机制、动机、教学和跨会话恢复；证据不足时标记推断，不新建重复入口。 |
 | `mirror-assets/codex-policy.py`、`docs/harness/claude-code.md` | `SKILL.md` 和 `agents/openai.yaml` | Claude Code 的显式调用策略用 `disable-model-invocation`，Codex 用 `policy.allow_implicit_invocation`。 |
 | `skills/statechart/scripts/lean` | `statechart` 的 Lean 4 证明审计 | 合并 Lean `v4.34.1` 入口、进程清理与测试；实测覆盖版本、可信输入、公理报告、证明缺口和失败路径。 |
@@ -82,6 +82,10 @@ references: EVAL-TEST-PLAN
 | renamed 技能 | 2 | `poteto-help` 改为 `lora-help`；`setup-pstack` 改为 `setup-lora-skills`。 |
 | excluded 技能 | 1 | `poteto-mode` 不安装；有效流程融入 `lora-mode`。 |
 | 重复 playbook 与 decision-log 引用 | 不单列 | 改为加载独立 skill，不保留第二套步骤。 |
+
+2026-12-28 精简：24 个 `principle-*` 与 `typescript-best-practices` 合并为 `engineering-principles`；`architect` 并入 `architecture-design`；`bro` 并入 `in-your-own-words`；`ketchup-video` 并入 `ketchup` 的 `references/video.md`。仓库技能数由 89 降为 62，所有原则与 TypeScript 正文保存在 `engineering-principles/references/`，原显式调用策略与内容不变。
+
+2026-12-28 第二阶段清理：`automate-me` 并入 `lora-mode/references/automate-me.md`；`interrogate` 并入 `council/SKILL.md` 的对抗审查流程；`benchmark-checklist` 并入 `debug/references/benchmark-checklist.md`；`reflect` 并入 `lora-mode/playbooks/skill-authoring.md`；`tdd` 并入 `lora-mode/playbooks/bug-fix.md`；`ketchup` 与 `make-bot-ui` 移除。仓库技能数由 62 降为 55；上游来源、SHA-256 与合并落点见 [`pstack-skill-coverage.json`](pstack-skill-coverage.json)。
 
 所有迁入技能都叠加 Lora runtime overrides。以下配置以 Lora 为准：
 

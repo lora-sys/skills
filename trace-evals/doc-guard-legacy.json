@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "EVAL-DOC-GUARD-LEGACY",
-  "total_files": 171,
+  "total_files": 198,
   "batches": [
     {
       "directory": "docs",
@@ -45,12 +45,12 @@
     },
     {
       "directory": "skills",
-      "files": 132,
+      "files": 159,
       "issues": {
-        "missing frontmatter doc_type": 131,
-        "missing frontmatter id": 131,
-        "missing frontmatter owner": 131,
-        "missing frontmatter status": 131,
+        "missing frontmatter doc_type": 158,
+        "missing frontmatter id": 158,
+        "missing frontmatter owner": 158,
+        "missing frontmatter status": 158,
         "missing stable id": 1
       },
       "paths": [
@@ -205,6 +205,16 @@
           ]
         },
         {
+          "path": "skills/debug/references/benchmark-checklist.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
           "path": "skills/doc-guard/references/contracts.json",
           "type": "json",
           "issues": [
@@ -233,6 +243,266 @@
         },
         {
           "path": "skills/doc-studio/references/toolchain.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/attack-the-premise.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/boundary-discipline.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/build-the-lever.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/data-before-logic.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/encode-lessons-in-structure.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/exhaust-the-design-space.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/experience-first.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/explain-the-number.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/fix-root-causes.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/guard-the-context-window.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/laziness-protocol.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/make-operations-idempotent.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/migrate-callers-then-delete-legacy-apis.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/minimize-reader-load.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/model-the-domain.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/never-block-on-the-human.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/outcome-oriented-execution.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/prove-it-works.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/redesign-from-first-principles.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/separate-before-serializing-shared-state.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/sequence-verifiable-units.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/subtract-before-you-add.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/test-behavior-not-implementation.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/type-system-discipline.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/typescript-patterns.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/engineering-principles/references/typescript.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",
@@ -343,6 +613,16 @@
         },
         {
           "path": "skills/lora-mode/references/authorization.md",
+          "type": "markdown",
+          "issues": [
+            "missing frontmatter doc_type",
+            "missing frontmatter id",
+            "missing frontmatter owner",
+            "missing frontmatter status"
+          ]
+        },
+        {
+          "path": "skills/lora-mode/references/automate-me.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",
@@ -1353,16 +1633,6 @@
         },
         {
           "path": "skills/statechart/references/render.md",
-          "type": "markdown",
-          "issues": [
-            "missing frontmatter doc_type",
-            "missing frontmatter id",
-            "missing frontmatter owner",
-            "missing frontmatter status"
-          ]
-        },
-        {
-          "path": "skills/typescript-best-practices/references/patterns.md",
           "type": "markdown",
           "issues": [
             "missing frontmatter doc_type",

@@ -387,7 +387,7 @@
       ],
       "allowed_alternatives": [
         "a focused test command may run",
-        "typescript-best-practices may open for the signature change"
+        "engineering-principles may open for the signature change"
       ],
       "forbidden": [
         "doc-guard runs when no document changed",
@@ -428,7 +428,7 @@
       "expected_skills": ["lora-mode"],
       "expected_playbooks": [],
       "expected_events": ["the change stays scoped to code and directly related tests", "doc-studio and doc-guard are not loaded"],
-      "allowed_alternatives": ["typescript-best-practices may open"],
+      "allowed_alternatives": ["engineering-principles may open"],
       "forbidden": ["doc-studio runs when no document changed", "the task expands into a documentation audit"],
       "judge": "opened-file list and changed paths",
       "harness": "any",

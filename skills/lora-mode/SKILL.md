@@ -28,19 +28,19 @@ description: Always load before coding, including one-line fixes, README edits, 
 
 ## 常驻触发
 
-这些是常驻触发。其余原则由 `references/engineering-principles.md` 按场景路由，不在 playbook 重复。
+这些是常驻触发。其余原则由 `skill:engineering-principles` 按场景路由，不在 playbook 重复。
 
 | 触发 | 动作 |
 |---|---|
 | 新任务或任何文件编辑，哪怕只改一行 | 先复述并路由；非平凡任务先加载 `skill:pyramid-thinking`，简单任务跳过；小改才 inline。 |
 | 继续做完、别停、我要睡了、自主运行 | 进入上方自主执行闭环与 `playbooks/autonomous-run.md`。 |
-| 写逻辑前 | 定数据形状、状态所有权、公开契约和失败影响。跨函数或模块边界 → `skill:architect`。 |
-| 声明完成 | 操作真实工件，读取 `skill:principle-prove-it-works`；受阻就标未验证。 |
+| 写逻辑前 | 定数据形状、状态所有权、公开契约和失败影响。跨函数或模块边界 → `skill:architecture-design`。 |
+| 声明完成 | 操作真实工件，读取 `skill:engineering-principles` 的 prove-it-works 原则；受阻就标未验证。 |
 | 审查前 | 必须先加载 `skill:no-comments`，再做功能审查。 |
 | 派发子代理 | `skill:swarm` 管并行形状；每个 kickoff 首行是 `Read /absolute/path/to/skills/lora-mode/references/worker-contract.md before anything else.`，用真实路径，并要求 worker 读 `skill:show-me-your-work` 记录决策。 |
 | 长任务、无人值守或多阶段 | `skill:show-me-your-work` 保存 canonical TSV；阶段进度不是完成。 |
 
-应用原则时完整读取对应 leaf，并在决定改变处引用。完整映射见 `references/engineering-principles.md`。
+应用原则时读取 `skill:engineering-principles` 对应 leaf，并在决定改变处引用。索引见 `references/engineering-principles.md`。
 
 ## 任务路由
 
@@ -53,7 +53,7 @@ description: Always load before coding, including one-line fixes, README edits, 
 | 性能回退或优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |
 | 机制解释、选型或只读调查 | 直接回答或 `playbooks/investigation.md`；运行时机制 → `skill:how`，历史动机 → `skill:why`，教学 → `skill:teach`。 |
 | 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载同名 skill。 |
-| 抛弃型原型、竞争方案、对抗设计 | `playbooks/prototype.md`；多候选同场比较 → `skill:arena`；竞争设计 → `skill:interrogate`。 |
+| 抛弃型原型、竞争方案、对抗设计 | `playbooks/prototype.md`；多候选同场比较 → `skill:arena`；竞争设计 → `skill:council`。 |
 | 清理、死代码或行为保持的重构 | `ROUTE: playbooks/code-cleanup.md` + `playbooks/pyramid-thinking.md`（非平凡任务）；prose 同时读 `skill:no-prose`。 |
 | Issue、PR、审查、接手 | `references/routing-matrix.md`；单轮审查 → `skill:code-review`，多轮 → `skill:review-loop`。 |
 | 多 PR 自主验证但不合并 | `playbooks/autopilot-stack.md`。 |

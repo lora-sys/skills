@@ -47,6 +47,12 @@ class CoverageTests(unittest.TestCase):
         self.write_manifest([{"source": "poteto-mode", "target": "poteto-mode", "status": "excluded", "files": [{"path": "SKILL.md", "missing": True}]}])
         self.assertEqual(module.audit(self.root, self.manifest, require_full=False), [])
 
+    def test_removed_skill_has_no_local_directory(self) -> None:
+        self.write_manifest([{"source": "ketchup", "target": "ketchup", "status": "removed", "files": []}])
+        self.assertEqual(module.audit(self.root, self.manifest, require_full=False), [])
+        (self.root / "skills" / "ketchup").mkdir(parents=True)
+        self.assertTrue(any("still present" in error for error in module.audit(self.root, self.manifest, require_full=False)))
+
 
 if __name__ == "__main__":
     unittest.main()

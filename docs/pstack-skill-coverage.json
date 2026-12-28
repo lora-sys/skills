@@ -5,20 +5,20 @@
   "skills": [
     {
       "source": "architect",
-      "target": "architect",
-      "status": "imported",
+      "target": "architecture-design",
+      "status": "consolidated",
       "files": [
         {
           "path": "SKILL.md",
           "upstream_sha256": "aea83d7aa109eb73402182701b14c289844663ad9c8f959fedbef2df66787ce0",
-          "local_sha256": "cba5e087357dc0ff108a2ff95008eda2f8334b5f0a643b1c3d677253e88751e2",
+          "local_sha256": "f0b24e94a330237921c7289fea2638d391f2a910e120f54bc9c0ae65a293d46f",
           "changed": true
         },
         {
           "path": "agents/openai.yaml",
           "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
+          "local_sha256": "8619a54e8c098122a7f3881394f84ca89b684366e848233a29ad18b6ec363935",
+          "changed": true
         }
       ]
     },
@@ -30,7 +30,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "378f97354f4b8151f3e70c29e8828d0ca04275de1b3cfbba947e30aaa35a175d",
-          "local_sha256": "ade705767404f49d5fd0fef88c3c0d8a5911460618690cdac842d4f03cd1a61d",
+          "local_sha256": "d20ccb375dab3e461fa183f105f828bc6fe5e69ef2aea4bf95b2585981610fee",
           "changed": true
         },
         {
@@ -43,39 +43,33 @@
     },
     {
       "source": "automate-me",
-      "target": "automate-me",
-      "status": "imported",
+      "target": "lora-mode",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/automate-me.md",
           "upstream_sha256": "a2e0e2af44a42b22bb29f89866b38220dd46bb23e25ef71b38b8285abf67bde6",
-          "local_sha256": "4973fd554d991daed12376e2d7a5af95896f4ff96d325a408e2673f6cfda43eb",
+          "local_sha256": "f7b44ae2918b95a72ef55be5d3020c763d99609c4e22933514a15937aa9742dd",
           "changed": true
         },
         {
           "path": "agents/openai.yaml",
           "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
+          "local_sha256": "8619a54e8c098122a7f3881394f84ca89b684366e848233a29ad18b6ec363935",
+          "changed": true
         }
       ]
     },
     {
       "source": "benchmark-checklist",
-      "target": "benchmark-checklist",
-      "status": "imported",
+      "target": "debug",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/benchmark-checklist.md",
           "upstream_sha256": "5efd79495e3eebf3b53814861330fe812458212958f8f009492e866c329161f6",
-          "local_sha256": "7a561328b7d485c37fa9990b2f1879c067caf20e97bef13f3960bfd9ec8d885b",
+          "local_sha256": "4919aad85bb2254c41c043c17b7106dd37b83c579fe43b808749934104ecc2fc",
           "changed": true
-        },
-        {
-          "path": "agents/openai.yaml",
-          "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
         }
       ]
     },
@@ -100,13 +94,13 @@
     },
     {
       "source": "bro",
-      "target": "bro",
-      "status": "merged",
+      "target": "in-your-own-words",
+      "status": "consolidated",
       "files": [
         {
           "path": "SKILL.md",
           "upstream_sha256": "aa329d0ceeeecb6822a7174ad76bb07a7826a3c52ceb6a588dec4138815084bb",
-          "local_sha256": "99ee5170090a537846bac2ef8422f9474326a5a30da20a9e230637f8c8afad32",
+          "local_sha256": "3397c449e771ef6ccd7f66942dbe62ee1699038535aa826da2a558acc0598a32",
           "changed": true
         },
         {
@@ -200,7 +194,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "30693f2510b111128a6bae0d0ac35f97d972a30c0b84364dc87290b9fdc3b699",
-          "local_sha256": "7f1ef59be31002df0f257aaf6e0331325b803aa939d4242e074572261c7ccc62",
+          "local_sha256": "60f1be1e7bb33a126b1041038a0bc1f588e48eb5b614f7b1575b7f0fc3b646ce",
           "changed": true
         },
         {
@@ -238,7 +232,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
-          "local_sha256": "fce7e2c3237c342a9e9b6465fcc0d08aa882bc05153504a6b39fab2601ce0c96",
+          "local_sha256": "3397c449e771ef6ccd7f66942dbe62ee1699038535aa826da2a558acc0598a32",
           "changed": true
         },
         {
@@ -251,60 +245,28 @@
     },
     {
       "source": "interrogate",
-      "target": "interrogate",
-      "status": "imported",
+      "target": "council",
+      "status": "consolidated",
       "files": [
         {
           "path": "SKILL.md",
           "upstream_sha256": "ce9d4c1390657924f58daa8174abdc605d07cd134a736cd86e392a0309a405fb",
-          "local_sha256": "3c3b5166cfdb04b1ab57aceb1f2e8ca1585f1500812709b45ef21d3a67c35c81",
+          "local_sha256": "28205dbaa3b48b674f5b1c1ba1d914d0e7c050af418a8cbf91fcf636570555f8",
           "changed": true
-        },
-        {
-          "path": "agents/openai.yaml",
-          "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
         }
       ]
     },
     {
       "source": "ketchup",
       "target": "ketchup",
-      "status": "imported",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "upstream_sha256": "94d04bd4f4dd5d77229f2a349796b1863143edac7551a6c2068e1d80f73228b9",
-          "local_sha256": "bf4198a6737322341255a4046d28d08c03d3e96cae1cedbc74d38b54acd530a5",
-          "changed": true
-        },
-        {
-          "path": "agents/openai.yaml",
-          "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
-        }
-      ]
+      "status": "removed",
+      "files": []
     },
     {
       "source": "ketchup-video",
-      "target": "ketchup-video",
-      "status": "imported",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "upstream_sha256": "027aed9a01adf208aeac3a134f47d12f7c1e42d6fea03095aedc2bae58cdcfd1",
-          "local_sha256": "392e61c9d9f9807c30a2eafec3878eeaa65a765050c5e1588cbe6dee761184e0",
-          "changed": true
-        },
-        {
-          "path": "agents/openai.yaml",
-          "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
-        }
-      ]
+      "target": "ketchup",
+      "status": "removed",
+      "files": []
     },
     {
       "source": "maintain-formal-verification-skill",
@@ -347,21 +309,8 @@
     {
       "source": "make-bot-ui",
       "target": "make-bot-ui",
-      "status": "imported",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "upstream_sha256": "ad19d0bc6764287ec08c2521701974e7dac941f72e4d0fe81a24f4614494586f",
-          "local_sha256": "6462fd029a0fc485458352d52924a2a48051270f6e2ec515952e9201903c0998",
-          "changed": true
-        },
-        {
-          "path": "agents/openai.yaml",
-          "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
-        }
-      ]
+      "status": "removed",
+      "files": []
     },
     {
       "source": "no-comments",
@@ -371,7 +320,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "f2f215b2d7ee4685942f8f3605dd18f0b374f715ddff1ffa2d759db234c2f4b2",
-          "local_sha256": "67b6fb41ae50829b8cdcbd9c7c93a51c46f21574747b3681c6ceb4db4161fde7",
+          "local_sha256": "baec90172a9d457cf7b5774b2b3c3978bbb4233fb40e3995b9953d5e1b3ca700",
           "changed": true
         },
         {
@@ -396,7 +345,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "893f59490c657965369a6ac22eaf85d2efbaf9e27440396bbca3552291ee052a",
-          "local_sha256": "4b4ada0c3b0fa5f1caeee0722f8662ec529d08fe36f2de793251ded6df813294",
+          "local_sha256": "f1063f1281a8c97c9fee7fb5a78e8fa6adbde0c566ec7ebd5fad1975c4e58b1d",
           "changed": true
         },
         {
@@ -415,7 +364,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "d206fde1c05d71fd247b4e3be97085fd18c53574a9210222f18239476b54df5b",
-          "local_sha256": "e386bc5fc1b862211100aaba9b916ce897b45f62e56291051a8622c979473215",
+          "local_sha256": "214104ef79428717d494c7f05ffc59a6ee21039e76f3f8946017897fbbbaaa7f",
           "changed": true
         },
         {
@@ -433,8 +382,8 @@
         {
           "path": "references/recipes.md",
           "upstream_sha256": "2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce",
-          "local_sha256": "2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce",
-          "changed": false
+          "local_sha256": "0db2f374fbf8ba8c20200c6dfb4511c0afa4050d4c60ff0b8dcc5816c19b023f",
+          "changed": true
         }
       ]
     },
@@ -699,13 +648,13 @@
     },
     {
       "source": "principle-attack-the-premise",
-      "target": "principle-attack-the-premise",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/attack-the-premise.md",
           "upstream_sha256": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480",
-          "local_sha256": "5bdc239f020c63932b2e0d4c2bfae166cc57ac264a7106f5e8c0f5ed4724aa63",
+          "local_sha256": "5db6cb0150b193e2ccdb0a76fbbbd10db94eeaabee25459c21ccbcbe1f661f04",
           "changed": true
         },
         {
@@ -718,13 +667,13 @@
     },
     {
       "source": "principle-boundary-discipline",
-      "target": "principle-boundary-discipline",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/boundary-discipline.md",
           "upstream_sha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
-          "local_sha256": "c717a6515513ec6bc62e770bdacbdd97ac4ee23307dbee2dab353372ea95feb8",
+          "local_sha256": "a970aa2569012eac7526ef786bf8d406a69b7ab30bde5f3a71e6510ba658a146",
           "changed": true
         },
         {
@@ -737,13 +686,13 @@
     },
     {
       "source": "principle-build-the-lever",
-      "target": "principle-build-the-lever",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/build-the-lever.md",
           "upstream_sha256": "753d81cf9ca2a4e9d1f057429f0c63c9c622e6022dd877ec97ec15f442076aac",
-          "local_sha256": "b1dbb196752660432991ee3ef84df91ca19eccc559c4384fde4f4c77691e7250",
+          "local_sha256": "f254b3cdc04cdbd37a5e49184fe25b9bf85c1c7fbff9383c21c6ce67b9db0bfd",
           "changed": true
         },
         {
@@ -756,13 +705,13 @@
     },
     {
       "source": "principle-encode-lessons-in-structure",
-      "target": "principle-encode-lessons-in-structure",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/encode-lessons-in-structure.md",
           "upstream_sha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
-          "local_sha256": "a6a8ab130f6b59f9c33f9e87713af039e22fe19664fb4fed6ecb50cad6ea2fc5",
+          "local_sha256": "5ab2f7178600f58c605681f31592add3878ab170c8e9d19d83e11b49dcf9107b",
           "changed": true
         },
         {
@@ -775,13 +724,13 @@
     },
     {
       "source": "principle-exhaust-the-design-space",
-      "target": "principle-exhaust-the-design-space",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/exhaust-the-design-space.md",
           "upstream_sha256": "2de83d99f93f60ec6313455b0bc9aa9f0bfb93dd59f414f403691322db00d4db",
-          "local_sha256": "8f53da7adcdbb0cc06c00858dabab106bab33ab1fb4b055e53159c71b7aae6d6",
+          "local_sha256": "8fc4144b4b01730efb62318e904780f8dbf57dc8af7799bbb5ad634e29681d48",
           "changed": true
         },
         {
@@ -794,13 +743,13 @@
     },
     {
       "source": "principle-experience-first",
-      "target": "principle-experience-first",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/experience-first.md",
           "upstream_sha256": "58903529d733b1c1a7c9ccf127d45ef3c7d0d9f0b81164a4dc6b80efe6f2912b",
-          "local_sha256": "7a5ba63cf444b39e86f38c047f68ca2b8f2def9348a8157cb1b5848947ab646c",
+          "local_sha256": "3c1d1c4d4102f4065f9ef1edd14bea96ef37b5ed953754f97cf4010b299b357e",
           "changed": true
         },
         {
@@ -813,13 +762,13 @@
     },
     {
       "source": "principle-explain-the-number",
-      "target": "principle-explain-the-number",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/explain-the-number.md",
           "upstream_sha256": "e6a3f00991f4949cf18a0b5c77dd3126ca4402b8553f88c9c7905e577512676e",
-          "local_sha256": "3f79b864b12a537f0e6f3f5e363b3d2450bf92b55650edfb91eb68504361d553",
+          "local_sha256": "24f4806ab04947ad10ff0a21dc22c05a8d10ac4c947d7c67d4a848f3689255e2",
           "changed": true
         },
         {
@@ -832,13 +781,13 @@
     },
     {
       "source": "principle-fix-root-causes",
-      "target": "principle-fix-root-causes",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/fix-root-causes.md",
           "upstream_sha256": "79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb",
-          "local_sha256": "79efb672025ceaecc60098d8c57270e02dc9935b46a48170180e29b8103ceae0",
+          "local_sha256": "35b44a3b5c38026762abd9dc85eba5b9e535bfa30fed4b2f5636cee9952571b1",
           "changed": true
         },
         {
@@ -851,13 +800,13 @@
     },
     {
       "source": "principle-foundational-thinking",
-      "target": "principle-foundational-thinking",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/data-before-logic.md",
           "upstream_sha256": "5c63eecf4b83ea5a99eda7a95a96cac0929d2dce7393d7089c83917bc12cf820",
-          "local_sha256": "b900971768e01ad4daba80dcc5d0479ee9efa7138e4428529b526da4c514e0cc",
+          "local_sha256": "f64d2fe9d7ec131fa806976f0e68935499ca60eba9a03223447fc39bcc1d7220",
           "changed": true
         },
         {
@@ -870,13 +819,13 @@
     },
     {
       "source": "principle-guard-the-context-window",
-      "target": "principle-guard-the-context-window",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/guard-the-context-window.md",
           "upstream_sha256": "af0b9dd70b43628ce4a59a4d332e9d9ad055084e460f430e7a757495c627e81a",
-          "local_sha256": "8c6806f09db707a9a96eb87f8c7f0ba392cf9607a0dbe15caea37998ac3a6805",
+          "local_sha256": "fffe6a671d91bf06f4ea27a1def18044d5437049b3e9c98f2e09ef7ae31ec61f",
           "changed": true
         },
         {
@@ -889,13 +838,13 @@
     },
     {
       "source": "principle-laziness-protocol",
-      "target": "principle-laziness-protocol",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/laziness-protocol.md",
           "upstream_sha256": "1be6e7a435f26a75a76eb848b9c3d611b9977d0f5822361753244da25ca3ca45",
-          "local_sha256": "125e159546ac5dec3f137752e5cee2923abe54350b43cf6fe0a52daac0d558a9",
+          "local_sha256": "864a290bc163570651406652ed53e394f57a06c792d03ee9a2a6f522468fc19e",
           "changed": true
         },
         {
@@ -908,13 +857,13 @@
     },
     {
       "source": "principle-make-operations-idempotent",
-      "target": "principle-make-operations-idempotent",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/make-operations-idempotent.md",
           "upstream_sha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
-          "local_sha256": "baba2e5c7fef33005dd1564d9c94735cbf485797a9b3e441701c4cd20e5daefb",
+          "local_sha256": "03d2e911c6326824eec9d6a228601786c3623b038514aa763e8631a36268f3b6",
           "changed": true
         },
         {
@@ -927,13 +876,13 @@
     },
     {
       "source": "principle-migrate-callers-then-delete-legacy-apis",
-      "target": "principle-migrate-callers-then-delete-legacy-apis",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/migrate-callers-then-delete-legacy-apis.md",
           "upstream_sha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
-          "local_sha256": "3e0a82f36947eec4fd523101283654270ae762d1e82cd9b279c785dd52d21158",
+          "local_sha256": "12521c26e961975692986b8b5cbe7d91df52f3991052d724ea8cee35e499cfca",
           "changed": true
         },
         {
@@ -946,13 +895,13 @@
     },
     {
       "source": "principle-minimize-reader-load",
-      "target": "principle-minimize-reader-load",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/minimize-reader-load.md",
           "upstream_sha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
-          "local_sha256": "3ebbfa74d2b5eeb38ef4bbc61fca7fbaadf2e7558e8e454029b9096d0a0f0d39",
+          "local_sha256": "13bfc6d76ddc604fb87d211289f42baff18e0fcbb5c745ea37f22ec88824346f",
           "changed": true
         },
         {
@@ -965,13 +914,13 @@
     },
     {
       "source": "principle-model-the-domain",
-      "target": "principle-model-the-domain",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/model-the-domain.md",
           "upstream_sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
-          "local_sha256": "34994d7c05c3e1183a00d42f683fe232baad7542585bc9d710aee2e333ceff69",
+          "local_sha256": "c1926d59b5d191cd48bb123d42a3da767c51ca0426cbe7b3a6a50523dde7f959",
           "changed": true
         },
         {
@@ -984,13 +933,13 @@
     },
     {
       "source": "principle-never-block-on-the-human",
-      "target": "principle-never-block-on-the-human",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/never-block-on-the-human.md",
           "upstream_sha256": "05030a7a083c337676f793881b4e93cd218e8f1dd676529f56e6ac1d3efb8d1f",
-          "local_sha256": "5812add0b988696daba78b1669a78e4b56b3e03b40325c02fe42e4ddef27cfca",
+          "local_sha256": "efe6b2830d5aece7ad1d595c38c52ae3b52c9eb28cc7cd7063e4edf7c7e5d522",
           "changed": true
         },
         {
@@ -1003,13 +952,13 @@
     },
     {
       "source": "principle-outcome-oriented-execution",
-      "target": "principle-outcome-oriented-execution",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/outcome-oriented-execution.md",
           "upstream_sha256": "10eb91633aa570355ba4bb37088fcade2b22e498df7a58edc749e65bc5a78e2d",
-          "local_sha256": "266d79d9f441d3da3f59218063ea1b2cc56822678fe38c1359b179396fc7bc5c",
+          "local_sha256": "5a609475afd6b09b23b461ff4c7079a8a3cc0917322887f0b4ec553a403d8c59",
           "changed": true
         },
         {
@@ -1022,13 +971,13 @@
     },
     {
       "source": "principle-prove-it-works",
-      "target": "principle-prove-it-works",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/prove-it-works.md",
           "upstream_sha256": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25",
-          "local_sha256": "c081abdbb32d268638f139d01761bd45e538d98c79d15ba07173ab54ac2a8acc",
+          "local_sha256": "fa6813c4d37110f0e536ed957e59a8fa93a316cedb2d05c5c719fca7af74c565",
           "changed": true
         },
         {
@@ -1041,13 +990,13 @@
     },
     {
       "source": "principle-redesign-from-first-principles",
-      "target": "principle-redesign-from-first-principles",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/redesign-from-first-principles.md",
           "upstream_sha256": "170e0a658783e43fee8ec5a8c2422a4abb8f69cef621dd1819a95910b8207034",
-          "local_sha256": "1bfc16ed360a677ac7062e2512acacba58e7abbbd9cfeb37873bad255dcb272c",
+          "local_sha256": "b6dfc940f01c2aea1212ef01d6f11d2095f5d7d77039c619c10bab1ac99376c8",
           "changed": true
         },
         {
@@ -1060,13 +1009,13 @@
     },
     {
       "source": "principle-separate-before-serializing-shared-state",
-      "target": "principle-separate-before-serializing-shared-state",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/separate-before-serializing-shared-state.md",
           "upstream_sha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
-          "local_sha256": "4e102c803ecbd2421a959ebc46be2d7ffdb79425501ecb5ff85839b311a41268",
+          "local_sha256": "36694d2da6dd82281fc86bfd580e52591a560181fd55f727e083e8d9e9528566",
           "changed": true
         },
         {
@@ -1079,13 +1028,13 @@
     },
     {
       "source": "principle-sequence-verifiable-units",
-      "target": "principle-sequence-verifiable-units",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/sequence-verifiable-units.md",
           "upstream_sha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
-          "local_sha256": "b4eec6290adb17686044c9f769e21a02dc570dc16811413dcfbec9172bc735b2",
+          "local_sha256": "a5e698fa00f1764e78d74975ff558f15d5df24e1a9d0e8e1c371be3072cd3742",
           "changed": true
         },
         {
@@ -1098,13 +1047,13 @@
     },
     {
       "source": "principle-subtract-before-you-add",
-      "target": "principle-subtract-before-you-add",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/subtract-before-you-add.md",
           "upstream_sha256": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f",
-          "local_sha256": "28c2649d9f71e012fc55f6708e82cecfa7e30ecd0e7e11b0a7525b32ed7cce2e",
+          "local_sha256": "04f80af51f385c0f368d60dff8558ac20aa2364adc219e0459d2e3c7a4939c60",
           "changed": true
         },
         {
@@ -1117,13 +1066,13 @@
     },
     {
       "source": "principle-test-behavior-not-implementation",
-      "target": "principle-test-behavior-not-implementation",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/test-behavior-not-implementation.md",
           "upstream_sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
-          "local_sha256": "bcded7134461f768ee2ee2480dc260e54d3b1fb40974aa345e077e3be8898785",
+          "local_sha256": "dac71d84f05791ab41cbd99f7cf3d626f3f899a85c4426390d2ff752e7388951",
           "changed": true
         },
         {
@@ -1136,13 +1085,13 @@
     },
     {
       "source": "principle-type-system-discipline",
-      "target": "principle-type-system-discipline",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/type-system-discipline.md",
           "upstream_sha256": "9cd1ce345bc9d666c73c64c89c89164217b659aa4c4dde5600cbbe6f6e775461",
-          "local_sha256": "64ea283e67680752fd8fb77e03530e42391ff01039db50434f3028c468fedf55",
+          "local_sha256": "a5d5c57d707111f765b77c5fb9291031b2ca10790e4ccd02020b51425b95ad8b",
           "changed": true
         },
         {
@@ -1161,7 +1110,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "4640d32b4f1d26538d0fbfee385288d5bb96ed5aa5f5fe5fd1e3685f6daf7fbb",
-          "local_sha256": "f2677b6c0596ebbf9935492eb7264cf86e827eb3ecc4c4c990d13a1d5833fd1f",
+          "local_sha256": "31cdf34855449e40ae59717f8451bd57951b6cb935369db247a74b7d45e94a69",
           "changed": true
         },
         {
@@ -1174,20 +1123,20 @@
     },
     {
       "source": "reflect",
-      "target": "reflect",
-      "status": "imported",
+      "target": "lora-mode",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "playbooks/skill-authoring.md",
           "upstream_sha256": "04152990d325b6f3e1d5302d29b596386d32c4985779da7fc6fbc647da15db22",
-          "local_sha256": "8a1a8693a5d96f115139938115b0ce78eff90566229c15f187df025da77ecdab",
+          "local_sha256": "3e7c7493fb20e82d19ec8d536c96303a687859fbb9b28e0bec561315611c4dc8",
           "changed": true
         },
         {
           "path": "agents/openai.yaml",
           "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
+          "local_sha256": "8619a54e8c098122a7f3881394f84ca89b684366e848233a29ad18b6ec363935",
+          "changed": true
         }
       ]
     },
@@ -1250,7 +1199,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "c681a767b7b59d064ee721b38afa6148cbdbc06f6392c0b7e23bd72840fb3098",
-          "local_sha256": "77e88f08a160d39e2c60f2a3810ce06d46b99ce9815536c371377a9cb11803b2",
+          "local_sha256": "d7be59d50828892483a30af51572a40dbe93c2c58c687572db861f67669818d3",
           "changed": true
         },
         {
@@ -4295,20 +4244,20 @@
     },
     {
       "source": "tdd",
-      "target": "tdd",
-      "status": "imported",
+      "target": "lora-mode",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "playbooks/bug-fix.md",
           "upstream_sha256": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f",
-          "local_sha256": "2092bce6f98e1af5d34a51621999d8b04916ef9eee21080dd1beb739eec0053a",
+          "local_sha256": "98c94a4bb56941901f3ddfe6612e66a9c45bf3b4c02e3c8a26b581f4553e5ddf",
           "changed": true
         },
         {
           "path": "agents/openai.yaml",
           "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
+          "local_sha256": "8619a54e8c098122a7f3881394f84ca89b684366e848233a29ad18b6ec363935",
+          "changed": true
         }
       ]
     },
@@ -4352,25 +4301,25 @@
     },
     {
       "source": "typescript-best-practices",
-      "target": "typescript-best-practices",
-      "status": "imported",
+      "target": "engineering-principles",
+      "status": "consolidated",
       "files": [
         {
-          "path": "SKILL.md",
+          "path": "references/typescript.md",
           "upstream_sha256": "ec1dac086d3708e5940d45d250c30a37dd953b4e3cb2ca0692f5851d7a039e27",
-          "local_sha256": "99397d0c52a8fbed55851208c90897cbcfb53cb593d27b806e7fce82a69a141b",
+          "local_sha256": "8d105af2d73671389d108832bd2db1f33301800da61184c4feb0a5def85c025a",
+          "changed": true
+        },
+        {
+          "path": "references/typescript-patterns.md",
+          "upstream_sha256": "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77",
+          "local_sha256": "91a2199987e14c82d6456b1a002e0c58425f7577d40702d06c0d936920a1eda1",
           "changed": true
         },
         {
           "path": "agents/openai.yaml",
           "upstream_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
           "local_sha256": "b9b07e5ea44b7e271957aedf60277653809da9e54bd90c0833fabcb384c7dc95",
-          "changed": false
-        },
-        {
-          "path": "references/patterns.md",
-          "upstream_sha256": "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77",
-          "local_sha256": "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77",
           "changed": false
         }
       ]

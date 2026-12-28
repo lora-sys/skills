@@ -42,6 +42,7 @@ npx skills list --global --agent codex
 | --- | --- |
 | 接手陌生项目、排查 bug、重构 | `lora-mode` 或 `debug` |
 | 比较方案、定接口或数据模型 | `architecture-design` |
+| 查工程原则或 TypeScript 规则 | `engineering-principles` |
 | 审查 PR、分支 diff 或本地改动 | `code-review`；多轮修复用 `review-loop` |
 | 写 PRD、ADR、技术说明 | `doc-studio` 和 `doc-guard` |
 | 理清复杂问题并形成结论 | `pyramid-thinking` |

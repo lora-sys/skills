@@ -11,13 +11,13 @@ MAP_PATH = ROOT / "trace-evals" / "skill-test-map.json"
 
 MODULE_SKILLS: dict[str, list[str]] = {
     "writing-quality": ["doc-guard", "doc-studio", "unslop", "engineering-writing", "technical-writing", "no-prose"],
-    "routing-governance": ["lora-mode", "skill-creator", "code-review", "review-loop", "no-comments", "show-me-your-work", "reframe", "sharpen", "pyramid-thinking", "debug", "architect", "architecture-design", "modernize", "leaving-pr-comments", "lora-help"],
-    "frontend": ["oil-ui", "oil-frontend", "oil-ux", "oil-motion-effect", "emil-design-eng", "make-bot-ui", "typescript-best-practices", "statechart"],
-    "content-production": ["oil-write", "presentation-builder", "interactive-teaching-page", "html-communication", "lora-visual", "lora-icons", "generate-image", "ketchup", "ketchup-video", "figure-it-out", "archify"],
-    "verification": ["functional-verification", "create-verification-skill", "maintain-verification-skill", "create-formal-verification-skill", "maintain-formal-verification-skill", "benchmark-checklist", "tdd"],
-    "reasoning": ["how", "why", "blast-radius", "council", "interrogate", "grill-me-with-docs", "teach", "recall", "in-your-own-words", "correct", "bro", "automate-me", "arena", "reflect", "swarm"],
+    "routing-governance": ["lora-mode", "skill-creator", "code-review", "review-loop", "no-comments", "show-me-your-work", "reframe", "sharpen", "pyramid-thinking", "debug", "architecture-design", "modernize", "leaving-pr-comments", "lora-help"],
+    "frontend": ["oil-ui", "oil-frontend", "oil-ux", "oil-motion-effect", "emil-design-eng", "statechart"],
+    "content-production": ["oil-write", "presentation-builder", "interactive-teaching-page", "html-communication", "lora-visual", "lora-icons", "generate-image", "figure-it-out", "archify"],
+    "verification": ["functional-verification", "create-verification-skill", "maintain-verification-skill", "create-formal-verification-skill", "maintain-formal-verification-skill"],
+    "reasoning": ["how", "why", "blast-radius", "council", "grill-me-with-docs", "teach", "recall", "in-your-own-words", "correct", "arena", "swarm"],
     "operations": ["remote-dev", "file-upload", "setup-lora-skills", "github-gem-seeker"],
-    "principles": [],
+    "principles": ["engineering-principles"],
 }
 
 SHARED_SUITES = [
@@ -29,8 +29,6 @@ SHARED_SUITES = [
 
 
 def module_for(skill: str) -> str:
-    if skill.startswith("principle-"):
-        return "principles"
     for module, skills in MODULE_SKILLS.items():
         if skill in skills:
             return module

@@ -1,6 +1,7 @@
 ---
 name: lora-icons
-description: loraSys 专用手绘细线图标包：71 个 SVG、sprite.svg、preview.html 与地图 marker 资产；为 loraSys 页面、海报和文档选图标并遵守墨黑/朱红、16、20、24 px 尺寸和箭头规范。
+description: loraSys 专用手绘细线图标包：71 个 SVG、sprite.svg、preview.html 与地图 marker 资产；用于为 loraSys 页面、海报和文档选图标。
+disable-model-invocation: true
 ---
 
 # Lora Icons

@@ -1,6 +1,7 @@
 ---
 name: doc-guard
-description: 仓库文档定稿前强制检查 Markdown、JSON、CSV、规则文件、PRD、plan 和 PR 正文。校验目录 manifest、结构、Schema、稳定 ID、跨文档引用图、本地链接和 AI 腔；用于创建或修改任何仓库文档，不用于纯代码改动，也不替代事实审查或人工批准。
+description: 仓库文档定稿前检查 Markdown、JSON、CSV、规则文件、PRD、plan 与 PR 正文的目录结构、Schema、稳定 ID、引用与 AI 腔；用于创建或修改仓库文档，不用于纯代码改动。
+disable-model-invocation: true
 ---
 
 # Doc Guard

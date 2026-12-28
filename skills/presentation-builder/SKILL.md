@@ -1,6 +1,7 @@
 ---
 name: presentation-builder
-description: Create or edit presentations, PowerPoint decks, infographics, or posters; deliver an editable PPTD project and rendered PPTX unless another format is requested.
+description: 创建或编辑演示文稿、PowerPoint 幻灯片、信息图或海报；交付可编辑 PPTD 项目与渲染后的 PPTX，除非用户要求其他格式。
+disable-model-invocation: true
 ---
 
 # Definition

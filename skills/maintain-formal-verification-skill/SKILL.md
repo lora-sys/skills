@@ -1,7 +1,7 @@
 ---
 name: maintain-formal-verification-skill
+description: 代码改动触及已覆盖行为时，更新并维护项目现有正式验证模型与源码映射，不削弱已验证属性。
 disable-model-invocation: true
-description: Update and maintain a project's existing formal verification models and source mappings when code changes touch covered behavior, without weakening verified properties.
 ---
 
 # Maintain formal verification

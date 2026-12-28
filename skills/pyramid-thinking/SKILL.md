@@ -1,6 +1,7 @@
 ---
 name: pyramid-thinking
-description: "Structure complex analysis and conclusion-first communication with the Pyramid Principle. Use for reports, articles, decision memos, proposals, investigations, diagnoses, recommendations, presentations, or answers that need a governing conclusion, MECE branches, logical grouping, and evidence. In Lora, use it as the default thinking layer for non-trivial reasoning at input, analysis, validation, expression, and presentation. Triggers include 'pyramid principle', 'MECE', 'SCQA', 'conclusion first', 'structure this analysis', 'why is this happening', and 'what should we do'. Not for simple factual replies, routine status updates, mechanical edits, or code-only edits with no explanatory deliverable."
+description: 用金字塔原理组织复杂分析、结论先行沟通、报告、方案与演示，提供总括结论、MECE 分支、逻辑分组与证据；用于上述场景，不用于简单事实回复、常规状态更新、机械编辑或无解释性交付的纯代码改动。
+disable-model-invocation: true
 ---
 
 # Pyramid thinking
@@ -17,7 +18,7 @@ These directions are iterative. If evidence defeats the conclusion, revise it. D
 
 ## Lora runtime overrides
 
-- Follow `skill:lora-mode` for routing, permissions, evidence, and completion. It overrides conflicting defaults. Before any other tool call, read [the integration playbook](../lora-mode/playbooks/pyramid-thinking.md) at `../lora-mode/playbooks/pyramid-thinking.md` relative to this skill directory; it schedules this skill across the task.
+- When the user explicitly invokes `skill:lora-mode`, follow its routing, permissions, evidence, and completion contract; it overrides conflicting defaults, and read [the integration playbook](../lora-mode/playbooks/pyramid-thinking.md) at `../lora-mode/playbooks/pyramid-thinking.md` relative to this skill directory.
 - Use the active host model, cost, reasoning, review budget, and delegation limits. Do not switch models for this method.
 - Use repository evidence and the user's facts. Do not invent numbers, sources, certainty, or approvals to complete a pyramid.
 - This skill changes reasoning and expression, not authorization. Do not commit, push, publish, deploy, or write outside the assigned scope.

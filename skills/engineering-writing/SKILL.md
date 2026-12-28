@@ -1,6 +1,7 @@
 ---
 name: engineering-writing
-description: Draft and revise pull requests, issues, review comments, and technical documentation using concise, evidence-based engineering communication.
+description: 以简洁、有据的工程写作起草和改写 PR、Issue、review 评论与技术文档。
+disable-model-invocation: true
 ---
 
 # Engineering writing

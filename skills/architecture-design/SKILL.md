@@ -1,6 +1,7 @@
 ---
 name: architecture-design
 description: 设计跨模块、公开接口、数据模型与迁移方案，或比较有实质取舍的实现路径；写代码前先画类型、签名与模块结构。
+disable-model-invocation: true
 ---
 
 # architecture-design

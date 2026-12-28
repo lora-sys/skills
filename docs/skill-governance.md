@@ -15,18 +15,20 @@
 | frontmatter、目录名、名称和描述长度 | `tools/skill_audit.py` |
 | 本地引用和 Markdown 链接存在 | `tools/skill_audit.py`；上游镜像除外 |
 | `lora-mode` 路由目标显式区分 playbook、reference 与外部技能 | `tools/skill_audit.py` |
+| Claude Code 与 Codex 调用策略一致；仅 `debug` 与 `oil-ui`、`oil-frontend`、`oil-ux`、`oil-motion-effect` 保留隐式调用，其余技能必须显式 | `tools/check_host_policy.py` |
 | 常驻文件行数与 UTF-8 字节预算 | `tools/audit-policy.json` 与审计器 |
 | 常驻规则逐字重复 | 审计器；只检查策略中列出的文件 |
 | Git 跟踪缓存与测试产物 | 审计器 |
-| 人工修改上游镜像 | PR CI 对比 `origin/<base>` |
+| 人工修改上游镜像 | PR CI 对比 `origin/<base>`；`oil-ui`、`oil-frontend` 是上游镜像，`oil-ux`、`oil-motion-effect` 由 `tools/sync_oil_companions.py` 同步 |
 | 根文档中的内联路径与命令入口 | `tools/check_doc_references.py`；skill-governance CI 执行 |
 | 安装副本漂移 | `tools/check_skill_drift.py`；本地安装后执行 |
+| doc-guard 历史问题 | `tools/doc_guard_baseline.py`；只豁免基线中未改动行的既有 error，改动行上的 finding 永不被基线豁免，新增 error 仍阻断 |
 | 工具回归、夹具回归、命令行工具发现 | `.github/workflows/skill-governance.yml` |
 | 路由、任务规模、权限和删除确认 | 人判断；保留在 `AGENTS.md` 与相关技能中 |
 | `lora-mode` bug-fix 取证门槛与上游 `skill:debug` 的关系 | 人判断；决定见 `skills/lora-mode/playbooks/bug-fix.md` 第 1 步 |
 | 风险是否可泛化、证据是否充分、任务是否完成 | 人判断；评测只提供有限证据 |
 
-可检查规则不应再复制成第二份常驻说明。修复审计失败时修改代码或策略，不放宽阈值，不跳过失败。
+可检查规则不应再复制成第二份常驻说明。修复审计失败时修改代码或策略，不放宽阈值，不跳过失败；只有 `trace-evals/doc-guard-baseline.json` 中未改动行的既有 doc-guard error 可以豁免，改动行上的 finding 永不被基线豁免，新增 error 仍阻断。
 
 ## 常驻上下文
 

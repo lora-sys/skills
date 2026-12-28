@@ -1,6 +1,7 @@
 ---
 name: file-upload
-description: 把截图、录屏、视频和指定文件默认上传到已配置的 Cloudflare R2，返回可访问的公开链接；自动读取环境变量或 macOS Keychain 中已有的 UPLOAD_TOKEN，绝不向用户索取令牌。用于 lora-mode 验证媒体、用户说「上传这个 / 传截图 / 传录屏 / 传附件 / upload this asset / evidence link」时。
+description: 把截图、录屏、视频或指定文件上传到已配置的 Cloudflare R2 并返回可访问的公开链接；用于「上传这个 / 传截图 / 传录屏 / 传附件 / upload this asset / evidence link」等请求。
+disable-model-invocation: true
 ---
 
 # file-upload

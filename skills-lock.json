@@ -1,82 +1,332 @@
 {
   "skills": {
     "archify": {
-      "computedHash": "bb2089d6702a90407af959da82006a7b9115fbfeeba6654b5977da965bb3a791",
+      "computedHash": "2400b1d01de065862e25db1720321c3715f2ddfdaa0b0b03429e2711a5f0d5c1",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "architecture-design": {
+      "computedHash": "7c7f1348259b7f6ea6f8188d99034bc0ce0effb9d5ed159451ff962fb0f64dc0",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "arena": {
+      "computedHash": "4e20347e7592774bc8aa3f970566135263fa5be2addf6799ae98aa5e66489e57",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "blast-radius": {
+      "computedHash": "b41217d8c5ef8e403b318f336dea9395a26d7fa583084b4e055cedd70e304134",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "code-review": {
+      "computedHash": "ce77997572f2b16caa2a48c0a8d03c981005697ce3621323de0cad933aafeb0b",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "correct": {
+      "computedHash": "a262cb19116f06b0e7c92f094e6ba7aae161a73ef785a88eeb80b5299a4b2bca",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "council": {
-      "computedHash": "687e7c48be6f24c357a65fcf1ced07735a3790373711af74474d103c61cd68c5",
+      "computedHash": "5937b5498be38b7eae9d259118edc929deb83ad054b98b1bf3801bf347241671",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "create-formal-verification-skill": {
+      "computedHash": "035f789991fc4bfb58918a7bb290fd6bec32da9161d91e5f7cb8553209676356",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "create-verification-skill": {
+      "computedHash": "ebf105e590caea08ecc7c941a41a256aa46f91030367ef55dd64582379e3f788",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "debug": {
+      "computedHash": "1256ce0589d9ee1999be7d3d1d38ad651345dfd18e240b7a04176011cc62c5a5",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "doc-guard": {
-      "computedHash": "4a9168e0bc629c96276b8baefa1cd81b91f74affb18565cc9af7ea62fe89e74e",
+      "computedHash": "3046b7f6cee1a0dbeee191d0a802da214e4676d972834cb5edaa5285ff9d57f8",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "doc-studio": {
-      "computedHash": "7cf6016d07d12911c697eb84ccc038d397ff170f05a6010e3f7e73d6bc5be260",
+      "computedHash": "7965e17beae0272faabb64d7399108b0c818325016aed8c5aa5102d238da968d",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "emil-design-eng": {
+      "computedHash": "f56b83f500891da95c78a9ba523de777ece3e10502e6faaa4c0d7635ff33acb8",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "engineering-principles": {
+      "computedHash": "b5561e7d44d50439d1d71073647cd49cd6e85b768a386824c30bf9da138a3f6b",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "engineering-writing": {
+      "computedHash": "77d87587e5c1906e9916d07c35be84f2a8741348856093b44c12d916656c2adc",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "figure-it-out": {
+      "computedHash": "becb5ab9131a0cadaa06f2b9d9fc1a54133ae7df937014174e963c3cc1c3ed80",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "file-upload": {
+      "computedHash": "866dfe7c9da5eeaa98bfafa1b0e13f7080afe43ede026d696f024719faac4636",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "functional-verification": {
-      "computedHash": "d3c00cc9d0edb0e8e66cfee844e66f8e5b3bb83eb9a5af6a6f51247f46165ade",
+      "computedHash": "488dbcc77f672d03b1aa535f47332a78ea692517f5cd85f1b2ffe7072e544276",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "generate-image": {
+      "computedHash": "9c8687c5e29e39b56020ababd8a57017daa1f00c0743fe9e3854e3f51dda728d",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "github-gem-seeker": {
+      "computedHash": "00436d4c607e624464b4a413bfe70d84461673cf9df2a6a2c7dec04e0aa9cbb0",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "grill-me-with-docs": {
+      "computedHash": "9b064ab6cc9df6c26db6a3ef0f076fc7f5cfdd30f8218cabe9ac99a3ad113d81",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "how": {
+      "computedHash": "87b63de538b32c929f7b103f2cd4717bc5e863468a1b662cb24d3de3ba7aae86",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "html-communication": {
+      "computedHash": "6055d4abbc43c2e12f799b0a9746c557b828304fede97ac25cf1e1773ebbad19",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "in-your-own-words": {
+      "computedHash": "f1f7be3b994d49218cfa3413035e1e13f91650f5b7ce010bc7323aa8975886fb",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "interactive-teaching-page": {
+      "computedHash": "06dc4426fdc6f12030f04bf08c8c0f9fe99af804320dca98a6c164216366ff8b",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "leaving-pr-comments": {
-      "computedHash": "cc64e5b018b0ceabbe3fdb7010f47356cb054647af72c771c6be595a0140ccbb",
+      "computedHash": "288487b5fe2029cb0114f6440e3912b96a3bb6f68d70988e59f5ef36e0f7873f",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "lora-help": {
+      "computedHash": "d3f79477565c0519824a7506af046198dd77bea048b116f1031878056e351502",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "lora-icons": {
+      "computedHash": "c40069ad08379de847991264ad43dfffd3b2d692785e89b9c9922e7d7d862324",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "lora-mode": {
-      "computedHash": "b1f758092db5f6ef409395d258f449e19e1bd65b47e62798861dc91a6afdb7a6",
+      "computedHash": "8f0d8c555d26f3773e84afe571b239f35e268aa6a3fb39a1e2f5ea22afb2cd81",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "lora-visual": {
+      "computedHash": "e5a83700648bd60dc93ba2a83234d7e5019673a2f8cc4b7d9cd12347c49f9c77",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "maintain-formal-verification-skill": {
+      "computedHash": "83b1da6ed4080249c9a0c8b20a131accb86386913ceecaa7a2764e650552fa0d",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "maintain-verification-skill": {
+      "computedHash": "8bdd0eb0b16195a6ed2b0fa03b378da49c13fc6402e477ef2f5abd42cdb9ebd3",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "modernize": {
-      "computedHash": "8a3069a1c034402e9adafe1631dd9ef147db08abcfb07e2fdf637671c873aa5d",
+      "computedHash": "909f8dae09d745d550b6fed012e0c0ebbc8748aff4ad4a81f7f41a1bfef857ca",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "no-comments": {
+      "computedHash": "5fa5c055b5eed1fa046121cf25b55fb04778911edcddd6fbb108e3cad1c4e7a5",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "no-prose": {
+      "computedHash": "4c9beb06c7fda573670d69487924ecd5a82392030b007a0911ae8d7df1b74e2b",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "oil-frontend": {
       "computedHash": "1b486444a4e47239ac3041bd40fbf8653cb5e3479f5b3886b9879ee30743f38e",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "oil-motion-effect": {
-      "computedHash": "276ee8f657454c433ece66c1c3f34755d14fbc219508ea8935335f43fbbf782c",
+      "computedHash": "d47437c0674d6dffebacf60111451a19347009c82a3895bc7212b5f1a21cf552",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "oil-ui": {
-      "computedHash": "9450fe5aef486c7255934647c222da9c96c1d64da70eea919539ce8c6369c7da",
+      "computedHash": "b3dd6b84609d67e7d030c2c1e63bf2af29edbf6bd7e781b3e80627bbb6effab0",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "oil-ux": {
-      "computedHash": "5564b53383e842f952d1fc05c9450f3a59456e3f929c4676a5548fbd9ea5abef",
+      "computedHash": "4f903d29c65cb6109bde1d5d84211fedf8f81b77a734714af32a07c5ce66230f",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "oil-write": {
-      "computedHash": "bdfaa24f19496094d48835d83a2613df31b9be65e043a3aa88dab0868e528716",
+      "computedHash": "13e2368570ea4bb7080c499a5d2535e272e9f3862347e5ccbf3f39b8425deabe",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "presentation-builder": {
-      "computedHash": "27455757c2cb05139a661995e4ee055beb7414a41403270f9bce38b9c3b2f564",
+      "computedHash": "3a1bc7d45abe3fe87eb0e5ff34377b81d51e2f84d19e9e17678a1c297a424ec5",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "pyramid-thinking": {
-      "computedHash": "5510a81da20b66ac781c71ad172c46fafcd4a3c88482abb1d8429f50382b49a2",
+      "computedHash": "f99192e1c35e81e384cca8b6b10f9588645d66050fa2a9de020505303161bbc9",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "recall": {
+      "computedHash": "4092ef72015c16c5777081040939b85749234791c960c4579df50577ce260d79",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "reframe": {
+      "computedHash": "c47941eeba39c6b929cec15f3314e8abb4550071f46f043d50da55378683e4ab",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "remote-dev": {
+      "computedHash": "509ed5c5fb5be2b355702488cedfbcc46cfa4a406e8714c095b734daf9e6009f",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "review-loop": {
+      "computedHash": "fedc783f9c78a70e31c4302709678703266f004b7ec1991192e0d43c292b930f",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "setup-lora-skills": {
+      "computedHash": "7799f197946ea834bfd323ed087f2cec87cc09384f0e10253b45d36c5dab6095",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "sharpen": {
+      "computedHash": "14691dd8d00797c2cf037411009429f00bb71244cdf3faf0ffa239e735ff5a48",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "show-me-your-work": {
+      "computedHash": "0055a8efa3bc0ab2c5fb8f3fc09c630863d80e704134e4aeef8a13c957a81c33",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "statechart": {
+      "computedHash": "5aede5c956559ca735b8a7774c15bc4bb850e00d92b779bc421379c3ab245ac6",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "swarm": {
+      "computedHash": "87e8cb4c9619a8675b46d6cd97331f9cf007123ee8c5a9c351d5c14b34ca6b45",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "teach": {
+      "computedHash": "fef9e40bed3fb48000ea4f287dca0e35ee105738cef63bac5c1f19f8b9aacf44",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "technical-writing": {
+      "computedHash": "cd1978f24607658771043e997103622814c7ef54ce00e65069fd0bfc0fb2ea06",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "unslop": {
-      "computedHash": "48b0c3a9231f7e9b0b31cd4812e8dfb7216da65a6f5077373d5524b528442f31",
+      "computedHash": "12a8dfd70c09584a7bd2cfba139c7ebc190b53fa2c4f4fc7e64a2c286fcabb0d",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "why": {
+      "computedHash": "269f45d8450fb3190822404d87dcab0901d9e6170564dd68a3c4d1dc2c681872",
+      "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     }

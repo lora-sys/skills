@@ -1,6 +1,6 @@
 ---
 name: setup-lora-skills
-description: Check or install Lora Skills and their host entry points. Does not change model selection or reasoning budgets.
+description: 检查或安装 Lora Skills 的技能与宿主入口；不改变模型选择或推理预算。
 disable-model-invocation: true
 ---
 

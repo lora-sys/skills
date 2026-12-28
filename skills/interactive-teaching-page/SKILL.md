@@ -1,6 +1,7 @@
 ---
 name: interactive-teaching-page
-description: 创建以叙事逻辑为主线的自包含互动教学 HTML 演示页；不用于普通文章转 HTML、营销落地页或 Dashboard。
+description: 创建以叙事逻辑为主线的自包含互动教学 HTML 演示页，不用于普通文章转 HTML、营销落地页或 Dashboard。
+disable-model-invocation: true
 license: MIT
 ---
 

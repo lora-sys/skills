@@ -1,19 +1,22 @@
 ---
 name: lora-mode
-description: Always load before coding, including one-line fixes, README edits, CLI flags, and small endpoints. 新任务先复述目标、验收与边界并路由；用户要求继续做完或自主执行时不询问是否继续。用于功能、bug、性能、重构、架构、调查、Web/UI、治理、eval、PR/Issue 与接手；负责简洁有据的回复、明确委派和真实验收。Web 页面、界面、布局、交互、状态或动效先加载本技能，再用 skill:oil-ui 与 skill:oil-frontend；skill:frontend-design 可选。点名技能可独立调用，局部改动可行内执行；prose 与回复须 unslop。
+description: 显式入口：按完整 Lora 工作流处理功能、bug、性能、重构、架构、调查、Web/UI、治理、eval、PR/Issue 与接手，负责复述、路由、权限与完成契约；用户点名 lora-mode 时使用。
+disable-model-invocation: true
 ---
 
 # lora-mode
 
 本技能拥有复述、路由、权限与完成契约；playbook 定义步骤，skill 提供方法。只读当前任务所需内容，先想清结果，再选最小过程。
 
-开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行；续谈不复述，换题才重述。
+仅当用户点名 `skill:lora-mode` 时执行完整契约。未点名时不自动加载本技能；普通任务直接处理。只有 bug 类问题自动路由到 `skill:debug`；`skill:oil-ui`、`skill:oil-frontend`、`skill:oil-ux`、`skill:oil-motion-effect` 作为上游镜像例外保留隐式调用；其余技能由用户点名调用。
 
-复述后的第一个工作动作必须是 `ROUTE: <primary> [+ <required companion>]`，并立即读取主流程与必需伴随技能。`ROUTE: inline` 只允许单处、无接口、无共享模块、无行为契约变化的明确修改；重构、公开契约和 Web 表面禁止 inline。读取路由前不运行 shell、搜索、读代码、编辑或委派。
+用户点名本技能时，开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行；续谈不复述，换题才重述。
+
+用户点名本技能时，复述后的第一个工作动作必须是 `ROUTE: <primary> [+ <required companion>]`，并立即读取主流程与必需伴随技能。`ROUTE: inline` 只允许单处、无接口、无共享模块、无行为契约变化的明确修改；重构、公开契约和 Web 表面禁止 inline。读取路由前不运行 shell、搜索、读代码、编辑或委派。
 
 ## 自主执行闭环
 
-用户说“继续做完、别中途停、我要睡了、你自主跑、做到完成为止”，或任务需要无人值守时，先进入 `playbooks/autonomous-run.md`。自主执行是默认完成方式，不是等用户逐步下达的额外模式。
+用户明确说“继续做完”或“别中途停”，以及“我要睡了”“你自主跑”“做到完成为止”时，先进入 `playbooks/autonomous-run.md`。这只是执行方式，不扩大授权。
 
 1. **复述**：先加载 `skill:in-your-own-words`；宿主隐藏显式技能时读取 `../in-your-own-words/SKILL.md`。
 2. **重构问题**：非平凡、模糊或需要并行时，加载 `skill:reframe` 或读取 `../reframe/SKILL.md`，从源码定完成谓词、原始证据和边界。
@@ -26,13 +29,13 @@ description: Always load before coding, including one-line fixes, README edits, 
 
 显式技能被宿主隐藏时，读取安装目录中的 `SKILL.md` 是允许的 fallback，但报告必须写明“fallback 读取”，不能称为原生自动发现。只有权限、产品方向、真正外部阻塞或用户明确停止才暂停。
 
-## 常驻触发
+## 任务内触发
 
-这些是常驻触发。其余原则由 `skill:engineering-principles` 按场景路由，不在 playbook 重复。
+这些是任务内触发。其余原则由 `skill:engineering-principles` 按场景路由，不在 playbook 重复。
 
 | 触发 | 动作 |
 |---|---|
-| 新任务或任何文件编辑，哪怕只改一行 | 先复述并路由；非平凡任务先加载 `skill:pyramid-thinking`，简单任务跳过；小改才 inline。 |
+| bug 类问题（用户未点名 lora-mode） | 自动路由到 `skill:debug`，按 `playbooks/bug-fix.md` 取证；不要求先加载本技能。 |
 | 继续做完、别停、我要睡了、自主运行 | 进入上方自主执行闭环与 `playbooks/autonomous-run.md`。 |
 | 写逻辑前 | 定数据形状、状态所有权、公开契约和失败影响。跨函数或模块边界 → `skill:architecture-design`。 |
 | 声明完成 | 操作真实工件，读取 `skill:engineering-principles` 的 prove-it-works 原则；受阻就标未验证。 |
@@ -47,7 +50,7 @@ description: Always load before coding, including one-line fixes, README edits, 
 | 任务 | 入口 |
 |---|---|
 | Web 页面、组件、交互 | `playbooks/web-feature.md` + `skill:pyramid-thinking`（非平凡任务）；实现用 `skill:oil-frontend`，设计判断用 `skill:oil-ui`；可见交互初稿后且装有 `skill:emil-design-eng` 时必须调用。 |
-| 后端、API、CLI、工具 | `ROUTE: playbooks/backend-feature.md`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
+| 后端、API、command-line tool、工具 | `ROUTE: playbooks/backend-feature.md`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
 | bug、异常、行为不符及其“为什么” | `ROUTE: playbooks/bug-fix.md` + `skill:debug`；Web 表面同时读取 `playbooks/web-feature.md`。 |
 | 仓库文档 | `playbooks/documentation.md` + `skill:doc-guard`；实质编辑转 `playbooks/document-studio.md`。 |
 | 性能回退或优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |

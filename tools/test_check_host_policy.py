@@ -35,17 +35,25 @@ class HostPolicyTests(unittest.TestCase):
         target.write_text(f"policy:\n  allow_implicit_invocation: {value}\n", encoding="utf-8")
 
     def test_implicit_skill_needs_no_codex_file(self) -> None:
-        self.skill("auto")
+        for name in ("debug", "oil-ui", "oil-frontend", "oil-ux", "oil-motion-effect"):
+            with self.subTest(name=name):
+                self.skill(name)
         self.assertEqual(module.audit(self.root), [])
+        self.skill("auto")
+        self.assertEqual(len(module.audit(self.root)), 1)
 
     def test_explicit_skill_needs_matching_codex_policy(self) -> None:
         directory = self.skill("explicit", "disable-model-invocation: true\n")
         self.assertTrue(module.audit(self.root))
         self.codex(directory)
         self.assertEqual(module.audit(self.root), [])
+        exception = self.skill("oil-ui", "disable-model-invocation: true\n")
+        self.assertTrue(module.audit(self.root))
+        self.codex(exception)
+        self.assertTrue(module.audit(self.root))
 
     def test_conflicting_host_policies_fail(self) -> None:
-        directory = self.skill("auto")
+        directory = self.skill("debug")
         self.codex(directory)
         self.assertEqual(len(module.audit(self.root)), 1)
 

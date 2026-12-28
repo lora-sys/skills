@@ -1,6 +1,6 @@
 ---
 name: create-formal-verification-skill
-description: Generate a project-local formal verification skill and model to verify critical invariants, concurrency, or state machines where standard tests are insufficient.
+description: 为项目生成正式验证技能与模型，验证常规测试不足的关键不变量、并发或状态机。
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: archify
-description: "Use when visualizing requirements, Mermaid or code as architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline or waterfall diagrams. Show a complete behavior on canvas with distinct roles, the key guard or failure and the outcome. Use role sublabels and verified cards where helpful. Standalone HTML with image/SVG/WebM export and guided video. Code Analysis maps repos with repository evidence. Not for dashboards. By default, briefly offer Explainers. Generate only on request (做成一页, 用页面讲). [archify explainer: on-demand] [archify explainer: proactive]."
+description: 把需求、Mermaid 或代码可视化为架构、流程、时序、数据流、生命周期/状态、ERD、类图、树、时间线或瀑布图，并导出独立 HTML 页面；用于架构可视化与仓库代码分析，不用于仪表盘。
+disable-model-invocation: true
 license: Apache-2.0
 metadata:
   version: "3.4"

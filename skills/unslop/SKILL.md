@@ -1,6 +1,7 @@
 ---
 name: unslop
-description: Revise documents, PRs, comments, and replies to remove AI writing patterns and restore a direct voice. Use scenario profiles and the doc-guard command-line tool for deterministic checks. Skip tasks without prose.
+description: 改写文档、PR、评论与回复以去除 AI 写作腔并恢复直接表达；用于需要自然文风的文本，不处理无散文的任务。
+disable-model-invocation: true
 ---
 
 # Unslop

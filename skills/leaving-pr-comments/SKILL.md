@@ -1,6 +1,7 @@
 ---
 name: leaving-pr-comments
 description: 代表用户在 GitHub 提交 PR 或 Issue 评论时规范身份归属标识与格式；不授予直接发布权限。
+disable-model-invocation: true
 ---
 
 # Leaving PR comments

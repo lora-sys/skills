@@ -21,8 +21,8 @@ class WorkflowGuardTests(unittest.TestCase):
 
     def test_doc_guard_uses_locked_npm_install(self) -> None:
         workflow = (WORKFLOWS / "doc-guard.yml").read_text(encoding="utf-8")
-        self.assertIn("npm ci --prefix skills/doc-studio", workflow)
-        self.assertNotIn("npm install --prefix skills/doc-studio", workflow)
+        self.assertIn("npm ci --prefix skills/doc-guard", workflow)
+        self.assertNotIn("npm install --prefix skills/doc-guard", workflow)
 
     def test_governance_checks_root_doc_references(self) -> None:
         workflow = (WORKFLOWS / "skill-governance.yml").read_text(encoding="utf-8")

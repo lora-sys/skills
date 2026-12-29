@@ -8,7 +8,7 @@ metadata:
 
 # oil-write
 
-> **Lora 集成（先读）**：在 lora 仓库运行时先读 [Lora 集成契约](references/lora-integration.md)。本仓库没有 `oil-tone`，第 4 步润色改用该契约规定的受限 `skill:unslop`。根据已确认底稿直接成文时，同时加载 `skill:pyramid-thinking`，不得重新采访；缺作者原话用 `[待作者补充：……]` 标记后继续交付正文。仓库正式文档的起草、审查和门禁归 `skill:doc-studio` 与 `skill:doc-guard`。
+> **Lora 集成（先读）**：在 lora 仓库运行时先读 [Lora 集成契约](references/lora-integration.md)。本仓库没有 `oil-tone`，第 4 步润色改用该契约规定的受限 `skill:unslop`。根据已确认底稿直接成文时，同时加载 `skill:pyramid-thinking`，不得重新采访；缺作者原话用 `[待作者补充：……]` 标记后继续交付正文。写入仓库的正式文档用 `skill:doc-guard` 核对。
 
 ## 目标
 

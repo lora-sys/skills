@@ -15,7 +15,6 @@ status: active
 | --- | --- | --- |
 | `skill:oil-write` | 从作者口述或零散笔记出发；逐字底稿、主心骨与大纲、参考说法和复述、成文改稿 | 仓库正式文档的结构契约、语义审查、确定性门禁 |
 | `skill:pyramid-thinking` | 主心骨、MECE 分组、结论先行、叙事顺序和五问逻辑检查 | 代替作者原话、编造观点或自动批准文章 |
-| `skill:doc-studio` | 仓库正式文档的 source packet、fact ledger、语义 findings 和人工批准 | 代替作者口述经历或观点；自动应用语义改写 |
 | `skill:doc-guard` | 仓库文档的 manifest、Schema、链接、prose lint 和 `--source` 事实门 | 判断作者本人经历是否真实；替代人工批准 |
 | `skill:technical-writing` | 技术文档的 Diátaxis 结构和技术句子标准 | 作者口述采访和底稿管理 |
 | `skill:engineering-writing` | PR、Issue、审查意见和工程文档的证据式写法 | 个人观点文章的采访流程 |
@@ -27,8 +26,8 @@ status: active
 - 作者本人经历、判断、教程或长帖，素材零散并需要从零采访：走 `skill:oil-write`；进入主心骨、大纲和成文阶段前加载 `skill:pyramid-thinking`，用它检查结论、分组、顺序和逻辑跳跃。采访与作者原话仍由 oil-write 负责。
 - 作者已经提供确认过的底稿，要求直接成文：同时加载 `skill:oil-write` 与 `skill:pyramid-thinking`。oil-write 负责逐字底稿、参考说法、作者复述和成文改稿；pyramid-thinking 负责一句话主心骨、MECE 分组、叙事顺序和五问检查。不得跳过作者确认而把参考说法当成作者原话，也不得重新采访；缺作者原话时用 `[待作者补充：……]` 标记后继续交付正文。已确认事实足以直接支撑主心骨时，直接提炼并成文，不把整篇主观点确认设为交付前置；只有缺失具体原话处使用标记，不在文末追加整篇待确认。
 - 已有成稿，只做句子润色：直接走 `skill:unslop`，不启动采访流程。
-- 仓库 PRD、ADR、plan、规则、技术说明、报告、PR 正文、Issue 或审查意见：走 `skill:lora-mode` 的仓库文档流程：加载 `skill:doc-studio`、`skill:doc-guard`；技术文体加载 `skill:technical-writing` 或 `skill:engineering-writing`。
-- 作者先采访、成稿后要进入仓库正式文档：先按 `skill:oil-write` 完成作者确认，再按 `skill:lora-mode` 的仓库文档流程建 source packet 和 fact ledger。底稿作为一手来源保留，正文结构和门禁按仓库文档契约执行；与作者原话冲突时停下交作者决定。
+- 仓库技术说明用 `skill:technical-writing`，PR、Issue 和工程文档用 `skill:engineering-writing`。定稿前用 `skill:doc-guard` 核对来源和格式。
+- 采访稿要写入仓库：保留作者确认过的底稿，按仓库文档要求检查。正文与原话冲突时，交作者决定。
 
 ## 缺失依赖与素材
 
@@ -52,8 +51,8 @@ status: active
 ## 落盘与门禁
 
 - 底稿、大纲和正文默认与正文放在同一目录；项目指定目录时按项目目录。
-- 文章不进入仓库文档体系时，使用受限 `skill:unslop` 自检并交付底稿、大纲、参考说法清单和正文，不强制 `skill:doc-studio` 或 `skill:doc-guard` prose lint。
-- 文章或改写结果写入 `docs/`、`trace-evals/`、`skills/*/references/` 等受 `documentation-manifest.json` 管理的路径时，按仓库文档契约执行：只运行 `skill:doc-guard` 的 `scripts/check.py --full`，有 source packet 时加 `--source`，文章按真实 `doc_type` 追加 `--article-type`；个人文章不伪装成 `report` 或 `prd`。
+- 文章不进入仓库文档体系时，使用受限 `skill:unslop` 自检并交付底稿、大纲、参考说法清单和正文，无需运行仓库文档检查。
+- 写入 `documentation-manifest.json` 管理的目录时，运行 `skill:doc-guard` 的 `scripts/check.py --full`。有原稿时加 `--source`。只有文档类型匹配且有原稿可核对时才加 `--article-type`。
 - 作者原话与仓库 lint 冲突时停在人工决定：保留事实记录，由作者决定改写还是调整文档类型，不静默改写作者观点来通过 lint。
 
 ## 逐轮确认与自主执行

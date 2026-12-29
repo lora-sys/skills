@@ -1,6 +1,11 @@
-# Mature toolchain
+---
+doc_type: markdown
+id: DOC-GUARD-TOOLCHAIN
+owner: lora-sys
+status: active
+---
 
-`doc-studio` uses established tools instead of reimplementing their rules.
+# Doc Guard tools
 
 | Tool | Version | Purpose | Source | License |
 |---|---:|---|---|---|
@@ -18,10 +23,10 @@
 ## Local setup
 
 ```bash
-npm install --prefix "<doc-studio-dir>"
-python3 -m pip install -r "<doc-studio-dir>/requirements.txt"
+npm ci --prefix "<doc-guard-dir>"
+python3 -m pip install -r "<doc-guard-dir>/requirements.txt"
 brew install vale lychee
-cd "<doc-studio-dir>" && vale sync
+(cd "<doc-guard-dir>" && vale sync)
 ```
 
 ## Audit
@@ -31,9 +36,7 @@ python3 "<doc-guard-dir>/scripts/check.py" --full --strict AGENTS.md README.md d
 python3 "<doc-guard-dir>/scripts/check.py" --full docs/example.md --source sources/example.md --article-type report --format json
 ```
 
-统一入口按文件输出总行数、位置、命中词、原因和建议。prose 规则目录是 `assets/banned-expressions.json`，由固定版本的 Naturable packs 生成；`--article-type` 校验必需章节、本地图片、alt text 和 source fact gate。底层适配脚本只由该入口调用，不再作为独立交付命令。
-
-The unified entry point runs `doc-guard`, markdownlint, Vale, lychee, check-jsonschema, and Frictionless when the relevant inputs and tools are available. It reports missing tools as skipped. `--profile` selects scenario rules from `doc-guard/assets/ai-style/profiles.json`. `--text` applies the same prose engine to inline drafts. Rule changes must pass `tools/sync_ai_style_catalog.py --check` and `tools/ai_tone_benchmark.py`.
+Run the commands from the project you want to check. Use `--strict` to fail if a required tool is missing. The JSON output lists each tool and its results.
 
 ## Calibration
 
@@ -46,4 +49,4 @@ The unified entry point runs `doc-guard`, markdownlint, Vale, lychee, check-json
 - AI-tells semicolon, tricolon, staccato, mic-drop, formal-register, forecasting, figurative-fire, and contrastive-formula rules remain enabled as warnings.
 - Turn off markdownlint line length, heading punctuation, blockquote blank lines, bare URLs, strong style, and table pipe spacing. Keep structure and validity rules on.
 - lychee runs offline and checks local targets.
-- Tool findings are deterministic signals. They do not replace the semantic rubric or human approval.
+- Compare the draft with the source to verify intent and exceptions. Ask the owner to resolve conflicts.

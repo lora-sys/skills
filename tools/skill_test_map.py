@@ -10,19 +10,19 @@ ROOT = Path(__file__).resolve().parents[1]
 MAP_PATH = ROOT / "trace-evals" / "skill-test-map.json"
 
 MODULE_SKILLS: dict[str, list[str]] = {
-    "writing-quality": ["doc-guard", "doc-studio", "unslop", "engineering-writing", "technical-writing", "no-prose"],
+    "writing-quality": ["doc-guard", "unslop", "engineering-writing", "pr-open", "issue-draft", "technical-writing", "no-prose"],
     "routing-governance": ["lora-mode", "skill-creator", "code-review", "review-loop", "no-comments", "show-me-your-work", "reframe", "sharpen", "pyramid-thinking", "debug", "architecture-design", "modernize", "leaving-pr-comments", "lora-help"],
     "frontend": ["oil-ui", "oil-frontend", "oil-ux", "oil-motion-effect", "emil-design-eng", "statechart"],
     "content-production": ["oil-write", "presentation-builder", "interactive-teaching-page", "html-communication", "lora-visual", "lora-icons", "generate-image", "figure-it-out", "archify"],
     "verification": ["functional-verification", "create-verification-skill", "maintain-verification-skill", "create-formal-verification-skill", "maintain-formal-verification-skill"],
-    "reasoning": ["how", "why", "blast-radius", "council", "grill-me-with-docs", "teach", "recall", "in-your-own-words", "correct", "arena", "swarm"],
+    "reasoning": ["brainstorm", "how", "why", "blast-radius", "council", "grill-me-with-docs", "teach", "recall", "in-your-own-words", "correct", "arena", "swarm"],
     "operations": ["remote-dev", "file-upload", "setup-lora-skills", "github-gem-seeker"],
     "principles": ["engineering-principles"],
 }
 
 SHARED_SUITES = [
-    {"name": "ai-tone", "owner": "doc-guard", "consumers": ["unslop", "doc-studio"], "path": "trace-evals/ai-tone", "files": ["tools/ai_tone_benchmark.py", "tools/ai_tone_agreement.py", "tools/generate_ai_tone_corpora.py", "tools/test_ai_tone_benchmark.py", "tools/test_ai_tone_agreement.py", "tools/test_ai_tone_corpora.py", "tools/test_ai_style_catalog.py"], "commands": ["python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/dev.json", "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/holdout.json", "python3 tools/ai_tone_benchmark.py", "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json", "python3 tools/generate_ai_tone_corpora.py --check --output-dir trace-evals/ai-tone/synthetic"]},
-    {"name": "doc-quality", "owner": "doc-studio", "consumers": ["doc-guard"], "path": "trace-evals/doc-quality", "commands": ["python3 -m unittest tools.test_doc_quality_regression -v"]},
+    {"name": "ai-tone", "owner": "doc-guard", "consumers": ["unslop"], "path": "trace-evals/ai-tone", "files": ["tools/ai_tone_benchmark.py", "tools/ai_tone_agreement.py", "tools/generate_ai_tone_corpora.py", "tools/test_ai_tone_benchmark.py", "tools/test_ai_tone_agreement.py", "tools/test_ai_tone_corpora.py"], "commands": ["python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/dev.json", "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/holdout.json", "python3 tools/ai_tone_benchmark.py", "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/adversarial.json", "python3 tools/generate_ai_tone_corpora.py --check --output-dir trace-evals/ai-tone/synthetic"]},
+    {"name": "doc-quality", "owner": "doc-guard", "consumers": [], "path": "trace-evals/doc-quality", "files": ["tools/test_doc_quality_regression.py"], "commands": ["python3 -m unittest tools.test_doc_quality_regression -v"]},
     {"name": "routing", "owner": "lora-mode", "consumers": ["skill-creator", "code-review"], "path": "trace-evals/routing-cases.json", "commands": ["python3 -m unittest tools.test_routing_benchmark tools.test_routing_cases -v"]},
     {"name": "repository-governance", "owner": "repository", "consumers": [], "path": "tools", "commands": ["python3 -m unittest discover -s tools -p 'test_*.py' -q"]},
 ]

@@ -26,7 +26,9 @@ Reply to the user's question and link the local file that defines the detail. A 
 
 - Understand and improve a request: `in-your-own-words` (含 plain-language `/bro` 模式), `sharpen`, `reframe`.
 - Investigate and explain: `how`, `why`, `teach`, `recall`, `figure-it-out`, `show-me-your-work`.
+- Explore a product idea, test feasibility, compare alternatives, or scope the first version: `brainstorm`.
 - Design and assess: `architecture-design`, `arena`, `council`, `blast-radius`.
+- Draft a PR or Issue: `pr-open` or `issue-draft`. Both use `why` for impact and `how` for behavior. Each works without invoking `lora-mode`.
 - Use and verify: `technical-writing`, `unslop`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart`.
 - Clean and improve: `no-comments`, `no-prose`, `correct`; 复盘、教训捕获与工作方式捕获见 `lora-mode` 的 playbooks/references。
 - Parallel work: `swarm`, under `lora-mode` worker rules.

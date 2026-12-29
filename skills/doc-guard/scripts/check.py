@@ -11,27 +11,24 @@ import re
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any, Iterable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit_tools import audit
 from fact_gate import compare as compare_facts
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = next(
-    (parent for parent in (Path.cwd(), SKILL_DIR, *SKILL_DIR.parents) if (parent / ".git").exists() or (parent / "documentation-manifest.json").exists()),
-    SKILL_DIR.parents[1],
+    (parent for parent in (Path.cwd(), *Path.cwd().parents) if (parent / ".git").exists() or (parent / "documentation-manifest.json").exists()),
+    Path.cwd(),
 )
 CONTRACTS_PATH = SKILL_DIR / "references" / "contracts.json"
 MANIFEST_PATH = REPO_ROOT / "documentation-manifest.json"
 CONFIG_PATH = REPO_ROOT / ".doc-guard.json"
 PROSE_SCRIPT = SKILL_DIR / "scripts" / "prose_lint.mjs"
-DOC_STUDIO_DIR = SKILL_DIR.parent / "doc-studio"
-AUDIT_SCRIPT = DOC_STUDIO_DIR / "scripts" / "audit.py"
-ARTICLE_SCRIPT = DOC_STUDIO_DIR / "scripts" / "check-articles.mjs"
-COPY_CATALOG_PATH = DOC_STUDIO_DIR / "assets" / "banned-expressions.json"
 PROFILES_PATH = SKILL_DIR / "assets" / "ai-style" / "profiles.json"
-COPY_CATALOG: dict[str, dict[str, str]] | None = None
 FRONTMATTER_MAX_LINES = 60
 FRONTMATTER_MAX_KEYS = 64
 FRONTMATTER_KEYS = {
@@ -265,18 +262,6 @@ def load_manifest(findings: list[Finding]) -> dict[str, Any] | None:
 
 def load_profiles() -> dict[str, Any]:
     return json.loads(PROFILES_PATH.read_text(encoding="utf-8"))
-
-
-def copy_catalog() -> dict[str, dict[str, str]]:
-    global COPY_CATALOG
-    if COPY_CATALOG is None:
-        COPY_CATALOG = {}
-        if COPY_CATALOG_PATH.exists():
-            payload = json.loads(COPY_CATALOG_PATH.read_text(encoding="utf-8"))
-            for items in payload.get("languages", {}).values():
-                for item in items:
-                    COPY_CATALOG[item["id"]] = item
-    return COPY_CATALOG
 
 
 def load_allowed_terms(cli_terms: Iterable[str], findings: list[Finding]) -> list[str]:
@@ -545,7 +530,11 @@ def markdown_prose(text: str) -> str:
     return prose
 
 
-def check_markdown(path: Path, text: str, contract: dict[str, Any], findings: list[Finding]) -> list[dict[str, str]]:
+def heading_key(title: str) -> str:
+    return re.sub(r"[^\w]+", " ", title.casefold()).strip()
+
+
+def check_markdown(path: Path, text: str, contract: dict[str, Any], findings: list[Finding], *, article: bool = False) -> list[dict[str, str]]:
     frontmatter, _ = parse_frontmatter(text)
     for key in contract.get("required_frontmatter", []):
         if not frontmatter.get(key):
@@ -553,33 +542,43 @@ def check_markdown(path: Path, text: str, contract: dict[str, Any], findings: li
     status = frontmatter.get("status")
     if status and status not in VALID_STATUSES:
         add(findings, path, "frontmatter.status", "error", f"Invalid status {status!r}; expected one of {sorted(VALID_STATUSES)}")
-    headings = re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$", text, flags=re.MULTILINE)
-    normalized = {re.sub(r"[^a-z0-9]+", " ", heading.lower()).strip() for heading in headings}
-    for required in contract.get("required_headings", []):
-        if re.sub(r"[^a-z0-9]+", " ", required.lower()).strip() not in normalized:
-            add(findings, path, "heading.required", "error", f"Missing required heading: {required}")
+    link_text = mask_markdown_code(text)
+    headings = {}
+    for number, line in enumerate(link_text.splitlines(), 1):
+        if match := re.match(r"^ {0,3}#{1,6}[ \t]+(.+)", line):
+            headings.setdefault(heading_key(match[1]), number)
+    sections = []
+    for titles in contract.get("required_headings", []):
+        matches = [headings[key] for title in titles if (key := heading_key(title)) in headings]
+        if not matches:
+            add(findings, path, "heading.required", "error", f"Missing required heading: {titles[0]}",
+                suggestion=f"Add a section titled {' / '.join(titles)}.")
+        else:
+            sections.append(min(matches))
+    if contract.get("result_first") and len(sections) == len(contract["required_headings"]) and sections[0] != min(sections):
+        add(findings, path, "heading.result-first", "warning", "The results section follows another report section.",
+            line=sections[0], suggestion="Check that readers can find the result before the method and evidence.")
     if "final-newline" in contract.get("checks", []) and not text.endswith("\n"):
         add(findings, path, "file.final-newline", "error", "File must end with a newline")
-    if "local-links" in contract.get("checks", []):
-        link_text = mask_markdown_code(text)
+    if article or "local-links" in contract.get("checks", []):
         definitions = {
             match.group(1).strip().lower(): match.group(2).strip()
             for match in re.finditer(r"^\s{0,3}\[([^\]]+)\]:\s*(\S+)", link_text, flags=re.MULTILINE)
         }
         targets: list[tuple[str, int]] = []
-        for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", link_text):
-            raw = match.group(1).strip()
-            targets.append((raw.split()[0] if raw else "", match.start()))
-        for match in re.finditer(r"\[[^\]]+\]\[([^\]]+)\]", link_text):
-            target = definitions.get(match.group(1).strip().lower(), "")
+        for match in re.finditer(r"(!?)\[([^\]\n]*)\](?:\(([^)\n]*)\)|\[([^\]\n]+)\])", link_text):
+            if article and match[1] and not match[2].strip():
+                add(findings, path, "image.alt", "error", "Image is missing alt text", line=text.count("\n", 0, match.start()) + 1,
+                    suggestion="Describe what the image shows.")
+            raw = (match[3] or "").strip()
+            if match[4]:
+                target = definitions.get(match[4].strip().lower(), "")
+            else:
+                target = raw.split(maxsplit=1)[0] if raw else ""
             targets.append((target, match.start()))
         for match in re.finditer(r"\bhref\s*=\s*[\"']([^\"']+)[\"']", link_text, flags=re.IGNORECASE):
             targets.append((match.group(1).strip(), match.start()))
-        seen_targets: set[tuple[str, int]] = set()
         for target, position in targets:
-            if (target, position) in seen_targets:
-                continue
-            seen_targets.add((target, position))
             if not target or target.startswith(("#", "http://", "https://", "mailto:")) or "://" in target:
                 continue
             target = target.split("#", 1)[0].split("?", 1)[0].strip("<>")
@@ -588,7 +587,9 @@ def check_markdown(path: Path, text: str, contract: dict[str, Any], findings: li
             resolved = (path.parent / target).resolve()
             if not resolved.exists():
                 line = text.count("\n", 0, position) + 1
-                add(findings, path, "link.local", "error", f"Local link target does not exist: {target}", line=line)
+                rule = "image.missing" if article and link_text.startswith("![", position) else "link.local"
+                add(findings, path, rule, "error", f"Local link target does not exist: {target}", line=line,
+                    suggestion="Restore the file or update its path.")
     if contract.get("prose", True):
         return [{"id": "markdown", "text": markdown_prose(text)}]
     return []
@@ -741,9 +742,6 @@ def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_ter
         for issue in result["issues"]:
             severity = "error" if issue["severity"] == "strong" else "warning"
             location = "" if result["id"] == "markdown" else result["id"]
-            catalog = copy_catalog().get(issue["rule"], {})
-            suggestion = issue.get("suggestion") or catalog.get("suggestion", "")
-            reason = issue.get("why") or catalog.get("reason", "")
             add(
                 findings,
                 path,
@@ -753,9 +751,9 @@ def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_ter
                 line=issue.get("line"),
                 column=issue.get("column"),
                 location=location,
-                suggestion=suggestion,
+                suggestion=issue["suggestion"],
                 evidence=issue.get("text", ""),
-                reason=reason,
+                reason=issue["why"],
                 range_unit=issue.get("range_unit", ""),
                 profile=profile,
                 rules_version=issue.get("rules_version") or result["rules_version"],
@@ -785,98 +783,28 @@ def expand_paths(raw_paths: Iterable[str]) -> list[Path]:
     return unique
 
 
-def normalized_reason_suggestion(tool: str, rule: str, message: str) -> tuple[str, str]:
-    reason = message
-    suggestion = ""
-    if rule == "heading.required":
-        suggestion = f"Add the required heading: {message.removeprefix('Missing required heading: ')}"
-    elif rule == "image.missing":
-        suggestion = "Create the image or update the link."
-    elif rule == "image.alt":
-        suggestion = "Add descriptive alt text."
-    elif rule == "source.missing":
-        suggestion = "Provide --source or add the default source file."
-    elif rule == "type.invalid":
-        suggestion = "Use a supported article type: prd, adr, plan, report, or rules."
-    elif rule == "fact-gate":
-        suggestion = "Restore the missing or changed source fact."
-    elif tool == "markdownlint" and rule == "process":
-        suggestion = "Install or repair markdownlint-cli2, then rerun."
-    elif re.match(r"^(?:Use|Avoid|Remove|Replace|Add|Keep|Turn)\b", message):
-        suggestion = message
-    return reason, suggestion
-
-
-def run_article_audit(path: Path, source: Path | None, article_type: str, findings: list[Finding]) -> dict[str, Any]:
-    if not ARTICLE_SCRIPT.exists():
-        add(findings, ARTICLE_SCRIPT, "dependency.doc-studio", "error", "--article-type requires the doc-studio skill")
-        return {"status": "skipped", "reason": "doc-studio is not installed"}
-    command = ["node", str(ARTICLE_SCRIPT), str(path), "--type", article_type, "--format", "json", "--repo-root", str(REPO_ROOT)]
-    if source is not None:
-        command.extend(["--source", str(source), "--skip-fact-gate"])
-    try:
-        completed = subprocess.run(command, cwd=REPO_ROOT, text=True, capture_output=True, check=False)
-    except OSError as exc:
-        add(findings, Path("."), "dependency.node", "error", f"Node.js is required for article checks: {exc}")
-        return {"status": "skipped", "reason": "Node.js is unavailable"}
-    try:
-        payload = json.loads(completed.stdout)
-    except json.JSONDecodeError:
-        add(findings, Path("."), "article.parse", "error", completed.stderr or completed.stdout or "article check returned invalid JSON")
-        return {"status": "ran", "exit_code": completed.returncode}
-    for item in payload.get("findings", []):
-        item_path = Path(item["file"])
-        if not item_path.is_absolute():
-            item_path = (REPO_ROOT / item_path).resolve()
-        reason, suggestion = normalized_reason_suggestion("doc-studio-articles", item["rule"], item["message"])
-        add(
-            findings,
-            item_path,
-            item["rule"],
-            item["severity"],
-            item["message"],
-            line=item.get("line"),
-            tool="doc-studio-articles",
-            reason=reason,
-            suggestion=suggestion,
-        )
-    return {"status": "ran", "exit_code": completed.returncode}
-
-
-def run_full_audit(paths: list[Path], base_sha: str, strict: bool, findings: list[Finding]) -> dict[str, Any]:
-    if not AUDIT_SCRIPT.exists():
-        add(findings, AUDIT_SCRIPT, "dependency.doc-studio", "error", "--full requires the doc-studio skill")
-        return {}
-    command = [sys.executable, str(AUDIT_SCRIPT), *map(str, paths), "--base-sha", base_sha, "--format", "json", "--skip-doc-guard", "--repo-root", str(REPO_ROOT)]
-    if strict:
-        command.append("--strict")
-    completed = subprocess.run(command, cwd=REPO_ROOT, text=True, capture_output=True, check=False)
-    try:
-        payload = json.loads(completed.stdout)
-    except json.JSONDecodeError:
-        add(findings, Path("."), "audit.parse", "error", completed.stderr or completed.stdout or "doc-studio audit returned invalid JSON")
-        return {}
-    for item in payload.get("findings", []):
-        path = Path(item["path"])
-        if not path.is_absolute():
-            path = (REPO_ROOT / path).resolve()
-        reason, suggestion = normalized_reason_suggestion(item.get("tool", "doc-studio"), item["rule"], item["message"])
-        add(
-            findings,
-            path,
-            item["rule"],
-            item["severity"],
-            item["message"],
-            line=item.get("line"),
-            column=item.get("column"),
-            location=item.get("location", ""),
-            suggestion=item.get("suggestion") or suggestion,
-            tool=item.get("tool", "doc-studio"),
-            evidence=item.get("evidence", ""),
-            reason=item.get("reason") or reason,
-            range_unit=item.get("range_unit", ""),
-        )
-    return payload.get("tools", {})
+def check_source(path: Path, text: str, source: Path | None, findings: list[Finding]) -> None:
+    if source is None:
+        sources = REPO_ROOT / "sources"
+        candidates = (sources / relative_path(path), sources / path.name, path.parent / "sources" / path.name)
+        source = next((item for item in candidates if item.is_file() and item.resolve() != path), None)
+    if source is None or not source.is_file():
+        add(findings, path, "source.missing", "error", f"Source file not found: {source or path.name}",
+            suggestion="Provide --source with the original text.")
+        return
+    if source.samefile(path):
+        add(findings, path, "source.same-file", "error", "The draft cannot serve as its own source.",
+            suggestion="Provide the original document or notes with --source.")
+        return
+    original = read_text(source, findings)
+    if original is None:
+        return
+    result = compare_facts(original, text)
+    for severity in ("error", "warning"):
+        for item in result[severity + "s"]:
+            values = item.get("values", item)
+            add(findings, path, item["rule"], severity, f"Source fact changed: {values}",
+                reason=f"Compared with {source}", suggestion="Check the wording and units against the source.")
 
 
 def collect_file_details(findings: list[Finding], paths: Iterable[Path]) -> list[dict[str, Any]]:
@@ -977,16 +905,18 @@ def render(findings: list[Finding], output_format: str, fail_on: str, files: lis
 
 
 def main() -> int:
+    contracts = json.loads(CONTRACTS_PATH.read_text(encoding="utf-8"))
+    article_types = {name: spec for name, spec in contracts["types"].items() if "required_headings" in spec or "article_headings" in spec}
     parser = argparse.ArgumentParser(description="Validate repository documents and prose")
     parser.add_argument("paths", nargs="*", help="Files or directories to check")
     parser.add_argument("--format", choices=["text", "json", "github"], default="text")
     parser.add_argument("--fail-on", choices=["error", "warning", "suggestion"], default="error")
     parser.add_argument("--no-prose", action="store_true", help="Skip prose linting")
     parser.add_argument("--profile", default="technical", metavar="NAME", help="Prose profile: technical, pr, chat, article, email, academic, social, rules, commit, code-comment, or translation")
-    parser.add_argument("--full", action="store_true", help="Run doc-guard plus the doc-studio mature-tool audit")
+    parser.add_argument("--full", action="store_true", help="Run the external Markdown and schema checks")
     parser.add_argument("--strict", action="store_true", help="With --full, fail when a required audit tool is skipped")
-    parser.add_argument("--source", type=Path, help="Source packet for deterministic fact preservation checks")
-    parser.add_argument("--article-type", help="Run article structure and image checks for prd, adr, plan, report, or rules")
+    parser.add_argument("--source", type=Path, help="Original document or notes to compare with the draft")
+    parser.add_argument("--article-type", choices=article_types, help="Check article sections, images, and source facts")
     parser.add_argument("--allow-term", action="append", default=[], metavar="TERM", help="Allow an exact project vocabulary term in prose linting")
     parser.add_argument("--base-sha", default="HEAD", help="Git revision used to identify committed deletions")
     parser.add_argument("--text", help="Lint an inline text snippet instead of files")
@@ -1003,13 +933,8 @@ def main() -> int:
         parser.error(f"cannot load prose profiles: {exc}")
     if args.profile not in profiles.get("profiles", {}):
         parser.error(f"unknown prose profile: {args.profile}")
-    if args.source and len(args.paths) != 1:
-        parser.error("--source requires exactly one candidate path")
-    if args.article_type and len(args.paths) != 1:
-        parser.error("--article-type requires exactly one candidate path")
     if args.strict and not args.full:
         parser.error("--strict requires --full")
-    contracts = json.loads(CONTRACTS_PATH.read_text(encoding="utf-8"))
     findings: list[Finding] = []
     allowed_terms = load_allowed_terms(args.allow_term, findings)
     if args.text is not None:
@@ -1029,11 +954,15 @@ def main() -> int:
         files.insert(0, {"path": "<text>", "lines": len(lines), "findings": sum(finding.path == "<text>" for finding in findings), "failures": sum(finding.path == "<text>" and SEVERITY_RANK[finding.severity] >= threshold for finding in findings)})
         render(findings, args.format, args.fail_on, files)
         return 1 if failures else 0
-    source_text = read_text(args.source, findings) if args.source else None
     manifest = load_manifest(findings)
     checked_paths = expand_paths(args.paths)
-    if args.article_type and (len(checked_paths) != 1 or not checked_paths[0].is_file()):
-        parser.error("--article-type requires exactly one existing file")
+    if args.source or args.article_type:
+        if len(args.paths) != 1 or len(checked_paths) != 1 or not Path(args.paths[0]).is_file():
+            parser.error("--source and --article-type require exactly one existing file")
+        if args.article_type and checked_paths[0].suffix.lower() != ".md":
+            parser.error("--article-type requires a Markdown file")
+    markdown: list[Path] = []
+    schemas: dict[Path, Path] = {}
     deleted_paths: list[Path] = []
     for path in checked_paths:
         if not path.exists():
@@ -1061,29 +990,28 @@ def main() -> int:
         if contract.get("id_required") and not document_id(path, text):
             add(findings, path, "id.required", "error", "Document contract requires a stable id")
         items: list[dict[str, str]] = []
+        if args.full and contract.get("schema"):
+            schemas[path] = SKILL_DIR / "schemas" / contract["schema"]
         if path.suffix.lower() in MARKDOWN_EXTENSIONS:
-            items = check_markdown(path, text, contract, findings)
+            if args.article_type:
+                spec = article_types[args.article_type]
+                contract["required_headings"] = spec.get("required_headings") or spec["article_headings"]
+                contract["result_first"] = spec.get("result_first", False)
+            items = check_markdown(path, text, contract, findings, article=bool(args.article_type))
+            if args.full and path.suffix.lower() == ".md" and contract_type != "upstream-reference":
+                markdown.append(path)
         elif path.suffix.lower() == ".json":
             _, items = check_json(path, text, contract, findings)
         elif path.suffix.lower() == ".csv":
             items = check_csv(path, text, contract, findings)
-        if source_text is not None:
-            fact_result = compare_facts(source_text, text)
-            for error in fact_result["errors"]:
-                detail = error.get("values", error)
-                add(findings, path, error["rule"], "error", f"Source fact changed: {detail}")
-            for warning in fact_result["warnings"]:
-                detail = warning.get("values", warning)
-                add(findings, path, warning["rule"], "warning", f"Source fact added or changed: {detail}")
+        if args.source or args.article_type:
+            check_source(path, text, args.source, findings)
         if not args.no_prose and items:
             for item in items:
                 item["path"] = str(path)
             lint_prose(items, findings, allowed_terms, args.profile)
     check_graph(checked_paths, findings, deleted_paths, args.base_sha)
-    tools = run_full_audit(checked_paths, args.base_sha, args.strict, findings) if args.full else None
-    if args.article_type:
-        tools = tools if tools is not None else {}
-        tools["doc-studio-articles"] = run_article_audit(checked_paths[0], args.source, args.article_type, findings)
+    tools = audit(REPO_ROOT, markdown, schemas, args.strict, partial(add, findings)) if args.full else None
     files = collect_file_details(findings, checked_paths)
     render(findings, args.format, args.fail_on, files, tools)
     threshold = SEVERITY_RANK[args.fail_on]

@@ -46,7 +46,7 @@
       "type": "Report",
       "defect": "buried-conclusion",
       "expected": [
-        "semantic.conclusion-first"
+        "heading.result-first"
       ]
     }
   ]

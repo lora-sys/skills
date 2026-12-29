@@ -36,28 +36,11 @@ python3 tools/skill_test_map.py --format json
 - Do not copy one test across skills to simulate coverage. Reference the shared suite from each consumer manifest.
 - A missing command or unrun suite remains a gap. Do not mark it passed because a related suite passed.
 
-## Module snapshot
+## Writing checks
 
-Counts come from `trace-evals/skill-test-map.json` on 2026-12-28.
-
-| Module | Skills | Tested | Model eval | Gap |
-|---|---:|---:|---:|---:|
-| writing-quality | 6 | 2 | 1 | 3 |
-| routing-governance | 13 | 0 | 1 | 12 |
-| frontend | 7 | 1 | 1 | 5 |
-| content-production | 10 | 2 | 1 | 7 |
-| verification | 7 | 0 | 0 | 7 |
-| reasoning | 14 | 0 | 0 | 14 |
-| operations | 4 | 0 | 1 | 3 |
-| principles | 1 | 0 | 0 | 1 |
-
-The writing-quality module has the strongest current coverage because doc-guard, doc-studio, and unslop share the AI-tone benchmark. The next priorities are routing-governance and verification, followed by frontend and content-production.
-
-## Writing-naturalness ownership
-
-- doc-guard defines the deterministic engine, rule packs, profiles, and AI-tone benchmark.
-- doc-studio owns document-quality contracts and consumes the AI-tone output through its audit and catalog integration.
-- unslop owns scenario selection, semantic review, preservation, and human approval. It consumes the deterministic benchmark instead of duplicating it.
+- `doc-guard` checks document structure and compares drafts with the source. The AI-tone benchmark tests its style rules.
+- `unslop` uses the same checks when it edits a draft for clarity and tone.
+- Run `python3 tools/skill_test_map.py --gaps` to find skills that need tests.
 
 ## Limits
 

@@ -9,7 +9,7 @@ metadata:
 
 # oil-ux
 
-> **Lora 集成（先读）**：在 lora 仓库运行时先读 [Lora 集成契约](references/lora-integration.md)。流程确定后，界面交给 `skill:oil-ui`，工程实现交给 `skill:oil-frontend`，动效交给 `skill:oil-motion-effect`，真实入口验收交给 `skill:functional-verification`。仓库内流程文档同时受 `skill:doc-studio` 与 `skill:doc-guard` 管理。
+> **Lora 集成（先读）**：在 lora 仓库运行时先读 [Lora 集成契约](references/lora-integration.md)。流程确定后，界面交给 `skill:oil-ui`，工程实现交给 `skill:oil-frontend`，动效交给 `skill:oil-motion-effect`，真实入口验收交给 `skill:functional-verification`。仓库内流程文档用 `skill:doc-guard` 核对。
 
 这份 Skill 只管一件事：让用户用最少的决定把事办成，出了岔子还能接着办。它决定流程和交互，不负责把界面做出来。
 

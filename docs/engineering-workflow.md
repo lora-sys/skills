@@ -10,8 +10,6 @@ references: EVAL-TEST-PLAN
 
 ## 当前流程
 
-局部改动直接执行并做一次真实检查。跨模块或公开契约改动先追入口、调用方和状态所有者。文档改动先走 `doc-studio`，定稿前运行 `doc-guard` 与成熟工具审计。并行工作先分配文件所有权，再从整合后的版本独立审查。迁移依据是完整接入 Pstack 工程流程，仅排除 `poteto-mode`，并保留 Lora 的权限、模型和宿主覆盖。
-
 - 已知的局部改动直接执行。用一次真实操作检查结果和相关边界。
 - 公开契约、共享状态和跨模块迁移先从入口追到调用者。需要比较设计时可直接调用 `/architecture-design`。
 - 有可操作入口的功能用 `/functional-verification` 验收。记录操作、观察结果和受阻范围。
@@ -19,7 +17,7 @@ references: EVAL-TEST-PLAN
 
 ## 文档治理
 
-- 仓库文档定稿前按 [`playbooks/documentation.md`](../skills/lora-mode/playbooks/documentation.md) 运行 `skill:doc-guard`；起草或改写先走 [`document-studio.md`](../skills/lora-mode/playbooks/document-studio.md)。
+- 按[仓库文档流程](../skills/lora-mode/playbooks/documentation.md)选用 `technical-writing` 或 `engineering-writing` 起草。定稿前用 `unslop` 改文风，用 `doc-guard` 核对原稿和格式。
 - [`documentation-manifest.json`](../documentation-manifest.json) 定义目录允许的格式、类型和所有权策略。
 - Markdown、JSON、CSV 分别执行结构、Schema 和 prose 检查；稳定 ID 与跨文档引用进入依赖图。
 - 旧 Schema 用 [`scripts/migrate.py`](../skills/doc-guard/scripts/migrate.py) 迁移，旧文档用 [`scripts/legacy_report.py`](../skills/doc-guard/scripts/legacy_report.py) 分批纳入。

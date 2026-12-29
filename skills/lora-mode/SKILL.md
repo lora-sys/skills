@@ -8,11 +8,11 @@ disable-model-invocation: true
 
 本技能拥有复述、路由、权限与完成契约；playbook 定义步骤，skill 提供方法。只读当前任务所需内容，先想清结果，再选最小过程。
 
-仅当用户点名 `skill:lora-mode` 时执行完整契约。未点名时不自动加载本技能；普通任务直接处理。只有 bug 类问题自动路由到 `skill:debug`；`skill:oil-ui`、`skill:oil-frontend`、`skill:oil-ux`、`skill:oil-motion-effect` 作为上游镜像例外保留隐式调用；其余技能由用户点名调用。
+仅当用户点名 `skill:lora-mode` 时启动本流程。单独点名其他技能不启动本流程。仅 `skill:debug` 与 `skill:oil-ui`、`skill:oil-frontend`、`skill:oil-ux`、`skill:oil-motion-effect` 可隐式触发。
 
-用户点名本技能时，开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行；续谈不复述，换题才重述。
+开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行；续谈不复述，换题才重述。
 
-用户点名本技能时，复述后的第一个工作动作必须是 `ROUTE: <primary> [+ <required companion>]`，并立即读取主流程与必需伴随技能。`ROUTE: inline` 只允许单处、无接口、无共享模块、无行为契约变化的明确修改；重构、公开契约和 Web 表面禁止 inline。读取路由前不运行 shell、搜索、读代码、编辑或委派。
+复述后的第一个工作动作必须是 `ROUTE: <primary> [+ <required companion>]`，并立即读取主流程与必需伴随技能。`ROUTE: inline` 只允许单处、无接口、无共享模块、无行为契约变化的明确修改；重构、公开契约和 Web 表面禁止 inline。读取路由前不运行 shell、搜索、读代码、编辑或委派。
 
 ## 自主执行闭环
 
@@ -27,7 +27,7 @@ disable-model-invocation: true
 7. **失败重跑**：失败项修后必须用原场景重跑；不能以静态检查替代。结果变化时更新检查点，继续未完成项。
 8. **真实验收**：操作真实入口并观察外部结果，最后用 `skill:unslop` 或读取 `../unslop/SKILL.md` 定稿。
 
-显式技能被宿主隐藏时，读取安装目录中的 `SKILL.md` 是允许的 fallback，但报告必须写明“fallback 读取”，不能称为原生自动发现。只有权限、产品方向、真正外部阻塞或用户明确停止才暂停。
+宿主隐藏技能时可读安装目录的 `SKILL.md`，报告注明“fallback 读取”，不算原生发现。只有权限、产品方向、真正外部阻塞或用户明确停止才暂停。
 
 ## 任务内触发
 
@@ -43,16 +43,17 @@ disable-model-invocation: true
 | 派发子代理 | `skill:swarm` 管并行形状；每个 kickoff 首行是 `Read /absolute/path/to/skills/lora-mode/references/worker-contract.md before anything else.`，用真实路径，并要求 worker 读 `skill:show-me-your-work` 记录决策。 |
 | 长任务、无人值守或多阶段 | `skill:show-me-your-work` 保存 canonical TSV；阶段进度不是完成。 |
 
-应用原则时读取 `skill:engineering-principles` 对应 leaf，并在决定改变处引用。索引见 `references/engineering-principles.md`。
+设计数据与类型、定义状态和边界、重构或写测试前，按 `references/engineering-principles.md` 读取 `skill:engineering-principles` 对应原则。只有 TypeScript 模块加读专项。
 
 ## 任务路由
 
 | 任务 | 入口 |
 |---|---|
+| 产品构思、竞品、可行性、MVP、早期选型 | `skill:brainstorm` |
 | Web 页面、组件、交互 | `playbooks/web-feature.md` + `skill:pyramid-thinking`（非平凡任务）；实现用 `skill:oil-frontend`，设计判断用 `skill:oil-ui`；可见交互初稿后且装有 `skill:emil-design-eng` 时必须调用。 |
 | 后端、API、command-line tool、工具 | `ROUTE: playbooks/backend-feature.md`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
 | bug、异常、行为不符及其“为什么” | `ROUTE: playbooks/bug-fix.md` + `skill:debug`；Web 表面同时读取 `playbooks/web-feature.md`。 |
-| 仓库文档 | `playbooks/documentation.md` + `skill:doc-guard`；实质编辑转 `playbooks/document-studio.md`。 |
+| 仓库文档 | `playbooks/documentation.md`；按读者任务选写作技能，用 `skill:doc-guard` 核对原文和格式。 |
 | 性能回退或优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |
 | 机制解释、选型或只读调查 | 直接回答或 `playbooks/investigation.md`；运行时机制 → `skill:how`，历史动机 → `skill:why`，教学 → `skill:teach`。 |
 | 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载同名 skill。 |
@@ -74,13 +75,13 @@ disable-model-invocation: true
 ## 证据与权限
 
 - 仓库有 `.codegraph/` 且工具可用才使用；未获授权不初始化、安装或配置。
-- 报告对应最新 head 的真实证据。真实入口用 `skill:functional-verification`；PR/Issue 影响图按 `references/change-impact.md`。
+- 报告对应最新 head 的真实证据。真实入口用 `skill:functional-verification`；PR/Issue 正文按 `references/change-impact.md`。
 - 提交、PR/Issue、部署、发布、付费、外部消息和不可逆操作各守授权边界。精确规则以 `references/authorization.md` 为唯一权威正文，项目 `AGENTS.md` 明确禁令优先。
 - 自主执行不扩大权限。`full-stop` / `full-send` 按 `playbooks/pr-babysit.md`，不授权修改其他 Issue/PR/标签、推默认分支或绕过保护。
 
 ## 完成
 
-- 仓库文档按 `playbooks/documentation.md` 分流，定稿运行 `skill:doc-guard`；实质编辑先走 `playbooks/document-studio.md`，阻断项未清零不得交付。
+- 仓库文档定稿前运行 `skill:doc-guard`，修复阻断项。改动已确认的需求、风险或例外时，先核实授权范围。
 - 已确认底稿成文需同时加载 `skill:oil-write` 与 `skill:pyramid-thinking`。
 - PR 前按 `playbooks/pr-open.md` 审查功能 diff；Web 按 `references/web/quality-gates.md` 选相关检查。
 - 环 A 先交付；完成后有高代价违规、通用风险或同类问题重复，才进入 `playbooks/reflect.md`。

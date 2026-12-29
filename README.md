@@ -1,3 +1,7 @@
+# 个人 Agent Skills
+
+这套技能帮你在 Claude Code、Codex 和 OpenCode 里构思产品、设计架构、写代码和验证改动。
+
 <p align="center">
   <img src="./assets/readme/hero.jpg" width="100%" alt="Lora Skills 的个人 Agent Skills 集合">
 </p>
@@ -8,85 +12,72 @@
   <a href="docs/skills-catalog.md"><img alt="skills" src="https://img.shields.io/github/directory-file-count/lora-sys/skills/skills?type=dir&style=flat-square&label=skills"></a>
 </p>
 
-# 个人 Agent Skills
+## 安装提示词
 
-由 [lora-sys](https://github.com/lora-sys) 维护的个人技能库。每个技能都是一个带 `SKILL.md` 的目录，可安装到 Claude Code、Codex、OpenCode 等宿主。
-
-## 范围
-
-- `skills/` 是个人技能的唯一权威源。
-- 安装目录是生成副本，不能作为维护入口。
-- 宿主自带或宿主专用的技能属于适配层，不属于本仓库的个人技能集合。
-- 所有技能都可以按名称显式调用。自有技能中只有 `debug` 保留隐式调用（bug 类问题自动路由），`lora-mode` 是完整工作流的显式入口；`oil-ui`、`oil-frontend`、`oil-ux`、`oil-motion-effect` 作为上游镜像例外保留隐式调用。其余技能都必须显式调用。
-
-## 安装
-
-`skills` 命令行工具需要 Node.js 22.20 或更高版本。
-
-全量安装到 Codex：
-
-```bash
-npx skills add lora-sys/skills --skill '*' --agent codex --global --yes
-npx skills list --global --agent codex
-```
-
-把 `codex` 换成 `claude-code` 或 `opencode` 可安装到其他宿主。只装一个技能时，把 `'*'` 换成技能名；去掉 `--global` 可安装到当前项目。
-
-`skills` command-line tool 管理 `.agents/skills/` 和全局安装副本。Qoder 的 `~/.qoder-cn/skills/` 需要单独同步；安装后运行 [AGENTS.md](AGENTS.md) 中的漂移检查。
-
-## 技能怎么选
-
-除 bug 类问题自动路由到 `debug`，以及 `oil-ui`、`oil-frontend`、`oil-ux`、`oil-motion-effect` 沿用上游隐式调用外，其余技能都按名称点名调用；需要完整 Lora 工作流时点名 `lora-mode`。用户明确要求自主执行时，直接读取 [autonomous-run](skills/lora-mode/playbooks/autonomous-run.md)，无需先调用整个 `lora-mode`：
-
-| 你想做的事 | 从这里开始 |
-| --- | --- |
-| 接手陌生项目、重构、完整工作流 | `lora-mode` |
-| 排查 bug 或异常行为 | `debug`（自动路由） |
-| 比较方案、定接口或数据模型 | `architecture-design` |
-| 查工程原则或 TypeScript 规则 | `engineering-principles` |
-| 审查 PR、分支 diff 或本地改动 | `code-review`；多轮修复用 `review-loop` |
-| 写 PRD、ADR、技术说明 | `doc-studio` 和 `doc-guard` |
-| 理清复杂问题并形成结论 | `pyramid-thinking` |
-| 设计新功能流程、简化操作或排查中断 | `oil-ux` |
-| 做页面、组件、视觉与动效 | `oil-ux` → `oil-ui` → `oil-frontend`；动效用 `oil-motion-effect` |
-| 从真实入口验收功能 | `functional-verification` |
-| 画架构图、流程图、时序图 | `archify` |
-
-## 仓库结构
-
-主要目录：
+复制给当前编程助手。只装部分技能时，把“全部技能”换成[技能名](docs/skills-catalog.md)。
 
 ```text
-skills/<name>/SKILL.md   # 技能入口；frontmatter 决定能否被发现
-skills/<name>/*          # references、scripts、templates 等按需读取
-assets/                  # README 图片
-docs/                    # 治理、迁移与技能目录
-trace-evals/             # 盲测、夹具与历史结果
-tools/                   # 仓库审计脚本与 CI 镜像
+请用 npx skills add lora-sys/skills 给当前编程助手全局安装全部技能。
+先确认 Node.js 版本至少为 22.20，并识别当前助手。遇到同名的本地修改先问我。
+安装后用 npx skills list --global 核对结果，告诉我怎么调用。保留现有模型和启动设置。
 ```
 
-## 技能目录
+## 开发阶段速查表
 
-完整列表见 [技能目录](docs/skills-catalog.md)，Pstack 迁移状态见 [覆盖清单](docs/pstack-skill-coverage.md)。
+例如，在 Claude Code 输入 `/brainstorm`，在 Codex 输入 `$brainstorm`。只有点名 `lora-mode` 才会启动完整流程。表中的箭头指向它的内置步骤。
 
-## Magpie 路由快照
+### 开工前：想清楚做什么
 
-Magpie 的 `~/.config/magpie/skill-router/` 是本机生成状态，不属于本仓库。运行以下命令让 Magpie 按当前配置重写宿主入口：
+| 我现在要做什么 | 调用 | 能帮我做什么 |
+| --- | --- | --- |
+| 从零构思产品 | [brainstorm](skills/brainstorm/SKILL.md) | 想几种产品形态，评估可行性、分析竞品、定 MVP、比较技术选型。也能只讨论其中一项。 |
+| 有想法但说不清 | `reframe` | 找准概念，换个角度界定问题。 |
+| 把想法再想深一点 | `sharpen` | 追问容易忽略的前提，改进任务描述。 |
+| 理清思路、确定方向 | `pyramid-thinking` | 把决定拆成能用证据回答的问题。 |
+| 看看别人怎么做 | `github-gem-seeker` | 找成熟的开源实现，判断能否复用。 |
+| 探索不同方案 | `arena` | 让多个候选独立完成同一任务，再比较取舍。 |
+| 找方案盲点 | `council` | 从不同视角找反例，检验关键假设。 |
+| 快速验证想法 | `lora-mode` → [prototype](skills/lora-mode/playbooks/prototype.md) | 用一次性原型验证最不确定的环节。 |
+| 制定开发计划 | `lora-mode` → [multi-phase-plan](skills/lora-mode/playbooks/multi-phase-plan.md) | 排依赖、分阶段，写清每一步怎么验收。 |
 
-```bash
-magpie library sync
-```
+### 开发中：从设计到代码
 
-目录名是生成快照 ID。不要根据目录名手工删除未引用快照；应使用 Magpie 提供的回收机制。当前宿主到底使用哪份路由，以宿主入口的符号链接为准。
+| 我现在要做什么 | 调用 | 能帮我做什么 |
+| --- | --- | --- |
+| 设计系统架构 | `architecture-design` | 比较模块边界、数据归属和迁移代价。 |
+| 设计 API | `architecture-design` | 定调用方需要的接口、签名和失败行为。 |
+| 设计数据结构 | `engineering-principles` | 按读写方式选择结构，明确谁能改数据。 |
+| 写类型和函数签名 | [engineering-principles](skills/engineering-principles/SKILL.md) | 让非法组合难以构造。通用原则适用于不同语言，TypeScript 另有[规则与示例](skills/engineering-principles/references/typescript.md)。 |
+| 设计业务状态机 | `engineering-principles` | 列出允许的状态和转换，拒绝非法操作。 |
+| 重构代码 | `engineering-principles` | 找出能删掉的复杂度，保留调用方依赖的行为。 |
+| 设计产品操作流程 | `oil-ux` | 减少用户要做的决定，设计中断后的恢复路径。 |
+| 设计界面 | `oil-ui` | 确定视觉方向、布局和信息层级。 |
+| 写前端组件 | `oil-frontend` | 组织组件、状态和异步数据流。 |
+| 做界面动效 | `oil-motion-effect` | 设计反馈和转场，检查卡顿和穿帮。 |
+| 理解陌生代码 | `how` / `why` | `how` 追踪实际调用过程，`why` 查当初这样设计的原因。 |
+| 系统学习一个技术 | `teach` | 结合例子和练习建立理解。 |
+| 画架构图、流程图或时序图 | `archify` | 把模块和调用关系画出来。 |
+
+### 验证、交付和查找技能
+
+| 我现在要做什么 | 调用 | 能帮我做什么 |
+| --- | --- | --- |
+| 排查 bug | `debug` | 复现、定位根因，再按原步骤验证修复。 |
+| 检查改动影响 | `blast-radius` | 追查改动之外可能受影响的调用方。 |
+| 审查代码 | `code-review` / `review-loop` | 前者做一轮审查，后者多轮修复和复验。 |
+| 确认功能真的可用 | `functional-verification` | 从真实入口走一遍用户任务。 |
+| 写 PRD、ADR 或技术说明 | `technical-writing` / `engineering-writing` | 组织技术说明，写清需求、依据和取舍。 |
+| 核对文档 | [doc-guard](skills/doc-guard/SKILL.md) | 对照原稿查数字、限制和例外，检查章节、格式与链接。 |
+| 改文风 | `unslop` | 删套话和重复，保留原意和作者语气。 |
+| 写 Issue | [issue-draft](skills/issue-draft/SKILL.md) | 用 `why` 说明影响，用 `how` 对照实际与期望行为，列出验收条件。 |
+| 写 PR | [pr-open](skills/pr-open/SKILL.md) | 用 `why` 解释改动原因，用 `how` 对照改动前后，附验证、风险与恢复方式。 |
+| 按阶段选择流程 | `lora-mode` | 从接手到验收，按当前任务选流程和[工程原则](skills/lora-mode/references/engineering-principles.md)。 |
+| 忘了有哪些技能 | `lora-help` | 查入口和用法，不执行任务。 |
 
 ## 参与贡献
 
-Issue 和 PR 都欢迎。操作规则与护栏见 [AGENTS.md](AGENTS.md)。
-
-1. 从 `main` 拉分支，只改任务涉及的文件。
-2. 新技能放进 `skills/<name>/SKILL.md`，并通过 `tools/skill_audit.py`。
-3. 提交前运行下面的检查；失败就修，不放宽阈值。`trace-evals/doc-guard-baseline.json` 只登记未改动行的既有 doc-guard error；改动行上的 finding 永不被基线豁免，新增问题必须修复。
-4. 提交信息使用 Conventional Commits；PR 写清改动和验证结果。
+- [提 Issue](https://github.com/lora-sys/skills/issues/new)：附上调用的技能、脱敏后的提示词、实际结果和期望结果。
+- [交 PR](https://github.com/lora-sys/skills/compare)：从 `main` 建分支，修改 `skills/<name>/` 下的源文件，附上能复现问题的用例和验证结果。提交规范见 [AGENTS.md](AGENTS.md)，第三方来源见 [NOTICE](NOTICE)。
 
 <details>
 <summary>提交前检查</summary>
@@ -99,14 +90,4 @@ tools/run_doc_guard_ci.sh --skip-install
 npx skills add . --list
 ```
 
-CI 还会运行 fixture 回归；完整定义以 `.github/workflows/` 为准。
-
 </details>
-
-## 维护与评测
-
-自动化检查与人工判断的边界见 [技能治理](docs/skill-governance.md)。`trace-evals/` 保存 Lora 路由的盲测夹具和结果；技能内部的 `evals/` 负责各自技能。
-
-## 来源与许可证
-
-集合元数据与自有技能以 MIT 发布，见 [LICENSE](LICENSE)。第三方技能可能携带自己的许可证或上游归属，以对应技能目录中的 `LICENSE` 为准；完整来源汇总见 [NOTICE 文件](NOTICE)。`oil-ui` 和 `oil-frontend` 是上游镜像，`oil-ux` 和 `oil-motion-effect` 由 oil-ui 同步，规则见 [AGENTS.md](AGENTS.md)。

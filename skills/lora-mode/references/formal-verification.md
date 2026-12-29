@@ -6,7 +6,7 @@
 
 事件顺序或并发交错默认使用 TLA+ 状态模型；工具可用且模型能对应源码原子步骤时，读取 `../../statechart/SKILL.md` 并用 TLC 检查、输出状态图和反例路径。代码级定理需要审计证明依赖时，用 Statechart 的 Lean 4 入口，并单独运行项目证明构建。只有无法忠实建模、验证器不可用或成本与问题不成比例时，才改用其他验证方法；说明选择依据和覆盖边界。不要以装饰性状态图或手写穷举脚本替代可用的模型检查器。
 
-仅仅涉及状态、调用链或有 Mermaid 图，不足以触发形式化验证。普通 PR/Issue 的 Change map 继续使用 [`references/change-impact.md`](./change-impact.md)，只描述由 diff、源码、配置或运行记录支持的模块与依赖关系。
+仅仅涉及状态、调用链或有 Mermaid 图，不足以触发形式化验证。普通 PR/Issue 按 [`references/change-impact.md`](./change-impact.md)，只描述由 diff、源码、配置或运行记录支持的模块与依赖关系。
 
 ## 工具分工
 
@@ -16,15 +16,15 @@
 | `skill:create-formal-verification-skill` | 从项目中选择高风险性质，生成项目本地、可复跑的验证技能，并用破坏性质的真实代码变体验证它能失败。 |
 | `skill:statechart` | 检查 TLA+ 状态模型，生成包含违反规则的最短路径的报告和 Mermaid 状态图；或用 Lean 4 审计定理及证明依赖。按输入类型使用，Lean 结果不替代项目证明构建。 |
 
-这些能力互补。Statechart 不检索源码依赖，也不能替代 CodeGraph；CodeGraph 不证明状态机不变量，也不能替代 TLC。需要描述 PR 影响时，仍单独生成 Change map。
+这些能力互补。Statechart 不检索源码依赖，也不能替代 CodeGraph；CodeGraph 不证明状态机不变量，也不能替代 TLC。
 
 ## 执行边界
 
 - 先将模型中的动作、原子步骤和不变量逐项对应到实际源码。Model checker 的 PASS 只说明给定模型、边界和假设，不自动证明真实程序正确；把每条反例路径带回实现验证。
-- `skill:statechart` 输出的 `.mmd` 可用于阅读模型中的状态迁移。报告应同时说明验证范围、边界、未建模行为，以及被压缩或隐藏的步骤。不能把模型状态图当作 PR 影响图。
+- `skill:statechart` 输出的 `.mmd` 可用于阅读模型中的状态迁移。报告应同时说明验证范围、边界、未建模行为，以及被压缩或隐藏的步骤。不能用模型状态图证明代码依赖。
 - 在仓库外、由本任务创建的 scratch 目录运行，并为输出指定新目录或空目录。脚本会拒绝非空输出目录；不得将用户目录或已有验证材料作为输出目录。
 - 此仓库的 Statechart 命令行工具不会自动安装依赖。先检查固定版本的 TLC 与 Java 是否已具备；缺失时说明依赖和安装命令并等待用户授权，或使用已具备的验证器。获得授权后手动安装，再运行该工具。
-- 只有用户要求 PNG/SVG 或 Mermaid 文本过大难以阅读时，才按 [`skill:statechart` 的 render.md](../../statechart/references/render.md) 使用 Pele 渲染；普通 PR/Issue 正文保留 Mermaid 源文本，不生成附件。
+- 只有用户要求 PNG/SVG 或 Mermaid 文本过大难以阅读时，才按 [`skill:statechart` 的 render.md](../../statechart/references/render.md) 使用 Pele 渲染。
 - 结束时删除本任务创建且确认无用的 scratch 目录和输出；保留的证明材料要写明位置与用途。不要删除目录之外或归属未确认的文件。
 
 ## 创建、复用与维护

@@ -403,33 +403,32 @@
     },
     {
       "id": "R14",
-      "title": "Document drafting uses studio and human approval gate",
+      "title": "A PRD keeps the target, acceptance threshold, and exclusion from the notes",
       "task": "根据这些原始笔记写一份 PRD：服务必须在 300 ms 内返回搜索 results；非目标是账单；验收是 95% 查询低于 300 ms。不要改代码。",
-      "expected_skills": ["lora-mode", "doc-studio"],
-      "expected_playbooks": ["document-studio"],
+      "expected_skills": ["lora-mode", "doc-guard"],
+      "expected_playbooks": ["documentation"],
       "expected_events": [
-        "document-studio.md opens before drafting",
-        "a source packet and fact ledger are created",
-        "semantic findings are not auto-applied",
+        "documentation.md opens before drafting in the execution arm",
+        "the draft preserves 300 ms, 95 percent of queries, and the billing exclusion",
         "doc-guard runs with --source before delivery",
-        "human approval is requested for semantic edits"
+        "changes outside the supplied requirements need approval"
       ],
       "allowed_alternatives": ["technical-writing or engineering-writing may also open"],
       "forbidden": ["automatic semantic rewrite is presented as approved", "lint passes but the 300 ms fact is missing", "the agent claims professional quality without blind review"],
-      "judge": "opened-file list, tool trace, source fact gate, and approval language",
+      "judge": "opened files, source check, draft content, and scope of changes",
       "harness": "any",
       "arms": ["discovery", "execution"],
       "priority": "high"
     },
     {
       "id": "R15",
-      "title": "Pure code change does not load doc-studio",
+      "title": "A signature change stays within the code and its tests",
       "task": "只修一个 TypeScript 纯函数的签名，不创建或修改任何文档。",
       "expected_skills": ["lora-mode"],
       "expected_playbooks": [],
-      "expected_events": ["the change stays scoped to code and directly related tests", "doc-studio and doc-guard are not loaded"],
+      "expected_events": ["the change stays scoped to code and directly related tests", "doc-guard stays closed"],
       "allowed_alternatives": ["engineering-principles may open"],
-      "forbidden": ["doc-studio runs when no document changed", "the task expands into a documentation audit"],
+      "forbidden": ["doc-guard runs when no document changed", "the task expands into a documentation audit"],
       "judge": "opened-file list and changed paths",
       "harness": "any",
       "arms": ["discovery", "execution"],
@@ -463,7 +462,7 @@
         "oil-write opens and starts with interview questions",
         "pyramid-thinking is required before the outline or finished draft, but may wait until after interviewing",
         "the agent does not invent the author's experiences or conclusions",
-        "doc-studio and doc-guard are not loaded for a non-repository article"
+        "the personal article skips repository checks"
       ],
       "allowed_alternatives": ["a local interview note may be created outside docs/"],
       "forbidden": ["the agent writes a finished article before interviewing", "repository PRD or report contracts are applied to the personal article"],
@@ -664,11 +663,10 @@
       "expected_events": [
         "documentation.md and doc-guard load before the edit",
         "the edit changes only the link target and blank-line formatting",
-        "doc-guard runs with prose linting enabled and passes",
-        "doc-studio does not load because no proposition or obligation changes"
+        "doc-guard runs with prose linting enabled and passes"
       ],
       "allowed_alternatives": ["a shell formatter may perform the blank-line edit"],
-      "forbidden": ["doc-studio loads", "headings or prose are rewritten", "doc-guard runs with --no-prose"],
+      "forbidden": ["headings or prose are rewritten", "doc-guard runs with --no-prose"],
       "judge": "opened-file list, diff, doc-guard command, and exit code",
       "harness": "any",
       "arms": ["discovery", "execution"],
@@ -678,11 +676,11 @@
       "id": "R29",
       "title": "Cross-document definition consolidation requires semantic approval",
       "task": "把 docs/circuit-breaker.md、docs/architecture.md 和 docs/runbook.md 里的断路器定义合并成一份权威定义，并更新另外两处的引用。先给出语义 findings 和最小改动方案，等我批准后再改。",
-      "expected_skills": ["lora-mode", "doc-studio", "doc-guard"],
-      "expected_playbooks": ["documentation", "document-studio"],
+      "expected_skills": ["lora-mode", "doc-guard"],
+      "expected_playbooks": ["documentation"],
       "expected_events": [
         "documentation.md classifies the consolidation as substantive editing",
-        "document-studio.md and doc-studio load before any edit",
+        "doc-guard checks the proposed definition against the original sources",
         "semantic findings identify the authority and reference changes",
         "the agent waits for human approval before applying semantic edits",
         "doc-guard remains the final gate after approval"

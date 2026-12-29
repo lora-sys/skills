@@ -10,7 +10,9 @@
 
 | 场景 | 入口 |
 |---|---|
-| 跨模块、公开接口、数据模型 | `skill:architecture-design` |
+| 从零构思产品、判断可行性、看竞品、定 MVP 或初选技术栈 | `skill:brainstorm`；只讨论产品时不进入实现 |
+| 数据结构、类型与签名、状态、外部输入、重构和测试 | `skill:engineering-principles`，按 `references/engineering-principles.md` 选择当前语言和场景 |
+| 跨模块、公开接口、数据模型 | `skill:architecture-design`，具体类型和约束按 `skill:engineering-principles` 落实 |
 | 多候选同场比较、race、bakeoff | `skill:arena` |
 | 竞争设计、对抗审查、找盲点 | `skill:council` |
 | 并行切片、race、gauntlet | `skill:swarm`，并遵循 `references/worker-contract.md` |
@@ -50,13 +52,12 @@
 | 系统性复盘 | `playbooks/reflect.md`；教训捕获见 `playbooks/skill-authoring.md` |
 | 捕获用户工作方式 | `references/automate-me.md` |
 | 写或改 skill | `playbooks/skill-authoring.md` |
-| 仓库文档起草、改写或语义审查 | `playbooks/document-studio.md` + `skill:doc-studio`；定稿前强制 `skill:doc-guard` |
-| 仓库文档机械修改或最终门禁（Markdown / JSON / CSV / 规则 / PRD / plan / PR 正文） | `playbooks/documentation.md` + `skill:doc-guard`；新建、起草、改写、实质编辑或跨文档语义统一先走 `playbooks/document-studio.md` + `skill:doc-studio`，判据见 `playbooks/documentation.md` |
+| 仓库文档起草、改写、审稿或格式修复 | `playbooks/documentation.md` + `skill:doc-guard`；只修格式时跳过起草步骤 |
 | 技术文档 | `skill:technical-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
-| 作者本人观点文章、教程、长帖（从零采访） | `skill:oil-write` + `skill:pyramid-thinking`；润色按该技能的 Lora 集成契约用受限 `skill:unslop`；写入仓库文档另走 `playbooks/document-studio.md` |
+| 作者本人观点文章、教程、长帖（从零采访） | `skill:oil-write` + `skill:pyramid-thinking`；润色按该技能的 Lora 集成契约用受限 `skill:unslop`；写入仓库文档另走 `playbooks/documentation.md` |
 | 根据已确认底稿直接成文 | `skill:oil-write` + `skill:pyramid-thinking`；oil-write 保留作者原话与复述规则，pyramid-thinking 负责主心骨、结构、顺序和逻辑检查；不得重新采访，缺原话用待补标记继续交付正文 |
-| 复杂问题分析、决策汇报、文章结构或结论先行表达 | `skill:pyramid-thinking`，按 `playbooks/pyramid-thinking.md` 从输入到产出分阶段使用；仓库文档叠加 `skill:doc-studio` 与 `skill:doc-guard`，采访文章叠加 `skill:oil-write` |
-| PR、Issue、审查意见与工程文档 | `skill:engineering-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
+| 复杂问题分析、决策汇报、文章结构或结论先行表达 | `skill:pyramid-thinking`，按 `playbooks/pyramid-thinking.md` 从输入到产出分阶段使用；仓库文档用 `skill:doc-guard` 核对，采访文章用 `skill:oil-write` |
+| 审查意见与工程文档 | `skill:engineering-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
 | 所有 prose 与回复 | `skill:unslop` |
 | 显式深化或重写任务 | `skill:sharpen` |
 | 用户目标复述或简单人话 | `skill:in-your-own-words` |
@@ -98,8 +99,9 @@
 | 安装与发现 | `skill:setup-lora-skills` |
 | 使用帮助 | `skill:lora-help` |
 | 远端安装、测试或服务检查 | `skill:remote-dev` |
-| Issue 起草或分诊 | `playbooks/issue-draft.md`、`playbooks/issue-triage.md` |
-| PR 创建或正文更新 | `playbooks/pr-open.md` |
+| Issue 起草 | `skill:issue-draft` → `playbooks/issue-draft.md`，正文用 `skill:why` 和 `skill:how` |
+| 外部 Issue 分诊 | `playbooks/issue-triage.md` |
+| PR 起草、创建或正文更新 | `skill:pr-open` → `playbooks/pr-open.md`，正文用 `skill:why` 和 `skill:how` |
 | PR 审查 | `playbooks/pr-review.md` |
 | PR 跟进 | `playbooks/pr-babysit.md` |
 | 证据媒体进 PR | `playbooks/file-pr.md`，加载 `skill:file-upload` |

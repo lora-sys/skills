@@ -1,4 +1,5 @@
 {
+  "id": "DOC-GUARD-CONTRACTS",
   "version": 1,
   "formats": {
     "markdown": {
@@ -57,20 +58,26 @@
     "prd": {
       "format": "markdown",
       "required_frontmatter": ["doc_type", "id", "owner", "status"],
-      "required_headings": ["Problem", "Goals", "Non-goals", "Acceptance criteria"]
+      "required_headings": [["Problem", "问题"], ["Goals", "目标"], ["Non-goals", "非目标"], ["Acceptance criteria", "验收标准", "验收条件"]]
     },
     "adr": {
       "format": "markdown",
       "required_frontmatter": ["doc_type", "id", "owner", "status"],
-      "required_headings": ["Context", "Decision", "Consequences"]
+      "required_headings": [["Context", "背景"], ["Decision", "决策"], ["Consequences", "影响", "后果"]]
     },
     "plan": {
       "format": "markdown",
       "required_frontmatter": ["doc_type", "id", "owner", "status"],
-      "required_headings": ["Goal", "Scope", "Steps", "Verification"]
+      "required_headings": [["Goal", "目标"], ["Scope", "范围"], ["Steps", "步骤"], ["Verification", "验证"]]
+    },
+    "report": {
+      "format": "markdown",
+      "result_first": true,
+      "required_headings": [["Result", "结果", "结论"], ["Method", "方法"], ["Evidence", "证据"], ["Limitations", "局限", "局限性"]]
     },
     "rules": {
       "format": "markdown",
+      "article_headings": [["Scope", "适用范围", "范围"], ["Rule", "规则"], ["Exceptions", "例外"], ["Enforcement", "执行"]],
       "prose": true
     },
     "skill": {

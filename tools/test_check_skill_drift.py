@@ -1,27 +1,19 @@
 from __future__ import annotations
 
 import contextlib
-import importlib.util
 import io
 import subprocess
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-TOOLS = Path(__file__).resolve().parent
-SPEC = importlib.util.spec_from_file_location("check_skill_drift", TOOLS / "check_skill_drift.py")
-module = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader is not None
-sys.modules[SPEC.name] = module
-SPEC.loader.exec_module(module)
+from tools import check_skill_drift as module
 
 
 class SkillDriftTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.repo = self.root / "repo"
         self.install = self.root / "install"
         skill = self.repo / "skills" / "demo"
@@ -34,9 +26,6 @@ class SkillDriftTests(unittest.TestCase):
         target.mkdir(parents=True)
         (target / "SKILL.md").write_text("# Demo\n", encoding="utf-8")
         (target / "reference.md").write_text("keep\n", encoding="utf-8")
-
-    def tearDown(self) -> None:
-        self.temp.cleanup()
 
     def run_main(self) -> tuple[int, str]:
         output = io.StringIO()

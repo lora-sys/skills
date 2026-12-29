@@ -61,21 +61,6 @@ FRONTMATTER_KEYS = {
 DOC_EXTENSIONS = {".md", ".txt", ".json", ".csv", ""}
 MARKDOWN_EXTENSIONS = {".md", ".txt", ""}
 SEVERITY_RANK = {"suggestion": 0, "warning": 1, "error": 2}
-NON_PROSE_KEYS = {
-    "$id",
-    "$schema",
-    "id",
-    "schema_version",
-    "parser_version",
-    "version",
-    "commit",
-    "sha",
-    "url",
-    "source",
-    "path",
-    "file",
-    "evidence",
-}
 VALID_STATUSES = {"draft", "active", "deprecated", "archived"}
 
 
@@ -87,7 +72,6 @@ class Finding:
     message: str
     line: int | None = None
     column: int | None = None
-    location: str = ""
     suggestion: str = ""
     tool: str = "doc-guard"
     evidence: str = ""
@@ -108,13 +92,10 @@ def add(
     *,
     line: int | None = None,
     column: int | None = None,
-    location: str = "",
     suggestion: str = "",
     tool: str = "doc-guard",
     evidence: str = "",
     reason: str = "",
-    file_lines: int | None = None,
-    source_line: str = "",
     range_unit: str = "",
     profile: str = "",
     rules_version: str = "",
@@ -127,13 +108,10 @@ def add(
             message=message,
             line=line,
             column=column,
-            location=location,
             suggestion=suggestion,
             tool=tool,
             evidence=evidence,
             reason=reason,
-            file_lines=file_lines,
-            source_line=source_line,
             range_unit=range_unit,
             profile=profile,
             rules_version=rules_version,
@@ -233,11 +211,6 @@ def display_path(path: Path) -> str:
     return path.relative_to(root).as_posix() if path.is_relative_to(root) else str(path)
 
 
-def resolve_display_path(value: str) -> Path:
-    path = Path(value)
-    return path.resolve() if path.is_absolute() else (REPO_ROOT / path).resolve()
-
-
 def load_manifest(findings: list[Finding]) -> dict[str, Any] | None:
     if not MANIFEST_PATH.exists():
         return None
@@ -253,11 +226,12 @@ def load_manifest(findings: list[Finding]) -> dict[str, Any] | None:
         import jsonschema
     except ImportError:
         add(findings, MANIFEST_PATH, "dependency.jsonschema", "error", "jsonschema is required for manifest validation")
-        return manifest
+        return None
     schema = json.loads((SKILL_DIR / "schemas" / "documentation-manifest.schema.json").read_text(encoding="utf-8"))
-    for error in jsonschema.Draft202012Validator(schema).iter_errors(manifest):
+    errors = list(jsonschema.Draft202012Validator(schema).iter_errors(manifest))
+    for error in errors:
         add(findings, MANIFEST_PATH, "manifest.schema", "error", error.message)
-    return manifest
+    return None if errors else manifest
 
 
 def load_profiles() -> dict[str, Any]:
@@ -298,7 +272,7 @@ def directory_policy(path: Path, manifest: dict[str, Any] | None) -> dict[str, A
     return {**manifest["defaults"], **max(matches, key=lambda item: item[0])[1]}
 
 
-def check_directory_policy(path: Path, contract_type: str, contract: dict[str, Any], text: str, manifest: dict[str, Any] | None, findings: list[Finding]) -> None:
+def check_directory_policy(path: Path, contract_type: str, text: str, manifest: dict[str, Any] | None, findings: list[Finding]) -> None:
     policy = directory_policy(path, manifest)
     if not policy:
         return
@@ -314,41 +288,12 @@ def check_directory_policy(path: Path, contract_type: str, contract: dict[str, A
         owner = frontmatter.get("owner")
         if suffix == "json":
             try:
-                owner = json.loads(text).get("owner")
+                data = json.loads(text)
+                owner = data.get("owner") if isinstance(data, dict) else None
             except json.JSONDecodeError:
                 owner = None
         if not owner:
             add(findings, path, "manifest.owner", "error", "Directory manifest requires an owner")
-
-
-def document_ids(path: Path, text: str) -> list[str]:
-    if path.suffix.lower() in MARKDOWN_EXTENSIONS:
-        frontmatter, _ = parse_frontmatter(text)
-        identifier = frontmatter.get("id", "")
-        return [identifier] if identifier else []
-    if path.suffix.lower() == ".json":
-        try:
-            value = json.loads(text)
-        except json.JSONDecodeError:
-            return []
-        if not isinstance(value, dict):
-            return []
-        identifier = value.get("id") or value.get("$id")
-        return [str(identifier)] if identifier else []
-    if path.suffix.lower() == ".csv":
-        try:
-            rows = list(csv.reader(io.StringIO(text, newline=""), strict=True))
-        except csv.Error:
-            return []
-        if rows and "id" in rows[0]:
-            index = rows[0].index("id")
-            return [row[index] for row in rows[1:] if index < len(row) and row[index]]
-    return []
-
-
-def document_id(path: Path, text: str) -> str:
-    identifiers = document_ids(path, text)
-    return identifiers[0] if identifiers else ""
 
 
 def split_references(value: Any) -> list[str]:
@@ -359,19 +304,26 @@ def split_references(value: Any) -> list[str]:
     return []
 
 
-def document_references(path: Path, text: str) -> list[str]:
+def document_metadata(path: Path, text: str, findings: list[Finding]) -> tuple[list[str], list[str]]:
+    keys = ("depends_on", "references", "supersedes", "source_id", "parent_id")
+    ids: list[str] = []
     refs: list[str] = []
     if path.suffix.lower() in MARKDOWN_EXTENSIONS:
         frontmatter, body = parse_frontmatter(text)
-        for key in ("depends_on", "references", "supersedes", "source_id", "parent_id"):
+        if frontmatter.get("id"):
+            ids.append(frontmatter["id"])
+        for key in keys:
             refs.extend(split_references(frontmatter.get(key, "")))
-        refs.extend(re.findall(r"\[\[([^\[\]]+)\]\]", markdown_prose(body)))
+        if "[[" in body:
+            refs.extend(re.findall(r"\[\[([^\[\]]+)\]\]", markdown_prose(body)))
     elif path.suffix.lower() == ".json":
         try:
             value = json.loads(text)
-        except json.JSONDecodeError:
-            return []
-        keys = {"depends_on", "references", "supersedes", "source_id", "parent_id"}
+        except json.JSONDecodeError as exc:
+            add(findings, path, "json.parse", "error", exc.msg, line=exc.lineno, column=exc.colno)
+            return [], []
+        if isinstance(value, dict) and (identifier := value.get("id") or value.get("$id")):
+            ids.append(str(identifier))
 
         def walk(node: Any) -> None:
             if isinstance(node, dict):
@@ -388,19 +340,30 @@ def document_references(path: Path, text: str) -> list[str]:
     elif path.suffix.lower() == ".csv":
         try:
             rows = list(csv.reader(io.StringIO(text, newline=""), strict=True))
-        except csv.Error:
-            return []
-        if rows:
-            for index, name in enumerate(rows[0]):
-                if name in {"depends_on", "references", "supersedes", "source_id", "parent_id"}:
-                    for row in rows[1:]:
-                        if index < len(row):
-                            refs.extend(split_references(row[index]))
-    return [ref.split("#", 1)[0].strip() for ref in refs if ref and "://" not in ref and not ref.startswith(("./", "../", "/"))]
+        except csv.Error as exc:
+            add(findings, path, "csv.parse", "error", str(exc))
+            return [], []
+        if not rows:
+            add(findings, path, "csv.empty", "error", "CSV file is empty")
+            return [], []
+        header = rows[0]
+        if not header or any(not cell.strip() for cell in header):
+            add(findings, path, "csv.header", "error", "CSV header must not contain empty names")
+        if len(set(header)) != len(header):
+            add(findings, path, "csv.header", "error", "Duplicate CSV columns")
+        for line_number, row in enumerate(rows[1:], start=2):
+            if len(row) != len(header):
+                add(findings, path, "csv.width", "error", f"Expected {len(header)} columns, found {len(row)}", line=line_number)
+            for name, cell in zip(header, row):
+                if name == "id" and cell:
+                    ids.append(cell)
+                if name in keys:
+                    refs.extend(split_references(cell))
+    return ids, [ref.split("#", 1)[0].strip() for ref in refs if ref and "://" not in ref and not ref.startswith(("./", "../", "/"))]
 
 
 def iter_repository_documents() -> Iterable[Path]:
-    skip = {".git", ".agents", ".claude", "node_modules", "__pycache__", "vendor", "routing-traces", "ablation-traces"}
+    skip = {".git", ".agents", ".claude", "node_modules", "__pycache__", "vendor"}
     for root, dirs, files in os.walk(REPO_ROOT):
         dirs[:] = [name for name in dirs if name not in skip]
         for name in files:
@@ -409,33 +372,30 @@ def iter_repository_documents() -> Iterable[Path]:
                 yield path
 
 
-def check_graph(paths: list[Path], findings: list[Finding], deleted_paths: list[Path] | None = None, base_sha: str = "HEAD") -> None:
-    deleted_paths = deleted_paths or []
-    changed_paths = {path.resolve() for path in [*paths, *deleted_paths]}
+def check_graph(changed: dict[Path, tuple[list[str], list[str]]], deleted: set[Path],
+                deleted_ids: set[str], findings: list[Finding]) -> None:
+    if not deleted and not any(ids or refs for ids, refs in changed.values()):
+        return
+    changed_paths = set(changed)
     index: dict[str, list[Path]] = {}
     refs_by_path: dict[Path, list[str]] = {}
+    for path, (ids, refs) in changed.items():
+        for identifier in ids:
+            index.setdefault(identifier, []).append(path)
+        refs_by_path[path] = refs
     for path in iter_repository_documents():
         rel = relative_path(path)
-        if rel.startswith("tools/oil-overlays/") or rel.startswith("skills/oil-ui/") or rel.startswith("skills/oil-frontend/"):
+        if path.resolve() in changed_paths or rel.startswith(("tools/oil-overlays/", "skills/oil-ui/", "skills/oil-frontend/")):
             continue
         text = read_text(path, [])
         if text is None:
             continue
-        for identifier in document_ids(path, text):
+        if deleted and path.suffix.lower() in MARKDOWN_EXTENSIONS:
+            check_links(path, mask_markdown_code(text), findings, deleted=deleted)
+        ids, refs = document_metadata(path, text, [])
+        for identifier in ids:
             index.setdefault(identifier, []).append(path)
-        refs_by_path[path.resolve()] = document_references(path, text)
-    deleted_ids: set[str] = set()
-    for path in deleted_paths:
-        rel = relative_path(path)
-        result = subprocess.run(
-            ["git", "show", f"{base_sha}:{rel}"],
-            cwd=REPO_ROOT,
-            text=True,
-            capture_output=True,
-            check=False,
-        )
-        if result.returncode == 0:
-            deleted_ids.update(document_ids(path, result.stdout))
+        refs_by_path[path.resolve()] = refs
     for identifier, owners in index.items():
         if len(owners) > 1 and any(owner.resolve() in changed_paths for owner in owners):
             for owner in owners:
@@ -534,7 +494,32 @@ def heading_key(title: str) -> str:
     return re.sub(r"[^\w]+", " ", title.casefold()).strip()
 
 
-def check_markdown(path: Path, text: str, contract: dict[str, Any], findings: list[Finding], *, article: bool = False) -> list[dict[str, str]]:
+def check_links(path: Path, text: str, findings: list[Finding], *, article: bool = False,
+                deleted: set[Path] | None = None) -> None:
+    definitions = {m[1].strip().lower(): m[2] for m in re.finditer(r"^\s{0,3}\[([^\]]+)\]:\s*(\S+)", text, re.M)}
+    targets = []
+    for match in re.finditer(r"(!?)\[([^\]\n]*)\](?:\(([^)\n]*)\)|\[([^\]\n]+)\])", text):
+        if article and match[1] and not match[2].strip():
+            add(findings, path, "image.alt", "error", "Image is missing alt text", line=text.count("\n", 0, match.start()) + 1,
+                suggestion="Describe what the image shows.")
+        raw = definitions.get(match[4].strip().lower(), "") if match[4] else match[3].strip()
+        if raw:
+            targets.append((raw.split(maxsplit=1)[0], match.start()))
+    targets.extend((m[1].strip(), m.start()) for m in re.finditer(r"\bhref\s*=\s*[\"']([^\"']+)[\"']", text, re.I))
+    for raw, position in targets:
+        target = raw.split("#", 1)[0].split("?", 1)[0].strip("<>")
+        if not target or target.startswith("mailto:") or "://" in target:
+            continue
+        resolved = (path.parent / target).resolve()
+        if deleted is not None and resolved not in deleted:
+            continue
+        if not resolved.exists():
+            rule = "image.missing" if article and text.startswith("![", position) else "link.local"
+            add(findings, path, rule, "error", f"Local link target does not exist: {target}",
+                line=text.count("\n", 0, position) + 1, suggestion="Restore the file or update its path.")
+
+
+def check_markdown(path: Path, text: str, contract: dict[str, Any], findings: list[Finding], *, article: bool = False) -> None:
     frontmatter, _ = parse_frontmatter(text)
     for key in contract.get("required_frontmatter", []):
         if not frontmatter.get(key):
@@ -561,155 +546,7 @@ def check_markdown(path: Path, text: str, contract: dict[str, Any], findings: li
     if "final-newline" in contract.get("checks", []) and not text.endswith("\n"):
         add(findings, path, "file.final-newline", "error", "File must end with a newline")
     if article or "local-links" in contract.get("checks", []):
-        definitions = {
-            match.group(1).strip().lower(): match.group(2).strip()
-            for match in re.finditer(r"^\s{0,3}\[([^\]]+)\]:\s*(\S+)", link_text, flags=re.MULTILINE)
-        }
-        targets: list[tuple[str, int]] = []
-        for match in re.finditer(r"(!?)\[([^\]\n]*)\](?:\(([^)\n]*)\)|\[([^\]\n]+)\])", link_text):
-            if article and match[1] and not match[2].strip():
-                add(findings, path, "image.alt", "error", "Image is missing alt text", line=text.count("\n", 0, match.start()) + 1,
-                    suggestion="Describe what the image shows.")
-            raw = (match[3] or "").strip()
-            if match[4]:
-                target = definitions.get(match[4].strip().lower(), "")
-            else:
-                target = raw.split(maxsplit=1)[0] if raw else ""
-            targets.append((target, match.start()))
-        for match in re.finditer(r"\bhref\s*=\s*[\"']([^\"']+)[\"']", link_text, flags=re.IGNORECASE):
-            targets.append((match.group(1).strip(), match.start()))
-        for target, position in targets:
-            if not target or target.startswith(("#", "http://", "https://", "mailto:")) or "://" in target:
-                continue
-            target = target.split("#", 1)[0].split("?", 1)[0].strip("<>")
-            if not target:
-                continue
-            resolved = (path.parent / target).resolve()
-            if not resolved.exists():
-                line = text.count("\n", 0, position) + 1
-                rule = "image.missing" if article and link_text.startswith("![", position) else "link.local"
-                add(findings, path, rule, "error", f"Local link target does not exist: {target}", line=line,
-                    suggestion="Restore the file or update its path.")
-    if contract.get("prose", True):
-        return [{"id": "markdown", "text": markdown_prose(text)}]
-    return []
-
-
-def json_prose_items(value: Any, fields: list[str]) -> list[dict[str, str]]:
-    items: list[dict[str, str]] = []
-
-    def walk(node: Any, path: str, key: str = "") -> None:
-        if isinstance(node, dict):
-            for child_key, child in node.items():
-                walk(child, f"{path}.{child_key}" if path else child_key, child_key)
-        elif isinstance(node, list):
-            for index, child in enumerate(node):
-                walk(child, f"{path}[{index}]", key)
-        elif isinstance(node, str):
-            parts = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", path)
-            if key in NON_PROSE_KEYS or not any(part in fields for part in parts):
-                return
-            if len(node.strip()) < 12 or "://" in node:
-                return
-            items.append({"id": path, "text": node})
-
-    walk(value, "")
-    return items
-
-
-def check_json(path: Path, text: str, contract: dict[str, Any], findings: list[Finding]) -> tuple[Any, list[dict[str, str]]]:
-    try:
-        value = json.loads(text)
-    except json.JSONDecodeError as exc:
-        add(findings, path, "json.parse", "error", exc.msg, line=exc.lineno, column=exc.colno)
-        return None, []
-    if not text.endswith("\n"):
-        add(findings, path, "file.final-newline", "error", "File must end with a newline")
-    schema_name = contract.get("schema")
-    if schema_name == "eval-cases.schema.json" and (not isinstance(value, dict) or value.get("schema_version") != 2):
-        add(
-            findings,
-            path,
-            "schema.version",
-            "error",
-            "eval-cases must use schema_version 2; run scripts/migrate.py --contract eval-cases --write <file>",
-            location="$.schema_version",
-        )
-        return value, json_prose_items(value, contract.get("prose_fields", [])) if isinstance(value, dict) else []
-    if schema_name:
-        try:
-            import jsonschema
-        except ImportError:
-            add(
-                findings,
-                path,
-                "dependency.jsonschema",
-                "error",
-                "jsonschema is required for schema validation; install requirements.txt from the doc-guard skill directory",
-            )
-        else:
-            schema = json.loads((SKILL_DIR / "schemas" / schema_name).read_text(encoding="utf-8"))
-            validator = jsonschema.Draft202012Validator(schema)
-            for error in sorted(validator.iter_errors(value), key=lambda item: list(item.absolute_path)):
-                location = "$" + "".join(f"[{part!r}]" if isinstance(part, int) else f".{part}" for part in error.absolute_path)
-                add(findings, path, "json.schema", "error", error.message, location=location)
-    items = json_prose_items(value, contract.get("prose_fields", [])) if contract.get("prose_fields") else []
-    return value, items
-
-
-def check_csv(path: Path, text: str, contract: dict[str, Any], findings: list[Finding]) -> list[dict[str, str]]:
-    if not text.endswith("\n"):
-        add(findings, path, "file.final-newline", "error", "File must end with a newline")
-    schema_name = contract.get("schema")
-    schema = json.loads((SKILL_DIR / "schemas" / schema_name).read_text(encoding="utf-8")) if schema_name else {}
-    delimiter = schema.get("delimiter", ",")
-    try:
-        rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True))
-    except csv.Error as exc:
-        add(findings, path, "csv.parse", "error", str(exc))
-        return []
-    if not rows:
-        add(findings, path, "csv.empty", "error", "CSV file is empty")
-        return []
-    header = rows[0]
-    if not header or any(not cell.strip() for cell in header):
-        add(findings, path, "csv.header", "error", "CSV header must not contain empty names")
-    duplicates = sorted({name for name in header if header.count(name) > 1})
-    if duplicates:
-        add(findings, path, "csv.header", "error", f"Duplicate CSV columns: {', '.join(duplicates)}")
-    for line_number, row in enumerate(rows[1:], start=2):
-        if len(row) != len(header):
-            add(findings, path, "csv.width", "error", f"Expected {len(header)} columns, found {len(row)}", line=line_number)
-    if schema:
-        by_name = {column["name"]: column for column in schema["columns"]}
-        for column in schema["columns"]:
-            if column.get("required") and column["name"] not in header:
-                add(findings, path, "csv.schema", "error", f"Missing required column: {column['name']}", line=1)
-        for line_number, row in enumerate(rows[1:], start=2):
-            for index, name in enumerate(header):
-                column = by_name.get(name)
-                if not column or index >= len(row):
-                    continue
-                cell = row[index]
-                if column.get("required") and not cell:
-                    add(findings, path, "csv.schema", "error", f"Required value is empty: {name}", line=line_number, location=f"row {line_number}, column {name}")
-                if "enum" in column and cell not in column["enum"]:
-                    add(findings, path, "csv.schema", "error", f"Value for {name} must be one of {column['enum']}: {cell}", line=line_number, location=f"row {line_number}, column {name}")
-                kind = column.get("type")
-                if cell and kind == "integer" and not re.fullmatch(r"-?\d+", cell):
-                    add(findings, path, "csv.schema", "error", f"Value for {name} must be an integer: {cell}", line=line_number, location=f"row {line_number}, column {name}")
-                if cell and kind == "number":
-                    try:
-                        float(cell)
-                    except ValueError:
-                        add(findings, path, "csv.schema", "error", f"Value for {name} must be a number: {cell}", line=line_number, location=f"row {line_number}, column {name}")
-    prose_columns = set(contract.get("prose_columns", []))
-    items = []
-    for line_number, row in enumerate(rows[1:], start=2):
-        for index, name in enumerate(header):
-            if name in prose_columns and index < len(row) and len(row[index].strip()) >= 12:
-                items.append({"id": f"row {line_number}, column {name}", "text": row[index]})
-    return items
+        check_links(path, link_text, findings, article=article)
 
 
 def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_terms: Iterable[str] = (), profile: str = "technical") -> None:
@@ -735,28 +572,26 @@ def lint_prose(items: list[dict[str, str]], findings: list[Finding], allowed_ter
     except json.JSONDecodeError as exc:
         add(findings, Path("."), "prose.engine", "error", f"Prose engine returned invalid JSON: {exc}")
         return
-    by_id = {item["id"]: item for item in items}
-    for result in results:
-        item = by_id[result["id"]]
-        path = Path(item["path"])
-        for issue in result["issues"]:
+    if not isinstance(results, list) or len(results) != len(items) or not all(isinstance(group, list) for group in results):
+        add(findings, Path("."), "prose.engine", "error", "Expected one result list per document")
+        return
+    for item, issues in zip(items, results):
+        for issue in issues:
             severity = "error" if issue["severity"] == "strong" else "warning"
-            location = "" if result["id"] == "markdown" else result["id"]
             add(
                 findings,
-                path,
+                Path(item["path"]),
                 f"prose.{issue['rule']}",
                 severity,
                 issue["name"],
                 line=issue.get("line"),
                 column=issue.get("column"),
-                location=location,
                 suggestion=issue["suggestion"],
                 evidence=issue.get("text", ""),
                 reason=issue["why"],
                 range_unit=issue.get("range_unit", ""),
                 profile=profile,
-                rules_version=issue.get("rules_version") or result["rules_version"],
+                rules_version=issue["rules_version"],
             )
 
 
@@ -807,64 +642,45 @@ def check_source(path: Path, text: str, source: Path | None, findings: list[Find
                 reason=f"Compared with {source}", suggestion="Check the wording and units against the source.")
 
 
-def collect_file_details(findings: list[Finding], paths: Iterable[Path]) -> list[dict[str, Any]]:
-    ordered: list[Path] = []
-    seen: set[str] = set()
-    for path in [*paths, *(resolve_display_path(item.path) for item in findings)]:
-        key = str(path.resolve())
-        if key not in seen:
-            seen.add(key)
-            ordered.append(path.resolve())
-    details: list[dict[str, Any]] = []
-    cache: dict[str, list[str] | None] = {}
-    for path in ordered:
-        lines: list[str] | None = None
-        if path.is_file():
+def render(findings: list[Finding], output_format: str, fail_on: str, paths: list[Path],
+           tools: dict[str, Any] | None = None, *, text: str | None = None) -> int:
+    threshold = SEVERITY_RANK[fail_on]
+    groups: dict[str, list[Finding]] = {display_path(path): [] for path in paths}
+    if text is not None:
+        groups["<text>"] = []
+    for finding in findings:
+        groups.setdefault(display_path(Path(finding.path)), []).append(finding)
+    files = []
+    for name, group in groups.items():
+        path = REPO_ROOT / name
+        lines = None
+        if name == "<text>" and text is not None:
+            lines = text.splitlines()
+        elif path.is_file():
             try:
                 lines = path.read_text(encoding="utf-8").splitlines()
             except (OSError, UnicodeDecodeError):
-                lines = None
-        cache[str(path)] = lines
-        details.append({
-            "path": display_path(path),
-            "lines": len(lines) if lines is not None else None,
-            "findings": 0,
-            "failures": 0,
-        })
-    by_path: dict[str, dict[str, Any]] = {}
-    for item in details:
-        resolved = resolve_display_path(item["path"])
-        by_path[str(resolved)] = item
-    for finding in findings:
-        path = resolve_display_path(finding.path)
-        item = by_path.get(str(path))
-        lines = cache.get(str(path))
-        finding.file_lines = len(lines) if lines is not None else None
-        if lines is not None and finding.line is not None and 1 <= finding.line <= len(lines):
-            if path.suffix.lower() in MARKDOWN_EXTENSIONS or finding.rule.startswith("config."):
-                finding.source_line = lines[finding.line - 1].strip()
-        if item is not None:
-            item["findings"] += 1
-    return details
-
-
-def render(findings: list[Finding], output_format: str, fail_on: str, files: list[dict[str, Any]], tools: dict[str, Any] | None = None) -> None:
-    threshold = SEVERITY_RANK[fail_on]
-    failures = [finding for finding in findings if SEVERITY_RANK[finding.severity] >= threshold]
-    for item in files:
-        resolved = resolve_display_path(item["path"])
-        item["failures"] = sum(str(resolve_display_path(finding.path)) == str(resolved) for finding in failures)
+                pass
+        count = len(lines) if lines is not None else None
+        for finding in group:
+            finding.file_lines = count
+            if lines and finding.line and 1 <= finding.line <= len(lines):
+                if path.suffix.lower() in MARKDOWN_EXTENSIONS or finding.rule.startswith("config."):
+                    finding.source_line = lines[finding.line - 1].strip()
+        files.append({"path": name, "lines": count, "findings": len(group),
+                      "failures": sum(SEVERITY_RANK[f.severity] >= threshold for f in group)})
+    failures = sum(item["failures"] for item in files)
     summary: dict[str, Any] = {
         "files": files,
         "findings": len(findings),
-        "failures": len(failures),
+        "failures": failures,
         "fail_on": fail_on,
     }
     if tools is not None:
         summary["tools"] = tools
     if output_format == "json":
         print(json.dumps({"summary": summary, "findings": [asdict(item) for item in findings]}, ensure_ascii=False, indent=2))
-        return
+        return int(failures > 0)
     if output_format == "github":
         for finding in findings:
             props = f"file={finding.path}"
@@ -873,26 +689,18 @@ def render(findings: list[Finding], output_format: str, fail_on: str, files: lis
             if finding.column is not None:
                 props += f",col={finding.column}"
             message = f"{finding.severity} [{finding.rule}] {finding.message}"
-            if finding.location:
-                message += f" [{finding.location}]"
             if finding.evidence:
                 message += f" Text: {finding.evidence}"
             if finding.suggestion:
                 message += f" Suggestion: {finding.suggestion}"
             print(f"::{finding.severity} {props}::{message}")
-        return
-    findings_by_path: dict[str, list[Finding]] = {}
-    for finding in findings:
-        findings_by_path.setdefault(str(resolve_display_path(finding.path)), []).append(finding)
+        return int(failures > 0)
     for item in files:
-        resolved = resolve_display_path(item["path"])
         line_count = "unknown lines" if item["lines"] is None else f"{item['lines']} lines"
         print(f"{item['path']} ({line_count}, {item['findings']} finding(s), {item['failures']} failure(s))")
-        for finding in findings_by_path.get(str(resolved), []):
-            location = f"{finding.line or 1}:{finding.column or 1}" if finding.line is not None else "1:1"
+        for finding in groups[item["path"]]:
+            location = f"{finding.line or 1}:{finding.column or 1}"
             print(f"  {location} {finding.severity} [{finding.rule}] {finding.message}")
-            if finding.location:
-                print(f"    location: {finding.location}")
             if finding.evidence:
                 print(f"    text: {finding.evidence}")
             if finding.source_line:
@@ -901,7 +709,8 @@ def render(findings: list[Finding], output_format: str, fail_on: str, files: lis
                 print(f"    reason: {finding.reason}")
             if finding.suggestion:
                 print(f"    suggestion: {finding.suggestion}")
-    print(f"doc-guard: {len(files)} file(s), {len(findings)} finding(s), {len(failures)} at or above {fail_on}")
+    print(f"doc-guard: {len(files)} file(s), {len(findings)} finding(s), {failures} at or above {fail_on}")
+    return int(failures > 0)
 
 
 def main() -> int:
@@ -913,7 +722,7 @@ def main() -> int:
     parser.add_argument("--fail-on", choices=["error", "warning", "suggestion"], default="error")
     parser.add_argument("--no-prose", action="store_true", help="Skip prose linting")
     parser.add_argument("--profile", default="technical", metavar="NAME", help="Prose profile: technical, pr, chat, article, email, academic, social, rules, commit, code-comment, or translation")
-    parser.add_argument("--full", action="store_true", help="Run the external Markdown and schema checks")
+    parser.add_argument("--full", action="store_true", help="Run the external Markdown checks")
     parser.add_argument("--strict", action="store_true", help="With --full, fail when a required audit tool is skipped")
     parser.add_argument("--source", type=Path, help="Original document or notes to compare with the draft")
     parser.add_argument("--article-type", choices=article_types, help="Check article sections, images, and source facts")
@@ -938,22 +747,11 @@ def main() -> int:
     findings: list[Finding] = []
     allowed_terms = load_allowed_terms(args.allow_term, findings)
     if args.text is not None:
-        lint_prose([{"id": "text", "path": "<text>", "text": markdown_prose(args.text)}], findings, allowed_terms, args.profile)
-        lines = args.text.splitlines()
+        lint_prose([{"path": "<text>", "text": markdown_prose(args.text)}], findings, allowed_terms, args.profile)
         for finding in findings:
             if finding.path == "." and finding.rule in {"dependency.node", "prose.engine"}:
                 finding.path = "<text>"
-            if finding.path != "<text>":
-                continue
-            finding.file_lines = len(lines)
-            if finding.line is not None and 1 <= finding.line <= len(lines):
-                finding.source_line = lines[finding.line - 1].strip()
-        threshold = SEVERITY_RANK[args.fail_on]
-        failures = sum(SEVERITY_RANK[finding.severity] >= threshold for finding in findings)
-        files = collect_file_details([finding for finding in findings if finding.path != "<text>"], [])
-        files.insert(0, {"path": "<text>", "lines": len(lines), "findings": sum(finding.path == "<text>" for finding in findings), "failures": sum(finding.path == "<text>" and SEVERITY_RANK[finding.severity] >= threshold for finding in findings)})
-        render(findings, args.format, args.fail_on, files)
-        return 1 if failures else 0
+        return render(findings, args.format, args.fail_on, [], text=args.text)
     manifest = load_manifest(findings)
     checked_paths = expand_paths(args.paths)
     if args.source or args.article_type:
@@ -962,20 +760,18 @@ def main() -> int:
         if args.article_type and checked_paths[0].suffix.lower() != ".md":
             parser.error("--article-type requires a Markdown file")
     markdown: list[Path] = []
-    schemas: dict[Path, Path] = {}
-    deleted_paths: list[Path] = []
+    prose = []
+    changed = {}
+    deleted_paths: set[Path] = set()
+    deleted_ids: set[str] = set()
     for path in checked_paths:
         if not path.exists():
             rel = relative_path(path)
-            existed = subprocess.run(
-                ["git", "show", f"{args.base_sha}:{rel}"],
-                cwd=REPO_ROOT,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                check=False,
-            ).returncode == 0
-            if existed:
-                deleted_paths.append(path)
+            old = subprocess.run(["git", "show", f"{args.base_sha}:{rel}"], cwd=REPO_ROOT, capture_output=True)
+            if old.returncode == 0:
+                deleted_paths.add(path)
+                ids, _ = document_metadata(path, old.stdout.decode("utf-8", errors="replace"), [])
+                deleted_ids.update(ids)
                 continue
             add(findings, path, "file.missing", "error", "Path does not exist")
             continue
@@ -986,36 +782,26 @@ def main() -> int:
         if contract_type == "unknown":
             add(findings, path, "contract.unknown", "error", "No document contract matches this file")
             continue
-        check_directory_policy(path, contract_type, contract, text, manifest, findings)
-        if contract.get("id_required") and not document_id(path, text):
-            add(findings, path, "id.required", "error", "Document contract requires a stable id")
-        items: list[dict[str, str]] = []
-        if args.full and contract.get("schema"):
-            schemas[path] = SKILL_DIR / "schemas" / contract["schema"]
+        check_directory_policy(path, contract_type, text, manifest, findings)
+        changed[path] = document_metadata(path, text, findings)
         if path.suffix.lower() in MARKDOWN_EXTENSIONS:
             if args.article_type:
                 spec = article_types[args.article_type]
                 contract["required_headings"] = spec.get("required_headings") or spec["article_headings"]
                 contract["result_first"] = spec.get("result_first", False)
-            items = check_markdown(path, text, contract, findings, article=bool(args.article_type))
+            check_markdown(path, text, contract, findings, article=bool(args.article_type))
+            if not args.no_prose and contract.get("prose", True):
+                prose.append({"path": str(path), "text": markdown_prose(text)})
             if args.full and path.suffix.lower() == ".md" and contract_type != "upstream-reference":
                 markdown.append(path)
-        elif path.suffix.lower() == ".json":
-            _, items = check_json(path, text, contract, findings)
-        elif path.suffix.lower() == ".csv":
-            items = check_csv(path, text, contract, findings)
+        elif not text.endswith("\n"):
+            add(findings, path, "file.final-newline", "error", "File must end with a newline")
         if args.source or args.article_type:
             check_source(path, text, args.source, findings)
-        if not args.no_prose and items:
-            for item in items:
-                item["path"] = str(path)
-            lint_prose(items, findings, allowed_terms, args.profile)
-    check_graph(checked_paths, findings, deleted_paths, args.base_sha)
-    tools = audit(REPO_ROOT, markdown, schemas, args.strict, partial(add, findings)) if args.full else None
-    files = collect_file_details(findings, checked_paths)
-    render(findings, args.format, args.fail_on, files, tools)
-    threshold = SEVERITY_RANK[args.fail_on]
-    return 1 if any(SEVERITY_RANK[finding.severity] >= threshold for finding in findings) else 0
+    lint_prose(prose, findings, allowed_terms, args.profile)
+    check_graph(changed, deleted_paths, deleted_ids, findings)
+    tools = audit(REPO_ROOT, markdown, args.strict, partial(add, findings)) if args.full else None
+    return render(findings, args.format, args.fail_on, checked_paths, tools)
 
 
 if __name__ == "__main__":

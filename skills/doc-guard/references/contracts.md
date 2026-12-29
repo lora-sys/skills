@@ -11,8 +11,8 @@ status: active
 
 每份仓库文档同时具有四个属性：
 
-- 场景：规划、实现、审查、运维、评估、交付。
-- 类型：PRD、ADR、plan、规则、技能、评估用例、评估结果、普通说明。
+- 场景：规划、实现、审查、运维、交付。
+- 类型：PRD、ADR、plan、规则、技能、普通说明。
 - 格式：Markdown、JSON、CSV。
 - 权威来源：用户指令、仓库规则、PRD、ADR、代码现状、格式规范。
 
@@ -29,8 +29,8 @@ status: active
 | `rules` | 应写清作用域、触发、优先级、禁止事项 | 指定 `--article-type rules` 后检查 Scope、Rule、Exceptions、Enforcement |
 | `report` | Result、Method、Evidence、Limitations | 结果章节靠后时提示检查结论位置 |
 | `skill` | frontmatter 的 name 和 description | 仓库 skill 审计、prose lint |
-| `eval-cases` | 用例 ID、任务、预期事件、禁止事件、判定方式 | JSON Schema、自然语言字段 prose lint |
-| `eval-results` | case、result、summary | CSV 结构、列约束、summary prose lint |
+| `json` | 数据可解析 | 语法、目录清单的 Schema |
+| `csv` | 表头完整，列数一致 | 引号、重复列、行宽 |
 
 新文档可在 Markdown frontmatter 中声明 `doc_type`、`owner`、`status`。`status` 取 `draft`、`active`、`deprecated`、`archived`。未声明时按路径契约或格式基础契约检查。
 
@@ -63,17 +63,9 @@ frontmatter 必须位于文件开头，由 `---` 包围，采用检查器支持�
 
 ## 目录规范
 
-仓库根目录 `documentation-manifest.json` 是目录策略的权威来源。它声明默认允许的格式和类型，并为 `docs/`、`trace-evals/`、`skills/*/references/` 提供覆盖策略。检查脚本会拒绝目录策略不允许的格式或文档类型。
+仓库根目录 `documentation-manifest.json` 声明允许的格式和文档类型。检查脚本按文件所在目录应用相应限制。
 
-文档目录应有索引或 README，声明：
-
-- 目录目的和允许的文档类型。
-- 所有者和审查者。
-- 权威来源与生成方式。
-- 本地检查命令和 CI 检查命令。
-- 生命周期与归档规则。
-
-生成文档必须标记生成器和源文件。手改生成产物视为无效变更，除非同时修改生成器并重新生成。
+项目已有生成文档时，按现有命令从源文件重新生成，不手改产物。
 
 ## 项目术语
 
@@ -87,7 +79,7 @@ frontmatter 必须位于文件开头，由 `---` 包围，采用检查器支持�
 
 ## 统一命令行输出
 
-定稿运行 `scripts/check.py --full`。文本输出按文件分组，列出总行数、问题数和失败数。`--format json` 在 `summary.files` 与 `findings` 中给出相同信息。Markdown 用 `line`、`column`、`source_line` 定位，JSON 和 CSV 用 `location`。文风检查记录 `profile` 与 `rules_version`，列号按 Unicode 码点计算。`--strict` 在必需工具跳过或失败时阻断。
+定稿运行 `scripts/check.py --full`。文本输出按文件分组，列出总行数、问题数和失败数。`--format json` 在 `summary.files` 与 `findings` 中给出相同信息。有行列信息时用 `line`、`column` 定位，Markdown 另附 `source_line`。文风检查记录 `profile` 与 `rules_version`，列号按 Unicode 码点计算。`--strict` 在必需工具跳过或失败时阻断。
 
 `--article-type` 对一份 Markdown 检查章节和图片。中英文标题见 [contracts.json](contracts.json)，例如“目标”和“非目标”是两个独立章节。代码示例里的标题和图片不参与检查。原稿优先用 `--source` 指定，否则依次在项目的 `sources/<相对路径>`、`sources/<文件名>` 和文章旁的 `sources/<文件名>` 查找。找不到时报告 `source.missing`。没有原稿的新文档按所属目录或 `doc_type` 检查。
 
@@ -95,35 +87,17 @@ frontmatter 必须位于文件开头，由 `---` 包围，采用检查器支持�
 
 `assets/ai-style/profiles.json` 是场景规则的唯一配置源。profile 选择引擎 purpose，并可调整规则严重级或停用不适合该场景的规则。词汇表规则默认建议级，不作为阻断项。技术、PR、规则、提交和代码注释场景会停用公文套话；规则场景允许规范句的平行结构；提交和代码注释场景停用只适用于长文的节奏规则。profile 不得停用事实、代码保护或人工批准门。
 
-文风检查直接读取 `assets/ai-style/` 下的规则包。`tools/ai_tone_benchmark.py` 检查检出率、误报率和关键内容保留情况。分数不能用于判断作者身份。
+文风检查直接读取 `assets/ai-style/` 下的规则包。检查结果不能用于判断作者身份。
 
 ## 跨文档标识图
 
-PRD、ADR、plan 和评估用例必须有稳定 `id`。Markdown 使用 frontmatter `id`，JSON 使用顶层 `id`，CSV 使用 `id` 列。
+PRD、ADR 和 plan 必须有稳定 `id`。Markdown 使用 frontmatter `id`，JSON 使用顶层 `id`，CSV 使用 `id` 列。
 
 引用可写在 frontmatter 或 JSON 的 `depends_on`, `references`, `supersedes`, `source_id`, `parent_id` 字段中，也可在 Markdown 正文使用 `[[ID]]`。检查脚本会报告重复 ID、未知引用和循环依赖。
 
-## Schema 迁移
-
-Schema 版本变化必须提供确定性迁移。首版支持。以下 `<doc-guard-dir>` 指宿主加载本技能时给出的绝对目录：
-
-```bash
-python3 "<doc-guard-dir>/scripts/migrate.py" <files...> --contract eval-cases --write
-```
-
-该命令把评估用例从 schema version 1 升到 2，补充顶层 `id` 和每条用例的 `priority`。默认 dry-run，加 `--write` 才落盘。
-
-## 旧文档分批迁移
-
-```bash
-python3 "<doc-guard-dir>/scripts/legacy_report.py" --output trace-evals/doc-guard-legacy.json
-```
-
-报告按目录分组，列出缺失元数据、稳定 ID 或旧 Schema 的文件。CI 只阻断变更文件；删除文档导致未变更文件出现悬空引用时，引用文件也会阻断。未变更文档按报告分批迁移，不要求一次性重写。
-
 ## 确定性事实门
 
-有原稿时运行：
+有原稿时运行以下命令。`<doc-guard-dir>` 指宿主加载本技能的绝对目录。
 
 ```bash
 python3 "<doc-guard-dir>/scripts/check.py" --full <candidate.md> --source <source.md>
@@ -150,6 +124,6 @@ Agent 可以检查格式、链接、Schema 和重复，也可以检查引用存�
 - 规则豁免和例外。
 - 对外发布内容。
 
-## 迁移
+## 检查范围
 
-旧文档不要求一次性重写。新增或实质修改的文档必须满足新契约；CI 首版只检查变更文件。批量迁移按目录和类型分批进行，每批保留检查结果和未决清单。
+CI 检查变更文档。删除或移动文档后，其他文件中指向旧路径的失效引用也会阻断检查。

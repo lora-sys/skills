@@ -17,8 +17,7 @@ status: active
 | proselint for Vale | 0.4.2 | Cliches, corporate speak, and prose defects | https://github.com/vale-cli/proselint | MIT |
 | vale-ai-tells | 1.37.0 | AI vocabulary and structural tells | https://github.com/tbhb/vale-ai-tells | MIT |
 | lychee | 0.24.2 | Offline local-link validation | https://github.com/lycheeverse/lychee | Apache-2.0 |
-| check-jsonschema | 0.40.0 | JSON Schema command-line validation | https://github.com/python-jsonschema/check-jsonschema | PSF |
-| Frictionless | 5.21.0 | Tabular data validation | https://github.com/frictionlessdata/frictionless-py | MIT |
+| jsonschema | 4.26.0 | Directory manifest validation | https://github.com/python-jsonschema/jsonschema | MIT |
 
 ## Local setup
 

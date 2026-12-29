@@ -22,7 +22,7 @@ const profileName = input.profile || profiles.default;
 const profile = profiles.profiles[profileName];
 if (!profile) throw new Error(`Unknown prose profile: ${profileName}`);
 const purpose = profile.purpose || "technical";
-const ignoredRules = new Set([...(input.ignored_rules || []), ...(profile.disabled_rules || [])]);
+const ignoredRules = new Set(profile.disabled_rules || []);
 const severityOverrides = { ...(profiles.default_severity_overrides || {}), ...(profile.severity_overrides || {}) };
 const knownRuleIds = new Set([...en.rules, ...zh.rules].map((rule) => rule.id));
 for (const [name, candidate] of Object.entries(profiles.profiles)) {
@@ -58,34 +58,6 @@ const isTableLine = (source) => {
   return false;
 };
 
-const criticalPatterns = [
-  /`[^`]+`/g,
-  /https?:\/\/[^\s)]+/g,
-  /\[\[\d+\]\]/g,
-  /\b(?:not|never|no|must|should|cannot|can't|won't|don't|doesn't|isn't|aren't|might|could|may)\b/gi,
-  /不得|不能|不可|没有|未|必须|应当|应该|可以|禁止|允许/g,
-  /"[^"]+"|“[^”]+”/g,
-];
-const preservesCriticalContent = (before, after) => criticalPatterns.every((pattern) => JSON.stringify(before.match(pattern) || []) === JSON.stringify(after.match(pattern) || []));
-const safeAutofixRules = new Set([
-  "en.structure.colon_throat",
-  "en.structure.signpost",
-  "en.structure.in_conclusion",
-  "en.artifact.chat",
-  "en.artifact.let_me",
-  "en.lexicon.filler_phrase",
-  "en.lexicon.transition_stack",
-  "zh.colon.list_intro",
-  "zh.colon.prompt",
-  "zh.opener.filler",
-  "zh.translationese.men",
-  "zh.translationese.ongoing",
-  "zh.artifact.chat",
-]);
-const safeAutofixText = {
-  "en.artifact.chat": /^(?:Great question[!.]?|I hope this helps[!.]?)$/i,
-  "zh.artifact.chat": /^(?:很高兴为你解答[！!]?|希望这对你有所帮助[！!]?)$/,
-};
 const parallelSignature = (sentence) => {
   const words = sentence.toLowerCase().replace(/[’]/g, "'").match(/^\W*([a-z]+)\s+((?:[a-z]+)(?:'[a-z]+)?)/) || [];
   const first = words[1] || "";
@@ -94,7 +66,7 @@ const parallelSignature = (sentence) => {
   if (first === "the") return "the";
   return `${first} ${second}`.trim();
 };
-const parallelRunAt = (text, position) => {
+const isParallelRun = (text, position) => {
   const located = [];
   let cursor = 0;
   for (const sentence of sentences(text, "en")) {
@@ -104,26 +76,22 @@ const parallelRunAt = (text, position) => {
     located.push({ sentence, start });
   }
   const index = located.findIndex((item) => position >= item.start && position < item.start + item.sentence.length);
-  if (index < 0) return { valid: false, length: 0 };
+  if (index < 0) return false;
   const signature = parallelSignature(located[index].sentence);
   let left = index;
   let right = index + 1;
   while (left > 0 && parallelSignature(located[left - 1].sentence) === signature) left -= 1;
   while (right < located.length && parallelSignature(located[right].sentence) === signature) right += 1;
   const run = located.slice(left, right);
-  return {
-    valid: run.length >= 2 && run.every((item) => item.sentence.split(/\s+/).length >= 4),
-    length: run.length,
-  };
+  return run.length >= 2 && run.every((item) => item.sentence.split(/\s+/).length >= 4);
 };
 const transitionWindow = (text, position) => {
   if (typeof position !== "number") return "";
   return text.slice(Math.max(0, position - 300), position + 300);
 };
-const output = input.items.map((item) => {
-  const lintText = item.lint_text || item.text;
+const output = input.items.map(({ text: lintText }) => {
   const result = engine.analyze(lintText, { purpose, ignoredRules });
-  const seenDenseDash = { value: false };
+  let seenDenseDash = false;
   const filteredIssues = result.issues.filter((issue) => {
     const text = issue.text || "";
     if (issue.rule.category === "vocabulary" && allowedTerms.has(text.trim())) return false;
@@ -149,50 +117,35 @@ const output = input.items.map((item) => {
       if (nearby.length < 2 && !strong) return false;
     }
     if (issue.rule.id === "en.structure.adjacent_parallel" && (/\s{2,}/.test(text) || /[\u4e00-\u9fff]/.test(text) || listOrTableLine)) return false;
-    if (issue.rule.id === "en.structure.adjacent_parallel" && !parallelRunAt(lintText, issue.start).valid) return false;
+    if (issue.rule.id === "en.structure.adjacent_parallel" && !isParallelRun(lintText, issue.start)) return false;
     if (issue.rule.id === "zh.adjacent.parallel" && !/^[^A-Za-z0-9]*[\u4e00-\u9fff]/.test(text.trim())) return false;
     if (issue.rule.id === "zh.adjacent.parallel" && text.includes("## ")) return false;
     if (issue.rule.id === "en.structure.dash_dense") {
       if (/^[-—–\s]+$/.test(text)) return false;
-      if (seenDenseDash.value) return false;
-      seenDenseDash.value = true;
+      if (seenDenseDash) return false;
+      seenDenseDash = true;
     }
     return true;
   });
   const lineCol = (pos) => {
-    const before = item.text.slice(0, pos);
+    const before = lintText.slice(0, pos);
     const lineStart = before.lastIndexOf("\n") + 1;
     return {
       line: before.split("\n").length,
-      column: Array.from(item.text.slice(lineStart, pos)).length + 1,
+      column: Array.from(lintText.slice(lineStart, pos)).length + 1,
       range_unit: "unicode-scalar",
     };
   };
-  const issues = filteredIssues.map((issue) => ({
+  return filteredIssues.map((issue) => ({
     rule: issue.rule.id,
     name: issue.rule.name_zh || issue.rule.name_en || issue.rule.id,
     severity: issue.rule.category === "vocabulary" ? "suggestion" : severityOverrides[issue.rule.id] || issue.rule.severity,
-    category: issue.rule.category,
     rules_version: ruleVersion(issue.rule.id),
     text: issue.text,
-    ...(issue.start == null ? { document: true } : lineCol(issue.start)),
+    ...(issue.start == null ? {} : lineCol(issue.start)),
     why: issue.rule.reason,
     suggestion: issue.rule.suggestion,
-    learn_more: issue.rule.docs,
   }));
-  const autofixIssues = filteredIssues.filter((issue) => safeAutofixRules.has(issue.rule.id) && (!safeAutofixText[issue.rule.id] || safeAutofixText[issue.rule.id].test(issue.text.trim())));
-  const candidate = input.autofix ? engine.autofix(item.text, autofixIssues) : null;
-  const fixed = candidate && preservesCriticalContent(item.text, candidate.text) ? candidate : candidate ? { text: item.text, applied: 0, skipped: filteredIssues.length } : null;
-  return {
-    id: item.id,
-    profile: profileName,
-    purpose,
-    language: result.language,
-    rules_version: result.language === "mixed" ? `${en.version}|${zh.version}` : result.language === "zh" ? zh.version : en.version,
-    issues,
-    fixed_text: fixed ? fixed.text : null,
-    autofix: fixed ? { applied: fixed.applied, skipped: fixed.skipped } : null,
-  };
 });
 
 process.stdout.write(JSON.stringify(output));

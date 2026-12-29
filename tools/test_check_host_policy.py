@@ -1,26 +1,15 @@
 from __future__ import annotations
 
-import importlib.util
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-TOOLS = Path(__file__).resolve().parent
-SPEC = importlib.util.spec_from_file_location("check_host_policy", TOOLS / "check_host_policy.py")
-module = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader is not None
-sys.modules[SPEC.name] = module
-SPEC.loader.exec_module(module)
+from tools import check_host_policy as module
 
 
 class HostPolicyTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
-
-    def tearDown(self) -> None:
-        self.temp.cleanup()
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
 
     def skill(self, name: str, metadata: str = "") -> Path:
         directory = self.root / "skills" / name

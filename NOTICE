@@ -15,8 +15,8 @@ the LICENSE file inside the skill directory governs. Upstream sources:
 - skills/modernize, skills/council, skills/leaving-pr-comments — adapted from
   t3dotgg/tstack (MIT), pinned at commit
   1085050f3baed1ac724caa4a8166145fb2ac88af. See LICENSE in each skill directory.
-- All skills listed in docs/pstack-skill-coverage.md, except the excluded
-  poteto-mode directory, are imported from or adapted from pstack
+- The local entries in the table in docs/pstack-skill-coverage.md
+  include material imported from or adapted from pstack
   (cursor/plugins/pstack; mirror backnotprop/pstack) at commit
   c1a4e9f5775f9230341c4863b8cbf2be90d668d8, Lauren Tan (MIT).
   See LICENSE in each skill directory. Coverage is audited against mirror
@@ -41,8 +41,8 @@ the LICENSE file inside the skill directory governs. Upstream sources:
   af81a94b1c22a95ce8dbd3d6040b6a6460d6993d. Engine code is MIT; rule data is
   CC BY 4.0. See LICENSE and LICENSE-DATA.md in the skill directory.
 - skills/doc-guard configures markdownlint-cli2, Vale, Google/Microsoft/
-  write-good/proselint/vale-ai-tells styles, lychee, check-jsonschema, and
-  Frictionless as optional development tools. Versions, sources, and licenses
+  write-good/proselint/vale-ai-tells styles, lychee, and jsonschema
+  for document checks. Versions, sources, and licenses
   are listed in skills/doc-guard/references/toolchain.md.
 
 All other content is Copyright (c) 2026 lora-sys, MIT.

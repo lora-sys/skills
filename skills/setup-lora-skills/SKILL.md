@@ -6,14 +6,10 @@ disable-model-invocation: true
 
 # Set up Lora Skills
 
-Lora keeps model selection, low-cost preference, reasoning levels, review budgets, and subagent models in the existing host configuration. This skill never writes model defaults or replaces that configuration.
+Preserve the host's model, cost, reasoning, scheduling, and review settings.
 
-1. Read the repository `README.md` and `docs/skill-governance.md`.
-2. Detect the current host and its project and global skill directories. Use `../lora-mode/references/host-adapters.md`.
-3. List available repository skills with `npx skills add . --list`.
-4. Install only the skills the user named, or all with `--skill '*'`. Use the detected host agent and the requested project or global scope.
-5. Verify the Claude Code symlink resolves, the Codex and OpenCode entries resolve, and the host skill list shows each installed skill.
-6. Offer the host preload in [`assets/lora-preload.md`](assets/lora-preload.md). It makes small edits, review order, prose cleanup, and worker handoffs deterministic. Apply it only to the global or project `AGENTS.md` scope the user authorizes, then verify the host loaded it.
-7. Run the repository governance checks. Report missing entry points and drift; do not silently overwrite unrelated local skills.
-
-Changing models is outside this skill. Use the host's existing configuration and preserve Lora's current scheduling system.
+1. Identify the host and requested scope. If the install location is unclear, consult [host adapters](../lora-mode/references/host-adapters.md).
+2. For a check, inspect the requested entries in the host's skill list and stop. To list available skills in the source repository, use `npx skills add . --list`.
+3. For an install, select the requested skills and host. Reserve `--skill '*'` for requests to install all skills. Leave unrelated files intact.
+4. Verify each installed entry resolves to its `SKILL.md` and appears in the target host's list. Report missing entries and differences from the source.
+5. Do not apply the [optional host instructions](assets/lora-preload.md) without approval for the target `AGENTS.md`. If approved, verify that the host loaded them.

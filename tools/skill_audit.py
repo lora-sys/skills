@@ -98,8 +98,7 @@ def add(findings: list[Finding], rule: str, path: Path, line: int, message: str,
     findings.append(Finding(rule, severity, path.as_posix(), line, message))
 
 
-def check_frontmatter(path: Path, root: Path, findings: list[Finding]) -> None:
-    text = path.read_text(encoding="utf-8")
+def check_frontmatter(path: Path, text: str, findings: list[Finding]) -> None:
     frontmatter, name, description = parse_frontmatter(text)
     if frontmatter is None:
         add(findings, "frontmatter", path, 1, "Missing or unclosed YAML frontmatter")
@@ -146,21 +145,9 @@ def route_fragments(path: Path, text: str) -> Iterable[tuple[int, str]]:
 OPTIONAL_SKILLS = {"frontend-design"}
 
 
-def check_lora_mode_resolution(path: Path, findings: list[Finding], root: Path | None = None) -> None:
-    text = path.read_text(encoding="utf-8")
-    skill_root = next((ancestor for ancestor in path.parents if ancestor.name == "lora-mode"), path.parent)
-    internal_names = {
-        resource.stem
-        for directory in ("playbooks", "references")
-        for resource in (skill_root / directory).rglob("*.md")
-    }
-    if root is None:
-        root = skill_root.parent.parent
-    packaged_skills = {
-        directory.name
-        for directory in (root / "skills").iterdir()
-        if directory.is_dir() and (directory / "SKILL.md").is_file()
-    } if (root / "skills").is_dir() else set()
+def check_lora_mode_resolution(
+    path: Path, text: str, skill_root: Path, internal_names: set[str], packaged_skills: set[str], findings: list[Finding]
+) -> None:
     primary_router = path.name in {"SKILL.md", "routing-matrix.md"}
     fragments = (
         route_fragments(path, text)
@@ -214,15 +201,8 @@ def check_lora_mode_resolution(path: Path, findings: list[Finding], root: Path |
                     f"Qualify skill {token!r} as skill:<name>")
 
 
-def check_step_references(path: Path, findings: list[Finding]) -> None:
+def check_step_references(path: Path, text: str, base: Path, findings: list[Finding]) -> None:
     """Catch cross-file step numbers that no longer exist in the target."""
-    text = path.read_text(encoding="utf-8")
-    if path.name == "SKILL.md":
-        base = path.parent
-    elif path.parent.name in ("playbooks", "references", "evals"):
-        base = path.parent.parent
-    else:
-        base = path.parent
     for number, line in outside_code_lines(text):
         for match in STEP_REF_RE.finditer(line):
             target = base / match.group("target")
@@ -240,15 +220,7 @@ def check_step_references(path: Path, findings: list[Finding]) -> None:
                 )
 
 
-def check_inline_references(path: Path, root: Path, findings: list[Finding]) -> None:
-    text = path.read_text(encoding="utf-8")
-    if path.name == "SKILL.md":
-        base = path.parent
-    else:
-        base = next(
-            (ancestor for ancestor in path.parents if (ancestor / "SKILL.md").is_file()),
-            path.parent.parent,
-        )
+def check_inline_references(path: Path, text: str, base: Path, findings: list[Finding]) -> None:
     for number, line in outside_code_lines(text):
         for target in INLINE_REF_RE.findall(line):
             if "<" in target or ">" in target:
@@ -267,8 +239,7 @@ def clean_link_target(raw: str) -> str | None:
     return target.split("#", 1)[0]
 
 
-def check_markdown_links(path: Path, root: Path, findings: list[Finding]) -> None:
-    text = path.read_text(encoding="utf-8")
+def check_markdown_links(path: Path, text: str, findings: list[Finding]) -> None:
     for number, line in outside_code_lines(text):
         line = re.sub(r"`[^`]*`", "", line)
         for raw in LINK_RE.findall(line):
@@ -281,9 +252,9 @@ def check_budget(path: Path, policy: dict, findings: list[Finding]) -> None:
     if not path.exists():
         add(findings, "budget-file", path, 1, "Configured resident file does not exist")
         return
-    text = path.read_text(encoding="utf-8")
-    lines = len(text.splitlines())
-    size = len(text.encode("utf-8"))
+    raw = path.read_bytes()
+    lines = len(raw.decode("utf-8").splitlines())
+    size = len(raw)
     max_lines = policy.get("max_lines")
     max_bytes = policy.get("max_bytes")
     if max_lines is not None and lines > max_lines:
@@ -322,62 +293,74 @@ def check_tracked_artifacts(root: Path, findings: list[Finding]) -> None:
 
 
 def check_mirror_changes(root: Path, base: str, findings: list[Finding]) -> None:
-    result = subprocess.run(
-        ["git", "diff", "--name-only", "--no-renames", "-z", base, "--"],
-        cwd=root,
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    if result.returncode != 0:
-        add(findings, "mirror-change", Path("."), 1, f"Cannot compare against {base}: {result.stderr.strip()}")
+    paths = [f"skills/{name}" for name in MIRRORS]
+    try:
+        changed = subprocess.check_output(
+            ["git", "diff", "--name-only", "--no-renames", "-z", base, "--", *paths],
+            cwd=root, text=True, stderr=subprocess.PIPE,
+        )
+        untracked = subprocess.check_output(
+            ["git", "ls-files", "--others", "--exclude-standard", "-z", "--", *paths],
+            cwd=root, text=True, stderr=subprocess.PIPE,
+        )
+    except subprocess.CalledProcessError as exc:
+        add(findings, "mirror-change", Path("."), 1, f"Cannot compare against {base}: {exc.stderr.strip()}")
         return
-    changed = {relative for relative in result.stdout.split("\0") if relative}
-    untracked = subprocess.run(
-        ["git", "ls-files", "--others", "--exclude-standard", "-z", "--", "skills/oil-frontend", "skills/oil-ui"],
-        cwd=root,
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    if untracked.returncode == 0:
-        changed.update(relative for relative in untracked.stdout.split("\0") if relative)
-    for relative in sorted(changed):
-        path = Path(relative)
-        if path.parts[:2] == ("skills", "oil-frontend") or path.parts[:2] == ("skills", "oil-ui"):
-            add(findings, "mirror-change", path, 1, "Upstream mirror changed outside the sync workflow")
+    for relative in sorted(filter(None, (changed + untracked).split("\0"))):
+        add(findings, "mirror-change", Path(relative), 1, "Upstream mirror changed outside the sync workflow")
 
 
-def audit(root: Path, policy_path: Path, base: str | None = None) -> list[Finding]:
+def check_skill(directory: Path, root: Path, findings: list[Finding]) -> None:
+    entry = directory / "SKILL.md"
+    if not entry.is_file():
+        add(findings, "missing-entry", entry, 1, "Skill directory must contain a top-level SKILL.md")
+    mirror = is_mirror(entry, root)
+    resources = [] if mirror else [
+        path for folder in ("references", "playbooks")
+        for path in sorted((directory / folder).rglob("*.md")) if path.is_file()
+    ]
+    if directory.name == "lora-mode":
+        internal = {path.stem for path in resources}
+        packaged = {path.parent.name for path in directory.parent.glob("*/SKILL.md") if path.is_file()}
+    for path in [entry, *resources]:
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        if path == entry:
+            check_frontmatter(path, text, findings)
+        if mirror:
+            continue
+        if directory.name == "lora-mode":
+            check_lora_mode_resolution(path, text, directory, internal, packaged, findings)
+            check_step_references(path, text, directory, findings)
+        check_inline_references(path, text, directory, findings)
+        check_markdown_links(path, text, findings)
+
+
+def audit(root: Path, policy_path: Path, base: str | None = None, *, skill: str | None = None) -> list[Finding]:
     root = root.resolve()
     policy = json.loads(policy_path.read_text(encoding="utf-8"))
     findings: list[Finding] = []
-    skill_dirs = sorted(path for path in (root / "skills").iterdir() if path.is_dir())
-    for directory in skill_dirs:
-        path = directory / "SKILL.md"
-        if not path.is_file():
-            add(findings, "missing-entry", path, 1, "Skill directory must contain a top-level SKILL.md")
-        else:
-            check_frontmatter(path, root, findings)
-        if not is_mirror(path, root):
-            if path.is_file():
-                if path == root / "skills" / "lora-mode" / "SKILL.md":
-                    check_lora_mode_resolution(path, findings, root)
-                    check_step_references(path, findings)
-                check_inline_references(path, root, findings)
-                check_markdown_links(path, root, findings)
-            for resource in sorted(directory.glob("references/**/*.md")) + sorted(directory.glob("playbooks/**/*.md")):
-                if directory == root / "skills" / "lora-mode":
-                    check_lora_mode_resolution(resource, findings, root)
-                    check_step_references(resource, findings)
-                check_inline_references(resource, root, findings)
-                check_markdown_links(resource, root, findings)
+    if skill is not None:
+        directory = root / "skills" / skill
+        if not NAME_RE.fullmatch(skill) or not directory.is_dir():
+            add(findings, "unknown-skill", root / "skills", 1, f"Unknown skill: {skill!r}")
+            return findings
+        check_skill(directory, root, findings)
+        for relative, budget in policy["budgets"].items():
+            if (root / relative).is_relative_to(directory):
+                check_budget(root / relative, budget, findings)
+        return findings
+
+    for directory in sorted((root / "skills").iterdir()):
+        if directory.is_dir():
+            check_skill(directory, root, findings)
     for relative in policy.get("documentation", []):
         path = root / relative
         if not path.exists():
             add(findings, "missing-documentation", path, 1, "Configured documentation does not exist")
         elif not is_mirror(path, root):
-            check_markdown_links(path, root, findings)
+            check_markdown_links(path, path.read_text(encoding="utf-8"), findings)
     for relative, budget in policy["budgets"].items():
         check_budget(root / relative, budget, findings)
     duplicate_paths = [root / item for item in policy["duplicate_scope"]]
@@ -394,12 +377,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--policy", type=Path)
-    parser.add_argument("--base", help="Reject manual changes to upstream mirrors since this Git base")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--base", help="Reject manual changes to upstream mirrors since this Git base")
+    scope.add_argument("--skill", help="Check one skill's entry, references and budgets, not repository-wide rules")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     policy = args.policy or Path(__file__).with_name("audit-policy.json")
     base = args.base
-    if base is None:
+    if base is None and args.skill is None:
         probe = subprocess.run(
             ["git", "rev-parse", "--verify", "--quiet", "origin/main"],
             cwd=args.root,
@@ -408,7 +393,7 @@ def main() -> int:
             check=False,
         )
         base = "origin/main" if probe.returncode == 0 else None
-    findings = audit(args.root, policy, base)
+    findings = audit(args.root, policy, base, skill=args.skill)
     if args.json:
         print(json.dumps([asdict(item) for item in findings], ensure_ascii=False, indent=2))
     else:

@@ -229,9 +229,9 @@ The validator requires an RGBA output, four transparent corners, no key-color fr
 - Confirm internal cream / white areas were not erased.
 - If only the transparent result fails, tune `cutout.py` once without regenerating the character, then validate again. Stop and report if the second transparent result still fails.
 
-## Regression references
+## Reference images
 
-Read [evals/EVALS.md](evals/EVALS.md) only when testing or updating this skill. The images under `assets/golden/` are regression references, not content to insert into ordinary outputs. See [manifest.json](manifest.json) for versioned asset hashes and upstream provenance.
+Use `assets/golden/` to check visual consistency. Do not insert these reference images into deliverables. [manifest.json](manifest.json) lists their sources and hashes.
 
 ## Output handling
 

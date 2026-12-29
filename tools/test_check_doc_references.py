@@ -1,33 +1,22 @@
 from __future__ import annotations
 
 import contextlib
-import importlib.util
 import io
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-TOOLS = Path(__file__).resolve().parent
-SPEC = importlib.util.spec_from_file_location("check_doc_references", TOOLS / "check_doc_references.py")
-module = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader is not None
-sys.modules[SPEC.name] = module
-SPEC.loader.exec_module(module)
+from tools import check_doc_references as module
 
 
 class DocReferenceTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (self.root / "docs").mkdir()
         (self.root / "tools").mkdir()
         (self.root / "tools" / "exists.py").write_text("parser.add_argument('--known')\n", encoding="utf-8")
         (self.root / "tools" / "run.sh").write_text("--go\n", encoding="utf-8")
         (self.root / "README.md").write_text("# Test\n", encoding="utf-8")
-
-    def tearDown(self) -> None:
-        self.temp.cleanup()
 
     def check(self, text: str) -> tuple[int, str]:
         (self.root / "README.md").write_text(text, encoding="utf-8")

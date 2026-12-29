@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -16,10 +17,14 @@ def audit(root: Path) -> list[str]:
         mode / "references" / "engineering-principles.md",
     ]
     text = "\n".join(path.read_text(encoding="utf-8") for path in surfaces)
+    routed = set(re.findall(r"(?<![\w-])skill:([a-z0-9-]+)(?![\w-])", text))
+    for name in re.findall(r"`references/([a-z0-9-]+)\.md`", text):
+        if (mode / "references" / f"{name}.md").is_file():
+            routed.add(name)
     return [
         str(path.parent.relative_to(root))
         for path in sorted((root / "skills").glob("*/SKILL.md"))
-        if path.parent.name != "lora-mode" and path.parent.name not in text
+        if path.parent.name != "lora-mode" and path.parent.name not in routed
     ]
 
 

@@ -32,7 +32,7 @@ disable-model-invocation: true
 | 多阶段重写或迁移 | [`references/outcome-oriented-execution.md`](references/outcome-oriented-execution.md) | 每阶段可验收，向目标架构收敛。 |
 | 产品、UX 或功能取舍 | [`references/experience-first.md`](references/experience-first.md) | 以真实用户任务而非实现便利决定。 |
 | 无先例的交互或架构 | [`references/exhaust-the-design-space.md`](references/exhaust-the-design-space.md) | 用 2–3 个候选和同一判据比较。 |
-| 重复手工分析、迁移或检查 | [`references/build-the-lever.md`](references/build-the-lever.md) | 建可复跑工具，让审查者能重跑。 |
+| 重复手工分析、迁移或检查 | [`references/build-the-lever.md`](references/build-the-lever.md) | 复用已有命令，一次性脚本用完清理。 |
 | 有状态逻辑或重复形状假设 | [`references/model-the-domain.md`](references/model-the-domain.md) | 用状态机、类型、注册表或 reducer 表达领域。 |
 | 外部输入、框架适配或错误处理 | [`references/boundary-discipline.md`](references/boundary-discipline.md) | 边界解析，内部信任，业务逻辑保持纯。 |
 | 设计类型或签名 | [`references/type-system-discipline.md`](references/type-system-discipline.md) | 让非法状态不可表达。 |
@@ -42,11 +42,11 @@ disable-model-invocation: true
 | 声明完成 | [`references/prove-it-works.md`](references/prove-it-works.md) | 操作真实工件，不用代理指标替代。 |
 | 排查根因 | [`references/fix-root-causes.md`](references/fix-root-causes.md) | 修首个错误点；合法状态才需要守卫。 |
 | 多步工作或类似修改 | [`references/sequence-verifiable-units.md`](references/sequence-verifiable-units.md) | 拆成各自可运行、可验收的小单元。 |
-| 写、改或保留测试 | [按行为测试](references/test-behavior-not-implementation.md) | 断言用户可观察行为。 |
+| 写、改或保留测试 | [按行为测试](references/test-behavior-not-implementation.md) | 只补现有检查漏掉的具体行为错误。 |
 | 测量、报告或依据数字行动 | [`references/explain-the-number.md`](references/explain-the-number.md) | 找限制器，排除测到别的工作，报告噪声。 |
 | 上下文将满或输出很大 | [`references/guard-the-context-window.md`](references/guard-the-context-window.md) | 批量工作交给 worker，主线程保留证据指针。 |
 | 可逆工作想询问用户 | [`references/never-block-on-the-human.md`](references/never-block-on-the-human.md) | 授权内先做；产品方向和不可逆动作仍由用户决定。 |
-| 同一指引第二次写下 | [`references/encode-lessons-in-structure.md`](references/encode-lessons-in-structure.md) | 在最高有效层修：架构、类型、运行时、lint、测试、CI。 |
+| 同一指引第二次写下 | [`references/encode-lessons-in-structure.md`](references/encode-lessons-in-structure.md) | 优先改设计或已有约束，消除出错路径。 |
 | TypeScript 类型、签名或模式 | [`references/typescript.md`](references/typescript.md) | 让非法状态不可表达；边界解析、内部信任。示例见 [`references/typescript-patterns.md`](references/typescript-patterns.md)。 |
 
 执行流程见 `skill:lora-mode` 的 playbooks，委派见 [`worker-contract`](../lora-mode/references/worker-contract.md)。

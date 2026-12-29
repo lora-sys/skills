@@ -1,27 +1,33 @@
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
 import re
 import subprocess
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-TOOLS = Path(__file__).resolve().parents[1] / "tools"
-SPEC = importlib.util.spec_from_file_location("skill_audit", TOOLS / "skill_audit.py")
-audit_module = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader is not None
-sys.modules[SPEC.name] = audit_module
-SPEC.loader.exec_module(audit_module)
+from tools import skill_audit as audit_module
+
+
+class CleanupPromptTests(unittest.TestCase):
+    def test_user_prompt_is_verbatim_and_has_one_source(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        source = root / "skills/lora-mode/playbooks/code-cleanup.md"
+        blocks = re.findall(r"```text\n(.*?)\n```", source.read_text(), re.DOTALL)
+        digest = "134b670f3199408fccba30269cd76f453a46fa7e636c8b50410235905cf3b634"
+        matches = [block for block in blocks if hashlib.sha256(block.encode()).hexdigest() == digest]
+        self.assertEqual(len(matches), 1, "the user-supplied prompt must remain verbatim")
+        prompt = matches[0]
+        paths = subprocess.check_output(["git", "grep", "-IlzF", "-e", prompt.splitlines()[0]], cwd=root, text=True)
+        copies = [root / p for p in paths.split("\0") if p and prompt in (root / p).read_text()]
+        self.assertEqual(copies, [source])
 
 
 class SkillAuditTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
         self.policy = {
             "budgets": {"AGENTS.md": {"max_lines": 3}},
@@ -33,9 +39,6 @@ class SkillAuditTests(unittest.TestCase):
         self.write("skills/example/SKILL.md", "---\nname: example\ndescription: Test example skill.\n---\n# Example\n")
         self.write("AGENTS.md", "# Test rules\n")
 
-    def tearDown(self) -> None:
-        self.temp.cleanup()
-
     def write(self, relative: str, text: str) -> Path:
         path = self.root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -44,6 +47,23 @@ class SkillAuditTests(unittest.TestCase):
 
     def rules(self) -> list[str]:
         return [item.rule for item in audit_module.audit(self.root, self.policy_path)]
+
+    def test_single_skill_audit_ignores_unrelated_errors_but_checks_its_own_links(self) -> None:
+        self.write("skills/broken/SKILL.md", "invalid")
+        self.write("README.md", "[broken](missing.md)")
+        self.policy["documentation"].append("README.md")
+        self.policy_path.write_text(json.dumps(self.policy), encoding="utf-8")
+        self.assertEqual(audit_module.audit(self.root, self.policy_path, skill="example"), [])
+        self.write("skills/example/references/guide.md", "[broken](missing.md)")
+        findings = audit_module.audit(self.root, self.policy_path, skill="example")
+        self.assertEqual([item.rule for item in findings], ["local-link"])
+        self.assertIn("frontmatter", self.rules())
+
+    def test_single_skill_audit_rejects_missing_skill_and_paths(self) -> None:
+        for name in ("unknown", "../skills/example", ""):
+            with self.subTest(name=name):
+                findings = audit_module.audit(self.root, self.policy_path, skill=name)
+                self.assertEqual([item.rule for item in findings], ["unknown-skill"])
 
     def test_accepts_valid_skill_and_reference(self) -> None:
         self.write("skills/example/references/guide.md", "Read `playbooks/run.md`.\n")
@@ -87,41 +107,19 @@ class SkillAuditTests(unittest.TestCase):
         )
         self.write("skills/lora-mode/playbooks/takeover.md", "# Takeover\n")
 
-    def test_rejects_unqualified_internal_route(self) -> None:
-        self.write_lora_mode("`takeover`")
-        self.assertIn("lora-mode-resolution", self.rules())
-
-    def test_rejects_unqualified_external_route(self) -> None:
-        self.write_lora_mode("`modernize`")
-        self.assertIn("lora-mode-resolution", self.rules())
-
-    def write_packaged_skill(self, name: str) -> None:
-        self.write(
-            f"skills/{name}/SKILL.md",
-            f"---\nname: {name}\ndescription: Test {name} skill.\n---\n# {name}\n",
-        )
-
-    def test_accepts_qualified_routes(self) -> None:
-        self.write_packaged_skill("modernize")
-        self.write_lora_mode("`playbooks/takeover.md`、`skill:modernize`")
+    def test_routes_require_qualified_internal_and_external_targets(self) -> None:
+        self.write_lora_mode("`playbooks/takeover.md`、`skill:example`")
         self.assertEqual(self.rules(), [])
+        for target in ("takeover", "modernize", "example"):
+            with self.subTest(target=target):
+                self.write_lora_mode(f"`{target}`")
+                self.assertIn("lora-mode-resolution", self.rules())
 
-    def test_accepts_existing_step_reference(self) -> None:
-        self.write(
-            "skills/lora-mode/SKILL.md",
-            "---\nname: lora-mode\ndescription: Test routing skill.\n---\n"
-            "见 `playbooks/run.md` 步骤 1–2。\n",
-        )
+    def test_step_reference_must_fit_the_target(self) -> None:
         self.write("skills/lora-mode/playbooks/run.md", "# Run\n\n1. **One.** x\n2. **Two.** y\n")
+        self.write_lora_mode("`playbooks/run.md` 步骤 1–2。")
         self.assertEqual(self.rules(), [])
-
-    def test_rejects_step_reference_beyond_target(self) -> None:
-        self.write(
-            "skills/lora-mode/SKILL.md",
-            "---\nname: lora-mode\ndescription: Test routing skill.\n---\n"
-            "见 `playbooks/run.md` 步骤 2–3。\n",
-        )
-        self.write("skills/lora-mode/playbooks/run.md", "# Run\n\n1. **One.** x\n2. **Two.** y\n")
+        self.write_lora_mode("`playbooks/run.md` 步骤 2–3。")
         self.assertEqual(self.rules(), ["step-reference"])
 
     def test_checks_routing_matrix_targets(self) -> None:
@@ -134,118 +132,57 @@ class SkillAuditTests(unittest.TestCase):
 
     def test_checks_playbook_handoffs(self) -> None:
         self.write_lora_mode("`playbooks/takeover.md`")
-        self.write("skills/lora-mode/playbooks/pr-open.md", "交给 `pr-babysit`。\n")
         self.write("skills/lora-mode/playbooks/pr-babysit.md", "# Babysit\n")
-        self.assertIn("lora-mode-resolution", self.rules())
-
-    def test_rejects_missing_internal_target(self) -> None:
-        self.write_lora_mode("`playbooks/takeover.md`")
-        self.write("skills/lora-mode/playbooks/pr-open.md", "读 `references/missing.md`。\n")
-        self.assertIn("lora-mode-resolution", self.rules())
-
-    def test_rejects_missing_packaged_skill(self) -> None:
-        self.write_lora_mode("`playbooks/takeover.md`")
-        self.write("skills/lora-mode/playbooks/pr-open.md", "用 `skill:missing-skill`。\n")
-        self.assertIn("lora-mode-resolution", self.rules())
-
-    def test_accepts_optional_frontend_design(self) -> None:
-        self.write_lora_mode("`playbooks/takeover.md`")
-        self.write("skills/lora-mode/playbooks/pr-open.md", "可用 `skill:frontend-design`。\n")
-        self.assertEqual(self.rules(), [])
-
-    def test_rejects_bare_internal_filename(self) -> None:
-        self.write_lora_mode("`playbooks/takeover.md`")
-        self.write("skills/lora-mode/playbooks/pr-open.md", "交给 `pr-babysit.md`。\n")
-        self.write("skills/lora-mode/playbooks/pr-babysit.md", "# Babysit\n")
-        self.assertIn("lora-mode-resolution", self.rules())
-
-    def test_rejects_parent_relative_reference(self) -> None:
-        self.write_lora_mode("`playbooks/takeover.md`")
         self.write("skills/lora-mode/references/guide.md", "# Guide\n")
-        self.write("skills/lora-mode/playbooks/pr-open.md", "读 `../references/guide.md`。\n")
-        self.assertIn("lora-mode-resolution", self.rules())
-
-    def test_rejects_bare_packaged_skill_token(self) -> None:
-        self.write_packaged_skill("file-upload")
-        self.write_lora_mode("`playbooks/takeover.md`")
-        self.write("skills/lora-mode/playbooks/pr-open.md", "用 `file-upload` 上传。\n")
-        self.assertIn("lora-mode-resolution", self.rules())
+        path = "skills/lora-mode/playbooks/pr-open.md"
+        self.write(path, "可用 `skill:frontend-design`，交给 `playbooks/pr-babysit.md`。\n")
+        self.assertEqual(self.rules(), [])
+        for target in ("pr-babysit", "pr-babysit.md", "../references/guide.md", "references/missing.md",
+                       "example", "skill:missing-skill"):
+            with self.subTest(target=target):
+                self.write(path, f"交给 `{target}`。\n")
+                self.assertIn("lora-mode-resolution", self.rules())
 
     def test_rejects_missing_markdown_link(self) -> None:
         self.write("skills/example/SKILL.md", "---\nname: example\ndescription: Test example skill.\n---\n[missing](references/missing.md)\n")
         self.assertIn("local-link", self.rules())
 
-    def test_detects_budget_and_duplicate_statement(self) -> None:
-        statement = "- This repeated resident instruction is deliberately long enough for duplicate detection."
-        self.write("AGENTS.md", statement + "\n" + statement + "\n" + statement + "\n" + statement + "\n")
-        self.write("CLAUDE.md", statement + "\n")
-        self.policy["duplicate_scope"].append("CLAUDE.md")
+    def test_budgets_measure_lines_and_utf8_bytes_separately(self) -> None:
+        self.policy["budgets"]["AGENTS.md"] = {"max_lines": 2, "max_bytes": 6}
         self.policy_path.write_text(json.dumps(self.policy), encoding="utf-8")
-        self.assertEqual(self.rules(), ["line-budget", "duplicate-statement", "duplicate-statement", "duplicate-statement", "duplicate-statement"])
+        self.write("AGENTS.md", "中文")
+        self.assertEqual(self.rules(), [])
+        self.write("AGENTS.md", "中文\n")
+        self.assertEqual(self.rules(), ["byte-budget"])
+        self.write("AGENTS.md", "a\nb\nc\n")
+        self.assertEqual(self.rules(), ["line-budget"])
 
-    def test_detects_tracked_cache_artifact(self) -> None:
-        path = self.write("skills/example/__pycache__/helper.pyc", "cached")
-        subprocess.run(["git", "add", "-f", str(path)], cwd=self.root, check=True)
-        self.assertIn("tracked-artifact", self.rules())
+    def test_detects_tracked_artifacts(self) -> None:
+        self.write("skills/example/__pycache__/helper.pyc", "cached")
+        self.write("skills/example/.DS_Store", "finder metadata")
+        subprocess.run(["git", "add", "-f", "skills"], cwd=self.root, check=True)
+        self.assertEqual(self.rules().count("tracked-artifact"), 2)
 
-    def test_detects_tracked_ds_store(self) -> None:
-        path = self.write("skills/example/.DS_Store", "finder metadata")
-        subprocess.run(["git", "add", "-f", str(path)], cwd=self.root, check=True)
-        self.assertIn("tracked-artifact", self.rules())
+    def test_mirror_protection_covers_commits_renames_and_local_changes(self) -> None:
+        def commit(message: str) -> None:
+            subprocess.run(["git", "add", "-A"], cwd=self.root, check=True)
+            subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                            "commit", "-qm", message], cwd=self.root, check=True)
 
-    def test_rejects_manual_mirror_change(self) -> None:
-        self.write("skills/oil-ui/SKILL.md", "base\n")
-        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
-        subprocess.run(
-            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "base"],
-            cwd=self.root,
-            check=True,
-        )
-        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
-        self.write("skills/oil-ui/SKILL.md", "manual change\n")
-        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
-        subprocess.run(
-            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "mirror change"],
-            cwd=self.root,
-            check=True,
-        )
-        rules = [item.rule for item in audit_module.audit(self.root, self.policy_path, base)]
-        self.assertIn("mirror-change", rules)
-    def test_rejects_mirror_rename_outside_mirror(self) -> None:
-        self.write("skills/oil-ui/SKILL.md", "base\n")
-        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
-        subprocess.run(
-            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "base"],
-            cwd=self.root,
-            check=True,
-        )
-        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
-        (self.root / "skills/oil-ui-backup").mkdir()
-        subprocess.run(
-            ["git", "mv", "skills/oil-ui/SKILL.md", "skills/oil-ui-backup/SKILL.md"],
-            cwd=self.root,
-            check=True,
-        )
-        subprocess.run(
-            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "rename mirror"],
-            cwd=self.root,
-            check=True,
-        )
-        rules = [item.rule for item in audit_module.audit(self.root, self.policy_path, base)]
-        self.assertIn("mirror-change", rules)
-
-    def test_rejects_uncommitted_mirror_change(self) -> None:
-        self.write("skills/oil-ui/SKILL.md", "base\n")
-        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
-        subprocess.run(
-            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "base"],
-            cwd=self.root,
-            check=True,
-        )
-        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
-        self.write("skills/oil-ui/SKILL.md", "uncommitted change\n")
-        rules = [item.rule for item in audit_module.audit(self.root, self.policy_path, base)]
-        self.assertIn("mirror-change", rules)
+        moved = self.write("skills/oil-ui/SKILL.md", "base\n")
+        self.write("skills/oil-frontend/SKILL.md", "base\n")
+        self.write("skills/oil-ui/page.md", "base\n")
+        commit("base")
+        moved.rename(self.root / "backup.md")
+        self.write("skills/oil-frontend/SKILL.md", "committed\n")
+        commit("update mirrors")
+        self.write("skills/oil-ui/page.md", "local\n")
+        self.write("skills/oil-ui/extra.md", "new file\n")
+        self.write("skills/example/other.md", "unrelated\n")
+        findings = audit_module.audit(self.root, self.policy_path, "HEAD^")
+        self.assertEqual({item.path for item in findings if item.rule == "mirror-change"}, {
+            "skills/oil-ui/SKILL.md", "skills/oil-frontend/SKILL.md", "skills/oil-ui/page.md", "skills/oil-ui/extra.md",
+        })
 
     def test_detects_duplicate_statement_across_globs(self) -> None:
         statement = "- This repeated lazy instruction is deliberately long enough for duplicate detection."
@@ -255,59 +192,10 @@ class SkillAuditTests(unittest.TestCase):
         self.policy_path.write_text(json.dumps(self.policy), encoding="utf-8")
         self.assertEqual(self.rules(), ["duplicate-statement"])
 
-    def test_rejects_untracked_mirror_file(self) -> None:
-        self.write("skills/oil-ui/SKILL.md", "base\n")
-        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
-        subprocess.run(
-            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "base"],
-            cwd=self.root,
-            check=True,
-        )
-        base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
-        self.write("skills/oil-ui/extra.md", "untracked mirror file\n")
-        rules = [item.rule for item in audit_module.audit(self.root, self.policy_path, base)]
-        self.assertIn("mirror-change", rules)
-
     def test_reports_missing_configured_documentation(self) -> None:
         self.policy["documentation"].append("docs/missing.md")
         self.policy_path.write_text(json.dumps(self.policy), encoding="utf-8")
         self.assertEqual(self.rules(), ["missing-documentation"])
-
-
-REPO = Path(__file__).resolve().parents[1]
-PROMPT_SHA = "134b670f3199408fccba30269cd76f453a46fa7e636c8b50410235905cf3b634"
-PROMPT_LEN = 1821
-
-
-class DocumentationPromptTests(unittest.TestCase):
-    def prompt(self) -> str:
-        path = REPO / "skills/lora-mode/playbooks/code-cleanup.md"
-        match = re.search(r"```text\n(.*?)\n```", path.read_text(encoding="utf-8"), re.DOTALL)
-        self.assertIsNotNone(match)
-        return match.group(1)
-
-    def test_prompt_is_verbatim(self) -> None:
-        prompt = self.prompt()
-        self.assertEqual(len(prompt), PROMPT_LEN)
-        self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest(), PROMPT_SHA)
-
-    def test_prompt_has_one_tracked_copy(self) -> None:
-        prompt = self.prompt()
-        listed = subprocess.run(
-            ["git", "ls-files", "-z"], cwd=REPO, check=True, capture_output=True
-        ).stdout.split(b"\0")
-        hits = []
-        for raw in listed:
-            if not raw:
-                continue
-            path = REPO / raw.decode()
-            try:
-                text = path.read_text(encoding="utf-8")
-            except (FileNotFoundError, UnicodeDecodeError, IsADirectoryError):
-                continue
-            if prompt in text:
-                hits.append(path.relative_to(REPO).as_posix())
-        self.assertEqual(hits, ["skills/lora-mode/playbooks/code-cleanup.md"])
 
 
 if __name__ == "__main__":

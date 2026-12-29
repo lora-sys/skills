@@ -1,10 +1,12 @@
-# Test Behavior, Not Implementation
+# Test observable behavior
 
-A test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order, and intermediate data are implementation.
+Check what callers can observe: return values, errors, state they can read back, and effects on other systems.
 
-Judge each test against two imagined edits:
+Try the existing test or the user action first. If the checks miss a specific failure, add a case beside the affected code. A new test framework, scoring system, corpus, or reporting pipeline requires an explicit user request.
 
-- **Break the behavior** (a wrong value, a skipped or doubled effect). If the test still passes, it doesn't prove anything. The usual causes are a loose assertion, an expected value computed by the code under test, and an assertion on data the test built itself.
-- **Change the internals** and keep every observable result. If the test fails, it is pinned to the implementation.
+Use two questions to decide whether to keep a test:
 
-Keep a test that catches the first edit and still passes after the second. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. An external service's received request is behavior; a call to an internal helper is not. Pair "this never happens" with a case where it does happen. Assert the error type that callers branch on, not the message.
+- Would it fail if the code returned the wrong value or sent the same request twice? Derive the expected result from the caller’s needs. Computing it with the code under test can hide the bug.
+- Would it still pass if you renamed a helper or reordered internal calls without changing the result? Check the request the receiving service got.
+
+Keep tests that pass both checks. Fix or remove the rest. For permission checks, exercise an allowed request and a denied one. Assert the error type the caller uses to decide what to do next.

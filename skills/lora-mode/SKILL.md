@@ -16,27 +16,19 @@ disable-model-invocation: true
 
 ## 自主执行闭环
 
-用户明确说“继续做完”或“别中途停”，以及“我要睡了”“你自主跑”“做到完成为止”时，先进入 `playbooks/autonomous-run.md`。这只是执行方式，不扩大授权。
+用户要求继续做完、别中途停、自主跑或说“我要睡了”时，按开场规则复述并先进入 `playbooks/autonomous-run.md`。
 
-1. **复述**：先加载 `skill:in-your-own-words`；宿主隐藏显式技能时读取 `../in-your-own-words/SKILL.md`。
-2. **重构问题**：非平凡、模糊或需要并行时，加载 `skill:reframe` 或读取 `../reframe/SKILL.md`，从源码定完成谓词、原始证据和边界。
-3. **锐化指令**：需要派发或深化时，加载 `skill:sharpen` 或读取 `../sharpen/SKILL.md`，写成可观察的 worker 任务；普通汇报不加载 sharpen。
-4. **拆分与派发**：按 `references/worker-contract.md` 划文件、状态和环境所有权。kickoff 第一行是绝对 worker-contract 路径，第二行是决策日志技能的绝对 `SKILL.md` 路径。
-5. **记录**：worker 实际读取 `skill:show-me-your-work` 或运行其脚本，写分配的 TSV。主线程检查工具轨迹、日志和交接报告；只有 TSV 或只有自述都不算完成。
-6. **核验与聚合**：主线程读实际 diff、运行证据和当前 head，按 `PASS` / `ISSUES` / `BLOCKED` 汇总。证据缺口保留在分母。
-7. **失败重跑**：失败项修后必须用原场景重跑；不能以静态检查替代。结果变化时更新检查点，继续未完成项。
-8. **真实验收**：操作真实入口并观察外部结果，最后用 `skill:unslop` 或读取 `../unslop/SKILL.md` 定稿。
+1. 非平凡、模糊或并行任务用 `skill:reframe` 从源码确定完成条件、证据和边界。仅派发或深化时用 `skill:sharpen` 写出可验收的任务。
+2. 派发按下方委派规则划分文件、状态和环境的归属。启动指令第二行写决策日志技能的绝对 `SKILL.md` 路径。核对工具轨迹、指定 TSV 与交接报告，确认 worker 读过技能或运行过脚本；缺证据的项也计入总数。
+3. 修复后重跑原场景，不能用静态检查替代。结果变化时更新检查点并继续。验收时观察真实入口的外部结果，用 `skill:unslop` 定稿。
 
 宿主隐藏技能时可读安装目录的 `SKILL.md`，报告注明“fallback 读取”，不算原生发现。只有权限、产品方向、真正外部阻塞或用户明确停止才暂停。
 
 ## 任务内触发
 
-这些是任务内触发。其余原则由 `skill:engineering-principles` 按场景路由，不在 playbook 重复。
-
 | 触发 | 动作 |
 |---|---|
 | bug 类问题（用户未点名 lora-mode） | 自动路由到 `skill:debug`，按 `playbooks/bug-fix.md` 取证；不要求先加载本技能。 |
-| 继续做完、别停、我要睡了、自主运行 | 进入上方自主执行闭环与 `playbooks/autonomous-run.md`。 |
 | 写逻辑前 | 定数据形状、状态所有权、公开契约和失败影响。跨函数或模块边界 → `skill:architecture-design`。 |
 | 声明完成 | 操作真实工件，读取 `skill:engineering-principles` 的 prove-it-works 原则；受阻就标未验证。 |
 | 审查前 | 必须先加载 `skill:no-comments`，再做功能审查。 |
@@ -44,6 +36,14 @@ disable-model-invocation: true
 | 长任务、无人值守或多阶段 | `skill:show-me-your-work` 保存 canonical TSV；阶段进度不是完成。 |
 
 设计数据与类型、定义状态和边界、重构或写测试前，按 `references/engineering-principles.md` 读取 `skill:engineering-principles` 对应原则。只有 TypeScript 模块加读专项。
+
+## 开发中的品味与设计决策
+
+实现功能时，记录用户和项目约定都未指定、会影响体验或维护的选择。产品行为与交互、视觉与动效、文案和工程设计都在范围内。
+
+- 做决定时就记下所选方案、实际考虑过的备选项、理由和取舍。普通任务记在会话里，已有决策日志就复用，不另建文件。
+- 授权内的可逆选择自行决定并继续。涉及重大产品方向、权限边界或不可逆操作时先确认。自己的选择不代表用户偏好。用户反馈默认只适用于本次，明确说是长期偏好才沿用。
+- 交付时按编号逐项列出选择、备选项、理由和取舍，标出最值得用户确认的项。没有备选就如实说明，不事后编造。没有实质性自主决策时省略清单。
 
 ## 任务路由
 

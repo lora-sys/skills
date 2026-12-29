@@ -175,7 +175,7 @@
       "sourceType": "local"
     },
     "lora-mode": {
-      "computedHash": "6c8ff299ec821dc1997cfb507a2ea2a0fb330f9d0fc88f913868d5030fea48fd",
+      "computedHash": "ed22bb2f96bdb9039a355ecc5bf530d56cfd1bc4229fcb65726a78b9923db7bf",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

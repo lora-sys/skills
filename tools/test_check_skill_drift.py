@@ -71,6 +71,16 @@ class SkillDriftTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("No install copies found", output.getvalue())
 
+    def test_partial_install_reports_missing_skill_separately(self) -> None:
+        missing = self.repo / "skills/absent"
+        missing.mkdir()
+        (missing / "SKILL.md").write_text("# Absent\n", encoding="utf-8")
+        code, output = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn(f"MISSING: {self.install.resolve() / 'absent'}", output)
+        self.assertIn("0 drifted file(s)", output)
+        self.assertIn("1 missing skill(s)", output)
+
     def test_move_requires_new_file_and_removal_of_old_copy(self) -> None:
         (self.repo / "skills/demo/reference.md").rename(self.repo / "skills/demo/new.md")
         code, output = self.run_main()

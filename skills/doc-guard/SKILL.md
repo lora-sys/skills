@@ -1,7 +1,6 @@
 ---
 name: doc-guard
-description: 核对仓库文档与原稿，检查事实、例外、必需章节、本地链接、Markdown、JSON、CSV 和文风。用于审稿或定稿检查，不起草、不代替所有者决策。
-disable-model-invocation: true
+description: 仓库文档审稿或定稿时，核对原稿、事实、权限、例外、必需章节、本地链接、格式和文风。聊天和起草时跳过。只改链接时只核对目标。
 ---
 
 # 文档检查

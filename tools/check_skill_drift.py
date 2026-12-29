@@ -39,16 +39,15 @@ def source_files(repo: Path, skill: str) -> list[str]:
     ]
 
 
-def compare(repo: Path, root: Path) -> tuple[list[str], int]:
-    findings: list[str] = []
-    copies = 0
-    for skill_dir in sorted((repo / "skills").iterdir()):
-        if not skill_dir.is_dir():
-            continue
+def compare(repo: Path, root: Path) -> tuple[list[Path], list[Path]]:
+    drifted: list[Path] = []
+    missing: list[Path] = []
+    for entry in sorted((repo / "skills").glob("*/SKILL.md")):
+        skill_dir = entry.parent
         target = root / skill_dir.name
         if not (target / "SKILL.md").is_file():
+            missing.append(target)
             continue
-        copies += 1
         for relative in source_files(repo, skill_dir.name):
             source = skill_dir / relative
             destination = target / relative
@@ -60,8 +59,8 @@ def compare(repo: Path, root: Path) -> tuple[list[str], int]:
             except OSError:
                 same = False
             if not same:
-                findings.append(f"DRIFT: {destination}")
-    return findings, copies
+                drifted.append(destination)
+    return drifted, missing
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -72,25 +71,27 @@ def main(argv: list[str] | None = None) -> int:
     repo = args.repo.resolve()
     roots = args.install_root or [Path(os.path.expanduser(item)) for item in DEFAULT_ROOTS]
     seen: set[Path] = set()
-    checked = 0
-    total = 0
+    skills = {entry.parent.name for entry in (repo / "skills").glob("*/SKILL.md")}
+    drifted = missing = 0
     for root in roots:
-        resolved = (repo / root).resolve() if not root.is_absolute() else root.resolve()
+        resolved = (repo / root).resolve()
         if resolved in seen or not resolved.is_dir():
             continue
-        seen.add(resolved)
-        findings, copies = compare(repo, resolved)
-        if not copies:
+        if not any((resolved / name).exists() or (resolved / name).is_symlink() for name in skills):
             continue
-        checked += 1
-        for finding in findings:
-            print(finding)
-        total += len(findings)
-    if checked == 0:
+        seen.add(resolved)
+        files, absent = compare(repo, resolved)
+        for path in absent:
+            print(f"MISSING: {path}")
+        for path in files:
+            print(f"DRIFT: {path}")
+        drifted += len(files)
+        missing += len(absent)
+    if not seen:
         print("No install copies found.")
         return 0
-    print(f"{total} drifted file(s) across {checked} install root(s).")
-    return 1 if total else 0
+    print(f"{drifted} drifted file(s), {missing} missing skill(s) across {len(seen)} install root(s).")
+    return 1 if drifted or missing else 0
 
 
 if __name__ == "__main__":

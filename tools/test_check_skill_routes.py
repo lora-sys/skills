@@ -28,11 +28,13 @@ class SkillRoutesTests(unittest.TestCase):
         self.write("skills/lora-mode/SKILL.md", "how to use `skill:show-me-your-work` and `skill:how-to`\n")
         self.assertEqual(module.audit(self.root), ["skills/how"])
 
-    def test_reference_route_must_exist(self) -> None:
-        self.write("skills/example/SKILL.md", "# Example\n")
-        self.write("skills/lora-mode/references/routing-matrix.md", "| Example | `references/example.md` |\n")
-        self.assertEqual(module.audit(self.root), ["skills/example"])
-        self.write("skills/lora-mode/references/example.md", "# Example\n")
+    def test_same_named_reference_does_not_route_a_skill(self) -> None:
+        self.write("skills/blast-radius/SKILL.md", "# Impact\n")
+        self.write("skills/lora-mode/references/blast-radius.md", "# Impact\n")
+        matrix = "skills/lora-mode/references/routing-matrix.md"
+        self.write(matrix, "| Impact | `references/blast-radius.md` |\n")
+        self.assertEqual(module.audit(self.root), ["skills/blast-radius"])
+        self.write(matrix, "| Impact | `skill:blast-radius` |\n")
         self.assertEqual(module.audit(self.root), [])
 
     def test_principle_index_counts_as_a_route(self) -> None:

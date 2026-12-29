@@ -24,7 +24,9 @@
 
 ## 开发阶段速查表
 
-例如，在 Claude Code 输入 `/brainstorm`，在 Codex 输入 `$brainstorm`。只有点名 `lora-mode` 才会启动完整流程。表中的箭头指向它的内置步骤。
+在 Claude Code 输入 `/brainstorm`，在 Codex 输入 `$brainstorm`。不知道技能名时，向 `lora-help` 描述想做的事，或查[专项路由表](skills/lora-mode/references/routing-matrix.md)。宿主隐藏入口时，点名并要求读取已安装技能的 `SKILL.md`。
+
+只有点名 `lora-mode` 才会启动完整流程。表中的箭头指向它的内置步骤。[允许自主调用的技能](skills/lora-mode/references/host-adapters.md#技能调用与元数据)只在对应阶段使用。
 
 ### 开工前：想清楚做什么
 

@@ -1,12 +1,11 @@
 ---
 name: engineering-writing
-description: 以简洁、有据的工程写作起草和改写 PR、Issue、review 评论与技术文档。
-disable-model-invocation: true
+description: 起草或改写 PR、Issue、审查意见与技术文档时使用。普通问答、代码实现和只改错字时跳过。只起草，不发布。
 ---
 
 # Engineering writing
 
-Use this skill when you write or revise PRs, Issues, technical documents, code comments, or engineering review comments. Use `unslop` after drafting to remove AI writing patterns.
+Use this skill to draft or revise PRs, issues, technical documents, and review comments. Skip ordinary questions and typo fixes. Run `unslop` before delivery and get permission before posting.
 
 Before drafting, identify the reader, the decision or action they need, the verified facts, and the unknowns. Lead with the problem or conclusion. Never turn an assumption into evidence.
 

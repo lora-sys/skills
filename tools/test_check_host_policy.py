@@ -24,7 +24,10 @@ class HostPolicyTests(unittest.TestCase):
         target.write_text(f"policy:\n  allow_implicit_invocation: {value}\n", encoding="utf-8")
 
     def test_implicit_skill_needs_no_codex_file(self) -> None:
-        for name in ("debug", "oil-ui", "oil-frontend", "oil-ux", "oil-motion-effect"):
+        for name in (
+            "debug", "oil-ui", "oil-frontend", "oil-ux", "oil-motion-effect",
+            "functional-verification", "engineering-writing", "doc-guard",
+        ):
             with self.subTest(name=name):
                 self.skill(name)
         self.assertEqual(module.audit(self.root), [])

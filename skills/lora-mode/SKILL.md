@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 本技能拥有复述、路由、权限与完成契约；playbook 定义步骤，skill 提供方法。只读当前任务所需内容，先想清结果，再选最小过程。
 
-仅当用户点名 `skill:lora-mode` 时启动本流程。单独点名其他技能不启动本流程。仅 `skill:debug` 与 `skill:oil-ui`、`skill:oil-frontend`、`skill:oil-ux`、`skill:oil-motion-effect` 可隐式触发。
+只有用户点名 `skill:lora-mode` 才启动本流程。单项技能的隐式调用规则见 `references/host-adapters.md`。
 
 开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行；续谈不复述，换题才重述。
 
@@ -47,17 +47,19 @@ disable-model-invocation: true
 
 ## 任务路由
 
+按交付物查下表。未命中或需要专项技能时，查 `references/routing-matrix.md`，只读对应入口。交付物变化时重选。查表不扩大权限。
+
 | 任务 | 入口 |
 |---|---|
 | 产品构思、竞品、可行性、MVP、早期选型 | `skill:brainstorm` |
 | Web 页面、组件、交互 | `playbooks/web-feature.md` + `skill:pyramid-thinking`（非平凡任务）；实现用 `skill:oil-frontend`，设计判断用 `skill:oil-ui`；可见交互初稿后且装有 `skill:emil-design-eng` 时必须调用。 |
 | 后端、API、command-line tool、工具 | `ROUTE: playbooks/backend-feature.md`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
 | bug、异常、行为不符及其“为什么” | `ROUTE: playbooks/bug-fix.md` + `skill:debug`；Web 表面同时读取 `playbooks/web-feature.md`。 |
-| 仓库文档 | `playbooks/documentation.md`；按读者任务选写作技能，用 `skill:doc-guard` 核对原文和格式。 |
+| 仓库文档 | `playbooks/documentation.md`；起草工程文档用 `skill:engineering-writing`，审稿或定稿时用 `skill:doc-guard`。 |
 | 性能回退或优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |
 | 机制解释、选型或只读调查 | 直接回答或 `playbooks/investigation.md`；运行时机制 → `skill:how`，历史动机 → `skill:why`，教学 → `skill:teach`。 |
 | 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载同名 skill。 |
-| 抛弃型原型、竞争方案、对抗设计 | `playbooks/prototype.md`；多候选同场比较 → `skill:arena`；竞争设计 → `skill:council`。 |
+| 抛弃型原型、竞争方案、对抗设计 | `playbooks/prototype.md`；多候选同场比较 → `skill:arena`；明确要求对抗审查或跨模型评审 → `skill:council`。 |
 | 清理、死代码或行为保持的重构 | `ROUTE: playbooks/code-cleanup.md` + `playbooks/pyramid-thinking.md`（非平凡任务）；prose 同时读 `skill:no-prose`。 |
 | Issue、PR、审查、接手 | `references/routing-matrix.md`；单轮审查 → `skill:code-review`，多轮 → `skill:review-loop`。 |
 | 多 PR 自主验证但不合并 | `playbooks/autopilot-stack.md`。 |

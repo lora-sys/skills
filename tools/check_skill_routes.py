@@ -18,9 +18,6 @@ def audit(root: Path) -> list[str]:
     ]
     text = "\n".join(path.read_text(encoding="utf-8") for path in surfaces)
     routed = set(re.findall(r"(?<![\w-])skill:([a-z0-9-]+)(?![\w-])", text))
-    for name in re.findall(r"`references/([a-z0-9-]+)\.md`", text):
-        if (mode / "references" / f"{name}.md").is_file():
-            routed.add(name)
     return [
         str(path.parent.relative_to(root))
         for path in sorted((root / "skills").glob("*/SKILL.md"))

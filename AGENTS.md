@@ -10,14 +10,15 @@
 
 - `lora-sys/skills` 是个人技能的唯一权威源。安装副本和宿主专用技能都不是维护入口。
 - `skills/oil-ui/`、`skills/oil-frontend/` 是上游镜像；`skills/oil-ux/`、`skills/oil-motion-effect/` 由 `tools/sync_oil_companions.py` 同步。禁止手动改这些目录。
-- 只有 `debug` 与 `oil-ui`、`oil-frontend`、`oil-ux`、`oil-motion-effect` 保留隐式调用；其余技能必须显式调用，宿主元数据由 `tools/check_host_policy.py` 检查。
+- 只按当前阶段隐式调用：排错用 `debug`，前端按需选 `oil-ux`、`oil-ui`、`oil-frontend`、`oil-motion-effect`，行为变更后验收用 `functional-verification`，起草工程文档用 `engineering-writing`，仓库文档审稿或定稿用 `doc-guard`。
+- 其他技能只在用户点名或已启用的流程、固定步骤要求时读取。加载技能不增加操作权限。用 `tools/check_host_policy.py` 检查宿主元数据。
 - 禁止提交凭据、私有部署细节、个人敏感信息、截图和临时产物。
 
 ## 安装与同步
 
 - 修改技能后，用 `npx skills add . --skill <name>` 或全局安装命令更新副本。
 - Qoder 的 `~/.qoder-cn/skills/` 不受 Skills command-line tool 管理，必须单独同步。
-- 安装后运行 `python3 tools/check_skill_drift.py`。出现 `DRIFT` 时，先对照仓库修复副本，再继续验证。
+- 安装后运行 `python3 tools/check_skill_drift.py`。已有本仓库技能的目录按全量安装检查。`MISSING` 表示缺装技能，`DRIFT` 表示文件不一致。修复后重跑。
 - Magpie 的 `~/.config/magpie/skill-router/` 是本机生成状态。用 `magpie library sync` 更新宿主入口；不要按目录名手工删除未引用快照，等待 Magpie 的回收机制。
 
 ## 验证

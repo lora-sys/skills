@@ -21,8 +21,9 @@
 
 - Claude Code 通过 `Skill` 调用；`disable-model-invocation: true` 使技能只允许显式调用。
 - Codex 通过原生 `$skill` 等机制调用；显式调用技能在 `agents/openai.yaml` 写 `policy.allow_implicit_invocation: false`。当前 Codex 版本会把这类技能从模型可见列表隐藏，端到端显式调用尚未验证；不要把“元数据存在”写成“调用已通过”。
-- Skills CLI 负责发现和安装。独立调用共用同一份 `SKILL.md`，不另建命令解释层。Codex/OpenCode 的全局共享副本实际位于 `~/.agents/skills/`，OpenCode 的 `~/.config/opencode/skills/` 是安装入口。
-- 自有技能中只有 `skill:debug` 保留隐式自动调用，用于 bug 类问题的窄路由。`skill:lora-mode` 与其他自有技能均为显式入口，按用户点名调用；frontmatter 与 `agents/openai.yaml` 必须一致。`skill:oil-ui`、`skill:oil-frontend`、`skill:oil-ux`、`skill:oil-motion-effect` 作为上游镜像例外保留隐式调用；其他 `oil-*` 技能仍按自有技能规则显式调用。
+- `npx skills` 负责发现和安装。独立调用共用同一份 `SKILL.md`，不另建命令解释层。Codex/OpenCode 的全局共享副本实际位于 `~/.agents/skills/`，OpenCode 的 `~/.config/opencode/skills/` 是安装入口。
+- 只按当前阶段隐式调用：排错用 `skill:debug`，前端按需选 `skill:oil-ux`、`skill:oil-ui`、`skill:oil-frontend`、`skill:oil-motion-effect`，行为变更后验收用 `skill:functional-verification`，工程写作用 `skill:engineering-writing`，仓库文档审稿或定稿用 `skill:doc-guard`。
+- 其他技能只在用户点名或已启用的流程、固定步骤要求时读取。只有用户点名才能启动 `skill:lora-mode`。隐式调用不扩大权限。两种宿主的调用策略必须一致。
 - 显式技能被宿主隐藏时，读取安装目录中的 `SKILL.md` 作为 fallback，并在报告注明。fallback 证明正文被执行，不计为原生 discovery。OpenCode 当前把 `disable-model-invocation: true` 解析为 `autoinvoke=false`；实测显式任务 3/3 读取文件，0/3 使用原生 `skill` 工具。
 - Cursor 的 automations、Bugbot 和 cloud agent 不是通用依赖。没有对应能力时跳过宿主专属步骤，不复制 Cursor 配置。
 
@@ -35,6 +36,6 @@
 
 ## 验证边界
 
-安装检查覆盖技能目录、名称、frontmatter、宿主元数据和 CLI 发现。代表性显式调用必须记录宿主、技能、实际加载路径和结果。源码级适配不等于该宿主已实测。
+安装检查覆盖技能目录、名称、frontmatter、宿主元数据和 `npx skills` 的发现结果。代表性显式调用必须记录宿主、技能、实际加载路径和结果。源码级适配不等于该宿主已实测。
 
 来源：改写自 pstack `docs/harness/claude-code.md` 与 Codex policy 脚本，commit `c1a4e9f5775f9230341c4863b8cbf2be90d668d8`，MIT。目录与调用方式以当前安装宿主为准。

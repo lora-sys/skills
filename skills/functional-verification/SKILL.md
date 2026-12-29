@@ -1,7 +1,6 @@
 ---
 name: functional-verification
-description: 从真实用户入口验收 Web、桌面、命令行工具、API、后台任务及集成，检查实际结果和副作用。
-disable-model-invocation: true
+description: 可观察行为改变后、报告完成前，或用户要求验收时，从真实入口验证 Web、桌面、命令行工具、API、后台任务及集成的结果与副作用。只讨论方案、改文案或调整格式时跳过。
 ---
 
 # functional-verification
@@ -9,6 +8,8 @@ disable-model-invocation: true
 先用项目现有命令或操作验证本次改动，不为单次验收新增脚本、框架、评分器或报告。只有用户明确要求时才[创建项目验收技能](../create-verification-skill/SKILL.md)或[维护已有技能](../maintain-verification-skill/SKILL.md)。
 
 ## 验收范围
+
+自动验收只在本地或隔离环境运行。需要访问生产数据、对外写入或执行不可逆操作时，先确认已获明确授权。没有安全入口时，报告未验证的行为和原因。
 
 只改技能措辞时，核对原意、入口和链接即可。指令改动会影响执行时，按项目约定验证受影响的行为。共享契约要覆盖调用方；路由和权限要各试一个应触发和不应触发的场景。
 

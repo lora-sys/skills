@@ -34,7 +34,9 @@ If the user asks about [maintenance policy](../../docs/skill-governance.md) or [
 - Clean and improve: `no-comments`, `no-prose`, `correct`; 复盘、教训捕获与工作方式捕获见 `lora-mode` 的 playbooks/references。
 - Parallel work: `swarm`, under `lora-mode` worker rules.
 
-Check the chosen skill's frontmatter before recommending it. Bug reports use `debug` automatically. `oil-ui`, `oil-frontend`, `oil-ux`, and `oil-motion-effect` keep upstream implicit invocation. Other skills require an explicit call.
+For other tasks, use the [routing matrix](../lora-mode/references/routing-matrix.md) to suggest a skill and show the user how to call it.
+
+Check the [host policy](../lora-mode/references/host-adapters.md) before recommending automatic use. Users can request any installed skill by name.
 
 For Codex global installs, the shared copy is `~/.agents/skills/`. Codex may hide skills marked for explicit calls from its model-visible list. Use `$skill` when the host exposes it. Otherwise read the installed `SKILL.md` and label that as a fallback, not native discovery.
 

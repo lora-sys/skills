@@ -88,4 +88,4 @@
 
 ## 移交
 
-仓库文档转 `playbooks/document-studio.md`。采访写作加载 `skill:oil-write`，在大纲或成文前进入 `express`。视觉稿交给对应设计或演示技能，逻辑结构保持不变。
+仓库文档转 `playbooks/documentation.md`。采访写作加载 `skill:oil-write`，在大纲或成文前进入 `express`。视觉稿交给对应设计或演示技能，逻辑结构保持不变。

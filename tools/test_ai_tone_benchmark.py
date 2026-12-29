@@ -18,6 +18,27 @@ class AiToneBenchmarkTests(unittest.TestCase):
     def setUp(self) -> None:
         self.corpus = json.loads(benchmark.CORPUS.read_text(encoding="utf-8"))
 
+    def test_upstream_packs_match_pinned_hashes(self) -> None:
+        packs = benchmark.ROOT / "skills/doc-guard/assets/ai-style"
+        expected = {
+            "en.json": "b63f9c027fd8bd59f7d1152fcd308d052edb734ce4688003fe7c566707f2f6e1",
+            "zh.json": "6616e05af6263fd023806377db4241d0fa23c6e0fb5517569eb99bc7df70af51",
+        }
+        for name, digest in expected.items():
+            self.assertEqual(hashlib.sha256((packs / name).read_bytes()).hexdigest(), digest)
+
+    def test_profiles_reference_known_rules(self) -> None:
+        profiles = benchmark.guard.load_profiles()
+        known = set()
+        for name in ("en", "zh", "local-en", "local-zh"):
+            pack = benchmark.guard.PROFILES_PATH.with_name(f"{name}.json")
+            known.update(rule["id"] for rule in json.loads(pack.read_text(encoding="utf-8"))["rules"])
+        used = set(profiles["default_severity_overrides"])
+        for profile in profiles["profiles"].values():
+            used.update(profile.get("disabled_rules", []))
+            used.update(profile.get("severity_overrides", {}))
+        self.assertFalse(used - known)
+
     def test_corpus_has_unique_ids_and_valid_thresholds(self) -> None:
         ids = [case["id"] for case in self.corpus["cases"]]
         self.assertEqual(len(ids), len(set(ids)))

@@ -18,13 +18,13 @@ class SkillTestMapTests(unittest.TestCase):
 
     def test_map_covers_every_skill_and_declared_paths_exist(self) -> None:
         self.assertEqual(mapping.validate(self.payload), [])
-        self.assertEqual(len(self.payload["skills"]), 55)
+        self.assertCountEqual((skill["name"] for skill in self.payload["skills"]),
+                              (path.parent.name for path in (mapping.ROOT / "skills").glob("*/SKILL.md")))
 
     def test_ai_tone_has_one_owner_and_explicit_consumers(self) -> None:
         suite = next(item for item in self.payload["shared_suites"] if item["name"] == "ai-tone")
         self.assertEqual(suite["owner"], "doc-guard")
-        self.assertEqual(suite["consumers"], ["unslop", "doc-studio"])
-        self.assertEqual(suite["owner"], "doc-guard")
+        self.assertEqual(suite["consumers"], ["unslop"])
 
     def test_top_down_and_bottom_up_resolve_the_same_owner(self) -> None:
         top = mapping.render_skill(self.payload, "doc-guard")
@@ -38,7 +38,8 @@ class SkillTestMapTests(unittest.TestCase):
         resolved = mapping.render_test(self.payload, "tools/test_ai_tone_benchmark.py")
         self.assertIn("suite=ai-tone", resolved)
         self.assertIn("owner=doc-guard", resolved)
-        self.assertIn("consumers=unslop,doc-studio", resolved)
+        self.assertIn("consumers=unslop", resolved)
+        self.assertIn("owner=doc-guard", mapping.render_test(self.payload, "tools/test_doc_quality_regression.py"))
 
     def test_owner_metadata_drift_is_rejected(self) -> None:
         payload = json.loads(json.dumps(self.payload))

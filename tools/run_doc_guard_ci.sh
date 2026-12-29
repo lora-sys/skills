@@ -51,8 +51,7 @@ check_version() {
 }
 
 if ((SKIP_INSTALL == 0)); then
-  "${RTK[@]}" npm ci --prefix skills/doc-studio
-  "${RTK[@]}" python3 -m pip install -r skills/doc-studio/requirements.txt
+  "${RTK[@]}" npm ci --prefix skills/doc-guard
   "${RTK[@]}" python3 -m pip install -r skills/doc-guard/requirements.txt
   if ! command -v vale >/dev/null 2>&1; then
     printf 'Vale is required. Install it with: brew install vale\n' >&2
@@ -66,7 +65,7 @@ if ((SKIP_INSTALL == 0)); then
     printf 'actionlint is required. Install it with: brew install actionlint\n' >&2
     exit 1
   fi
-  (cd skills/doc-studio && "${RTK[@]}" vale sync)
+  (cd skills/doc-guard && "${RTK[@]}" vale sync)
 fi
 
 check_version vale "$VALE_VERSION"
@@ -77,7 +76,6 @@ check_version actionlint "$ACTIONLINT_VERSION"
 "${RTK[@]}" python3 tools/sync_oil_companions.py
 
 "${RTK[@]}" python3 -m unittest discover -s skills/doc-guard/tests -v
-"${RTK[@]}" python3 -m unittest discover -s skills/doc-studio/tests -v
 "${RTK[@]}" python3 -m unittest discover -s tools -p 'test_*.py' -q
 
 TMP_DIR="$(mktemp -d)"

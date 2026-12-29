@@ -17,8 +17,8 @@ status: active
 | `skill:oil-ui` | 视觉系统、界面结构和真实浏览器验收 | 替用户决定业务流程 |
 | `skill:oil-frontend` | 组件、状态、数据流和前端工程实现 | 产品流程决策 |
 | `skill:oil-motion-effect` | 转场、反馈、滚动和动效工程检查 | 静态排版和业务流程 |
-| `skill:functional-verification` | 从真实入口验证 Web、桌面、CLI 和集成行为 | 用静态检查替代实际操作 |
-| `skill:doc-studio` / `skill:doc-guard` | 仓库内流程文档、PRD、ADR、plan 和报告的结构与门禁 | 代替真实用户走查 |
+| `skill:functional-verification` | 从真实入口验证网页、桌面应用、命令行和集成行为 | 用静态检查替代实际操作 |
+| `skill:doc-guard` | 核对仓库内流程文档、PRD、ADR、计划和报告的来源与结构 | 代替真实用户走查 |
 
 ## 路由
 
@@ -26,7 +26,7 @@ status: active
 - 需要界面：把 oil-ux 的交付物交给 `skill:oil-ui`；工程实现由 `skill:oil-frontend` 完成。
 - 需要动效：加载 `skill:oil-motion-effect`，并由 `skill:functional-verification` 做真实入口验收。
 - 只审查现有流程：停留在 oil-ux 的走查和问题清单，不顺手改代码。
-- 流程结果写入仓库文档：再走 `skill:doc-studio` 与 `skill:doc-guard`，保留 source packet 和观察证据。
+- 流程结果写入仓库文档：保留用户原话和观察证据，用 `skill:doc-guard` 核对。
 
 ## 权限与证据
 

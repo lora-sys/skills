@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare repository-tracked skill files against local install copies."""
+"""Compare skill source files in the working tree against local install copies."""
 
 from __future__ import annotations
 
@@ -16,12 +16,13 @@ DEFAULT_ROOTS = (
     "~/.claude/skills",
     "~/.qoder-cn/skills",
     ".agents/skills",
+    ".claude/skills",
 )
 
 
-def tracked_files(repo: Path, skill: str) -> list[str]:
+def source_files(repo: Path, skill: str) -> list[str]:
     completed = subprocess.run(
-        ["git", "ls-files", "-z", "--", f"skills/{skill}"],
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", f"skills/{skill}"],
         cwd=repo,
         capture_output=True,
         text=False,
@@ -48,11 +49,14 @@ def compare(repo: Path, root: Path) -> tuple[list[str], int]:
         if not (target / "SKILL.md").is_file():
             continue
         copies += 1
-        for relative in tracked_files(repo, skill_dir.name):
+        for relative in source_files(repo, skill_dir.name):
             source = skill_dir / relative
             destination = target / relative
             try:
-                same = destination.is_file() and source.read_bytes() == destination.read_bytes()
+                if source.is_file():
+                    same = destination.is_file() and source.read_bytes() == destination.read_bytes()
+                else:
+                    same = not destination.exists()
             except OSError:
                 same = False
             if not same:

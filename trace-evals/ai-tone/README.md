@@ -12,7 +12,7 @@ This benchmark measures scenario-aware prose rules. It does not estimate AI auth
 ## Run
 
 ```bash
-python3 tools/sync_ai_style_catalog.py --check
+python3 -m unittest tools.test_ai_tone_benchmark
 python3 tools/ai_tone_benchmark.py --verbose --breakdown --output /tmp/ai-tone-report.json
 ```
 

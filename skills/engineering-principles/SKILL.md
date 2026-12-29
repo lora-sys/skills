@@ -1,6 +1,6 @@
 ---
 name: engineering-principles
-description: 工程原则与 TypeScript 实践索引，按场景读取 24 条原则与 TypeScript 规则，按需加载对应 leaf。
+description: 按数据结构、类型与签名、业务状态、接口边界、重构和测试等场景选用 24 条跨语言工程原则。TypeScript 项目另有专用实践与示例。
 disable-model-invocation: true
 ---
 ## Lora runtime overrides
@@ -11,7 +11,15 @@ disable-model-invocation: true
 
 # Engineering principles
 
-按场景选择原则，不预载全部 leaf。应用时完整读取对应 `references/<slug>.md`，并在决定改变处引用。常驻高频规则由 `skill:lora-mode` 负责。
+单独点名时直接选用下表，不启动 `skill:lora-mode`。只读当前决策需要的原则，在影响选择时说明理由。机械改字和格式调整不需要工程设计。
+
+## 按项目语言落实原则
+
+先核对项目的语言、版本、现有类型和校验方式。24 条原则适用于不同语言；只有 TypeScript 代码才读 TypeScript 专项。混合项目按当前模块选择，不把一种语言的语法当成通用要求。
+
+例如，同一笔支付不能既成功又失败。先列出允许的状态和转换，再用项目已有的机制约束它们：Rust 可用带数据的枚举，Go 可用私有字段和校验构造函数，Python 可用带类型标注的数据类和入口校验。编译器不能排除的组合，用运行时检查和反例测试验证。
+
+## 按当前决定选原则
 
 | 场景 | 读取 | 改变什么 |
 |---|---|---|
@@ -20,7 +28,7 @@ disable-model-invocation: true
 | 新需求进入旧设计 | [`references/redesign-from-first-principles.md`](references/redesign-from-first-principles.md) | 按当前需求重画目标，再写迁移顺序。 |
 | 同一前提下连续失败 | [`references/attack-the-premise.md`](references/attack-the-premise.md) | 直接检验共用前提，不继续修补。 |
 | 准备新增、重写或重构 | [`references/subtract-before-you-add.md`](references/subtract-before-you-add.md) | 先移除死重量，再构建。 |
-| 代码或文档难追踪 | [`references/minimize-reader-load.md`](references/minimize-reader-load.md) | 减少层级、隐藏状态和阅读跳转。 |
+| 代码或文档难追踪 | [降低阅读成本](references/minimize-reader-load.md) | 减少层级、隐藏状态和阅读跳转。 |
 | 多阶段重写或迁移 | [`references/outcome-oriented-execution.md`](references/outcome-oriented-execution.md) | 每阶段可验收，向目标架构收敛。 |
 | 产品、UX 或功能取舍 | [`references/experience-first.md`](references/experience-first.md) | 以真实用户任务而非实现便利决定。 |
 | 无先例的交互或架构 | [`references/exhaust-the-design-space.md`](references/exhaust-the-design-space.md) | 用 2–3 个候选和同一判据比较。 |
@@ -34,7 +42,7 @@ disable-model-invocation: true
 | 声明完成 | [`references/prove-it-works.md`](references/prove-it-works.md) | 操作真实工件，不用代理指标替代。 |
 | 排查根因 | [`references/fix-root-causes.md`](references/fix-root-causes.md) | 修首个错误点；合法状态才需要守卫。 |
 | 多步工作或类似修改 | [`references/sequence-verifiable-units.md`](references/sequence-verifiable-units.md) | 拆成各自可运行、可验收的小单元。 |
-| 写、改或保留测试 | [`references/test-behavior-not-implementation.md`](references/test-behavior-not-implementation.md) | 断言用户可观察行为。 |
+| 写、改或保留测试 | [按行为测试](references/test-behavior-not-implementation.md) | 断言用户可观察行为。 |
 | 测量、报告或依据数字行动 | [`references/explain-the-number.md`](references/explain-the-number.md) | 找限制器，排除测到别的工作，报告噪声。 |
 | 上下文将满或输出很大 | [`references/guard-the-context-window.md`](references/guard-the-context-window.md) | 批量工作交给 worker，主线程保留证据指针。 |
 | 可逆工作想询问用户 | [`references/never-block-on-the-human.md`](references/never-block-on-the-human.md) | 授权内先做；产品方向和不可逆动作仍由用户决定。 |

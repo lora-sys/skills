@@ -1,22 +1,22 @@
 # issue-draft: 起草可执行的 Issue
 
-> **适用**：用户要创建或整理 GitHub / GitLab Issue 描述。**主导 skill**：目标 tracker 的官方 CLI 或现有 GitHub skill。
+适用于新建或整理 GitHub、GitLab Issue。分诊外部报告用 `playbooks/issue-triage.md`。
 
-## 步骤
+1. 区分 bug、功能和技术债。按 `references/change-impact.md` 核实报告和现状，把未复现、未知或待决定的事项标清楚。
+2. 按 `skill:engineering-writing` 加载 `skill:why` 和 `skill:how`，用下面的结构写正文。保留仓库模板的必填项。只改某一段时保留其余准确内容。
+3. 按 `skill:unslop` 和 `skill:doc-guard` 检查草稿。用户只要草稿就交付 Markdown，不调用写入接口。只有明确授权创建或更新时才提交，随后读回标题、正文和实际链接。
 
-1. **加载 `references/change-impact.md`。** 区分 bug、功能和技术债；范围未定时先列出待决问题。
-2. **核实现状。** bug 引用可复现的实际结果；功能写清当前行为和要改变的行为。没证据的代码路径标为未知。
-3. **写行为契约。** 包含背景、实际/期望、验收条件、非目标和外部约束；不要把文件行号当长期契约。
-4. **画 Issue map。** 在正文中写 Mermaid 图，区分实际路径、期望路径、候选模块和未知项；用实线表示已核实关系，用虚线标出报告、推断或待确认关系。
-5. **准备描述。** 按 `skill:engineering-writing` 写行为契约和 Issue 正文，再按 `skill:unslop` 检查；正文包含 Mermaid Issue map。
-6. **按授权提交。** 用户只要求草稿时交付完整 Markdown 草稿；用户明确要求创建 Issue 后才调用 tracker。预览可用时核实 Mermaid 图已正确渲染；没有预览工具时标明渲染未验证。
+## 正文骨架
 
-图规范和描述骨架见 `references/change-impact.md`。信息未知时明确标注，不把推测画成事实。普通 Issue 草稿内嵌 Mermaid；只有用户要求报告或符合 `references/postplan-reports.md` 的报告型场景时才准备 Postplan。
+```markdown
+## Why
+谁在什么场景遇到什么阻碍？有什么证据表明它值得解决？
 
-## 证据形态
+## How
+给出触发条件或复现步骤，对照实际结果和期望结果。说明哪些已复现、哪些来自报告、哪些尚不清楚。
 
-Issue Markdown 草稿、实际 tracker 返回的 Issue URL。未创建时明确交付草稿状态。
+## Acceptance criteria
+- [ ] 给定具体条件，执行一个动作后，应观察到什么结果？
+```
 
-## 移交
-
-新收到的外部 Issue → `playbooks/issue-triage.md`；实现 Issue → 对应功能或 bug-fix playbook。
+若期望行为未定，写出需要确认的问题，不擅自制定验收条件。按需补充非目标、外部约束和证据链接。涉及实现的建议单独标为候选方案，不把猜测写成根因或承诺。

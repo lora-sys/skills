@@ -16,6 +16,31 @@ SPEC.loader.exec_module(fact_gate)
 
 
 class FactGateTests(unittest.TestCase):
+    def test_chinese_permission_and_unit_changes_block_delivery(self) -> None:
+        for source, draft, rule in (
+            ("访客不得删除记录。", "访客可以删除记录。", "fact.negation-missing"),
+            ("访客可以删除记录。", "访客不得删除记录。", "fact.negation-added"),
+            ("管理员必须确认。", "管理员可以确认。", "fact.modality-missing"),
+            ("管理员可以确认。", "管理员必须确认。", "fact.modality-strengthened"),
+            ("限时 30 毫秒。", "限时 30 秒。", "fact.number-missing"),
+            ("限时 30 秒。", "限时 30 分钟。", "fact.number-missing"),
+            ("延迟为 30 ms。", "延迟为 30 s。", "fact.number-missing"),
+        ):
+            with self.subTest(source=source, draft=draft):
+                result = fact_gate.compare(source, draft)
+                self.assertIn(rule, {error["rule"] for error in result["errors"]})
+
+    def test_typography_and_unrelated_words_do_not_change_facts(self) -> None:
+        for source, draft in (
+            ("限时 30 毫秒。", "限时30毫秒。"),
+            ("通过率 95%。", "通过率 95 %。"),
+            ("Wait 30 ms.", "Wait 30ms."),
+            ("用户在等待导出。", "用户不得不等待导出。"),
+            ("We ran 30 samples.", "We ran 30 trials."),
+        ):
+            with self.subTest(source=source):
+                self.assertTrue(fact_gate.compare(source, draft)["pass"])
+
     def test_missing_number_is_rejected(self) -> None:
         result = fact_gate.compare("The study began in 2010.", "The study began.")
         self.assertFalse(result["pass"])

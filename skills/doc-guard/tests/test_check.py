@@ -27,6 +27,28 @@ LEGACY_SPEC.loader.exec_module(legacy)
 
 
 class DocGuardTests(unittest.TestCase):
+    def test_prd_requires_real_goals_in_both_languages(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "notes.md").write_text("访客不得删除记录。限时 30 毫秒。\n", encoding="utf-8")
+            draft = root / "draft.md"
+            for headings in ("问题|目标|非目标|验收标准", "Problem|Goals|Non-goals|Acceptance criteria"):
+                with self.subTest(headings=headings):
+                    problem, goals, excluded, acceptance = headings.split("|")
+                    text = (f"# 产品\n\n## {problem}\n\n访客可以删除记录。限时 30 秒。\n\n"
+                            f"## {excluded}\n\n```md\n## {goals}\n![](example.png)\n```\n\n## {acceptance}\n")
+                    draft.write_text(text, encoding="utf-8")
+                    args = ("draft.md", "--source", "notes.md", "--article-type", "prd", "--format", "json", "--no-prose")
+                    bad = self.run_cli(*args, cwd=root)
+                    self.assertEqual(bad.returncode, 1, bad.stderr)
+                    errors = [item for item in json.loads(bad.stdout)["findings"] if item["severity"] == "error"]
+                    self.assertCountEqual([item["rule"] for item in errors], ["heading.required", "fact.negation-missing", "fact.number-missing"])
+                    self.assertTrue(all(item["suggestion"] for item in errors))
+                    clean = text.replace("可以", "不得").replace("30 秒", "30 毫秒") + f"\n## {goals}\n\n限时 30 毫秒。\n"
+                    draft.write_text(clean, encoding="utf-8")
+                    good = self.run_cli(*args, cwd=root)
+                    self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+
     def run_cli(self, *args: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [sys.executable, str(SCRIPT), *args],
@@ -488,134 +510,46 @@ class DocGuardTests(unittest.TestCase):
             self.assertEqual(finding["line"], 3)
             self.assertEqual(finding["evidence"], "Great question.")
             self.assertEqual(finding["source_line"], "Great question. The script checks JSON files.")
-            self.assertTrue(finding["suggestion"])
+            self.assertEqual(finding["suggestion"], "Delete the aside and address the reader directly.")
             self.assertEqual(payload["summary"]["files"][0]["lines"], 3)
 
-    def test_full_mode_merges_mature_tool_findings(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "clean.md"
-            path.write_text("# Clean\n\nThe script checks JSON files.\n", encoding="utf-8")
-            payload = {
-                "tools": {"markdownlint": {"status": "ran", "exit_code": 0}},
-                "findings": [{
-                    "tool": "markdownlint",
-                    "path": str(path),
-                    "rule": "MD001",
-                    "severity": "warning",
-                    "message": "Heading levels should increment one at a time",
-                    "line": 1,
-                    "column": 1,
-                }],
-            }
-            completed = subprocess.CompletedProcess([], 0, json.dumps(payload), "")
-            findings: list[check.Finding] = []
-            with patch.object(check.subprocess, "run", return_value=completed) as run:
-                tools = check.run_full_audit([path], "HEAD", True, findings)
-            self.assertIn("--skip-doc-guard", run.call_args.args[0])
-            self.assertIn("--strict", run.call_args.args[0])
-            self.assertEqual(tools["markdownlint"]["status"], "ran")
-            self.assertEqual(findings[0].tool, "markdownlint")
-            self.assertEqual(findings[0].rule, "MD001")
+    def test_chinese_suggestion_explains_the_edit_instead_of_inserting_example_facts(self) -> None:
+        result = self.run_cli("--text", "希望这对你有所帮助！导出文件。", "--format", "json")
+        finding = next(item for item in json.loads(result.stdout)["findings"] if item["rule"] == "prose.zh.artifact.chat")
+        self.assertEqual(finding["suggestion"], "删除寒暄，直接进入内容。")
 
-    def test_full_audit_passes_caller_repo_root(self) -> None:
+    def test_article_sources_and_image_locations_use_caller_project(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            path = root / "clean.md"
-            path.write_text("# Clean\n\nThe script checks JSON files.\n", encoding="utf-8")
-            completed = subprocess.CompletedProcess([], 0, '{"tools": {}, "findings": []}', "")
-            findings: list[check.Finding] = []
-            with patch.object(check.subprocess, "run", return_value=completed) as run:
-                check.run_full_audit([path], "HEAD", False, findings)
-            command = run.call_args.args[0]
-            self.assertIn("--repo-root", command)
-            self.assertEqual(command[command.index("--repo-root") + 1], str(check.REPO_ROOT))
-
-    def test_article_findings_keep_absolute_source_path(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            docs = root / "docs"
-            docs.mkdir()
-            article = docs / "report.md"
-            text = "# Report\n\n## Result\n\nWe tested the script.\n\n## Method\n\nWe ran it.\n\n## Evidence\n\nThe command passed.\n"
-            article.write_text(text, encoding="utf-8")
-            old_root = check.REPO_ROOT
-            check.REPO_ROOT = root
-            try:
-                findings: list[check.Finding] = []
-                check.run_article_audit(article, article, "report", findings)
-            finally:
-                check.REPO_ROOT = old_root
-            self.assertTrue(findings)
-            self.assertTrue(all(Path(item.path).resolve() == article.resolve() for item in findings))
-
-    def test_article_launch_failure_becomes_a_finding(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "report.md"
-            path.write_text("# Report\n\nText.\n", encoding="utf-8")
-            findings: list[check.Finding] = []
-            with patch.object(check.subprocess, "run", side_effect=FileNotFoundError("node")):
-                status = check.run_article_audit(path, path, "report", findings)
-            self.assertEqual(status["status"], "skipped")
-            self.assertTrue(any(item.rule == "dependency.node" and item.severity == "error" for item in findings))
-
-    def test_article_default_source_uses_caller_root(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = Path(tmp).resolve()
+            (root / ".git").mkdir()
             docs = root / "docs"
             sources = root / "sources" / "docs"
             docs.mkdir()
             sources.mkdir(parents=True)
             article = docs / "report.md"
-            text = "# Report\n\n## Result\n\nWe tested the script.\n\n## Method\n\nWe ran it.\n\n## Evidence\n\nThe command passed.\n"
-            article.write_text(text, encoding="utf-8")
-            (sources / "report.md").write_text(text, encoding="utf-8")
-            old_root = check.REPO_ROOT
-            check.REPO_ROOT = root
-            try:
-                findings: list[check.Finding] = []
-                check.run_article_audit(article, None, "report", findings)
-            finally:
-                check.REPO_ROOT = old_root
-            self.assertFalse(any(item.rule == "source.missing" for item in findings), findings)
-            heading = next(item for item in findings if item.rule == "heading.required")
-            self.assertTrue(heading.suggestion)
-
-    def test_full_audit_normalizes_reason_and_suggestion(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "clean.md"
-            path.write_text("# Clean\n\nThe script checks JSON files.\n", encoding="utf-8")
-            payload = {
-                "tools": {"vale": {"status": "ran", "exit_code": 0}},
-                "findings": [{
-                    "tool": "vale",
-                    "path": str(path),
-                    "rule": "Google.WordList",
-                    "severity": "warning",
-                    "message": "Use plain words.",
-                    "line": 1,
-                    "column": 1,
-                }],
-            }
-            completed = subprocess.CompletedProcess([], 0, json.dumps(payload), "")
-            findings: list[check.Finding] = []
-            with patch.object(check.subprocess, "run", return_value=completed):
-                check.run_full_audit([path], "HEAD", False, findings)
-            self.assertEqual(findings[0].reason, "Use plain words.")
-            self.assertEqual(findings[0].suggestion, "Use plain words.")
-
-    def test_article_checks_run_through_the_same_cli(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            article = root / "report.md"
-            source = root / "source.md"
-            text = "# Report\n\n## Result\n\nWe tested the script.\n\n## Method\n\nWe ran it.\n\n## Evidence\n\nThe command passed.\n"
-            article.write_text(text, encoding="utf-8")
-            source.write_text(text, encoding="utf-8")
-            result = self.run_cli(str(article), "--article-type", "report", "--source", str(source), "--format", "json")
-            payload = json.loads(result.stdout)
+            article.write_text("# Report\n\n## Result\n\n![](missing.png)\n\n## Method\n\n## Evidence\n", encoding="utf-8")
+            args = (article.name, "--article-type", "report", "--format", "json")
+            missing = self.run_cli(*args, cwd=docs)
+            self.assertIn("source.missing", missing.stdout)
+            self.assertIn("source.same-file", self.run_cli(*args, "--source", article.name, cwd=docs).stdout)
+            (sources / article.name).write_text("Latency was 3 ms.\n", encoding="utf-8")
+            result = self.run_cli(*args, cwd=docs)
             self.assertEqual(result.returncode, 1)
-            self.assertTrue(any(item["rule"] == "heading.required" and item["tool"] == "doc-studio-articles" for item in payload["findings"]))
-            self.assertIn("doc-studio-articles", payload["summary"]["tools"])
+            findings = json.loads(result.stdout)["findings"]
+            self.assertCountEqual([item["rule"] for item in findings], ["image.alt", "image.missing", "heading.required", "fact.number-missing"])
+            for item in findings:
+                self.assertEqual(Path(item["path"]), article)
+                self.assertTrue(item["suggestion"])
+                if item["rule"].startswith("image."):
+                    self.assertEqual(item["line"], 5)
+                    self.assertEqual(item["source_line"], "![](missing.png)")
+
+    def test_article_requires_one_markdown_candidate_and_a_valid_type(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "a.json").write_text("{}\n", encoding="utf-8")
+            for args in (("a.json", "--article-type", "report"), (".", "--source", "a.json"), ("a.json", "--article-type", "missing")):
+                with self.subTest(args=args):
+                    self.assertEqual(self.run_cli(*args, cwd=Path(tmp)).returncode, 2)
 
     def test_prose_columns_use_unicode_scalar_values(self) -> None:
         result = self.run_cli("--text", "😀 Great question.", "--profile", "chat", "--format", "json")

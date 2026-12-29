@@ -7,9 +7,10 @@
       "name": "writing-quality",
       "skills": [
         "doc-guard",
-        "doc-studio",
         "engineering-writing",
+        "issue-draft",
         "no-prose",
+        "pr-open",
         "technical-writing",
         "unslop"
       ]
@@ -73,6 +74,7 @@
       "skills": [
         "arena",
         "blast-radius",
+        "brainstorm",
         "correct",
         "council",
         "grill-me-with-docs",
@@ -142,6 +144,17 @@
       "commands": []
     },
     {
+      "name": "brainstorm",
+      "module": "reasoning",
+      "status": "eval-only",
+      "tests": [],
+      "evals": [
+        "skills/brainstorm/evals/EVALS.md"
+      ],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
       "name": "code-review",
       "module": "routing-governance",
       "status": "gap",
@@ -202,6 +215,7 @@
       "module": "writing-quality",
       "status": "tested",
       "tests": [
+        "skills/doc-guard/tests/test_audit_tools.py",
         "skills/doc-guard/tests/test_check.py",
         "skills/doc-guard/tests/test_fact_gate.py"
       ],
@@ -214,25 +228,6 @@
       ],
       "commands": [
         "python3 -m unittest discover -s skills/doc-guard/tests -v"
-      ]
-    },
-    {
-      "name": "doc-studio",
-      "module": "writing-quality",
-      "status": "tested",
-      "tests": [
-        "skills/doc-studio/tests/test_audit.py",
-        "skills/doc-studio/tests/test_cli.py"
-      ],
-      "evals": [
-        "skills/doc-studio/evals/manifest.json"
-      ],
-      "shared_suites": [
-        "ai-tone",
-        "doc-quality"
-      ],
-      "commands": [
-        "python3 -m unittest discover -s skills/doc-studio/tests -v"
       ]
     },
     {
@@ -352,6 +347,17 @@
       "tests": [],
       "evals": [
         "skills/interactive-teaching-page/evals/cases.json"
+      ],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
+      "name": "issue-draft",
+      "module": "writing-quality",
+      "status": "eval-only",
+      "tests": [],
+      "evals": [
+        "skills/issue-draft/evals/EVALS.md"
       ],
       "shared_suites": [],
       "commands": []
@@ -567,6 +573,17 @@
       "commands": []
     },
     {
+      "name": "pr-open",
+      "module": "writing-quality",
+      "status": "eval-only",
+      "tests": [],
+      "evals": [
+        "skills/pr-open/evals/EVALS.md"
+      ],
+      "shared_suites": [],
+      "commands": []
+    },
+    {
       "name": "presentation-builder",
       "module": "content-production",
       "status": "tested",
@@ -716,8 +733,7 @@
       "name": "ai-tone",
       "owner": "doc-guard",
       "consumers": [
-        "unslop",
-        "doc-studio"
+        "unslop"
       ],
       "path": "trace-evals/ai-tone",
       "files": [
@@ -726,8 +742,7 @@
         "tools/generate_ai_tone_corpora.py",
         "tools/test_ai_tone_benchmark.py",
         "tools/test_ai_tone_agreement.py",
-        "tools/test_ai_tone_corpora.py",
-        "tools/test_ai_style_catalog.py"
+        "tools/test_ai_tone_corpora.py"
       ],
       "commands": [
         "python3 tools/ai_tone_benchmark.py --corpus trace-evals/ai-tone/synthetic/dev.json",
@@ -739,11 +754,12 @@
     },
     {
       "name": "doc-quality",
-      "owner": "doc-studio",
-      "consumers": [
-        "doc-guard"
-      ],
+      "owner": "doc-guard",
+      "consumers": [],
       "path": "trace-evals/doc-quality",
+      "files": [
+        "tools/test_doc_quality_regression.py"
+      ],
       "commands": [
         "python3 -m unittest tools.test_doc_quality_regression -v"
       ]

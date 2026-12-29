@@ -213,7 +213,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "b911c4eac292e458e6685e445562c3aed98155b2be80b43d6d1ed1aa2b13c154",
-          "local_sha256": "24da3305a687c0755edde888aec69694b6eedaa914d96ee9d1e8850db8f40659",
+          "local_sha256": "bc110104904a1f9445ea4c88e2e28222650d02c09d6c583e27b7502dd221af47",
           "changed": true
         },
         {
@@ -364,7 +364,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "d206fde1c05d71fd247b4e3be97085fd18c53574a9210222f18239476b54df5b",
-          "local_sha256": "d62b9d9a028feb9919251fdb017372093e85d5835977077ef702741b063dafc5",
+          "local_sha256": "272216a8057109626a598739da70dd5d90cff2b17fa81b1c7ce508b5feb7d9a3",
           "changed": true
         },
         {
@@ -4351,7 +4351,7 @@
         {
           "path": "SKILL.md",
           "upstream_sha256": "6b65b3180f1f1bd3b696d7933daf900747410c82931d220a3f57a98addb1c0fd",
-          "local_sha256": "5a7d77df4049dfba8af6d6a16a5aad523bb5325d16f92d35440f3debb211a7c5",
+          "local_sha256": "844615b54df2d9dc48b6c50fd4523fcb241e26f4f73ba8206974213fe61fa5ba",
           "changed": true
         },
         {

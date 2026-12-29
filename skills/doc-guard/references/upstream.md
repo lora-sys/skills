@@ -42,4 +42,4 @@ Attribution: rules from Naturable (https://naturable.app), CC BY 4.0.
 
 ## Update rule
 
-Update the package, commit, engine version, upstream rule pack versions, tests, and this file together. Do not hand-edit the upstream `en.json` or `zh.json` packs. Add repository-specific rules to `local-en.json` or `local-zh.json`, record the false positive or coverage gap, then run `tools/sync_ai_style_catalog.py --check` and `tools/ai_tone_benchmark.py`.
+Update the package, commit, engine version, rule pack versions, tests, and this file together. Keep the upstream `en.json` and `zh.json` files intact. Add local rules to `local-en.json` or `local-zh.json`. Record the false positive or missed issue, then run `python3 tools/ai_tone_benchmark.py` in the skills repository.

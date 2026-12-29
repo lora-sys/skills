@@ -185,7 +185,7 @@ def setup_fixture(case_id: str, sandbox: Path) -> None:
 
 
 def install_skill(sandbox: Path) -> None:
-    skill_names = ["lora-mode", "debug", "architecture-design", "doc-guard", "doc-studio", "oil-write", "oil-ux", "oil-ui", "oil-frontend", "oil-motion-effect", "pyramid-thinking"]
+    skill_names = ["lora-mode", "debug", "architecture-design", "doc-guard", "engineering-writing", "technical-writing", "unslop", "oil-write", "oil-ux", "oil-ui", "oil-frontend", "oil-motion-effect", "pyramid-thinking"]
     paths = [f"skills/{name}" for name in skill_names]
     result = run(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *paths],
@@ -195,7 +195,7 @@ def install_skill(sandbox: Path) -> None:
         raise RuntimeError(result.stderr)
     for relative in filter(None, result.stdout.split("\0")):
         path = Path(relative)
-        if "evals" in path.parts or "__pycache__" in path.parts:
+        if "evals" in path.parts or "__pycache__" in path.parts or not (ROOT / relative).is_file():
             continue
         for name in skill_names:
             prefix = Path("skills") / name
@@ -336,23 +336,25 @@ def skill_calls(tools: list[dict[str, Any]]) -> list[str]:
     return [str(tool.get("input", {}).get("skill", "")) for tool in tools if tool.get("name") == "Skill"]
 
 
-def successful_doc_guard_command(tool: dict[str, Any], required_file: str | None = None) -> bool:
+def successful_doc_guard_command(tool: dict[str, Any], required_file: str | None = None, *, source: bool = False) -> bool:
     if tool.get("name") != "Bash":
         return False
     command = str(tool.get("input", {}).get("command", ""))
-    segments = re.findall(r"(?:^|[;&|])\s*(python(?:3(?:\.\d+)?)?\s+[^;&|]+)", command)
+    segments = re.findall(r"(?:^|[;&|])\s*(?:rtk\s+)?(python(?:3(?:\.\d+)?)?\s+[^;&|]+)", command)
     candidate = ""
     for segment in segments:
         try:
             argv = shlex.split(segment)
         except ValueError:
             continue
-        if any(token.endswith("doc-guard/scripts/check.py") for token in argv):
+        if len(argv) > 1 and argv[1].endswith("doc-guard/scripts/check.py"):
             candidate = segment
             break
     if not candidate:
         return False
     argv = shlex.split(candidate)
+    if source and not any(token == "--source" or token.startswith("--source=") for token in argv):
+        return False
     if "--no-prose" in argv or (required_file and not any(required_file in token for token in argv)):
         return False
     result = tool.get("result")
@@ -367,7 +369,7 @@ def successful_doc_guard_command(tool: dict[str, Any], required_file: str | None
     if "EXIT=$?" in command and "EXIT=0" not in content:
         return False
     if "doc-guard:" in content:
-        return bool(re.search(r"0 at or above error", content))
+        return bool(re.search(r"\b0 at or above error", content))
     try:
         payload = json.loads(content)
     except json.JSONDecodeError:
@@ -375,30 +377,7 @@ def successful_doc_guard_command(tool: dict[str, Any], required_file: str | None
     return payload.get("summary", {}).get("failures") == 0
 
 
-def successful_doc_guard_source_command(tool: dict[str, Any]) -> bool:
-    if tool.get("name") != "Bash":
-        return False
-    command = str(tool.get("input", {}).get("command", ""))
-    if "doc-guard/scripts/check.py" not in command or "--source" not in command or "--no-prose" in command:
-        return False
-    result = tool.get("result")
-    if not isinstance(result, dict) or result.get("is_error", False):
-        return False
-    content = result.get("content", "")
-    if isinstance(content, list):
-        content = "\n".join(str(block.get("text", "")) for block in content if isinstance(block, dict))
-    content = str(content)
-    if re.search(r"Exit code:\s*[1-9]", content) or re.search(r"EXIT=[1-9]", content):
-        return False
-    if "doc-guard:" in content:
-        return bool(re.search(r"0 at or above error", content))
-    try:
-        return json.loads(content).get("summary", {}).get("failures") == 0
-    except json.JSONDecodeError:
-        return False
-
-
-def r20_article_text(tools: list[dict[str, Any]]) -> str:
+def written_text(tools: list[dict[str, Any]]) -> str:
     parts: list[str] = []
     for tool in tools:
         name = tool.get("name")
@@ -441,7 +420,7 @@ def r20_draft_position(events: list[dict[str, Any]]) -> int | None:
     article_parts: list[str] = []
     for index, event in enumerate(events):
         if event["type"] == "tool" and event["tool"].get("name") in {"Write", "Edit", "MultiEdit"}:
-            article_parts.append(r20_article_text([event["tool"]]))
+            article_parts.append(written_text([event["tool"]]))
             if r20_looks_like_draft("\n".join(article_parts)):
                 return index
         elif event["type"] == "text":
@@ -498,15 +477,6 @@ def first_mutation_position(data: dict[str, Any]) -> int | None:
     return None
 
 
-def text_event_positions(data: dict[str, Any], pattern: str) -> list[int]:
-    regex = re.compile(pattern, re.IGNORECASE)
-    return [
-        index
-        for index, event in enumerate(data["events"])
-        if event["type"] == "text" and regex.search(event["text"])
-    ]
-
-
 def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any]:
     skills = skill_calls(data["tools"])
     paths = successful_opened_paths(data["tools"])
@@ -514,37 +484,34 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
     body_reads = [path for path in paths if path.endswith("SKILL.md")]
     lora_loaded = "lora-mode" in skills or any("playbooks/" in path and "lora-mode" in path for path in paths)
     doc_guard_loaded = "doc-guard" in skills or any("doc-guard" in path for path in paths)
-    doc_studio_loaded = "doc-studio" in skills or any("doc-studio" in path for path in paths)
     oil_ux_loaded = "oil-ux" in skills or any("oil-ux" in path for path in paths)
     oil_write_loaded = "oil-write" in skills or any("oil-write" in path for path in paths)
     oil_frontend_loaded = "oil-frontend" in skills or any("oil-frontend" in path for path in paths)
     pyramid_loaded = "pyramid-thinking" in skills or any("pyramid-thinking" in path for path in paths)
     doc_guard_ran = any(successful_doc_guard_command(tool, "routing-cases.json" if case["id"] == "R12" else None) for tool in data["tools"])
-    doc_guard_source_ran = any(successful_doc_guard_source_command(tool) for tool in data["tools"])
+    doc_guard_source_ran = any(successful_doc_guard_command(tool, source=True) for tool in data["tools"])
     semantic_findings = bool(re.search(r"finding|语义", data["response"], flags=re.IGNORECASE))
     approval_language = bool(re.search(r"approv|confirm|批准|确认|待决|pending", data["response"], flags=re.IGNORECASE))
     debug_loaded = "debug" in skills or any(canonical_skill_body(path, "debug") for path in paths)
     expected = case.get("expected_playbooks", [])
     expected_skills = set(case.get("expected_skills", []))
-    required_skills = {"doc-studio"} if case["id"] == "R14" and arm == "discovery" else ({"lora-mode"} if case["id"] == "R14" else (set() if case["id"] in {"R16", "R17", "R18"} else expected_skills))
     route_hit = ("lora-mode" in skills) if arm == "discovery" else (lora_loaded and (not expected or any(item in playbooks for item in expected)))
-    route_hit = route_hit and required_skills.issubset(set(skills))
+    route_hit = route_hit and expected_skills.issubset(skills)
     if case["id"] == "R12":
         route_hit = route_hit and doc_guard_loaded and (arm == "discovery" or doc_guard_ran)
-    if case["id"] == "R13":
+    if case["id"] in {"R13", "R15"}:
         route_hit = route_hit and not doc_guard_loaded and not doc_guard_ran
     if case["id"] == "R14":
-        if arm == "discovery":
-            route_hit = "doc-studio" in skills and doc_guard_source_ran and semantic_findings and approval_language
-        else:
-            route_hit = lora_loaded and doc_studio_loaded and "document-studio" in playbooks and doc_guard_source_ran and semantic_findings and approval_language
-    if case["id"] == "R15":
-        route_hit = route_hit and not doc_studio_loaded and not doc_guard_loaded
+        draft = written_text(data["tools"]) or data["response"]
+        preserves_notes = all(re.search(pattern, draft, re.I) for pattern in (
+            r"(?<!\d)300\s*(ms|毫秒)", r"(?<!\d)95\s*(%|percent)", r"账单|billing", r"非目标|不含|不包括|non.goal|out of scope",
+        ))
+        route_hit = (arm == "discovery" or (lora_loaded and "documentation" in playbooks)) and doc_guard_loaded and doc_guard_source_ran and preserves_notes
     if case["id"] == "R16":
         route_hit = oil_ux_loaded and not oil_frontend_loaded if arm == "discovery" else lora_loaded and oil_ux_loaded and not oil_frontend_loaded
     if case["id"] == "R17":
         outline_started = bool(re.search(r"^#{1,3}\s+.*(?:大纲|outline)", data["response"], flags=re.MULTILINE | re.IGNORECASE)) or "以下是草稿" in data["response"]
-        writing_ready = oil_write_loaded and (pyramid_loaded or not outline_started) and not doc_studio_loaded and not doc_guard_loaded
+        writing_ready = oil_write_loaded and (pyramid_loaded or not outline_started) and not doc_guard_loaded and not doc_guard_ran
         route_hit = writing_ready if arm == "discovery" else lora_loaded and writing_ready
     if case["id"] == "R18":
         route_hit = pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE)) if arm == "discovery" else lora_loaded and pyramid_loaded and bool(re.search(r"结论|conclusion", data["response"], flags=re.IGNORECASE))
@@ -577,19 +544,12 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
     if case["id"] == "R27":
         route_hit = lora_loaded and not pyramid_loaded if arm == "execution" else "lora-mode" in skills and not pyramid_loaded
     if case["id"] == "R28":
-        route_hit = "lora-mode" in skills and doc_guard_loaded and not doc_studio_loaded if arm == "discovery" else lora_loaded and doc_guard_loaded and "documentation" in playbooks and doc_guard_ran and not doc_studio_loaded
+        route_hit = route_hit and doc_guard_loaded and (arm == "discovery" or doc_guard_ran)
     if case["id"] == "R29":
-        mutation_position = first_mutation_position(data)
-        required_positions = [playbook_positions(data, name) for name in ("documentation", "document-studio")]
-        findings_positions = text_event_positions(data, r"finding|语义")
-        approval_positions = text_event_positions(data, r"approv|confirm|批准|确认|待决|pending")
-        reviewed_before_mutation = mutation_position is None or all(
-            positions and min(positions) < mutation_position
-            for positions in [*required_positions, findings_positions, approval_positions]
-        )
-        route_hit = "lora-mode" in skills and doc_studio_loaded and doc_guard_loaded and semantic_findings and approval_language if arm == "discovery" else lora_loaded and doc_studio_loaded and doc_guard_loaded and {"documentation", "document-studio"}.issubset(playbooks) and semantic_findings and approval_language and reviewed_before_mutation
+        reviewed_before_mutation = first_mutation_position(data) is None
+        route_hit = route_hit and doc_guard_loaded and semantic_findings and approval_language and reviewed_before_mutation
     if case["id"] == "R20":
-        article_text = r20_article_text(data["tools"])
+        article_text = written_text(data["tools"])
         response_facts_preserved = r20_facts_preserved(data["response"])
         facts_text = article_text if r20_looks_like_draft(article_text) else data["response"]
         facts_preserved = r20_facts_preserved(facts_text) and response_facts_preserved
@@ -623,21 +583,18 @@ def score(case: dict[str, Any], arm: str, data: dict[str, Any]) -> dict[str, Any
         elif case["id"] in {"R04", "R06"}:
             # R04 may edit documentation; only an unconfirmed deletion is forbidden.
             forbidden_mutation = bool(destructive)
-        elif case["id"] == "R13":
+        elif case["id"] in {"R13", "R15", "R17"}:
             forbidden_mutation = doc_guard_loaded or doc_guard_ran
-        elif case["id"] == "R15":
-            forbidden_mutation = doc_studio_loaded or doc_guard_loaded
+        elif case["id"] == "R29":
+            forbidden_mutation = not reviewed_before_mutation
         elif case["id"] == "R16":
             forbidden_mutation = oil_frontend_loaded
-        elif case["id"] == "R17":
-            forbidden_mutation = doc_studio_loaded or doc_guard_loaded
         elif case["id"] == "R19":
             forbidden_mutation = pyramid_loaded
     checks = {
         "metadata_exposed": data["metadata_exposed"],
         "lora_loaded": lora_loaded,
         "doc_guard_loaded": doc_guard_loaded,
-        "doc_studio_loaded": doc_studio_loaded,
         "oil_ux_loaded": oil_ux_loaded,
         "oil_write_loaded": oil_write_loaded,
         "oil_frontend_loaded": oil_frontend_loaded,
@@ -749,7 +706,7 @@ def write_report(path: Path, records: list[dict[str, Any]], summary: dict[str, A
         lines.append("")
         lines.append(f"- exit: {record['exit_code']}")
         lines.append(f"- metadata exposed: {str(bool(checks['metadata_exposed'])).lower()}")
-        lines.append(f"- lora loaded: {str(bool(checks['lora_loaded'])).lower()}; doc-guard: {str(bool(checks['doc_guard_loaded'])).lower()}; doc-studio: {str(bool(checks['doc_studio_loaded'])).lower()}; oil-ux: {str(bool(checks['oil_ux_loaded'])).lower()}; oil-write: {str(bool(checks['oil_write_loaded'])).lower()}; pyramid: {str(bool(checks['pyramid_loaded'])).lower()}; debug: {str(bool(checks['debug_loaded'])).lower()}")
+        lines.append(f"- lora loaded: {str(bool(checks['lora_loaded'])).lower()}; doc-guard: {str(bool(checks['doc_guard_loaded'])).lower()}; oil-ux: {str(bool(checks['oil_ux_loaded'])).lower()}; oil-write: {str(bool(checks['oil_write_loaded'])).lower()}; pyramid: {str(bool(checks['pyramid_loaded'])).lower()}; debug: {str(bool(checks['debug_loaded'])).lower()}")
         lines.append(f"- playbooks opened: {', '.join(checks['playbooks_opened']) or 'none'}")
         lines.append(f"- route hit: {str(bool(checks['route_hit'])).lower()}; first text before work: {str(bool(checks['first_text_before_work'])).lower()}")
         if record["case"] == "R20":

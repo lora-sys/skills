@@ -26,7 +26,8 @@ status: active
 | `prd` | Problem、Goals、Non-goals、Acceptance criteria | frontmatter、标题、prose lint |
 | `adr` | Context、Decision、Consequences | frontmatter、标题、prose lint |
 | `plan` | Goal、Scope、Steps、Verification | frontmatter、标题、prose lint |
-| `rules` | 应写清作用域、触发、优先级、禁止事项 | prose lint；规则有效性由测试证明 |
+| `rules` | 应写清作用域、触发、优先级、禁止事项 | 指定 `--article-type rules` 后检查 Scope、Rule、Exceptions、Enforcement |
+| `report` | Result、Method、Evidence、Limitations | 结果章节靠后时提示检查结论位置 |
 | `skill` | frontmatter 的 name 和 description | 仓库 skill 审计、prose lint |
 | `eval-cases` | 用例 ID、任务、预期事件、禁止事件、判定方式 | JSON Schema、自然语言字段 prose lint |
 | `eval-results` | case、result、summary | CSV 结构、列约束、summary prose lint |
@@ -37,7 +38,7 @@ status: active
 
 frontmatter 必须位于文件开头，由 `---` 包围，采用检查器支持的扁平键值、键下列表、`metadata` 缩进映射或块标量形式。块最多 60 行、64 个顶层键；未知键、重复键、超限块或无法识别的行都不视为 frontmatter，整块留在正文中参与 prose lint。
 
-支持的键分为三组：
+支持以下键：
 
 - 技能元数据：`name`、`description`、`license`、`compatibility`、`metadata`、`allowed-tools`、`disable-model-invocation`、`references`、`paths`。
 - 文档元数据：`doc_type`、`id`、`owner`、`status`。
@@ -86,13 +87,15 @@ frontmatter 必须位于文件开头，由 `---` 包围，采用检查器支持�
 
 ## 统一命令行输出
 
-定稿检查只使用 `scripts/check.py --full`。文本输出按文件分组，包含总行数和汇总计数。每条问题包含位置与源行；命中原文、原因和建议按工具可用性填充。JSON 输出在 `summary.files` 与 `findings` 中给同样的结构化字段。prose finding 还记录 `profile` 与 `rules_version`，便于复现规则版本。`location` 主要给 JSON 或 CSV 字段路径，Markdown 使用 `line`, `column`, `range_unit`, `source_line`。prose 规则的 `range_unit` 为 `unicode-scalar`，列号按 Unicode 码点计算，避免 emoji 改变编辑器位置。`--strict` 把必需工具跳过或失败视为阻断，`--article-type` 把文章结构检查并入同一入口。底层 `doc-studio` 适配脚本不是独立交付命令。
+定稿运行 `scripts/check.py --full`。文本输出按文件分组，列出总行数、问题数和失败数。`--format json` 在 `summary.files` 与 `findings` 中给出相同信息。Markdown 用 `line`、`column`、`source_line` 定位，JSON 和 CSV 用 `location`。文风检查记录 `profile` 与 `rules_version`，列号按 Unicode 码点计算。`--strict` 在必需工具跳过或失败时阻断。
+
+`--article-type` 对一份 Markdown 检查章节和图片。中英文标题见 [contracts.json](contracts.json)，例如“目标”和“非目标”是两个独立章节。代码示例里的标题和图片不参与检查。原稿优先用 `--source` 指定，否则依次在项目的 `sources/<相对路径>`、`sources/<文件名>` 和文章旁的 `sources/<文件名>` 查找。找不到时报告 `source.missing`。没有原稿的新文档按所属目录或 `doc_type` 检查。
 
 ## 场景 profile
 
 `assets/ai-style/profiles.json` 是场景规则的唯一配置源。profile 选择引擎 purpose，并可调整规则严重级或停用不适合该场景的规则。词汇表规则默认建议级，不作为阻断项。技术、PR、规则、提交和代码注释场景会停用公文套话；规则场景允许规范句的平行结构；提交和代码注释场景停用只适用于长文的节奏规则。profile 不得停用事实、代码保护或人工批准门。
 
-规则包与 `doc-studio/assets/banned-expressions.json` 必须由 `tools/sync_ai_style_catalog.py` 同步。`trace-evals/ai-tone/corpus.json` 与 `tools/ai_tone_benchmark.py` 守 seeded recall、clean-control pass rate、false-positive rate 和关键内容保留。分数是写作质量指标，不是 AI 作者身份概率。
+文风检查直接读取 `assets/ai-style/` 下的规则包。`tools/ai_tone_benchmark.py` 检查检出率、误报率和关键内容保留情况。分数不能用于判断作者身份。
 
 ## 跨文档标识图
 
@@ -120,13 +123,13 @@ python3 "<doc-guard-dir>/scripts/legacy_report.py" --output trace-evals/doc-guar
 
 ## 确定性事实门
 
-有 source packet 时运行：
+有原稿时运行：
 
 ```bash
 python3 "<doc-guard-dir>/scripts/check.py" --full <candidate.md> --source <source.md>
 ```
 
-检查器比较数字、强制情态、否定、标识符和命名实体，并检查数字顺序。缺失、强化、反转或强否定新增即阻断；其他新增项为 warning。该门不证明语义连贯，也不证明所有关系保留；这些仍需语义审查和人工批准。
+检查器比较数字、常用单位、义务与否定词、标识符和部分英文专名。丢失原值、改变数字顺序、加强义务或新增强否定会阻断交付。新增数字和专名会提示复核。脚本按词和数值比对，仍须对照原稿检查主体、条件和例外。
 
 ## 严重级
 

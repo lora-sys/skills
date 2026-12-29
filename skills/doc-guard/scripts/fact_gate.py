@@ -7,9 +7,14 @@ import re
 from collections import Counter
 from pathlib import Path
 
-NUMBER_RE = re.compile(r"(?<![A-Za-z])\d+(?:[.,:/-]\d+)*(?:\s?%|\s?(?:ms|s|KB|MB|GB|TB|days?|hours?|minutes?))?", re.IGNORECASE)
-MODAL_RE = re.compile(r"\b(?:must|shall|required|never|always|only|cannot|must not|may not|should not)\b", re.IGNORECASE)
-NEGATION_RE = re.compile(r"\b(?:not|no|never|without|except|unless|cannot)\b", re.IGNORECASE)
+NUMBER_RE = re.compile(
+    r"(?<![A-Za-z])\d+(?:[.,:/-]\d+)*(?:[ \t]*(?:%|毫秒|秒|分钟|小时|天|"
+    r"(?:ms|s|KB|MB|GB|TB|days?|hours?|minutes?|seconds?)(?![A-Za-z])))?", re.IGNORECASE
+)
+MODAL_RE = re.compile(r"\b(?:must|shall|required|never|always|only|cannot|may not|should not)\b|必须|应当|仅限", re.IGNORECASE)
+NEGATION_RE = re.compile(r"\b(?:not|no|never|without|except|unless|cannot)\b|不得(?!不)|禁止|严禁|不能|不可(?!能)|不允许|无需|除非", re.IGNORECASE)
+MANDATORY = {"must", "shall", "required", "cannot", "必须", "应当", "仅限"}
+STRONG_NEGATIONS = {"not", "no", "never", "cannot", "unless", "不得", "禁止", "严禁", "不能", "不可", "不允许", "无需", "除非"}
 IDENTIFIER_RE = re.compile(r"\b(?:[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+|[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+)\b")
 ENTITY_STOPWORDS = {
     "the", "this", "that", "these", "those", "it", "if", "in", "on", "at", "for", "from", "to", "and", "or", "but", "not", "no", "yes", "we", "you", "they", "he", "she",
@@ -18,10 +23,6 @@ ENTITY_STOPWORDS = {
 
 
 def entities(text: str) -> list[str]:
-    if text.startswith("---\n"):
-        end = text.find("\n---\n", 4)
-        if end != -1:
-            text = text[end + 5 :]
     text = re.sub(r"^#{1,6}\s+.*$", "", text, flags=re.MULTILINE)
     found = []
     for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
@@ -41,7 +42,7 @@ def facts(text: str) -> dict:
         if end != -1:
             text = text[end + 5 :]
     return {
-        "numbers": [match.group(0) for match in NUMBER_RE.finditer(text)],
+        "numbers": ["".join(match.group().split()) for match in NUMBER_RE.finditer(text)],
         "modals": [match.group(0).lower() for match in MODAL_RE.finditer(text)],
         "negations": [match.group(0).lower() for match in NEGATION_RE.finditer(text)],
         "identifiers": [match.group(0) for match in IDENTIFIER_RE.finditer(text)],
@@ -52,57 +53,36 @@ def facts(text: str) -> dict:
 def compare(source: str, candidate: str) -> dict:
     source_facts = facts(source)
     candidate_facts = facts(candidate)
-    source_numbers = Counter(source_facts["numbers"])
-    candidate_numbers = Counter(candidate_facts["numbers"])
-    source_modals = Counter(source_facts["modals"])
-    candidate_modals = Counter(candidate_facts["modals"])
-    source_negations = Counter(source_facts["negations"])
-    candidate_negations = Counter(candidate_facts["negations"])
-    source_identifiers = Counter(source_facts["identifiers"])
-    candidate_identifiers = Counter(candidate_facts["identifiers"])
-    source_entities = Counter(source_facts["entities"])
-    candidate_entities = Counter(candidate_facts["entities"])
-    missing_numbers = sorted(set(source_numbers) - set(candidate_numbers))
-    added_numbers = sorted(set(candidate_numbers) - set(source_numbers))
-    missing_modals = sorted((source_modals - candidate_modals).elements())
-    strengthened = sorted((Counter({key: value for key, value in candidate_modals.items() if key in {"must", "shall", "required", "cannot", "must not"}}) - source_modals).elements())
-    missing_negations = sorted((source_negations - candidate_negations).elements())
-    added_negations = sorted(set(candidate_negations) - set(source_negations))
-    strong_added_negations = [value for value in added_negations if value in {"not", "no", "never", "cannot", "unless"}]
-    soft_added_negations = [value for value in added_negations if value not in strong_added_negations]
-    missing_identifiers = sorted(set(source_identifiers) - set(candidate_identifiers))
-    added_identifiers = sorted(set(candidate_identifiers) - set(source_identifiers))
-    missing_entities = sorted(set(source_entities) - set(candidate_entities))
-    added_entities = sorted(set(candidate_entities) - set(source_entities))
-    shared = set(source_numbers) & set(candidate_numbers)
-    source_order = list(dict.fromkeys(value for value in source_facts["numbers"] if value in shared))
-    candidate_order = list(dict.fromkeys(value for value in candidate_facts["numbers"] if value in shared))
     errors = []
     warnings = []
-    if missing_numbers:
-        errors.append({"rule": "fact.number-missing", "values": missing_numbers})
-    if added_numbers:
-        warnings.append({"rule": "fact.number-added", "values": added_numbers})
+
+    for key, name in (("numbers", "number"), ("identifiers", "identifier"), ("entities", "entity")):
+        before, after = set(source_facts[key]), set(candidate_facts[key])
+        if before - after:
+            errors.append({"rule": f"fact.{name}-missing", "values": sorted(before - after)})
+        if after - before:
+            warnings.append({"rule": f"fact.{name}-added", "values": sorted(after - before)})
+
+    shared = set(source_facts["numbers"]) & set(candidate_facts["numbers"])
+    source_order = list(dict.fromkeys(value for value in source_facts["numbers"] if value in shared))
+    candidate_order = list(dict.fromkeys(value for value in candidate_facts["numbers"] if value in shared))
     if source_order != candidate_order:
         errors.append({"rule": "fact.number-order", "source": source_order, "candidate": candidate_order})
-    if missing_modals:
-        errors.append({"rule": "fact.modality-missing", "values": missing_modals})
-    if strengthened:
-        errors.append({"rule": "fact.modality-strengthened", "values": strengthened})
-    if missing_negations:
-        errors.append({"rule": "fact.negation-missing", "values": missing_negations})
-    if strong_added_negations:
-        errors.append({"rule": "fact.negation-added", "values": strong_added_negations})
-    if soft_added_negations:
-        warnings.append({"rule": "fact.negation-soft-added", "values": soft_added_negations})
-    if missing_identifiers:
-        errors.append({"rule": "fact.identifier-missing", "values": missing_identifiers})
-    if added_identifiers:
-        warnings.append({"rule": "fact.identifier-added", "values": added_identifiers})
-    if missing_entities:
-        errors.append({"rule": "fact.entity-missing", "values": missing_entities})
-    if added_entities:
-        warnings.append({"rule": "fact.entity-added", "values": added_entities})
+
+    for key, name in (("modals", "modality"), ("negations", "negation")):
+        original, revised = Counter(source_facts[key]), Counter(candidate_facts[key])
+        if missing := original - revised:
+            errors.append({"rule": f"fact.{name}-missing", "values": sorted(missing.elements())})
+        added = revised - original
+        if key == "modals":
+            strengthened = sorted(value for value in added.elements() if value in MANDATORY)
+            if strengthened:
+                errors.append({"rule": "fact.modality-strengthened", "values": strengthened})
+        else:
+            if strong := added.keys() & STRONG_NEGATIONS:
+                errors.append({"rule": "fact.negation-added", "values": sorted(strong)})
+            if soft := added.keys() - STRONG_NEGATIONS:
+                warnings.append({"rule": "fact.negation-soft-added", "values": sorted(soft)})
     return {"source": source_facts, "candidate": candidate_facts, "errors": errors, "warnings": warnings, "pass": not errors}
 
 

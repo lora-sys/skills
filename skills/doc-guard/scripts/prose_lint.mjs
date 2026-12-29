@@ -177,7 +177,7 @@ const output = input.items.map((item) => {
     text: issue.text,
     ...(issue.start == null ? { document: true } : lineCol(issue.start)),
     why: issue.rule.reason,
-    suggestion: issue.rule.rewrite,
+    suggestion: issue.rule.suggestion,
     learn_more: issue.rule.docs,
   }));
   const autofixIssues = filteredIssues.filter((issue) => safeAutofixRules.has(issue.rule.id) && (!safeAutofixText[issue.rule.id] || safeAutofixText[issue.rule.id].test(issue.text.trim())));

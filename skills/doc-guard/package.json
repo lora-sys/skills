@@ -1,5 +1,8 @@
 {
   "name": "doc-guard",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "markdownlint-cli2": "0.24.2"
+  }
 }

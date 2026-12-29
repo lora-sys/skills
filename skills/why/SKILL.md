@@ -12,4 +12,10 @@ disable-model-invocation: true
 
 # Why
 
+## Writing mode for PRs and Issues
+
+Use the request, report, decision record, or observed impact to explain why the change matters. Explain who faces the problem and what happens to them. Cite the source when available. If the motive or root cause is unknown, say so. Do not infer intent from the diff. Return the rationale to the draft without starting a separate history investigation.
+
+## Standalone investigation
+
 Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.

@@ -63,7 +63,7 @@ Delete filler when the remaining sentence is complete. Do not invent evidence to
 
 ## Evidence and limits
 
-Run `python3 tools/ai_tone_benchmark.py` from the skills repository after rule or profile changes. The corpus measures seeded-rule recall, clean-control pass rate, false positives, and preservation of critical content. It does not estimate AI authorship probability. Do not use these checks to evade detectors or claim that a text is human-written.
+When changing a rule, check the sentence that exposed the problem and a similar sentence that should pass. A style check cannot identify the author. Do not use these checks to evade detectors or claim that a text is human-written.
 
 <!-- unslop-examples:start -->
 ## Adding soul

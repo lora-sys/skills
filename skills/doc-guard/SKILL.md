@@ -30,4 +30,4 @@ python3 "<doc-guard-dir>/scripts/check.py" --text "待检查的短文" --profile
 - 有原稿时加 `--source`，一次核对一份改稿。`--article-type` 支持 `prd`、`adr`、`plan`、`report`、`rules`，检查中英文章节、图片和原稿。不要拿改稿本身当原稿。
 - 修复全部 `error`，逐条核对 `warning`，说明保留理由。改完重跑，报告检查范围、结果和未决问题。脚本无法证明主语、因果、意图和例外都保留了。
 
-目录、字段、场景、术语白名单和输出格式见[文档契约](references/contracts.md)。规则来源见[上游说明](references/upstream.md)。维护规则或检查器时运行[回归测试清单](evals/manifest.json)，不放宽阈值。
+目录、字段、场景、术语白名单和输出格式见[文档契约](references/contracts.md)。规则来源见[上游说明](references/upstream.md)。改规则或检查器时，用相关的误报和漏报样本验证，不放宽阈值。

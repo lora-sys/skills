@@ -16,10 +16,10 @@
 | 多候选同场比较、race、bakeoff | `skill:arena` |
 | 竞争设计、对抗审查、找盲点 | `skill:council` |
 | 并行切片、race、gauntlet | `skill:swarm`，并遵循 `references/worker-contract.md` |
-| 新行为或测试驱动开发 | `playbooks/backend-feature.md` / `playbooks/web-feature.md`；回归测试先行见 `playbooks/bug-fix.md` |
+| 新行为或测试驱动开发 | `playbooks/backend-feature.md` / `playbooks/web-feature.md`；修复缺陷见 `playbooks/bug-fix.md` |
 | TypeScript 类型、签名或模式 | `skill:engineering-principles`（TypeScript 规则） |
 | 真实入口验收 | `skill:functional-verification` |
-| 生成项目验收技能 | `skill:create-verification-skill` |
+| 用户明确要求生成项目验收技能 | `skill:create-verification-skill` |
 | 维护项目验收技能 | `skill:maintain-verification-skill` |
 | 测量、速度或吞吐声明 | `skill:debug`，再走 `playbooks/perf-issue.md`；先过 [benchmark checklist](../../debug/references/benchmark-checklist.md) |
 | 性能回退、优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md` |
@@ -27,12 +27,12 @@
 | 已有 trace、heap 或性能日志 | `playbooks/trace-forensics.md`，不重跑覆盖原始 artifact |
 | diff 的调用方与潜在影响 | `references/blast-radius.md` |
 | 并发、租约、重试、不变量、一致性、资源或授权风险 | `references/verification-routing.md`，复用已有项目检查 |
-| 生成形式化验证技能 | `skill:create-formal-verification-skill` |
+| 用户明确要求生成形式化验证技能 | `skill:create-formal-verification-skill` |
 | 维护已有形式化验证 | `skill:maintain-formal-verification-skill` |
 | TLA+ 状态模型或 Lean 证明审计 | `skill:statechart` |
 | 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载 `skill:figure-it-out` |
 | 多阶段、多 PR 或落地顺序 | `playbooks/multi-phase-plan.md` |
-| 目标、分数或质量迭代 | `playbooks/goal-eval.md` |
+| 用户指定指标或对照结果，要求迭代优化 | `playbooks/goal-eval.md` |
 | 抛弃型原型 | `playbooks/prototype.md` |
 
 ## 代码、文档与审查
@@ -49,7 +49,7 @@
 | 死代码、无用抽象、重复实现 | `playbooks/code-cleanup.md` |
 | agent-facing prose、规则或文档 | `skill:no-prose`；仓库范围清理走 `playbooks/code-cleanup.md` |
 | 用户纠正或重复错误 | `skill:correct` |
-| 系统性复盘 | `playbooks/reflect.md`；教训捕获见 `playbooks/skill-authoring.md` |
+| 系统性复盘 | `playbooks/reflect.md` |
 | 捕获用户工作方式 | `references/automate-me.md` |
 | 写或改 skill | `playbooks/skill-authoring.md` |
 | 仓库文档起草、改写、审稿或格式修复 | `playbooks/documentation.md` + `skill:doc-guard`；只修格式时跳过起草步骤 |

@@ -42,4 +42,4 @@ Attribution: rules from Naturable (https://naturable.app), CC BY 4.0.
 
 ## Update rule
 
-Update the package, commit, engine version, rule pack versions, tests, and this file together. Keep the upstream `en.json` and `zh.json` files intact. Add local rules to `local-en.json` or `local-zh.json`. Record the false positive or missed issue, then run `python3 tools/ai_tone_benchmark.py` in the skills repository.
+When you update the package, record the commit and versions here. Keep the upstream `en.json` and `zh.json` files intact. Add local rules to `local-en.json` or `local-zh.json`. Use `scripts/check.py --text` to check the affected wording and a similar sentence that should pass.

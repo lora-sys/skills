@@ -6,21 +6,22 @@ disable-model-invocation: true
 
 # Lora help
 
-Reply to the user's question and link the local file that defines the detail. A request to do work is not a help question. Bug reports are auto-routed to `skill:debug`. Other work starts with `skill:lora-mode` or the skill identifier the user gave. The `oil-ui`, `oil-frontend`, `oil-ux`, and `oil-motion-effect` mirrors keep upstream implicit invocation. Every other skill except `debug` needs an explicit call.
+Answer the question without starting the work. If the user names a skill, start with its `SKILL.md`. Otherwise use the matching entry below. Stop when you have the answer. Do not load `lora-mode` unless the user invokes it.
 
 ## Find the answer
 
 | Question | Read |
 |---|---|
-| Install or discover skills | [`../../README.md`](../../README.md), [`skill:setup-lora-skills`](../setup-lora-skills/SKILL.md) |
-| Start or route a task | [`skill:lora-mode`](../lora-mode/SKILL.md) |
-| Pick a workflow | [`routing-matrix.md`](../lora-mode/references/routing-matrix.md) |
-| Pick a playbook | [`SKILL.md`](../lora-mode/SKILL.md) and `lora-mode/playbooks/` |
+| Install a skill | [Setup](../setup-lora-skills/SKILL.md) |
+| Phrase a request | State the goal, constraints, and one observable result. Example: “Fix the setup link and check that it opens. Leave other wording intact.” |
+| Pick a workflow or playbook in `lora-mode` | [Routing matrix](../lora-mode/references/routing-matrix.md) |
 | Pick a principle | [`skill:engineering-principles`](../engineering-principles/SKILL.md) |
-| Worker or host behavior | [`worker-contract.md`](../lora-mode/references/worker-contract.md), [`host-adapters.md`](../lora-mode/references/host-adapters.md) |
+| Worker responsibilities | [Worker contract](../lora-mode/references/worker-contract.md) |
+| Host behavior | [Host adapters](../lora-mode/references/host-adapters.md) |
 | Prove behavior | [`functional-verification`](../functional-verification/SKILL.md), `create-verification-skill`, `maintain-verification-skill` |
 | Formal verification | `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart` |
-| Governance or provenance | [`../../docs/skill-governance.md`](../../docs/skill-governance.md), [`../../docs/engineering-workflow.md`](../../docs/engineering-workflow.md) |
+
+If the user asks about [maintenance policy](../../docs/skill-governance.md) or [upstream sources](../../NOTICE), consult the corresponding file in the source repository. Skip both for routine edits and usage questions.
 
 ## Skill map
 
@@ -29,13 +30,11 @@ Reply to the user's question and link the local file that defines the detail. A 
 - Explore a product idea, test feasibility, compare alternatives, or scope the first version: `brainstorm`.
 - Design and assess: `architecture-design`, `arena`, `council`, `blast-radius`.
 - Draft a PR or Issue: `pr-open` or `issue-draft`. Both use `why` for impact and `how` for behavior. Each works without invoking `lora-mode`.
-- Use and verify: `technical-writing`, `unslop`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart`.
+- Write or edit: `technical-writing`, `unslop`.
 - Clean and improve: `no-comments`, `no-prose`, `correct`; 复盘、教训捕获与工作方式捕获见 `lora-mode` 的 playbooks/references。
 - Parallel work: `swarm`, under `lora-mode` worker rules.
-- Setup: `setup-lora-skills`.
-- Engineering principles and TypeScript rules: `engineering-principles`.
 
-Read a skill's frontmatter before recommending it. Give one explicit call, such as `$sharpen` or `/no-comments`. Bug reports use `debug` automatically; `oil-ui`, `oil-frontend`, `oil-ux`, and `oil-motion-effect` keep upstream implicit invocation. Do not recommend `/poteto-mode`. Absent from this installation.
+Check the chosen skill's frontmatter before recommending it. Bug reports use `debug` automatically. `oil-ui`, `oil-frontend`, `oil-ux`, and `oil-motion-effect` keep upstream implicit invocation. Other skills require an explicit call.
 
 For Codex global installs, the shared copy is `~/.agents/skills/`. Codex may hide skills marked for explicit calls from its model-visible list. Use `$skill` when the host exposes it. Otherwise read the installed `SKILL.md` and label that as a fallback, not native discovery.
 

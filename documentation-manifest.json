@@ -28,16 +28,6 @@
       }
     },
     {
-      "path": "trace-evals",
-      "policy": {
-        "owner": "lora-sys",
-        "allowed_formats": ["md", "json", "csv"],
-        "allowed_types": ["markdown", "eval-cases", "eval-results", "json"],
-        "require_owner": false,
-        "generated": false
-      }
-    },
-    {
       "path": "skills/*/references",
       "policy": {
         "owner": "skill-maintainer",

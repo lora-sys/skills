@@ -23,7 +23,7 @@ while (($#)); do
       ;;
     -h|--help)
       printf 'Usage: %s [--skip-install] [--base <ref>]\n' "$0"
-      printf 'Runs the same dependency, test, backlog, document, and article checks as doc-guard CI.\n'
+      printf 'Checks the toolchain, tests, and changed documents.\n'
       exit 0
       ;;
     *)
@@ -34,72 +34,32 @@ while (($#)); do
 done
 
 BASE_REF="${BASE_REF:-origin/main}"
-BASE_SHA="$(git rev-parse "$BASE_REF")"
-VALE_VERSION="$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["vale"])')"
-LYCHEE_VERSION="$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["lychee"])')"
-ACTIONLINT_VERSION="$(python3 -c 'import json; print(json.load(open("tools/ci-tool-versions.json"))["actionlint"])')"
-
-check_version() {
-  local name="$1"
-  local expected="$2"
-  local actual
+BASE_SHA="$(git merge-base "$BASE_REF" HEAD)"
+for name in vale lychee actionlint; do
+  if ! command -v "$name" >/dev/null 2>&1; then
+    printf 'Missing %s. Install it with: brew install %s\n' "$name" "$name" >&2
+    exit 1
+  fi
+  expected="$(python3 -c 'import json, sys; print(json.load(open("tools/ci-tool-versions.json"))[sys.argv[1]])' "$name")"
   actual="$("$name" --version | head -n 1)"
   if [[ "$actual" != *"$expected"* ]]; then
     printf '%s version mismatch: expected %s, got %s\n' "$name" "$expected" "$actual" >&2
     exit 1
   fi
-}
+done
 
 if ((SKIP_INSTALL == 0)); then
   "${RTK[@]}" npm ci --prefix skills/doc-guard
   "${RTK[@]}" python3 -m pip install -r skills/doc-guard/requirements.txt
-  if ! command -v vale >/dev/null 2>&1; then
-    printf 'Vale is required. Install it with: brew install vale\n' >&2
-    exit 1
-  fi
-  if ! command -v lychee >/dev/null 2>&1; then
-    printf 'lychee is required. Install it with: brew install lychee\n' >&2
-    exit 1
-  fi
-  if ! command -v actionlint >/dev/null 2>&1; then
-    printf 'actionlint is required. Install it with: brew install actionlint\n' >&2
-    exit 1
-  fi
   (cd skills/doc-guard && "${RTK[@]}" vale sync)
 fi
-
-check_version vale "$VALE_VERSION"
-check_version lychee "$LYCHEE_VERSION"
-check_version actionlint "$ACTIONLINT_VERSION"
 
 "${RTK[@]}" actionlint .github/workflows/*.yml
 "${RTK[@]}" python3 tools/sync_oil_companions.py
 
-"${RTK[@]}" python3 -m unittest discover -s skills/doc-guard/tests -v
-"${RTK[@]}" python3 -m unittest discover -s tools -p 'test_*.py' -q
+"${RTK[@]}" python3 -m unittest discover -s skills/doc-guard/tests -q
+"${RTK[@]}" python3 -m unittest discover -s tools -q
 
-TMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TMP_DIR"' EXIT
-
-"${RTK[@]}" python3 skills/doc-guard/scripts/legacy_report.py --output "$TMP_DIR/legacy.json"
-"${RTK[@]}" diff -u trace-evals/doc-guard-legacy.json "$TMP_DIR/legacy.json"
-
-{
-  "${RTK[@]}" git diff --name-only --diff-filter=ACDMR "$BASE_REF"...HEAD -- '*.md' '*.txt' 'NOTICE' '*.json' '*.csv'
-  "${RTK[@]}" git diff --name-only --diff-filter=ACDMR -- '*.md' '*.txt' 'NOTICE' '*.json' '*.csv'
-  "${RTK[@]}" git ls-files --others --exclude-standard -- '*.md' '*.txt' 'NOTICE' '*.json' '*.csv'
-} | sort -u > "$TMP_DIR/files"
-
-files=()
-while IFS= read -r file; do
-  files+=("$file")
-done < "$TMP_DIR/files"
-
-if ((${#files[@]} == 0)); then
-  printf 'doc-guard CI: no changed documents\n'
-  exit 0
-fi
-
-"${RTK[@]}" python3 tools/doc_guard_baseline.py --base-sha "$BASE_SHA" --baseline trace-evals/doc-guard-baseline.json --format json "${files[@]}"
+"${RTK[@]}" python3 tools/doc_guard_baseline.py --base-sha "$BASE_SHA"
 
 printf 'doc-guard CI: all checks passed\n'

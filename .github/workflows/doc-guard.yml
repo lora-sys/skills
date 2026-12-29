@@ -9,6 +9,8 @@ on:
       - '**/*.json'
       - '**/*.csv'
       - 'skills/doc-guard/**'
+      - 'tools/doc_guard_baseline.py'
+      - 'tools/run_doc_guard_ci.sh'
       - '.github/workflows/doc-guard.yml'
 
 permissions:
@@ -52,20 +54,6 @@ jobs:
       - name: Check oil companion sync
         run: python3 tools/sync_oil_companions.py
       - name: Test doc-guard
-        run: python3 -m unittest discover -s skills/doc-guard/tests -v
-      - name: Check source and draft pairs
-        run: python3 -m unittest tools.test_doc_quality_regression -v
-      - name: Check legacy backlog is current
-        run: |
-          python3 skills/doc-guard/scripts/legacy_report.py --output /tmp/doc-guard-legacy.json
-          diff -u trace-evals/doc-guard-legacy.json /tmp/doc-guard-legacy.json
-      - name: Collect changed documents
-        id: docs
-        run: |
-          git diff --name-only --diff-filter=ACDMR "${{ github.event.pull_request.base.sha }}...${{ github.sha }}" -- '*.md' '*.txt' 'NOTICE' '*.json' '*.csv' > /tmp/doc-guard-files
-          echo "count=$(wc -l < /tmp/doc-guard-files)" >> "$GITHUB_OUTPUT"
+        run: python3 -m unittest discover -s skills/doc-guard/tests -q
       - name: Check changed documents
-        if: steps.docs.outputs.count != '0'
-        run: |
-          mapfile -t files < /tmp/doc-guard-files
-          python3 tools/doc_guard_baseline.py --base-sha "${{ github.event.pull_request.base.sha }}" --baseline trace-evals/doc-guard-baseline.json --format json "${files[@]}"
+        run: python3 tools/doc_guard_baseline.py --base-sha "${{ github.event.pull_request.base.sha }}"

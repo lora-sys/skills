@@ -144,7 +144,6 @@ test('a refreshed PR verifies its prior head task while retaining the merge-base
   assert.equal(JSON.parse(rejected.stdout).diagnostics[0].code, 'verification/wrong-task-snapshot');
 });
 
-// test-quality: allow text-artifact - source reads build git fixtures; assertions verify generated PR receipt markdown
 test('pinned CLI reviews an exact base and head with renamed source and preserves the last complete report', t => {
   const f = fixture(t);
   const source = fs.readFileSync(path.join(f.root, 'b.ts'), 'utf8');

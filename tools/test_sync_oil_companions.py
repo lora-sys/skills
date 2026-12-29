@@ -1,15 +1,12 @@
 from __future__ import annotations
 
-import importlib.util
+import contextlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
 
-TOOLS = Path(__file__).resolve().parent
-SPEC = importlib.util.spec_from_file_location("sync_oil_companions", TOOLS / "sync_oil_companions.py")
-assert SPEC and SPEC.loader
-module = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(module)
+from tools import sync_oil_companions as module
 
 
 class SyncOilCompanionsTests(unittest.TestCase):
@@ -24,12 +21,13 @@ class SyncOilCompanionsTests(unittest.TestCase):
                 (overlay / "references").mkdir(parents=True)
                 (overlay / "skill-intro.md").write_text("> Lora overlay\n", encoding="utf-8")
                 (overlay / "references/lora-integration.md").write_text("# Integration\n", encoding="utf-8")
-            self.assertEqual(module.sync(root, False), 1)
-            self.assertEqual(module.sync(root, True), 0)
-            self.assertEqual(module.sync(root, False), 0)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(module.sync(root, False), 1)
+                self.assertEqual(module.sync(root, True), 0)
+                self.assertEqual(module.sync(root, False), 0)
             skill = (root / "skills/oil-ux/SKILL.md").read_text(encoding="utf-8")
             self.assertIn("> Lora overlay", skill)
-            self.assertTrue((root / "skills/oil-ux/references/lora-integration.md").is_file())
+            self.assertEqual((root / "skills/oil-ux/references/lora-integration.md").read_text(), "# Integration\n")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 # Encode Lessons in Structure
 
-If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure mode.
+When the same mistake recurs, look for a design that prevents it. If contributors often forget to update a second copy of a value, let both callers read the same source.
 
-**Corollary:** if the fix is structural, only use the structural fix. The instruction is the symptom.
+Drop the reminder once the fix removes the cause. Explain any remaining exception where a person must make a choice.

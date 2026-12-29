@@ -4,10 +4,10 @@
     "AGENTS.md",
     "CLAUDE.md",
     "docs/skill-governance.md",
-    "trace-evals/test-plan.md"
+    "docs/pstack-skill-coverage.md"
   ],
   "budgets": {
-    "AGENTS.md": {"max_lines": 150, "max_bytes": 8192},
+    "AGENTS.md": {"max_lines": 150, "max_bytes": 5000},
     "CLAUDE.md": {"max_lines": 20, "max_bytes": 1024},
     "README.md": {"max_lines": 180, "max_bytes": 12288},
     "skills/lora-mode/SKILL.md": {"max_lines": 100, "max_bytes": 9000}
@@ -20,7 +20,6 @@
   ],
   "duplicate_globs": [
     "skills/lora-mode/playbooks/*.md",
-    "skills/lora-mode/references/*.md",
-    "skills/lora-mode/evals/*.md"
+    "skills/lora-mode/references/*.md"
   ]
 }

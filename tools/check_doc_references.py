@@ -20,7 +20,7 @@ ROOT_FILES = {
     "documentation-manifest.json",
     "skills-lock.json",
 }
-TOP_NAMES = {"tools", "skills", "docs", "trace-evals", "assets", ".github"}
+TOP_NAMES = {"tools", "skills", "docs", "assets", ".github"}
 TOP_PREFIXES = tuple(f"{name}/" for name in TOP_NAMES)
 COMMAND_PREFIXES = ("python3 ", "node ", "bash ", "sh ", "tools/", "skills/")
 

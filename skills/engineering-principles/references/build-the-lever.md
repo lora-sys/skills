@@ -1,8 +1,5 @@
-# Build the Lever
+# Reuse project tools
 
-When the work isn't trivial, build the tool that does it (a codemod, script, generator, or rerunnable check) instead of doing it by hand. The bar is triviality, not repetition. Skip the tool only for a couple of obvious edits.
+Start with an existing command or a direct check. Use a temporary script if it reduces mistakes during a bulk edit. Try it on one item, verify the result, then run the rest. Remove the script after use.
 
-- Do the first unit by hand, then build the tool and prove it by rerunning it on that unit. Make it safe to rerun.
-- A deterministic tool is better than delegating to several workers. When you do delegate, write the recipe, the verification contract, and the fences as one skill the delegates read and cannot edit.
-- Applying this produces a file. No script, codemod, generator, or delegate skill in the diff means you didn't apply it. Commit it when the work continues after the session ends.
-- Build the smallest script that does or proves the job, never a framework.
+Before adding a tool to the project, identify the recurring task that existing tools cannot handle. A repeated check by itself does not justify a new test runner or CI job.

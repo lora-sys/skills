@@ -27,8 +27,6 @@
     { "pattern": "skills/archify/*.md", "type": "upstream-reference" },
     { "pattern": "skills/archify/**/*.md", "type": "upstream-reference" },
     { "pattern": "documentation-manifest.json", "type": "documentation-manifest" },
-    { "pattern": "trace-evals/*cases*.json", "type": "eval-cases" },
-    { "pattern": "trace-evals/*.csv", "type": "eval-results" },
     { "pattern": "skills/*/SKILL.md", "type": "skill" },
     { "pattern": "AGENTS.md", "type": "rules" },
     { "pattern": "CLAUDE.md", "type": "rules" },
@@ -44,8 +42,7 @@
       "format": "markdown"
     },
     "documentation-manifest": {
-      "format": "json",
-      "schema": "documentation-manifest.schema.json"
+      "format": "json"
     },
     "unslop": {
       "format": "markdown",
@@ -84,27 +81,6 @@
       "format": "markdown",
       "required_frontmatter": ["name", "description"],
       "prose": true
-    },
-    "eval-cases": {
-      "format": "json",
-      "schema": "eval-cases.schema.json",
-      "id_required": true,
-      "prose_fields": [
-        "title",
-        "task",
-        "expected_events",
-        "allowed_alternatives",
-        "forbidden",
-        "judge",
-        "notes",
-        "provenance",
-        "status"
-      ]
-    },
-    "eval-results": {
-      "format": "csv",
-      "schema": "eval-results.schema.json",
-      "prose_columns": ["summary", "notes"]
     }
   }
 }

@@ -1,38 +1,15 @@
 ---
 name: correct
-description: 找出 agent 在本仓库反复犯的错误并让它们无法再发生，优先用架构、类型、lint、测试，最后写文档，并用真实历史错误验证；用户纠正后使用或用于 /correct。
+description: 根据用户纠正或真实出错记录，找出重复错误的原因并修复。用于 /correct。
 disable-model-invocation: true
 ---
-## Lora runtime overrides
 
-- Follow the current user request and this skill. When the user explicitly invokes `skill:lora-mode`, its opening restatement, routing, permissions, and completion contract also applies and overrides conflicting upstream defaults.
-- Keep the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults.
-- Map Cursor tools and paths through the host adapter table in `../lora-mode/references/host-adapters.md`. Do not commit, push, publish, deploy, or delete without the authorization the user requires.
+# 修复反复出现的错误
 
+从用户指出的错误和对应入口开始。先复现，再看出错位置和直接调用方。需要判断是否反复出现时，查同一路径的历史记录。两次独立出现才算重复。
 
-# Correct
+1. 找出哪种设计让错误容易发生。例如两份清单需要手动同步，就让调用方共用一个来源。
+2. 优先消除出错路径。必要时在入口用已有类型、校验或权限约束拒绝无效操作。只有必须由人判断的例外才补充说明。
+3. 用原来出错的操作验证修复，同时确认正常操作仍能完成。现有检查漏掉具体行为错误时，才在相关测试里补一个能重现它的用例。
 
-The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
-
-Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
-
-## Find the mistake classes
-
-First, read recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
-
-## Fix each class at the highest level that works
-
-1. **Eliminate it with architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.
-2. **Enforce it with types so the bad state can't be written.** If bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
-3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
-4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
-
-## Fix and prove
-
-Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human's approval.
-
-## Keep the rule table
-
-Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
-
-**Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.
+说明原因、修复和实际结果。一次纠正不需要新增规则表、回归框架或 CI。删除、提交、推送和发布按用户授权执行。

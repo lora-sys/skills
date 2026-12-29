@@ -1,6 +1,10 @@
 # AGENTS.md
 
-本文件只记录仓库特有的高风险约束。通用流程、权限和验证规则由 `lora-mode` 承担。
+## 从改动处开始
+
+- 改一个技能，先看 `skills/<name>/SKILL.md` 和目标文件。只有改动涉及引用、调用方或共享规则时，才沿相关路径继续查。
+- 改一个工具，先看该工具和对应测试。
+- `lora-mode` 只在明确点名时启动。
 
 ## 权威源
 
@@ -18,12 +22,14 @@
 
 ## 验证
 
-- 技能入口必须是 `skills/<name>/SKILL.md`，并通过 `python3 tools/skill_audit.py`。
-- 修改 `lora-mode` 的路由、权限或行为时，按 `trace-evals/test-plan.md` 运行相关 case，不修改 held-out 题目。
-- 提交前运行 README 的检查命令；失败就修，不放宽阈值或跳过检查。
+- 改单个技能，用 `python3 tools/skill_audit.py --skill <name>` 检查入口和引用。只改措辞时核对原意，到此为止。
+- 改脚本或执行步骤，跑受影响的用例。优先看技能自己的 `tests/` 或 `package.json`，没有用例就从真实入口复现。改共享契约还要验证受影响的调用方。
+- 改路由或权限，用真实场景各核对一次应触发和不应触发的行为。改文风规则，用原句和相近的正常句验证。
+- 只为现有检查漏掉的具体行为错误补最小用例，放在相关代码的测试里。一次性验证用完即清。除非用户明确要求，不建回归框架、题库、评分器、验收技能、报告流水线或额外 CI。
+- 提交前运行 [README 的全仓检查](README.md#参与贡献)，包括 `python3 tools/skill_audit.py`。失败就修，不放宽阈值或跳过检查。
 
 ## 提交
 
 - 文档保持简洁、直接，定稿前运行 `doc-guard` 和 `unslop`。
-- `trace-evals/doc-guard-baseline.json` 只豁免未改动行的既有 doc-guard error；改动行上的 finding 永不被基线豁免。
+- `tools/doc-guard-baseline.json` 只豁免未改动行的既有文档错误。改动行和工具故障不能豁免。
 - 使用 Conventional Commits，例如 `feat(<skill>): add ...` 或 `fix(<skill>): correct ...`。

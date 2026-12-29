@@ -1,51 +1,15 @@
 ---
 name: no-prose
-description: 审计面向 agent 的无结构散文，把可执行规则替换为代码、类型、lint 与测试，并用盲化消融删减剩余文字；用于 /no-prose。
+description: 清理给代理阅读的重复、过时或无效指令，保留影响实际行为的判断和权限边界。用于 /no-prose。
 disable-model-invocation: true
 ---
-## Lora runtime overrides
 
-- Follow the current user request and this skill. When the user explicitly invokes `skill:lora-mode`, its opening restatement, routing, permissions, and completion contract also applies and overrides conflicting upstream defaults.
-- Use the current host model, cost, reasoning, review budget, and subagent-model configuration. Do not copy Pstack model slugs or defaults.
-- Map Cursor tools and paths through the host adapter table in `../lora-mode/references/host-adapters.md`. Do not commit, push, publish, deploy, or delete without the authorization the user requires.
+# 清理代理指令
 
-# No prose
+先读用户指定的文件。对每条指令，找出删掉它会改变的决定或操作。只在引用、权限或共享约束有变化时追查调用方。
 
-Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
+- 代码、类型或现有命令已表达的事实，保留必要入口即可。同一规则保留一个来源。
+- 保留难以推断的业务理由、授权条件、例外、许可证和用户要求逐字保留的内容。证据不足时标出疑问。
+- 修改后核对原意、入口和链接。行为改变时从对应入口核对结果。日常清理不生成题库、评分器、额外测试框架或报告。
 
-Scope defaults to the repository root, or to the directories and files the caller names.
-
-## 1. Inventory and classify
-
-List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, your harness's rules and skills folders (`.cursor/rules/**` and `.cursor/skills/**` in Cursor, `.claude/rules/**` and `.claude/skills/**` in Claude Code, `.agents/skills/**` in Codex, OpenCode, and others), and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment.
-
-## 2. Enforce first and delete dead prose
-
-Apply the **encode-lessons-in-structure** principle in `skill:engineering-principles` before ablating any prose.
-
-1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.
-2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages state the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.
-3. Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.
-4. Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills or path-scoped rules instead of moving them into always-on root files.
-
-If zero prose survives Step 2, or if you are reviewing one short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. When the caller only asked for an audit and pruned files across multiple docs, close with a brief next-step pointer to Step 3 for the surviving prose instead of padding the reply with an unrun plan.
-
-## 3. Run a blinded ablation eval on surviving prose
-
-Follow the [Eval playbook](../lora-mode/playbooks/eval.md) of the **lora-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.
-
-1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
-2. Pre-register the prune rule before running any arm. Drop the larger text set unless its median is at least 2 points higher than the smaller set's and it doesn't add probe regressions.
-3. Run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test:
-   - Condition A has the full current instructions and skills.
-   - Condition B has domain-only instructions.
-   - Condition C has minimal root instructions only, with zero skills and zero extra docs.
-4. Audit every run's raw transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
-5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, counterbalancing order for pairwise comparisons.
-
-## 4. Report, prune by the rule, and encode failures
-
-1. Report the scorecard across Conditions A, B, and C with medians, replicate spreads, probe pass rates, and byte sizes before and after.
-2. List every doc and skill that was never opened, every leak or blinding defect found in transcripts or artifacts, and every case where extra text helped or hurt.
-3. Delete every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar.
-4. Convert every recurring failure mode seen across replicates into a test, type, or lint instead of adding new prose.
+仅当用户明确要求全仓盲测时，才使用 [文档循环](../lora-mode/playbooks/code-cleanup.md#文档循环唯一权威正文)。实验材料放在隔离的临时目录。委派、付费、删除和外部写入分别遵守用户授权。

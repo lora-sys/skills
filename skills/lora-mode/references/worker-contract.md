@@ -35,7 +35,7 @@ Read /absolute/path/to/skills/show-me-your-work/SKILL.md before starting work.
 - 按需启动进程，不预开闲置资源。浏览器（含 ego lite）、终端、dev server、构建/测试进程只开当前任务需要的数量。
 - 浏览器自动化只允许 Orca 内置浏览器、ego lite 或 Ardia；禁止自行启动无头 Chromium、Playwright、Puppeteer、chrome-headless-shell 等额外浏览器内核。
 - 验证完成立即关闭自己启动的浏览器标签/渲染器、dev server、预览、测试 runner、临时终端和后台任务，不留到下次。
-- 返回前检查自己的进程树（`ps` 或 Orca 面板），确认没有本任务残留的 node、ego/Chromium 渲染器、codegraph、magpie MCP、SkyComputerUse、uvx、dev server 等子进程。有则 TERM，并清理临时文件、截图和日志。只清理本任务启动或明确归属本任务的资源，不杀共享服务、其他会话或系统进程。
+- 返回前检查自己的进程树（`ps` 或 Orca 面板），确认没有本任务残留的 node、ego/Chromium 渲染器、magpie MCP、SkyComputerUse、uvx、dev server 等子进程。有则 TERM，并清理临时文件、截图和日志。只清理本任务启动或明确归属本任务的资源，不杀共享服务、其他会话或系统进程。
 - 返回前运行 `~/.local/bin/orca-clean-lint`（每会话子进程上限 15，并检查空闲会话挂子进程、孤儿 MCP 进程和陈旧浏览器渲染器），退出码必须为 0，并逐项完成下方收尾清单。若失败，先清理本任务、本会话残留并重跑；其他 bot 的违规只报告，不越权清理。
 - 任务结束时释放 worker 会话、终端和子进程，不让闲置会话长期挂载 MCP 或浏览器子进程。
 - 返回 `PASS` 必须包含当前 head 的真实证据。没有运行、工具缺失、范围未覆盖或只能推测时返回 `ISSUES` 或 `BLOCKED`。

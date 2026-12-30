@@ -76,7 +76,6 @@ disable-model-invocation: true
 
 ## 证据与权限
 
-- 仓库有 `.codegraph/` 且工具可用才使用；未获授权不初始化、安装或配置。
 - 报告对应最新 head 的真实证据。真实入口用 `skill:functional-verification`；PR/Issue 正文按 `references/change-impact.md`。
 - 提交、PR/Issue、部署、发布、付费、外部消息和不可逆操作各守授权边界。精确规则以 `references/authorization.md` 为唯一权威正文，项目 `AGENTS.md` 明确禁令优先。
 - 自主执行不扩大权限。`full-stop` / `full-send` 按 `playbooks/pr-babysit.md`，不授权修改其他 Issue/PR/标签、推默认分支或绕过保护。

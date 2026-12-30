@@ -45,6 +45,6 @@ For Codex global installs, the shared copy is `~/.agents/skills/`. Codex may hid
 - If a skill did not load, use its explicit `$skill` or `/skill` call. Do not claim automatic discovery worked without a trace.
 - If a worker failed, check its ownership, current-head evidence, and `PASS` / `ISSUES` / `BLOCKED` result.
 - A model is unavailable: use the current configuration and report the host restriction. Do not substitute an upstream default.
-- A command is missing: check the host and installation scope. Do not initialize CodeGraph or install dependencies without authorization.
+- A command is missing: check the host and installation scope. Do not install dependencies without authorization.
 
 Lead with the answer. Give at most one example prompt. Limit the reply to the map unless the user asks for more.

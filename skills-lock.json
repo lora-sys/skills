@@ -169,7 +169,7 @@
       "sourceType": "local"
     },
     "lora-icons": {
-      "computedHash": "c40069ad08379de847991264ad43dfffd3b2d692785e89b9c9922e7d7d862324",
+      "computedHash": "43f6dd962ca4bdd18eb45a5f2b573f204085b57ae9a7f2fee9770cac2cd95827",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
@@ -253,7 +253,7 @@
       "sourceType": "local"
     },
     "presentation-builder": {
-      "computedHash": "3a1bc7d45abe3fe87eb0e5ff34377b81d51e2f84d19e9e17678a1c297a424ec5",
+      "computedHash": "4863268cccac3945da47a25961f8766a4a53d085d9f492e18ee8bc33a922b0eb",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
@@ -277,7 +277,7 @@
       "sourceType": "local"
     },
     "remote-dev": {
-      "computedHash": "509ed5c5fb5be2b355702488cedfbcc46cfa4a406e8714c095b734daf9e6009f",
+      "computedHash": "e8f19d51ca266c36630d84590f4c915c588dbd1448c23f1e5ce48c4881908a3e",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

@@ -10,7 +10,7 @@ loraSys 专用图标资产包。图标是手绘细线风格，墨黑 `#2b2620` �
 
 ## 三层结构
 
-1. **图标库**：`assets/lora-icons/*.svg`，71 个 SVG 本体是唯一来源，不是散文件。
+1. **图标库**：以 `assets/lora-icons/` 下的 71 个独立 SVG 为准。`sprite.svg` 由生成器构建。
 2. **生成器**：`scripts/generate.py`，颜色、线宽、画布、箭头和品牌标规范都固化在脚本里。`build` 一次重新生成全部派生文件。
 3. **技能说明**：本文件写风格铁律与用法，`references/icon-index.md` 是按用途分组的图标索引。
 
@@ -20,7 +20,6 @@ loraSys 专用图标资产包。图标是手绘细线风格，墨黑 `#2b2620` �
 - `assets/lora-icons.zip`：由 `build` 生成的完整上传包（含全部图标、sprite、预览和 README）。仓库 `.gitignore` 排除 `*.zip`，所以它是本地产物：需要上传时在本机跑一次 `build` 取用。
 - `scripts/generate.py`：构建、审计与新增图标的唯一入口。
 - `references/icon-index.md`：按用途分组的 71 个图标索引。
-- 来源基准是 `/Users/lora/Downloads/lora-icons (1).zip`；`lora-icons.zip` 是旧版，没有 `sprite.svg`，不要用。
 
 ## 视觉规范
 

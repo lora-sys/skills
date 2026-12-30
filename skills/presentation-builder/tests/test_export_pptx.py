@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import importlib.util
 import os
+import subprocess
 import tempfile
 import time
 import unittest
@@ -17,6 +18,18 @@ SPEC.loader.exec_module(MODULE)
 
 
 class ExportPptxTests(unittest.TestCase):
+    def test_node_export_with_bundled_editor(self):
+        source = SCRIPT.parents[1] / "tests" / "fixtures" / "minimal"
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "deck.pptx"
+            subprocess.run(
+                ["node", MODULE.LOCAL_EXPORT_MJS, source, "-o", output, "--no-sign"],
+                cwd=folder, check=True, timeout=30,
+            )
+            with zipfile.ZipFile(output) as deck:
+                slide = deck.read("ppt/slides/slide1.xml")
+                self.assertIn("本地导出验证", slide.decode("utf-8"))
+
     def test_parse_agent_browser_version(self):
         self.assertEqual(MODULE.parse_version("agent-browser 0.33.2"), (0, 33, 2))
         self.assertEqual(MODULE.parse_version("v1.4.0-beta.1"), (1, 4, 0))

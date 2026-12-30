@@ -810,29 +810,7 @@ def serve_local_editor(
     return server, thread, url
 
 
-LOCAL_EXPORT_DIR = Path(__file__).resolve().parent / "local-export"
-LOCAL_EXPORT_MJS = LOCAL_EXPORT_DIR / "export-pptd.mjs"
-# Canonical WASM: editor/neo-ppt/assets/ (repo/npm). Skill install copies it
-# into local-export/pptd_wasm_bg.wasm for ~/.agents|~/.claude skills trees.
-CANONICAL_WASM_NAME = "pptd_wasm_bg-DPPWdROu.wasm"
-
-
-def resolve_local_wasm() -> Path:
-    package_root = Path(__file__).resolve().parents[3]
-    candidates = [
-        LOCAL_EXPORT_DIR / "pptd_wasm_bg.wasm",
-        LOCAL_EXPORT_DIR / CANONICAL_WASM_NAME,
-        SKILL_DIR / "editor" / "neo-ppt" / "assets" / CANONICAL_WASM_NAME,
-        package_root / "editor" / "neo-ppt" / "assets" / CANONICAL_WASM_NAME,
-    ]
-    for candidate in candidates:
-        if candidate.is_file():
-            return candidate
-    raise ExportError(
-        "patched WASM not found. Expected "
-        f"editor/neo-ppt/assets/{CANONICAL_WASM_NAME} (repo/npm package) or "
-        f"{LOCAL_EXPORT_DIR / 'pptd_wasm_bg.wasm'} (after skill install)."
-    )
+LOCAL_EXPORT_MJS = SKILL_DIR / "scripts" / "local-export" / "export-pptd.mjs"
 
 
 def export_pptx_local(
@@ -844,7 +822,6 @@ def export_pptx_local(
     """Export via local patched official WASM (no cookie / no browser UI)."""
     if not LOCAL_EXPORT_MJS.is_file():
         raise ExportError(f"local exporter missing: {LOCAL_EXPORT_MJS}")
-    wasm_path = resolve_local_wasm()
     node = shutil.which("node")
     if not node:
         raise ExportError("node is required for local WASM export")
@@ -869,8 +846,6 @@ def export_pptx_local(
         "--no-sign",
         "--transition",
         transition if transition in ("fade", "none") else "fade",
-        "--wasm",
-        str(wasm_path),
     ]
 
     process = subprocess.run(

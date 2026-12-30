@@ -12,20 +12,18 @@
  * with Playwright against a local static render, or keep using the local editor for QA shots.
  *
  * Usage:
- *   node export-pptd.mjs <projectDirOr.pptd> -o out.pptx
  *   node export-pptd.mjs ./my-deck -o deck.pptx --no-sign
- *
- * Env:
- *   OPEN_PPT_EDITOR   path to editor directory (optional)
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_WASM = fileURLToPath(
+  new URL('../../editor/neo-ppt/assets/pptd_wasm_bg-DPPWdROu.wasm', import.meta.url),
+);
 const require = createRequire(import.meta.url);
 
 // ---------- minimal YAML (enough for PPTD) via dynamic import of yaml if present ----------
@@ -57,22 +55,6 @@ async function loadYaml() {
   }
 }
 
-/** Canonical patched WASM lives in the editor mirror; skill install copies it here. */
-const CANONICAL_WASM_NAME = 'pptd_wasm_bg-DPPWdROu.wasm';
-
-function resolveDefaultWasmPath() {
-  const candidates = [
-    path.join(__dirname, 'pptd_wasm_bg.wasm'), // installed skill copy
-    path.join(__dirname, CANONICAL_WASM_NAME),
-    // monorepo / npm package: scripts/local-export → package root
-    path.join(__dirname, '..', '..', '..', '..', 'editor', 'neo-ppt', 'assets', CANONICAL_WASM_NAME),
-  ];
-  for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  return candidates[0];
-}
-
 // ---------- CLI ----------
 function parseArgs(argv) {
   const args = {
@@ -81,7 +63,7 @@ function parseArgs(argv) {
     noSign: false,
     embedFonts: false,
     transition: 'fade',
-    wasmPath: null,
+    wasmPath: DEFAULT_WASM,
   };
   const a = [...argv];
   while (a.length) {
@@ -95,7 +77,6 @@ function parseArgs(argv) {
     else if (!x.startsWith('-') && !args.input) args.input = x;
     else throw new Error(`Unknown arg: ${x}`);
   }
-  if (!args.wasmPath) args.wasmPath = resolveDefaultWasmPath();
   return args;
 }
 
@@ -596,11 +577,7 @@ Options:
 
   console.log('[3/5] load WASM', args.wasmPath);
   if (!fs.existsSync(args.wasmPath)) {
-    throw new Error(
-      `patched WASM not found: ${args.wasmPath}\n` +
-        `Expected editor/neo-ppt/assets/${CANONICAL_WASM_NAME} (repo/npm package) ` +
-        `or scripts/local-export/pptd_wasm_bg.wasm (after skill install).`,
-    );
+    throw new Error(`PPTX export WASM not found: ${args.wasmPath}`);
   }
   const { exportPPTDToPPTXBytes } = await loadWasmExporter(args.wasmPath);
 

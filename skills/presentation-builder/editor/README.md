@@ -1,6 +1,6 @@
 # NeoDeck Local（完全离线 · 无 iframe）
 
-夺舍官方 Kimi neo-ppt 前端镜像，单页运行：
+本地编辑器使用 Kimi neo-ppt 前端镜像，单页运行：
 
 - 无 iframe、无 www.kimi.com、无云同步 / 分享 / 云盘 / AI
 - 本地打开 PPTD 文件夹并自动保存
@@ -14,7 +14,7 @@ npx serve .
 # 或 python3 -m http.server 55173
 ```
 
-浏览器打开根路径即可（不要用 file://）。仓库内也可用 `npx open-kimi-ppt-skill serve`。
+在浏览器中打开终端显示的本地网址。直接打开 `index.html` 会导致资源加载失败。
 
 ## 使用
 
@@ -24,7 +24,7 @@ npx serve .
 
 ## 结构
 
-```
+```text
 editor/
   index.html          # 唯一入口（官方 UI + 本地顶栏）
   local-bridge.js     # 取代 Penpal 父页面的本地桥
@@ -35,4 +35,4 @@ editor/
       index_bg-*.wasm              # resvg（渲染用，勿与上者混淆）
 ```
 
-Agent 侧 `scripts/local-export/` 在 skill install 时会从上述真源拷贝一份 `pptd_wasm_bg.wasm`；仓库内导出脚本直接引用本路径。
+浏览器和 [Node.js 导出脚本](../scripts/local-export/README.md) 共用 `neo-ppt/assets/` 中的 PPTX 导出文件。安装技能时保留整个 `editor/` 目录。

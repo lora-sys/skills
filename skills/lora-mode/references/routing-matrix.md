@@ -1,6 +1,6 @@
 # 专项路由矩阵
 
-主文件负责常驻触发，本文件负责专项和宿主路由。按最终交付物选择入口，同任务后续消息保持当前路由。只用当前环境存在的 skill；缺失时报告，不静默替换。
+主文件负责常驻触发，本文件负责专项和宿主路由。按最终交付物选择入口，同任务后续消息保持当前路由。宿主未列出技能时，按[加载规则](../SKILL.md#任务路由)处理。默认不输出 `ROUTE` 或内部文件路径。
 
 ## 常驻思考层
 
@@ -44,7 +44,7 @@
 | 多轮独立审查与修复 | `skill:review-loop` |
 | 跨 provider 评审 | `skill:council` |
 | 注释清理 | `references/comment-review.md`，加载 `skill:no-comments` |
-| 行为保持的重构、拆函数、提取命名步骤 | `playbooks/code-cleanup.md`；不得使用 `ROUTE: inline` |
+| 行为保持的重构、拆函数、提取命名步骤 | `playbooks/code-cleanup.md`；不得跳过此流程 |
 | 普通知识解释，不涉及代码库 | 直接回答并定稿前 `skill:unslop`；不要加载 `skill:how` |
 | 死代码、无用抽象、重复实现 | `playbooks/code-cleanup.md` |
 | agent-facing prose、规则或文档 | `skill:no-prose`；仓库范围清理走 `playbooks/code-cleanup.md` |

@@ -12,7 +12,9 @@ disable-model-invocation: true
 
 开场先加载 `skill:in-your-own-words`，在第一个工作工具前用一句话说明目标、验收与边界；`Skill` 激活不算工作工具。复述后直接执行；续谈不复述，换题才重述。
 
-复述后的第一个工作动作必须是 `ROUTE: <primary> [+ <required companion>]`，并立即读取主流程与必需伴随技能。`ROUTE: inline` 只允许单处、无接口、无共享模块、无行为契约变化的明确修改；重构、公开契约和 Web 表面禁止 inline。读取路由前不运行 shell、搜索、读代码、编辑或委派。
+复述后必须先在内部选定并读取主流程（primary）和必需的配套技能（required companion），再运行命令、搜索、读代码、编辑或委派。默认不输出 `ROUTE`、流程文件路径或加载方式。
+
+只有改法明确、限于单处、不涉及接口或共享模块且不改变行为契约时，才可省略专项流程。重构、公开契约和 Web 改动禁止省略。
 
 ## 自主执行闭环
 
@@ -22,7 +24,7 @@ disable-model-invocation: true
 2. 派发按下方委派规则划分文件、状态和环境的归属。启动指令第二行写决策日志技能的绝对 `SKILL.md` 路径。核对工具轨迹、指定 TSV 与交接报告，确认 worker 读过技能或运行过脚本；缺证据的项也计入总数。
 3. 修复后重跑原场景，不能用静态检查替代。结果变化时更新检查点并继续。验收时观察真实入口的外部结果，用 `skill:unslop` 定稿。
 
-宿主隐藏技能时可读安装目录的 `SKILL.md`，报告注明“fallback 读取”，不算原生发现。只有权限、产品方向、真正外部阻塞或用户明确停止才暂停。
+只有权限、产品方向、真正外部阻塞或用户明确停止才暂停。
 
 ## 任务内触发
 
@@ -53,19 +55,22 @@ disable-model-invocation: true
 |---|---|
 | 产品构思、竞品、可行性、MVP、早期选型 | `skill:brainstorm` |
 | Web 页面、组件、交互 | `playbooks/web-feature.md` + `skill:pyramid-thinking`（非平凡任务）；实现用 `skill:oil-frontend`，设计判断用 `skill:oil-ui`；可见交互初稿后且装有 `skill:emil-design-eng` 时必须调用。 |
-| 后端、API、command-line tool、工具 | `ROUTE: playbooks/backend-feature.md`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
-| bug、异常、行为不符及其“为什么” | `ROUTE: playbooks/bug-fix.md` + `skill:debug`；Web 表面同时读取 `playbooks/web-feature.md`。 |
+| 后端、API、command-line tool、工具 | `playbooks/backend-feature.md`；跨模块契约、公开接口或数据模型必须同时读取 `skill:architecture-design`。 |
+| bug、异常、行为不符及其“为什么” | `playbooks/bug-fix.md` + `skill:debug`；Web 表面同时读取 `playbooks/web-feature.md`。 |
 | 仓库文档 | `playbooks/documentation.md`；起草工程文档用 `skill:engineering-writing`，审稿或定稿时用 `skill:doc-guard`。 |
 | 性能回退或优化 | `playbooks/perf-issue.md`；单指标迭代 → `playbooks/hillclimb.md`；活进程 → `playbooks/runtime-forensics.md`；已有 trace → `playbooks/trace-forensics.md`。 |
 | 机制解释、选型或只读调查 | 直接回答或 `playbooks/investigation.md`；运行时机制 → `skill:how`，历史动机 → `skill:why`，教学 → `skill:teach`。 |
 | 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载同名 skill。 |
 | 抛弃型原型、竞争方案、对抗设计 | `playbooks/prototype.md`；多候选同场比较 → `skill:arena`；明确要求对抗审查或跨模型评审 → `skill:council`。 |
-| 清理、死代码或行为保持的重构 | `ROUTE: playbooks/code-cleanup.md` + `playbooks/pyramid-thinking.md`（非平凡任务）；prose 同时读 `skill:no-prose`。 |
+| 清理、死代码或行为保持的重构 | `playbooks/code-cleanup.md` + `playbooks/pyramid-thinking.md`（非平凡任务）；prose 同时读 `skill:no-prose`。 |
 | Issue、PR、审查、接手 | `references/routing-matrix.md`；单轮审查 → `skill:code-review`，多轮 → `skill:review-loop`。 |
 | 多 PR 自主验证但不合并 | `playbooks/autopilot-stack.md`。 |
 | 已授权合并的多 PR 自主执行 | `playbooks/autopilot-full.md`；没有合并授权时只用 stack。 |
 
-写路由目标时用全路径：内置 `playbooks/<name>.md` 或 `references/<name>.md`，外部 `skill:<name>`。相对路径以本文件为基准。外部技能不能原生调用时读 `../<name>/SKILL.md`。目标缺失时报告并停止对应步骤，不静默替换。
+相对路径以本文件为基准。`skill:<name>` 优先用宿主原生入口。宿主不能直接调用时，读 `../<name>/SKILL.md`，成功后继续。
+
+- 必需文件缺失或读取失败时，只暂停受影响的步骤。说明哪个技能或文件因何读不到、影响哪一步、如何补装或恢复权限。不擅自安装或替换。
+- 仅在用户询问或排查加载问题时，按实际记录说明流程、技能及加载方式。直接读文件不算原生调用。
 
 ## 委派与宿主
 

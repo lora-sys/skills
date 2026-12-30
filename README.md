@@ -14,7 +14,9 @@
 
 ## 安装提示词
 
-复制给当前编程助手。只装部分技能时，把“全部技能”换成[技能名](docs/skills-catalog.md)。
+**要用 `lora-mode` 的完整流程，建议安装全部技能。** 它开场时用 `in-your-own-words` 复述需求，之后再按任务调用其他技能。只装 `lora-mode` 会缺少这些配套技能。
+
+把下面的提示词复制给当前编程助手。只用单项技能时，可以把“全部技能”换成[技能名](docs/skills-catalog.md)。
 
 ```text
 请用 npx skills add lora-sys/skills 给当前编程助手全局安装全部技能。
@@ -24,7 +26,9 @@
 
 ## 开发阶段速查表
 
-在 Claude Code 输入 `/brainstorm`，在 Codex 输入 `$brainstorm`。不知道技能名时，向 `lora-help` 描述想做的事，或查[专项路由表](skills/lora-mode/references/routing-matrix.md)。宿主隐藏入口时，点名并要求读取已安装技能的 `SKILL.md`。
+在 Claude Code 输入 `/brainstorm`，在 Codex 输入 `$brainstorm`。不知道技能名时，向 `lora-help` 描述想做的事，或查[专项路由表](skills/lora-mode/references/routing-matrix.md)。
+
+如果助手没列出某个已安装的技能，可以点名让它读取该技能的 `SKILL.md`。想确认执行情况时，直接问：“这次用了哪些技能？是怎么加载的？”
 
 只有点名 `lora-mode` 才会启动完整流程。表中的箭头指向它的内置步骤。[允许自主调用的技能](skills/lora-mode/references/host-adapters.md#技能调用与元数据)只在对应阶段使用。
 

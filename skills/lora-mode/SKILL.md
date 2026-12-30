@@ -32,12 +32,12 @@ disable-model-invocation: true
 |---|---|
 | bug 类问题（用户未点名 lora-mode） | 自动路由到 `skill:debug`，按 `playbooks/bug-fix.md` 取证；不要求先加载本技能。 |
 | 写逻辑前 | 定数据形状、状态所有权、公开契约和失败影响。跨函数或模块边界 → `skill:architecture-design`。 |
-| 声明完成 | 操作真实工件，读取 `skill:engineering-principles` 的 prove-it-works 原则；受阻就标未验证。 |
+| 声明完成前 | 读取 `skill:engineering-principles` 的 prove-it-works 原则，操作真实工件；受阻就标未验证。 |
 | 审查前 | 必须先加载 `skill:no-comments`，再做功能审查。 |
 | 派发子代理 | `skill:swarm` 管并行形状；每个 kickoff 首行是 `Read /absolute/path/to/skills/lora-mode/references/worker-contract.md before anything else.`，用真实路径，并要求 worker 读 `skill:show-me-your-work` 记录决策。 |
 | 长任务、无人值守或多阶段 | `skill:show-me-your-work` 保存 canonical TSV；阶段进度不是完成。 |
 
-设计数据与类型、定义状态和边界、重构或写测试前，按 `references/engineering-principles.md` 读取 `skill:engineering-principles` 对应原则。只有 TypeScript 模块加读专项。
+工程任务先查 `references/engineering-principles.md`，按当前决定选读 `skill:engineering-principles`。阶段或证据变化时补选。只改文案、格式或回答简单事实时跳过。
 
 ## 开发中的品味与设计决策
 

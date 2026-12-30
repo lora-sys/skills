@@ -11,7 +11,7 @@
 | 场景 | 入口 |
 |---|---|
 | 从零构思产品、判断可行性、看竞品、定 MVP 或初选技术栈 | `skill:brainstorm`；只讨论产品时不进入实现 |
-| 数据结构、类型与签名、状态、外部输入、重构和测试 | `skill:engineering-principles`，按 `references/engineering-principles.md` 选择当前语言和场景 |
+| 规划、设计、实现、重构、排错和验证 | 按[工程原则索引](engineering-principles.md)选读 `skill:engineering-principles`。即使主流程不变，遇到新情况也要补选。 |
 | 跨模块、公开接口、数据模型 | `skill:architecture-design`，具体类型和约束按 `skill:engineering-principles` 落实 |
 | 多候选同场比较、race、bakeoff | `skill:arena` |
 | 明确要求对抗审查或跨模型评审 | `skill:council`；普通代码审查用 `skill:code-review` |
@@ -112,7 +112,6 @@
 | 合并后清理 | `playbooks/post-merge-cleanup.md` |
 | 项目初始化或 AGENTS.md | `references/codebase-governance.md`、`references/project-agents-md.md` |
 | 宿主工具、目录或 transcript 差异 | `references/host-adapters.md` |
-| 原则选择 | `skill:engineering-principles`，覆盖全部 24 条原则与 TypeScript 规则 |
 
 ## 边界
 

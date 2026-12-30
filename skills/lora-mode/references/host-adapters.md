@@ -24,7 +24,7 @@
 - `npx skills` 负责发现和安装。独立调用共用同一份 `SKILL.md`，不另建命令解释层。Codex/OpenCode 的全局共享副本实际位于 `~/.agents/skills/`，OpenCode 的 `~/.config/opencode/skills/` 是安装入口。
 - 只按当前阶段隐式调用：排错用 `skill:debug`，前端按需选 `skill:oil-ux`、`skill:oil-ui`、`skill:oil-frontend`、`skill:oil-motion-effect`，行为变更后验收用 `skill:functional-verification`，工程写作用 `skill:engineering-writing`，仓库文档审稿或定稿用 `skill:doc-guard`。
 - 其他技能只在用户点名或已启用的流程、固定步骤要求时读取。只有用户点名才能启动 `skill:lora-mode`。隐式调用不扩大权限。两种宿主的调用策略必须一致。
-- 显式技能被宿主隐藏时，读取安装目录中的 `SKILL.md` 作为 fallback，并在报告注明。fallback 证明正文被执行，不计为原生 discovery。OpenCode 当前把 `disable-model-invocation: true` 解析为 `autoinvoke=false`；实测显式任务 3/3 读取文件，0/3 使用原生 `skill` 工具。
+- 宿主未列出技能不代表未安装。按[加载规则](../SKILL.md#任务路由)读取已安装的 `SKILL.md`，成功时不提示。排查时区分文件读取和原生调用。OpenCode 当前把 `disable-model-invocation: true` 解析为 `autoinvoke=false`；实测显式任务 3/3 读取文件，0/3 使用原生 `skill` 工具。
 - Cursor 的 automations、Bugbot 和 cloud agent 不是通用依赖。没有对应能力时跳过宿主专属步骤，不复制 Cursor 配置。
 
 ## 委派字段

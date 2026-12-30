@@ -38,7 +38,7 @@ For other tasks, use the [routing matrix](../lora-mode/references/routing-matrix
 
 Check the [host policy](../lora-mode/references/host-adapters.md) before recommending automatic use. Users can request any installed skill by name.
 
-For Codex global installs, the shared copy is `~/.agents/skills/`. Codex may hide skills marked for explicit calls from its model-visible list. Use `$skill` when the host exposes it. Otherwise read the installed `SKILL.md` and label that as a fallback, not native discovery.
+Codex stores shared global skills in `~/.agents/skills/`. Use `$skill` when available. If Codex hides the entry, read the installed `SKILL.md` and continue. If the read fails, identify the skill and explain which step the failure blocks. Tell the user how to fix it. Explain the loading method when the user asks or needs help troubleshooting. A file read does not prove native discovery.
 
 ## Troubleshooting
 

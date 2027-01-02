@@ -161,20 +161,22 @@ Presenter notes are hidden by default and toggled with `N`.
 
 ### 8. Validate
 
-Run:
+Run the static checks:
 
 ```bash
 python scripts/validate_deck.py output.html
 ```
+
+Open the deck in a browser. The script cannot verify interactions. Report any checks you skip.
 
 Check:
 
 - problem appears before solution;
 - each page has one teaching job;
 - SVG labels are readable;
-- keyboard navigation works;
-- fullscreen and overview work where included;
-- reduced-motion is supported;
+- arrow keys change the active slide;
+- fullscreen and overview open and close where included;
+- the deck remains readable with reduced motion enabled;
 - no external dependencies unless requested;
 - no fake data;
 - final reveal follows naturally;
@@ -222,7 +224,7 @@ Deliver:
 
 The default delivery path is **html-communication (Postplan)**. The old anonymous-drop/Netlify flow is deprecated — do not use it.
 
-1. After the deck passes `python scripts/validate_deck.py <deck>.html`, hand off to the `html-communication` skill. Publishing is an external action: ask the user to confirm the public upload before running `npx postplan upload`, then return the public draft link as part of the deliverable.
+1. After the deck passes the static and browser checks in step 8, hand off to the `html-communication` skill. Ask the user to confirm the public upload before running `npx postplan upload`, then return the public draft link.
 2. If the user explicitly says "不要部署" / "本地就行" / "给我文件就行" — skip the handoff and deliver the file path only.
 3. Never publish a deck that fails validation. The quality bar in `references/quality-gates.md` is non-negotiable for any handoff.
 

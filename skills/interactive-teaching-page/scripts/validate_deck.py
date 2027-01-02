@@ -2,7 +2,6 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import argparse
-import re
 import sys
 
 class DeckParser(HTMLParser):
@@ -35,9 +34,6 @@ def main():
         "viewport":p.has_viewport,
         "slides":p.slides>=1,
         "script":p.scripts>=1,
-        "keyboard":bool(re.search(r"ArrowRight|ArrowLeft",text)),
-        "fullscreen":"requestFullscreen" in text,
-        "reduced_motion":"prefers-reduced-motion" in text,
         "no_external_scripts":not p.external_scripts,
         "no_external_styles":not p.external_styles,
         "svg_accessibility":p.svgs==0 or p.svg_accessible==p.svgs,
@@ -45,6 +41,7 @@ def main():
     failed=[k for k,v in checks.items() if not v]
     for name,ok in checks.items(): print(f"{'PASS' if ok else 'FAIL'} {name}")
     print(f"slides={p.slides} svgs={p.svgs} accessible_svgs={p.svg_accessible}")
+    print("NOT TESTED: keyboard navigation, fullscreen, reduced motion. Verify in a browser.")
     if failed: print("FAILED:",", ".join(failed)); return 1
     return 0
 if __name__=="__main__": sys.exit(main())

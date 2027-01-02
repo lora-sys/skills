@@ -174,8 +174,8 @@ Check:
 - problem appears before solution;
 - each page has one teaching job;
 - SVG labels are readable;
-- arrow keys change the active slide;
-- fullscreen and overview open and close where included;
+- each navigation control in step 6 shows the expected slide;
+- each toggle in step 6 opens and closes its view;
 - the deck remains readable with reduced motion enabled;
 - no external dependencies unless requested;
 - no fake data;

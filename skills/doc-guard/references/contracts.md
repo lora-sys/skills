@@ -103,7 +103,9 @@ PRD、ADR 和 plan 必须有稳定 `id`。Markdown 使用 frontmatter `id`，JSO
 python3 "<doc-guard-dir>/scripts/check.py" --full <candidate.md> --source <source.md>
 ```
 
-检查器比较数字、常用单位、义务与否定词、标识符和部分英文专名。丢失原值、改变数字顺序、加强义务或新增强否定会阻断交付。新增数字和专名会提示复核。即使退出码为 0，也要核对主体、权限、数值归属、条件和例外。JSON 输出中的 `summary.manual_review` 提醒读者复核，不计入告警。
+检查器比较数字、常用单位、义务与否定词、标识符和部分英文专名。丢失原值、加强义务或新增强否定会阻断交付。两稿共有的数值按首次出现的顺序比较，顺序变化也会阻断交付。新增数字和专名会提示复核。
+
+即使退出码为 0，也要核对主体、权限、数值归属、条件和例外。`check.py` 的 JSON 输出中，`summary.manual_review` 提醒读者复核，不计入告警。
 
 ## 严重级
 

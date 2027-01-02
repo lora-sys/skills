@@ -1,13 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { run, readKeychainToken } from "../upload.mjs";
 
-function tempFile(name, content) {
+function tempDir(t) {
   const dir = mkdtempSync(join(tmpdir(), "fu-test-"));
-  const file = join(dir, name);
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+function tempFile(t, name, content) {
+  const file = join(tempDir(t), name);
   writeFileSync(file, content);
   return file;
 }
@@ -20,8 +27,8 @@ function stubFetch(handler) {
   };
 }
 
-test("run(): presign -> PUT -> public URL end to end", async () => {
-  const file = tempFile("shot.png", Buffer.from("12345678"));
+test("run(): presign -> PUT -> public URL end to end", async (t) => {
+  const file = tempFile(t, "shot.png", Buffer.from("12345678"));
   process.env.UPLOAD_SIGNER_URL = "https://signer.example.com/";
   process.env.UPLOAD_TOKEN = "test-token";
 
@@ -75,8 +82,8 @@ test("run(): presign -> PUT -> public URL end to end", async () => {
   assert.equal(calls.length, 3, "expect presign, PUT, and public URL HEAD");
 });
 
-test("run(): rejects unsupported files before any network call", async () => {
-  const file = tempFile("evil.exe", Buffer.from("x"));
+test("run(): rejects unsupported files before any network call", async (t) => {
+  const file = tempFile(t, "evil.exe", Buffer.from("x"));
   let called = false;
   const restore = stubFetch(async () => {
     called = true;
@@ -90,8 +97,8 @@ test("run(): rejects unsupported files before any network call", async () => {
   }
 });
 
-test("run(): falls back to R2_PUBLIC_BASE_URL when signer omits publicUrl", async () => {
-  const file = tempFile("a.jpg", Buffer.from("1234"));
+test("run(): falls back to R2_PUBLIC_BASE_URL when signer omits publicUrl", async (t) => {
+  const file = tempFile(t, "a.jpg", Buffer.from("1234"));
   process.env.UPLOAD_SIGNER_URL = "https://signer.example.com";
   process.env.UPLOAD_TOKEN = "t";
   process.env.R2_PUBLIC_BASE_URL = "https://fallback.example.com/";
@@ -114,8 +121,8 @@ test("run(): falls back to R2_PUBLIC_BASE_URL when signer omits publicUrl", asyn
   assert.equal(out.url, "https://fallback.example.com/temp/2026/a.jpg");
 });
 
-test("run(): non-retryable signer error (401) fails fast without PUT", async () => {
-  const file = tempFile("c.png", Buffer.from("1234"));
+test("run(): non-retryable signer error (401) fails fast without PUT", async (t) => {
+  const file = tempFile(t, "c.png", Buffer.from("1234"));
   process.env.UPLOAD_SIGNER_URL = "https://signer.example.com";
   process.env.UPLOAD_TOKEN = "bad-token";
   let presigns = 0;
@@ -192,8 +199,8 @@ test("readKeychainToken(): distinguishes missing item from reader failure", () =
   assert.match(failed.message, /unable to load standard library/);
 });
 
-test("run(): re-signs once on expired (403) PUT", async () => {
-  const file = tempFile("b.webm", Buffer.from("12345"));
+test("run(): re-signs once on expired (403) PUT", async (t) => {
+  const file = tempFile(t, "b.webm", Buffer.from("12345"));
   process.env.UPLOAD_SIGNER_URL = "https://signer.example.com";
   process.env.UPLOAD_TOKEN = "t";
   let presigns = 0;
@@ -225,4 +232,52 @@ test("run(): re-signs once on expired (403) PUT", async () => {
   assert.equal(presigns, 2, "re-signed after 403");
   assert.equal(puts, 2, "two PUT attempts only; HEAD is not a PUT");
   assert.equal(out.ok, true);
+});
+
+test("single-file CLI runs through an installed skill symlink", (t) => {
+  const link = join(tempDir(t), "scripts");
+  symlinkSync(fileURLToPath(new URL("../", import.meta.url)), link, "junction");
+  const result = spawnSync(process.execPath, [join(link, "upload.mjs"), "--help"], { encoding: "utf8" });
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /Usage: upload\.mjs/);
+});
+
+function batch(args) {
+  const script = fileURLToPath(new URL("../upload-many.mjs", import.meta.url));
+  const offline = `globalThis.fetch = async () => new Response("slow down", {
+    status: 429, headers: { "retry-after": "42" }
+  });`;
+  return spawnSync(process.execPath, ["--import", `data:text/javascript,${encodeURIComponent(offline)}`, script, ...args], {
+    env: { UPLOAD_TOKEN: "test", UPLOAD_RELEASE_TOKEN: "test", UPLOAD_SIGNER_URL: "https://example.invalid" },
+    encoding: "utf8",
+  });
+}
+
+test("permanent storage needs explicit confirmation even with a configured token", async (t) => {
+  const file = tempFile(t, "asset.png", "data");
+  const args = [file, "--retention", "release"];
+  const previous = process.env.UPLOAD_RELEASE_TOKEN;
+  try {
+    process.env.UPLOAD_RELEASE_TOKEN = "test";
+    await assert.rejects(run(args), /--confirm-release/);
+    delete process.env.UPLOAD_RELEASE_TOKEN;
+    await assert.rejects(run([...args, "--confirm-release"]), /UPLOAD_RELEASE_TOKEN/);
+  } finally {
+    if (previous === undefined) delete process.env.UPLOAD_RELEASE_TOKEN;
+    else process.env.UPLOAD_RELEASE_TOKEN = previous;
+  }
+  const result = batch([...args, "--force"]);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /--confirm-release/);
+});
+
+test("batch continues past an ordinary error but stops on a non-JSON signer 429", (t) => {
+  const file = tempFile(t, "limited.png", "data");
+  const result = batch([`${file}.missing`, file, file]);
+  assert.equal(result.status, 1);
+  const [missing, limited, skipped, summary] = result.stdout.trim().split("\n").map(JSON.parse);
+  assert.match(missing.error, /file not found/);
+  assert.equal(limited.retryAfter, "42");
+  assert.equal(skipped.skipped, true);
+  assert.deepEqual(summary, { ok: false, summary: true, uploaded: 0, failed: 2, skipped: 1 });
 });

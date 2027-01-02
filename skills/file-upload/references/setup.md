@@ -16,7 +16,7 @@
 
 签名服务地址默认从上表读取。令牌优先从环境变量读取；macOS 未设置环境变量时，脚本读取当前用户 Keychain 中 service 为 `lora-file-upload` 的项目。其他平台通过 shell 环境设置 `UPLOAD_TOKEN`。若当前会话无法读取已配置凭据，报告环境问题并停止；不得向用户索取令牌。
 
-macOS Keychain 项必须允许当前用户在无交互提示下读取。上传脚本禁用钥匙串认证弹窗；如果读取权限不足，它会报错退出。脚本检测到标准代理环境变量后，会自动启用 Node 的代理支持。
+macOS Keychain 项必须允许当前用户在无交互提示下读取。上传脚本禁用钥匙串认证弹窗；如果读取权限不足，它会报错退出。需要代理时，先设置 `HTTPS_PROXY`，再用 `NODE_USE_ENV_PROXY=1 node` 启动脚本。请使用支持环境代理的 Node 版本。
 
 ```bash
 export UPLOAD_SIGNER_URL="https://asset-upload-signer.3526039967.workers.dev"
@@ -122,7 +122,7 @@ Dashboard → R2 → 桶 → Settings → Lifecycle rules，新建规则：
 
 不要给 `release/` 加过期规则。正式发布资产长期保留，需手动删除。生命周期规则的前缀过滤必须为 `temp/`，不能为空或根路径；否则 `release/` 资产也会被删除。
 
-对象键由签名服务生成，格式为 `<retention-prefix>/<日期>/<清理后的文件名>-<时间戳>-<随机后缀>.<扩展名>`。自动重命名保证同名文件不互相覆盖，随机后缀避免冲突。`temp/` 对象 90 天后由 R2 直接删除，没有宽限期或恢复机制；需要长期保留的资产必须显式传 `--retention release`。
+对象键由签名服务生成，格式为 `<retention-prefix>/<日期>/<清理后的文件名>-<时间戳>-<随机后缀>.<扩展名>`。自动重命名保证同名文件不互相覆盖，随机后缀避免冲突。`temp/` 对象 90 天后由 R2 直接删除，没有宽限期或恢复机制；长期保存前须取得用户确认，显式传入 `--retention release --confirm-release` 并设置 `UPLOAD_RELEASE_TOKEN`。
 
 ## 5. 创建 R2 API Token
 

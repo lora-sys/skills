@@ -1,71 +1,63 @@
 #!/usr/bin/env node
-import { spawnSync } from "node:child_process";
-import { stat } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { fileSize, parseUploadArgs } from "./upload.mjs";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const uploader = join(here, "upload.mjs");
-
-// One session should not write unbounded bytes into R2. Raise only with --force.
 const MAX_FILES = 10;
-const MAX_BATCH_BYTES = 1024 * 1024 * 1024; // 1 GiB
+const MAX_BATCH_BYTES = 1024 ** 3;
 
-const rawArgs = process.argv.slice(2);
-if (rawArgs.length === 0 || rawArgs.includes("--help") || rawArgs.includes("-h")) {
-  process.stdout.write(`Usage: upload-many.mjs [--retention temp|release] [--force] <file> [<file> ...]
-
-Uploads files one by one. Prints one JSON line per file, then a summary line.
-A failed file does not stop the batch. Default budget: ${MAX_FILES} files / 1 GiB total.
---force raises the local budget only; the signer still enforces per-file limits.
-Use --retention release only for approved permanent assets.\n`);
-  process.exit(0);
-}
-
-const force = rawArgs.includes("--force");
-const args = rawArgs.filter((a) => a !== "--force");
-const retentionIdx = args.indexOf("--retention");
-const retention = retentionIdx >= 0 && args[retentionIdx + 1] === "release" ? "release" : "temp";
-const files = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--retention");
-
-if (files.length === 0) {
-  process.stderr.write("upload-many: no files given\n");
-  process.exit(1);
-}
-
-const infos = await Promise.all(
-  files.map(async (file) => {
+async function prepareBatch(files, force) {
+  const batch = [];
+  let total = 0;
+  for (const file of files) {
     try {
-      return { file, size: (await stat(file)).size };
-    } catch {
-      return { file, error: "not found" };
+      const size = await fileSize(file);
+      batch.push({ file, size });
+      total += size;
+    } catch (error) {
+      batch.push({ file, error });
     }
-  }),
-);
-const totalBytes = infos.reduce((sum, f) => sum + (f.size ?? 0), 0);
-if (!force && (files.length > MAX_FILES || totalBytes > MAX_BATCH_BYTES)) {
-  process.stderr.write(
-    `upload-many: batch budget exceeded: ${files.length} files, ${totalBytes} bytes ` +
-      `(limit ${MAX_FILES} files / ${MAX_BATCH_BYTES} bytes). Upload in smaller batches or use --force.\n`,
-  );
-  process.exit(1);
+    if (!force && (files.length > MAX_FILES || total > MAX_BATCH_BYTES)) {
+      throw new Error(`batch budget exceeded (${MAX_FILES} files / 1 GiB). Split the batch or use --force.`);
+    }
+  }
+  return batch;
 }
 
-const results = [];
-for (const file of files) {
-  const cmdArgs = [uploader, file];
-  if (retention === "release") cmdArgs.push("--retention", "release", "--confirm-release");
-  const res = spawnSync(process.execPath, cmdArgs, { encoding: "utf8" });
-  if (res.status !== 0) {
-    process.stderr.write(`upload-many: ${file}: ${res.stderr.trim()}\n`);
-    results.push({ ok: false, file, error: res.stderr.trim() });
-  } else {
-    results.push({ ok: true, ...JSON.parse(res.stdout.trim()) });
+async function uploadMany(args) {
+  const { files, force, upload } = parseUploadArgs(args, true);
+  const batch = await prepareBatch(files, force);
+  let uploaded = 0, failed = 0, skipped = 0;
+  for (const { file, size, error } of batch) {
+    if (skipped) {
+      console.log(JSON.stringify({ file, ok: false, skipped: true }));
+      continue;
+    }
+    try {
+      if (error) throw error;
+      const result = await upload(file, size);
+      console.log(JSON.stringify(result));
+      uploaded++;
+    } catch (err) {
+      failed++;
+      console.error(`upload-many: ${file}: ${err.message}`);
+      console.log(JSON.stringify({ file, ok: false, error: err.message, retryAfter: err.retryAfter }));
+      if (err.retryAfter != null) skipped = files.length - uploaded - failed;
+    }
+  }
+  console.log(JSON.stringify({ ok: failed === 0, summary: true, uploaded, failed, skipped }));
+  if (failed) process.exitCode = 1;
+}
+
+const args = process.argv.slice(2);
+if (!args.length || (args.length === 1 && ["--help", "-h"].includes(args[0]))) {
+  console.log(`Usage: upload-many.mjs [--retention temp|release] [--confirm-release] [--force] <file> ...
+Prints one JSON record per file and a summary. Signer rate limits stop the batch.
+--force lifts the local ${MAX_FILES} file / 1 GiB budget only.
+Permanent uploads require --confirm-release and UPLOAD_RELEASE_TOKEN.`);
+} else {
+  try {
+    await uploadMany(args);
+  } catch (err) {
+    console.error(`upload-many: ${err.message}`);
+    process.exitCode = 1;
   }
 }
-
-const ok = results.filter((r) => r.ok);
-process.stdout.write(
-  JSON.stringify({ ok: true, summary: true, uploaded: ok.length, failed: results.length - ok.length }) + "\n",
-);
-if (ok.length !== results.length) process.exitCode = 1;

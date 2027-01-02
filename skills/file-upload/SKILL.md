@@ -42,7 +42,7 @@ disable-model-invocation: true
 ## 上传一个文件
 
 ```bash
-node scripts/upload.mjs <file> [--retention temp|release]
+node scripts/upload.mjs <file> [--retention temp|release] [--confirm-release]
 ```
 
 - `--retention temp`（默认）：对象写入 `temp/` 前缀，90 天后 R2 生命周期规则自动删除。验证截图、录屏一律用此值。
@@ -52,10 +52,10 @@ node scripts/upload.mjs <file> [--retention temp|release]
 批量上传多个文件：
 
 ```bash
-node scripts/upload-many.mjs [--retention temp] <file> [<file> ...]
+node scripts/upload-many.mjs [--retention temp|release] [--confirm-release] [--force] <file> [<file> ...]
 ```
 
-每个文件输出一行 JSON，最后一行是汇总。单个失败不影响其他文件；失败项在 stderr 打印原因。
+每个文件输出一行 JSON，最后一行汇总 `uploaded`、`failed` 和 `skipped`。单项失败时向 stderr 写入原因并继续。签名端返回 429 时停止请求，剩余文件标为 `skipped`。有失败时汇总的 `ok` 为 `false`，进程以非零状态退出。
 
 **批量预算**：默认最多 10 个文件、总计 1 GiB；超出时脚本直接拒绝，并提示分批或 `--force`。`--force` 只放开本地预算，单文件 500 MiB 和签名端限速不变。不要把整个 artifacts 目录通配进来；只上传显式列出的文件。失败后只重跑失败项，不重跑整批，避免重复对象和额外写入费用。
 
@@ -70,7 +70,7 @@ node scripts/upload-many.mjs [--retention temp] <file> [<file> ...]
 
 - 按 `shared/policy.mjs` 校验文件名、扩展名、大小（上限 500 MiB）和保留策略。
 - 调用 Worker `/presign` 拿短时效（15 分钟）PUT URL；429 会报出 `retry-after` 并停止，不重试风暴；其他可重试错误带指数退避，最多 3 次。
-- 直接 `PUT` 文件字节到 R2，不经过 Worker。失败重试 3 次；若 URL 过期（403）自动重新签名一次。
+- 直接 `PUT` 文件到 R2。每次签名后最多尝试 3 次，仅网络错误、429 和服务端错误会重试。首次 `PUT` 流程返回 403 时重新签名一次。
 - 上传完成后用 `HEAD` 请求校验公开链接可访问；HEAD 只读取响应头，不会下载整个视频。校验失败时报告「上传成功但公开链接不可访问」，不返回坏链。
 - 自动重命名：清理文件名、加 UTC 时间戳和随机后缀，避免同名覆盖；重复上传同一文件会生成新对象，因此不要重跑已成功的上传。
 
@@ -107,7 +107,7 @@ ffmpeg -i input.mov -c:v libx264 -pix_fmt yuv420p -crf 26 -preset veryfast -movf
 
 `UPLOAD_SIGNER_URL` 默认指向本仓库部署的签名服务；其他部署可通过环境变量覆盖。签名 Worker 同时接受兼容令牌 `UPLOAD_TOKEN` 和按使用者命名的 Worker Secrets（例如 `UPLOAD_TOKEN_LORA`）。给个人配置令牌时新增专属 Secret，不要覆盖仍供其他客户端使用的 `UPLOAD_TOKEN`。
 
-macOS 上的 `lora-file-upload` Keychain 项通过非交互式系统 API 读取。上传脚本不会弹出钥匙串密码提示；如果读取权限不足，它会报错退出。设置了标准代理环境变量时，上传脚本会自动启用 Node 的代理支持。
+macOS 上的 `lora-file-upload` Keychain 项通过非交互式系统 API 读取。上传脚本不会弹出钥匙串密码提示；如果读取权限不足，它会报错退出。需要代理时，在启动支持环境代理的 Node 之前设置 `NODE_USE_ENV_PROXY=1` 和 `HTTPS_PROXY`。
 
 可选：
 
@@ -116,7 +116,7 @@ macOS 上的 `lora-file-upload` Keychain 项通过非交互式系统 API 读取�
 | `R2_PUBLIC_BASE_URL` | 签名服务未返回 `publicUrl` 时的兜底域名根 |
 | `UPLOAD_RELEASE_TOKEN` | 仅发布资产需要；与 Worker Secret `UPLOAD_RELEASE_TOKEN` 同值 |
 
-验证资产流程不应设置 `UPLOAD_RELEASE_TOKEN`；这样即使误传 `--retention release` 也会在签名端失败。任何情况下都不得向用户索取此令牌。
+验证资产流程不应设置 `UPLOAD_RELEASE_TOKEN`；这样即使误传 `--retention release` 也会在请求签名前失败。任何情况下都不得向用户索取此令牌。
 
 搭建桶、域名、CORS、生命周期规则和 Worker Secrets 的完整步骤见 `references/setup.md`。首次使用或上传失败时先读该文档。
 
@@ -131,7 +131,7 @@ macOS 上的 `lora-file-upload` Keychain 项通过非交互式系统 API 读取�
 
 ## 与 file-pr 的交接
 
-本技能只输出「链接 + 元数据」，不写 PR。优先用结构化 JSON 交接，把「链接 → 验证动作 → 命令结果」绑定成一条记录；`upload-many.mjs` 的原始 JSON 行可直接作为 `evidence` 数组元素：
+本技能只输出「链接 + 元数据」，不写 PR。优先用结构化 JSON 交接，把「链接 → 验证动作 → 命令结果」绑定成一条记录；取 `upload-many.mjs` 中成功的文件记录，不要把汇总行当作证据：
 
 ```json
 {
@@ -143,14 +143,14 @@ macOS 上的 `lora-file-upload` Keychain 项通过非交互式系统 API 读取�
       "status": "passed",
       "mediaType": "video",
       "url": "<upload 返回的 url>",
-      "originalFile": "artifacts/cart.mp4",
+      "file": "artifacts/cart.mp4",
       "retention": "temp"
     }
   ]
 }
 ```
 
-`claim`、`command`、`status` 由调用方（lora-mode / file-pr）补齐；`file-upload` 负责 `url`、`originalFile`、`retention`、`size`。没有验证上下文时，退回简表：
+`claim`、`command`、`status` 由调用方（lora-mode / file-pr）补齐；`file-upload` 负责 `url`、`file`、`retention`、`size`。没有验证上下文时，退回简表：
 
 ```
 - 文件：screenshot-wide.png → 链接：<url>（temp，90 天）

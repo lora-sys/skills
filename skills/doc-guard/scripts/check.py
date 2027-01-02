@@ -17,7 +17,7 @@ from typing import Any, Iterable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit_tools import audit
-from fact_gate import compare as compare_facts
+from fact_gate import MANUAL_REVIEW, compare as compare_facts
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = next(
@@ -637,13 +637,16 @@ def check_source(path: Path, text: str, source: Path | None, findings: list[Find
     result = compare_facts(original, text)
     for severity in ("error", "warning"):
         for item in result[severity + "s"]:
-            values = item.get("values", item)
-            add(findings, path, item["rule"], severity, f"Source fact changed: {values}",
-                reason=f"Compared with {source}", suggestion="Check the wording and units against the source.")
+            if item["rule"] == "fact.number-order":
+                message = f"Number order differs: {item['source']} → {item['candidate']}"
+            else:
+                message = f"Source comparison: {item['values']}"
+            add(findings, path, item["rule"], severity, message, reason=f"Compared with {source}",
+                suggestion="Check the wording and units against the source.")
 
 
 def render(findings: list[Finding], output_format: str, fail_on: str, paths: list[Path],
-           tools: dict[str, Any] | None = None, *, text: str | None = None) -> int:
+           tools: dict[str, Any] | None = None, *, text: str | None = None, source_check: bool = False) -> int:
     threshold = SEVERITY_RANK[fail_on]
     groups: dict[str, list[Finding]] = {display_path(path): [] for path in paths}
     if text is not None:
@@ -678,6 +681,10 @@ def render(findings: list[Finding], output_format: str, fail_on: str, paths: lis
     }
     if tools is not None:
         summary["tools"] = tools
+    if source_check:
+        summary["manual_review"] = MANUAL_REVIEW
+        if output_format != "json":
+            print(("::notice::" if output_format == "github" else "") + MANUAL_REVIEW)
     if output_format == "json":
         print(json.dumps({"summary": summary, "findings": [asdict(item) for item in findings]}, ensure_ascii=False, indent=2))
         return int(failures > 0)
@@ -801,7 +808,7 @@ def main() -> int:
     lint_prose(prose, findings, allowed_terms, args.profile)
     check_graph(changed, deleted_paths, deleted_ids, findings)
     tools = audit(REPO_ROOT, markdown, args.strict, partial(add, findings)) if args.full else None
-    return render(findings, args.format, args.fail_on, checked_paths, tools)
+    return render(findings, args.format, args.fail_on, checked_paths, tools, source_check=bool(args.source or args.article_type))
 
 
 if __name__ == "__main__":

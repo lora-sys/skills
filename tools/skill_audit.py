@@ -123,25 +123,30 @@ def outside_code_lines(text: str) -> Iterable[tuple[int, str]]:
         if marker:
             token = marker.group(1)
             if fence is None:
-                fence = token[0]
-            elif token[0] == fence:
+                fence = token
+            elif token.startswith(fence) and not line[marker.end():].strip():
                 fence = None
             continue
         if fence is None:
             yield number, line
 
 
-def route_fragments(path: Path, text: str) -> Iterable[tuple[int, str]]:
-    for number, line in enumerate(text.splitlines(), 1):
-        if path.name == "routing-matrix.md" and line.startswith("|"):
-            cells = line.split("|")
-            if len(cells) >= 4:
-                yield number, cells[2]
+def route_fragments(text: str) -> Iterable[tuple[int, str]]:
+    text = re.sub(r"<!--.*?(?:-->|\Z)", lambda m: "\n" * m[0].count("\n"), text, flags=re.DOTALL)
+    for number, line in outside_code_lines(text):
+        if line.startswith(("    ", "\t")):
+            continue
+        line = line.strip()
+        if line.startswith("|"):
+            cells = line.split("|", 3)
+            if len(cells) >= 3:
+                yield number, cells[2].strip()
         elif "→" in line:
-            yield number, line.split("→", 1)[1]
+            yield number, line.split("→", 1)[1].strip()
+        elif re.fullmatch(r"`?skill:[a-z0-9-]+`?", line):
+            yield number, line
 
 
-# Optional runtime skills may be referenced with a guard but are not packaged here.
 OPTIONAL_SKILLS = {"frontend-design"}
 
 
@@ -150,7 +155,7 @@ def check_lora_mode_resolution(
 ) -> None:
     primary_router = path.name in {"SKILL.md", "routing-matrix.md"}
     fragments = (
-        route_fragments(path, text)
+        route_fragments(text)
         if primary_router
         else ((number, line) for number, line in enumerate(text.splitlines(), 1))
     )

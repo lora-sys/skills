@@ -20,9 +20,9 @@ DEFAULT_ROOTS = (
 )
 
 
-def source_files(repo: Path, skill: str) -> list[str]:
+def source_files(repo: Path) -> dict[str, list[str]]:
     completed = subprocess.run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", f"skills/{skill}"],
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "skills/"],
         cwd=repo,
         capture_output=True,
         text=False,
@@ -31,25 +31,24 @@ def source_files(repo: Path, skill: str) -> list[str]:
     if completed.returncode != 0:
         message = completed.stderr.decode("utf-8", errors="replace").strip()
         raise SystemExit(message or "git ls-files failed")
-    prefix = f"skills/{skill}/"
-    return [
-        item[len(prefix) :]
-        for item in completed.stdout.decode("utf-8").split("\0")
-        if item.startswith(prefix)
-    ]
+    files: dict[str, list[str]] = {}
+    for path in completed.stdout.decode("utf-8").split("\0"):
+        parts = path.split("/", 2)
+        if len(parts) == 3:
+            files.setdefault(parts[1], []).append(parts[2])
+    return files
 
 
-def compare(repo: Path, root: Path) -> tuple[list[Path], list[Path]]:
+def compare(repo: Path, root: Path, skills: list[str], inventory: dict[str, list[str]]) -> tuple[list[Path], list[Path]]:
     drifted: list[Path] = []
     missing: list[Path] = []
-    for entry in sorted((repo / "skills").glob("*/SKILL.md")):
-        skill_dir = entry.parent
-        target = root / skill_dir.name
+    for skill in skills:
+        target = root / skill
         if not (target / "SKILL.md").is_file():
             missing.append(target)
             continue
-        for relative in source_files(repo, skill_dir.name):
-            source = skill_dir / relative
+        for relative in inventory.get(skill, []):
+            source = repo / "skills" / skill / relative
             destination = target / relative
             try:
                 if source.is_file():
@@ -71,7 +70,8 @@ def main(argv: list[str] | None = None) -> int:
     repo = args.repo.resolve()
     roots = args.install_root or [Path(os.path.expanduser(item)) for item in DEFAULT_ROOTS]
     seen: set[Path] = set()
-    skills = {entry.parent.name for entry in (repo / "skills").glob("*/SKILL.md")}
+    skills = sorted(entry.parent.name for entry in (repo / "skills").glob("*/SKILL.md"))
+    inventory = None
     drifted = missing = 0
     for root in roots:
         resolved = (repo / root).resolve()
@@ -80,7 +80,9 @@ def main(argv: list[str] | None = None) -> int:
         if not any((resolved / name).exists() or (resolved / name).is_symlink() for name in skills):
             continue
         seen.add(resolved)
-        files, absent = compare(repo, resolved)
+        if inventory is None:
+            inventory = source_files(repo)
+        files, absent = compare(repo, resolved, skills, inventory)
         for path in absent:
             print(f"MISSING: {path}")
         for path in files:

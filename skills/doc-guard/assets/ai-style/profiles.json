@@ -1,32 +1,20 @@
 {
   "version": 1,
   "default": "technical",
-  "default_severity_overrides": {
-    "en.lexicon.cliche": "suggestion",
-    "en.lexicon.promotional_cliche": "suggestion"
-  },
   "profiles": {
     "technical": {
       "purpose": "technical",
       "description": "Repository docs, technical explanations, and code-adjacent prose.",
       "disabled_rules": [
         "zh.lexicon.bureaucratic"
-      ],
-      "severity_overrides": {
-        "en.lexicon.cliche": "suggestion",
-        "en.lexicon.promotional_cliche": "suggestion"
-      }
+      ]
     },
     "pr": {
       "purpose": "technical",
       "description": "Pull requests, review comments, and change summaries.",
       "disabled_rules": [
         "zh.lexicon.bureaucratic"
-      ],
-      "severity_overrides": {
-        "en.lexicon.cliche": "suggestion",
-        "en.lexicon.promotional_cliche": "suggestion"
-      }
+      ]
     },
     "chat": {
       "purpose": "general",
@@ -87,11 +75,7 @@
     },
     "translation": {
       "purpose": "technical",
-      "description": "Translation review and mixed-language technical prose.",
-      "severity_overrides": {
-        "en.lexicon.cliche": "suggestion",
-        "en.lexicon.promotional_cliche": "suggestion"
-      }
+      "description": "Translation review and mixed-language technical prose."
     }
   }
 }

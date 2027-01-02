@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Require every packaged skill to have an explicit Lora route."""
 
 from __future__ import annotations
 
@@ -7,6 +6,11 @@ import argparse
 import re
 import sys
 from pathlib import Path
+
+if __package__:
+    from .skill_audit import route_fragments
+else:
+    from skill_audit import route_fragments
 
 
 def audit(root: Path) -> list[str]:
@@ -16,8 +20,12 @@ def audit(root: Path) -> list[str]:
         mode / "references" / "routing-matrix.md",
         mode / "references" / "engineering-principles.md",
     ]
-    text = "\n".join(path.read_text(encoding="utf-8") for path in surfaces)
-    routed = set(re.findall(r"(?<![\w-])skill:([a-z0-9-]+)(?![\w-])", text))
+    routed = {
+        name
+        for path in surfaces
+        for _, target in route_fragments(path.read_text(encoding="utf-8"))
+        for name in re.findall(r"(?:^|→)\s*`?skill:([a-z0-9-]+)(?![\w-])", target)
+    }
     return [
         str(path.parent.relative_to(root))
         for path in sorted((root / "skills").glob("*/SKILL.md"))

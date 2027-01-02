@@ -7,6 +7,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+MANUAL_REVIEW = "This check compares terms and numbers. Verify roles, permissions and which value belongs to each subject."
+
 NUMBER_RE = re.compile(
     r"(?<![A-Za-z])\d+(?:[.,:/-]\d+)*(?:[ \t]*(?:%|毫秒|秒|分钟|小时|天|"
     r"(?:ms|s|KB|MB|GB|TB|days?|hours?|minutes?|seconds?)(?![A-Za-z])))?", re.IGNORECASE
@@ -94,9 +96,9 @@ def main() -> int:
     args = parser.parse_args()
     result = compare(args.source.read_text(encoding="utf-8"), args.candidate.read_text(encoding="utf-8"))
     if args.format == "json":
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        print(json.dumps({**result, "manual_review": MANUAL_REVIEW}, ensure_ascii=False, indent=2))
     else:
-        print("PASS" if result["pass"] else "FAIL")
+        print("PASS" if result["pass"] else "FAIL", MANUAL_REVIEW)
         for error in result["errors"]:
             print(error["rule"], error.get("values", error))
         for warning in result["warnings"]:

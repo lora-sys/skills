@@ -38,6 +38,16 @@ class DocGuardTests(unittest.TestCase):
                 draft.write_text(text.replace("可以", "不得").replace("30 秒", "30 毫秒") + f"\n## {goals}\n")
                 self.cli(*args)
 
+    def test_source_comparison_flags_order_and_leaves_ownership_to_review(self) -> None:
+        (self.root / "notes.md").write_text("导入限时 30 秒，导出限时 60 秒。\n")
+        draft = self.root / "draft.md"
+        args = ("draft.md", "--source", "notes.md", "--no-prose")
+        draft.write_text("导出限时 30 秒，导入限时 60 秒。\n")
+        report = json.loads(self.cli(*args, "--format", "json").stdout)
+        self.assertIn("manual_review", report["summary"])
+        draft.write_text("导出限时 60 秒，导入限时 30 秒。\n")
+        self.assertEqual([f["rule"] for f in self.findings(*args, status=1)], ["fact.number-order"])
+
     def test_report_warns_when_the_result_is_buried(self) -> None:
         (self.root / "notes.md").write_text("Latency fell from 480 ms to 210 ms.\n")
         result = "## Result\n\nLatency fell from 480 ms to 210 ms.\n\n"
@@ -172,10 +182,19 @@ class DocGuardTests(unittest.TestCase):
         config.write_text('{"allowed_terms": "Harness"}\n')
         self.assertIn("config.allowlist", self.cli("--text", "Hello.", status=1).stdout)
         config.write_text('{"allowed_terms": ["robust", "Great question.", "Leverage"]}\n')
-        text = "The Harness coordinates agents. The robust service retries. We leverage the cache. Great question."
+        text = "Harness coordinates agents. The robust service retries. We leverage the cache. Great question."
+        self.assertIn("Harness", [f["evidence"] for f in self.findings("--text", text, status=1)])
         issues = self.findings("--text", text, "--allow-term", "Harness", status=1)
         self.assertEqual([f["evidence"] for f in issues if f["rule"] == "prose.en.lexicon.cliche"], ["leverage"])
         self.assertIn("prose.en.artifact.chat", {f["rule"] for f in issues})
+
+    def test_unrelated_sentence_cannot_suppress_diction_warnings(self) -> None:
+        text = ("We harness AI. The build is unstable. In the realm of storage, prices rose. "
+                "The schoolmaster left. The farmer hung a harness beside the door. "
+                "The schoolmaster rules his little realm.")
+        issues = self.findings("--text", text)
+        self.assertEqual([(f["evidence"], f["column"]) for f in issues if f["rule"] == "prose.en.lexicon.cliche"],
+                         [(term, text.index(term) + 1) for term in ("harness", "realm")])
 
     def test_profile_changes_diction_warnings(self) -> None:
         text = "We leverage a robust solution. 该平台赋能千行百业。它像一位智慧的导师，指引方向。"

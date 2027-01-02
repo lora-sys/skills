@@ -1,9 +1,11 @@
 #!/usr/bin/env node
+import { existsSync, realpathSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateUploadRequest, mimeFor } from "../shared/policy.mjs";
+import { parseArgs } from "node:util";
+import { validateUploadRequest, mimeFor, RETENTION_VALUES } from "../shared/policy.mjs";
 
 const MAX_ATTEMPTS = 3;
 const BASE_BACKOFF_MS = 1000;
@@ -45,22 +47,6 @@ guard let data = item as? Data,
 }
 print(token)
 `;
-const PROXY_ENV_NAMES = [
-  "HTTP_PROXY",
-  "HTTPS_PROXY",
-  "ALL_PROXY",
-  "http_proxy",
-  "https_proxy",
-  "all_proxy",
-];
-
-// Node fetch needs this flag before its first request to honor proxy variables.
-if (
-  process.env.NODE_USE_ENV_PROXY === undefined &&
-  PROXY_ENV_NAMES.some((name) => process.env[name])
-) {
-  process.env.NODE_USE_ENV_PROXY = "1";
-}
 
 let keychainResult;
 
@@ -98,7 +84,7 @@ export function readKeychainToken({
 }
 
 function keychainToken() {
-  if (!keychainResult) keychainResult = readKeychainToken();
+  if (!keychainResult?.ok) keychainResult = readKeychainToken();
   return keychainResult;
 }
 
@@ -121,13 +107,12 @@ function env(name) {
 }
 
 function fail(msg) {
-  const err = new Error(msg);
-  err.isUploadError = true;
-  throw err;
+  throw new Error(msg);
 }
 
 function usage() {
-  return `Usage: upload.mjs <file> [--retention temp|release]
+  return `Usage: upload.mjs <file> [--retention temp|release] [--confirm-release]
+Permanent uploads require --confirm-release and UPLOAD_RELEASE_TOKEN.
 
 Uploads one file via a presigned R2 PUT URL and prints a public link.
 
@@ -138,24 +123,25 @@ Env (optional): UPLOAD_SIGNER_URL (defaults to the lora-sys signer), R2_PUBLIC_B
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function parseArgs(argv) {
-  const positional = argv.filter((a, i) => {
-    if (a.startsWith("--")) return false;
-    return argv[i - 1] !== "--retention";
+export function parseUploadArgs(args, batch = false) {
+  const { positionals: files, values } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      retention: { type: "string", default: "temp" },
+      "confirm-release": { type: "boolean" },
+      ...(batch && { force: { type: "boolean" } }),
+    },
   });
-  const file = positional[0];
-  let retention = "temp";
-  const rIdx = argv.indexOf("--retention");
-  if (rIdx >= 0) retention = argv[rIdx + 1];
-  const confirmRelease = argv.includes("--confirm-release");
-  if (argv.includes("--help") || argv.includes("-h") || !file) {
-    process.stdout.write(usage());
-    process.exit(0);
+  if (!files.length || files.includes("") || (!batch && files.length !== 1)) {
+    fail(batch ? "expected one or more files" : "expected one file");
   }
-  if (retention === "release" && !confirmRelease && !process.env.UPLOAD_RELEASE_TOKEN) {
+  const { retention, force } = values;
+  if (!RETENTION_VALUES.includes(retention)) fail("retention must be temp or release");
+  if (retention === "release" && (!values["confirm-release"] || !process.env.UPLOAD_RELEASE_TOKEN)) {
     fail("retention=release needs --confirm-release and UPLOAD_RELEASE_TOKEN; verification media must use temp");
   }
-  return { file, retention };
+  return { files, force, upload: (file, size) => uploadFile(file, size, retention) };
 }
 
 async function requestPresign({ file, size, retention }) {
@@ -184,46 +170,43 @@ async function requestPresign({ file, size, retention }) {
         body,
         signal: AbortSignal.timeout(HTTP_TIMEOUT_MS),
       });
+      if (res.status === 429) {
+        const wait = res.headers.get("retry-after") ?? "60";
+        const err = new Error(`signer 429: rate limited; wait ${wait}s; do not re-run this command`);
+        err.status = 429;
+        err.retryAfter = wait;
+        throw err;
+      }
       const text = await res.text();
       let data;
       try {
         data = JSON.parse(text);
       } catch {
-        throw new Error(`signer returned non-JSON (${res.status}): ${text.slice(0, 200)}`);
+        if (res.ok) throw new Error(`signer returned non-JSON (${res.status})`);
       }
       if (!res.ok) {
-        if (res.status === 429) {
-          const wait = res.headers.get("retry-after") ?? "60";
-          const err = new Error(`signer 429: rate limited; wait ${wait}s; do not re-run this command`);
-          err.status = 429;
-          err.retryAfter = wait;
-          throw err;
-        }
-        const err = new Error(`signer ${res.status}: ${data.error ?? text.slice(0, 200)}`);
+        const err = new Error(`signer ${res.status}: ${data?.error ?? text.slice(0, 200)}`);
         err.status = res.status;
         throw err;
       }
       return data;
     } catch (err) {
       lastErr = err;
-      if (err.status && err.status < 500 && err.status !== 429) throw err; // non-retryable
-      if (err.status === 429) throw err; // respect rate limit; no retry storm
+      if (err.status && err.status < 500) throw err;
       if (attempt < MAX_ATTEMPTS) await sleep(BASE_BACKOFF_MS * 2 ** (attempt - 1));
     }
   }
   throw lastErr;
 }
 
-async function putFile(signerResult, bytes, size) {
-  const headers = { ...(signerResult.headers ?? {}) };
-  // Some R2 presign flows require the exact Content-Length too; Node sets it from the body.
+async function putFile(signerResult, bytes) {
+  const timeoutMs = Math.max(HTTP_TIMEOUT_MS, Math.ceil((bytes.length / 512_000) * 1000));
   let lastErr;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
-      const timeoutMs = Math.max(HTTP_TIMEOUT_MS, Math.ceil((size / 512_000) * 1000));
       const res = await fetch(signerResult.uploadUrl, {
         method: "PUT",
-        headers,
+        headers: signerResult.headers,
         body: bytes,
         signal: AbortSignal.timeout(timeoutMs),
       });
@@ -267,33 +250,29 @@ async function verifyPublicUrl(publicUrl) {
   return false;
 }
 
-export async function run(argv) {
-  const { file, retention } = parseArgs(argv);
-
-  const info = await stat(file).catch(() => fail(`file not found: ${file}`));
-  if (!info.isFile()) fail(`not a regular file: ${file}`);
-
-  const checked = validateUploadRequest({
-    filename: basename(file),
-    size: info.size,
-    retention,
+export async function fileSize(file) {
+  const info = await stat(file).catch((err) => {
+    if (err.code === "ENOENT") fail(`file not found: ${file}`);
+    throw err;
   });
+  if (!info.isFile()) fail(`not a regular file: ${file}`);
+  return info.size;
+}
+
+async function uploadFile(file, size, retention) {
+  const checked = validateUploadRequest({ filename: basename(file), size, retention });
   if (!checked.ok) fail(checked.error);
 
   const bytes = await readFile(file);
-  if (bytes.length !== info.size) fail("file changed while reading; aborting");
+  if (bytes.length !== size) fail("file size changed after validation; aborting");
 
-  // Signer retries once per presign; if the presign expires mid-upload, re-sign once.
-  let signerResult = await requestPresign({ file, size: info.size, retention });
+  let signerResult = await requestPresign({ file, size, retention });
   try {
-    await putFile(signerResult, bytes, info.size);
+    await putFile(signerResult, bytes);
   } catch (err) {
-    if (/ 403/.test(err.message)) {
-      signerResult = await requestPresign({ file, size: info.size, retention });
-      await putFile(signerResult, bytes, info.size);
-    } else {
-      throw err;
-    }
+    if (err.status !== 403) throw err;
+    signerResult = await requestPresign({ file, size, retention });
+    await putFile(signerResult, bytes);
   }
 
   const publicUrl =
@@ -317,19 +296,26 @@ export async function run(argv) {
     key: signerResult.key,
     url: publicUrl,
     retention,
-    size: info.size,
+    size,
     verified: true,
   };
 }
 
-// CLI entry: only run when executed directly (allows in-process tests via import).
-const isMain =
-  process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
-if (isMain) {
-  run(process.argv.slice(2))
-    .then((result) => process.stdout.write(JSON.stringify(result) + "\n"))
-    .catch((err) => {
-      console.error(`upload: ${err?.message ?? String(err)}`);
-      process.exit(1);
-    });
+export async function run(argv) {
+  const { files: [file], upload } = parseUploadArgs(argv);
+  return upload(file, await fileSize(file));
+}
+
+if (existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  if (!args.length || (args.length === 1 && ["--help", "-h"].includes(args[0]))) {
+    process.stdout.write(usage());
+  } else {
+    try {
+      console.log(JSON.stringify(await run(args)));
+    } catch (err) {
+      console.error(`upload: ${err.message}`);
+      process.exitCode = 1;
+    }
+  }
 }

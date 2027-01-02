@@ -5,17 +5,15 @@
     "markdown": {
       "extensions": [".md", ".txt", ""],
       "prose": true,
-      "checks": ["utf8", "final-newline", "local-links"]
+      "checks": ["final-newline", "local-links"]
     },
     "json": {
       "extensions": [".json"],
-      "prose": false,
-      "checks": ["utf8", "json-parse"]
+      "prose": false
     },
     "csv": {
       "extensions": [".csv"],
-      "prose": false,
-      "checks": ["utf8", "csv-parse"]
+      "prose": false
     }
   },
   "path_patterns": [

@@ -23,10 +23,9 @@ const profile = profiles.profiles[profileName];
 if (!profile) throw new Error(`Unknown prose profile: ${profileName}`);
 const purpose = profile.purpose || "technical";
 const ignoredRules = new Set(profile.disabled_rules || []);
-const severityOverrides = { ...(profiles.default_severity_overrides || {}), ...(profile.severity_overrides || {}) };
 const knownRuleIds = new Set([...en.rules, ...zh.rules].map((rule) => rule.id));
 for (const [name, candidate] of Object.entries(profiles.profiles)) {
-  for (const ruleId of [...(candidate.disabled_rules || []), ...Object.keys(candidate.severity_overrides || {})]) {
+  for (const ruleId of candidate.disabled_rules || []) {
     if (!knownRuleIds.has(ruleId)) throw new Error(`Profile ${name} references unknown rule: ${ruleId}`);
   }
 }
@@ -103,12 +102,13 @@ const output = input.items.map(({ text: lintText }) => {
     if (purpose === "technical" && structuralLine && ["zh.adjacent.parallel", "zh.enumeration.dense"].includes(issue.rule.id)) return false;
     if (["en.lexicon.cliche", "en.lexicon.promotional_cliche"].includes(issue.rule.id)) {
       const term = text.trim().toLowerCase();
-      const after = lintText.slice(issue.start + text.length).match(/^\s*(\w+)/)?.[1]?.toLowerCase();
-      const context = lintText.slice(Math.max(0, issue.start - 80), issue.start + text.length + 80).toLowerCase();
-      if (term === "harness" && /farm|farmer|hung|horse|equipment|flails|nets|door|stable|wagon/.test(context)) return false;
-      if (term === "realm" && /schoolmaster|literary|pupils|fantasy|kingdom|domain|little/.test(context)) return false;
-      if (term === "showcase" && (after === "and" || after === "or")) return false;
-      if (term === "underscore" && /separate|identifier|character|name/.test(context)) return false;
+      const before = lintText.slice(Math.max(0, issue.start - 80), issue.start).split(/[.!?。！？\n]/).pop();
+      const after = lintText.slice(issue.start + text.length, issue.start + text.length + 80).split(/[.!?。！？\n]/)[0];
+      const context = `${before} ${after}`.toLowerCase();
+      if (term === "harness" && (/^\s*A\s+$|\ba\s+$/.test(before) || /\b(?:the|its|his|her|my|our|their|test|safety|horse|wiring)\s+$/i.test(before))) return false;
+      if (term === "realm" && /\b(?:rules? (?:his|her|their|the)(?: \w+)?|kerberos|literary|fantasy)\s+$/i.test(before)) return false;
+      if (term === "showcase" && /^\s*(?:and|or)\b/i.test(after)) return false;
+      if (term === "underscore" && /\b(?:separate|identifier|character|name)\b/.test(context)) return false;
       if (term === "enduring" && !/impact|legacy|value|success|appeal|popularity|lesson|relevance|importance|affection|interest/.test(context)) return false;
     }
     if (issue.rule.id === "en.lexicon.transition_stack") {
@@ -139,7 +139,7 @@ const output = input.items.map(({ text: lintText }) => {
   return filteredIssues.map((issue) => ({
     rule: issue.rule.id,
     name: issue.rule.name_zh || issue.rule.name_en || issue.rule.id,
-    severity: issue.rule.category === "vocabulary" ? "suggestion" : severityOverrides[issue.rule.id] || issue.rule.severity,
+    severity: issue.rule.category === "vocabulary" ? "suggestion" : issue.rule.severity,
     rules_version: ruleVersion(issue.rule.id),
     text: issue.text,
     ...(issue.start == null ? {} : lineCol(issue.start)),

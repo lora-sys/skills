@@ -28,6 +28,15 @@ class SkillRoutesTests(unittest.TestCase):
         self.write("skills/lora-mode/SKILL.md", "how to use `skill:show-me-your-work` and `skill:how-to`\n")
         self.assertEqual(module.audit(self.root), ["skills/how"])
 
+    def test_examples_and_scenario_labels_are_not_targets(self) -> None:
+        self.write("skills/how/SKILL.md", "# How\n")
+        self.write("skills/lora-mode/SKILL.md", "<!--\nskill:how\n-->\n````text\n```\nskill:how\n````\n")
+        matrix = "skills/lora-mode/references/routing-matrix.md"
+        self.write(matrix, "| `skill:how` | 直接回答；不要加载 `skill:how` |\n\n    | 示例 | 机制 → `skill:how` |\n")
+        self.assertEqual(module.audit(self.root), ["skills/how"])
+        self.write(matrix, "| 解释 | 历史 → `skill:why`，机制 → `skill:how`\n")
+        self.assertEqual(module.audit(self.root), [])
+
     def test_same_named_reference_does_not_route_a_skill(self) -> None:
         self.write("skills/blast-radius/SKILL.md", "# Impact\n")
         self.write("skills/lora-mode/references/blast-radius.md", "# Impact\n")

@@ -24,13 +24,11 @@ INDEX_PATH = ROOT / "references" / "icon-index.md"
 INK = "#2b2620"
 VERMILION = "#c73e2e"
 CREAM = "#f7efdd"
-PALETTE = {INK, VERMILION, CREAM}
 LINE_STROKE_WIDTH = "1.7"
 MARKER_STROKE_WIDTHS = {"2", "2.5"}
 ICON_VIEWBOX = "0 0 24 24"
 MARKER_VIEWBOX = "0 0 48 60"
 ARROWS = {"arrow-ne", "arrow-right", "arrow-up", "arrow-down", "arrow-left"}
-SIZES = (16, 20, 24)
 ZIP_DATE = (2026, 12, 22, 0, 0, 0)
 
 LINE_ROOT = (

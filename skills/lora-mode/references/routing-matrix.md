@@ -30,7 +30,7 @@
 | 明确要求把不变量、并发约束等做成项目形式化验证技能 | `skill:create-formal-verification-skill` |
 | 代码语义变化后，核对已有形式化验证模型与源码的映射 | `skill:maintain-formal-verification-skill` |
 | 检查 TLA+ 状态模型、分析反例或审计 Lean 证明 | `skill:statechart` |
-| 模糊跨切面问题 | `playbooks/figure-it-out.md`，加载 `skill:figure-it-out` |
+| 模糊跨切面问题 | `playbooks/figure-it-out.md` → `skill:figure-it-out` |
 | 多阶段、多 PR 或落地顺序 | `playbooks/multi-phase-plan.md` |
 | 用户指定指标或对照结果，要求迭代优化 | `playbooks/goal-eval.md` |
 | 抛弃型原型 | `playbooks/prototype.md` |
@@ -39,7 +39,7 @@
 
 | 场景 | 入口 |
 |---|---|
-| 审查前 | 必须先加载 `skill:no-comments`，再做功能审查 |
+| 审查前 | `skill:no-comments`，必须先完成注释审查，再做功能审查 |
 | 单轮代码审查 | `skill:code-review` |
 | 多轮独立审查与修复 | `skill:review-loop` |
 | 跨 provider 评审 | `skill:council` |
@@ -52,7 +52,7 @@
 | 系统性复盘 | `playbooks/reflect.md` |
 | 捕获用户工作方式 | `references/automate-me.md` |
 | 写或改 skill | `playbooks/skill-authoring.md` |
-| 仓库文档起草、改写、审稿或格式修复 | `playbooks/documentation.md`；审稿或定稿时用 `skill:doc-guard`，只改链接时只核对目标 |
+| 仓库文档起草、改写、审稿或格式修复 | `playbooks/documentation.md`；审稿或定稿 → `skill:doc-guard`，只改链接时只核对目标 |
 | 技术文档 | `skill:technical-writing`，定稿前 `skill:unslop` 与 `skill:doc-guard` |
 | 作者本人观点文章、教程、长帖（从零采访） | `skill:oil-write` + `skill:pyramid-thinking`；润色按该技能的 Lora 集成契约用受限 `skill:unslop`；写入仓库文档另走 `playbooks/documentation.md` |
 | 根据已确认底稿直接成文 | `skill:oil-write` + `skill:pyramid-thinking`；oil-write 保留作者原话与复述规则，pyramid-thinking 负责主心骨、结构、顺序和逻辑检查；不得重新采访，缺原话用待补标记继续交付正文 |
@@ -68,12 +68,12 @@
 | 场景 | 入口 |
 |---|---|
 | 新功能流程、操作简化、误操作与中断恢复 | `skill:oil-ux`；需要界面时转 `skill:oil-ui` 与 `skill:oil-frontend` |
-| Web 页面、组件或交互 | `playbooks/web-feature.md`；流程先经 `skill:oil-ux`，`skill:oil-ui` 设计，`skill:oil-frontend` 实现 |
+| Web 页面、组件或交互 | `playbooks/web-feature.md`；流程 → `skill:oil-ux`，设计 → `skill:oil-ui`，实现 → `skill:oil-frontend` |
 | 动效、转场、滚动编排与手感排查 | `skill:oil-motion-effect`，真实入口验收用 `skill:functional-verification` |
 | 初稿后的交互、状态或动效 | `skill:emil-design-eng` |
 | 视觉方向 | `playbooks/ui-design.md`，可选 `skill:frontend-design` |
 | 截图还原或像素对齐 | `playbooks/visual-parity.md`、`playbooks/visual-refinement.md` |
-| 互动教学网页、可操作的 HTML 课件 | `playbooks/teaching-page.md`，加载 `skill:interactive-teaching-page`；普通文章转 HTML 不走此入口 |
+| 互动教学网页、可操作的 HTML 课件 | `playbooks/teaching-page.md` → `skill:interactive-teaching-page`；普通文章转 HTML 不走此入口 |
 | 架构图、流程图或交互式讲解页 | `skill:archify` |
 | HTML 报告或分享页 | `skill:html-communication` |
 | 创建或编辑演示文稿、PPTX、信息图或海报 | `skill:presentation-builder` |
@@ -91,7 +91,7 @@
 | 历史设计动机 | `skill:why`，读 commit、PR 和讨论并标记推断 |
 | 系统教学 | `skill:teach` |
 | 跨会话恢复 | `skill:recall`，再走 `playbooks/session-pickup.md` |
-| 长任务或无人值守 | `playbooks/autonomous-run.md`，加载 `skill:show-me-your-work` |
+| 长任务或无人值守 | `playbooks/autonomous-run.md` → `skill:show-me-your-work` |
 | 多 PR 自主验证，不合并 | `playbooks/autopilot-stack.md` |
 | 已授权合并的多 PR 自主执行 | `playbooks/autopilot-full.md`；没有合并授权时用 stack |
 | 派发子代理 | `skill:swarm`；worker 读 `skill:show-me-your-work` 记录轨迹 |
@@ -104,7 +104,7 @@
 | PR 起草、创建或正文更新 | `skill:pr-open` → `playbooks/pr-open.md`，正文用 `skill:why` 和 `skill:how` |
 | PR 审查 | `playbooks/pr-review.md` |
 | PR 跟进 | `playbooks/pr-babysit.md` |
-| 证据媒体进 PR | `playbooks/file-pr.md`，加载 `skill:file-upload` |
+| 证据媒体进 PR | `playbooks/file-pr.md` → `skill:file-upload` |
 | GitHub 评论归属 | `skill:leaving-pr-comments` |
 | 旧 PR 更新评估 | `skill:modernize` |
 | 接手遗留工作 | `playbooks/takeover.md` |

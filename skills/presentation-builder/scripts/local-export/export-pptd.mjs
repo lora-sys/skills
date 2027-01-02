@@ -2,15 +2,6 @@
 /**
  * Offline PPTD -> PPTX exporter using the official WASM PPTX writer (no webpage UI).
  *
- * What this does:
- *   1. Load a PPTD project from disk (manifest + pages + media)
- *   2. Resolve images to bytes
- *   3. Call the WASM writer: exportPPTDToPPTXBytes(pptd, options)
- *   4. Write .pptx
- *
- * Image ZIP export (pixel screenshots) still needs a DOM renderer; use --images
- * with Playwright against a local static render, or keep using the local editor for QA shots.
- *
  * Usage:
  *   node export-pptd.mjs ./my-deck -o deck.pptx --no-sign
  */

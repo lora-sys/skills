@@ -15,13 +15,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from statistics import median
 
 from PIL import Image
 
-
-Color = tuple[int, int, int]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from chroma_key import ChromaKey, Color
+finally:
+    sys.path.pop(0)
 
 
 def _distance(color: Color, key: Color) -> int:
@@ -110,27 +114,6 @@ def _bbox_has_padding(
     )
 
 
-def _key_channels(key: Color) -> list[int]:
-    strongest = max(key)
-    if strongest < 128:
-        return []
-    return [
-        index
-        for index, value in enumerate(key)
-        if value >= strongest - 16 and value >= 128
-    ]
-
-
-def _key_dominance(color: Color, key: Color) -> int:
-    key_channels = _key_channels(key)
-    if not key_channels:
-        return 0
-    other_channels = [index for index in range(3) if index not in key_channels]
-    key_strength = min(color[index] for index in key_channels)
-    other_strength = max((color[index] for index in other_channels), default=0)
-    return key_strength - other_strength
-
-
 def validate(
     source_path: Path,
     transparent_path: Path | None,
@@ -148,6 +131,7 @@ def validate(
     border = _border_pixels(source, border_band)
     sampled_key = _sample_key(border)
     reference_key = expected_key or sampled_key
+    channels = ChromaKey(reference_key)
     border_distances = [_distance(pixel, sampled_key) for pixel in border]
     background_outliers = sum(
         distance > background_tolerance for distance in border_distances
@@ -228,7 +212,8 @@ def validate(
             for red, green, blue, alpha in pixel_data:
                 if alpha_threshold < alpha < 255:
                     partial_pixels += 1
-                    if _key_dominance((red, green, blue), reference_key) >= fringe_dominance:
+                    dominance, _ = channels.dominance_and_neutral((red, green, blue))
+                    if dominance >= fringe_dominance:
                         fringe_pixels += 1
             fringe_ratio = fringe_pixels / max(1, partial_pixels)
             add(

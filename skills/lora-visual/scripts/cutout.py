@@ -13,13 +13,18 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 from statistics import median
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from chroma_key import ChromaKey, Color
+finally:
+    sys.path.pop(0)
 
-Color = tuple[int, int, int]
 ALPHA_NOISE_FLOOR = 8
 KEY_DOMINANCE_THRESHOLD = 16
 
@@ -44,69 +49,6 @@ def _distance_alpha(distance: int, transparent: float, opaque: float) -> int:
         return 255
     ratio = (distance - transparent) / (opaque - transparent)
     return _clamp(255 * _smoothstep(ratio))
-
-
-def _key_channels(key: Color) -> list[int]:
-    strongest = max(key)
-    if strongest < 128:
-        return []
-    return [
-        index
-        for index, value in enumerate(key)
-        if value >= strongest - 16 and value >= 128
-    ]
-
-
-def _dominance_alpha(color: Color, key: Color) -> int:
-    key_channels = _key_channels(key)
-    if not key_channels:
-        return 255
-
-    other_channels = [index for index in range(3) if index not in key_channels]
-    key_strength = min(color[index] for index in key_channels)
-    other_strength = max((color[index] for index in other_channels), default=0)
-    dominance = key_strength - other_strength
-    if dominance <= 0:
-        return 255
-
-    denominator = max(1, max(key) - other_strength)
-    return _clamp(255 * (1 - min(1.0, dominance / denominator)))
-
-
-def _key_dominance(color: Color, key: Color) -> int:
-    key_channels = _key_channels(key)
-    if not key_channels:
-        return 0
-    other_channels = [index for index in range(3) if index not in key_channels]
-    key_strength = min(color[index] for index in key_channels)
-    other_strength = max((color[index] for index in other_channels), default=0)
-    return key_strength - other_strength
-
-
-def _looks_key_colored(color: Color, key: Color, distance: int) -> bool:
-    if distance <= 32:
-        return True
-    if not _key_channels(key):
-        return True
-    return _key_dominance(color, key) >= KEY_DOMINANCE_THRESHOLD
-
-
-def _despill(color: Color, key: Color, alpha: int) -> Color:
-    if alpha >= 252:
-        return color
-
-    key_channels = _key_channels(key)
-    if not key_channels:
-        return color
-    other_channels = [index for index in range(3) if index not in key_channels]
-    if not other_channels:
-        return color
-
-    channels = list(color)
-    neutral_edge = max(channels[index] for index in other_channels)
-    for index in key_channels:
-        channels[index] = min(channels[index], neutral_edge)
-    return channels[0], channels[1], channels[2]
 
 
 def _sample_border_key(image: Image.Image) -> Color:
@@ -140,6 +82,7 @@ def remove_background(
 ) -> tuple[Color, int, int]:
     image = Image.open(input_path).convert("RGBA")
     key = _sample_border_key(image)
+    channels = ChromaKey(key)
     pixels = image.load()
     width, height = image.size
     transparent_count = 0
@@ -150,23 +93,28 @@ def remove_background(
             red, green, blue, source_alpha = pixels[x, y]
             color = (red, green, blue)
             distance = _distance(color, key)
-            key_like = _looks_key_colored(color, key, distance)
+            dominance, neutral = channels.dominance_and_neutral(color)
+            key_like = distance <= 32 or not channels.primary or dominance >= KEY_DOMINANCE_THRESHOLD
             alpha = _distance_alpha(
                 distance,
                 transparent_threshold,
                 opaque_threshold,
             )
-            if key_like:
-                alpha = min(alpha, _dominance_alpha(color, key))
+            if key_like and dominance > 0:
+                ratio = min(1.0, dominance / max(1, channels.peak - neutral))
+                alpha = min(alpha, _clamp(255 * (1 - ratio)))
             alpha = _clamp(alpha * (source_alpha / 255))
             if alpha <= ALPHA_NOISE_FLOOR:
                 pixels[x, y] = (0, 0, 0, 0)
                 transparent_count += 1
                 continue
 
-            if despill and key_like:
-                red, green, blue = _despill(color, key, alpha)
-            pixels[x, y] = (red, green, blue, alpha)
+            if despill and key_like and alpha < 252 and channels.primary and channels.other:
+                corrected = list(color)
+                for index in channels.primary:
+                    corrected[index] = min(color[index], neutral)
+                color = tuple(corrected)
+            pixels[x, y] = (*color, alpha)
             if alpha < 255:
                 partial_count += 1
 

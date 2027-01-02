@@ -132,9 +132,8 @@ def route_for(model):
 
 
 def read_reference(source):
-    """Return (url_or_data_uri, label). Local files become base64 data URIs."""
     if source.startswith(("http://", "https://", "data:")):
-        return source, source if source.startswith("data:") else Path(source).name
+        return source
     path = Path(source)
     if not path.is_file():
         sys.stderr.write(f"Error: reference image not found: {source}\n")
@@ -147,7 +146,7 @@ def read_reference(source):
         )
         sys.exit(1)
     data = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:{mime};base64,{data}", path.name
+    return f"data:{mime};base64,{data}"
 
 
 def validate_size(size):
@@ -276,13 +275,13 @@ def build_images_payload(args, references):
     if args.output_compression is not None:
         payload["output_compression"] = args.output_compression
     if references:
-        payload["images"] = [{"image_url": ref} for ref, _ in references]
+        payload["images"] = [{"image_url": ref} for ref in references]
     return payload
 
 
 def build_chat_payload(args, references):
     content = [{"type": "text", "text": args.prompt}]
-    for ref, _ in references:
+    for ref in references:
         content.append({"type": "image_url", "image_url": {"url": ref}})
     payload = {
         "model": args.model,
